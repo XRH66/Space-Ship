@@ -1,0 +1,1621 @@
+{
+ "object": "SHIP-08 重工运输星舰",
+ "refs": [
+  "X:\\General-Project\\Space-Ship\\spaceship_3view.jpg"
+ ],
+ "classification": {
+  "主体": [
+   "三视图中的星舰本体（俯视 / 侧视 / 正视各一个投影）"
+  ],
+  "插图": [
+   "无（spaceship_structural_diagram.jpg 仅作材质与表面细节参考，不参与定形）"
+  ],
+  "标注": [
+   "TOP VIEW / SIDE VIEW / FRONT VIEW 文字",
+   "视图之间的对齐虚线",
+   "外框虚线"
+  ],
+  "干扰物": [
+   "灰色背景（RGB 约 0.63/0.64/0.65）"
+  ],
+  "存疑": [
+   "俯视图上下两侧细节位置不完全对称",
+   "正视两侧大凹槽舱与俯视外挂舱的对应关系"
+  ]
+ },
+ "views": [
+  {
+   "id": "v_top",
+   "ref": "X:\\General-Project\\Space-Ship\\spaceship_3view.jpg",
+   "region": "62 55 895 374",
+   "facing": "俯视正交，船头朝左",
+   "use": "primary",
+   "note": "上下两侧细节有 AI 生成误差，按对称处理"
+  },
+  {
+   "id": "v_side",
+   "ref": "X:\\General-Project\\Space-Ship\\spaceship_3view.jpg",
+   "region": "64 458 898 695",
+   "facing": "侧视正交，船头朝左",
+   "use": "primary",
+   "note": "全长与高度的权威来源"
+  },
+  {
+   "id": "v_front",
+   "ref": "X:\\General-Project\\Space-Ship\\spaceship_3view.jpg",
+   "region": "960 454 1314 698",
+   "facing": "正视正交",
+   "use": "primary",
+   "note": "绝对宽度与俯视/侧视不自洽，宽度以俯视为准"
+  }
+ ],
+ "ambiguities": [
+  "俯视中央大圆在侧视图无明确对应；定为顶部环形舱口 + 雷达基座，凸起高度不超过舰高 8%",
+  "正视两侧大凹槽舱确认为侧视 A1.A 外挂舱的前脸，同一构件不是两件",
+  "尾部推进组按对称算 2 组，中央是否有第三组存疑（暂按无）",
+  "舰首下颌尖刺侧视明显、俯视无对应宽度，按单件薄刃处理",
+  "中段下方外挂舱深度无法从俯视读出，按侧视腹部轮廓推"
+ ],
+ "nodes": [
+  {
+   "id": "root",
+   "name": "SHIP-08 整件",
+   "parent": null,
+   "role": "assembly",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\ref\\views\\side.png",
+    "X:\\General-Project\\Space-Ship\\ref\\views\\top.png",
+    "X:\\General-Project\\Space-Ship\\ref\\views\\front.png"
+   ]
+  },
+  {
+   "id": "SPD_keel",
+   "name": "中轴龙骨长条",
+   "parent": "root",
+   "role": "support",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\SPD_keel.png"
+   ],
+   "interface": "沿背部贯穿，t=0.10L 至 t=0.78L；坐在中段主体顶部，原点取与中段甲板的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件；纵向截面渐变，前段窄浅、后段宽深",
+   "outline": "侧视为缓弧长条，7 个控制点样条可写出；前段下压、中段平、后段上翘",
+   "height": "主台地 + 顶面管槽凹槽（深 4cm）+ 两侧挂耳凸台；无倒扣",
+   "assembly": "中段侧甲与前部装甲贴其两侧；管线束挂其顶部管槽；前段被驾驶舱顶檐压住",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "承力主结构，截面自有设计，不跟随下方甲板曲率",
+   "section_along": {
+    "type": "polyline",
+    "segments": 5,
+    "note": "沿 Y 轴纵切：顶面平、前斜下、中平、后斜上、底接主体"
+   },
+   "section_around": {
+    "type": "polyline",
+    "segments": 4,
+    "note": "横切为梯形，上窄下宽，两侧带 L 形挂耳"
+   },
+   "inherited": "none",
+   "profile_source": {
+    "method": "silhouette_fit",
+    "views": [
+     "v_side",
+     "v_top"
+    ],
+    "note": "侧视取上缘轮廓，俯视取半宽"
+   },
+   "deliver": true
+  },
+  {
+   "id": "FWD_wedge",
+   "name": "舰首主楔形",
+   "parent": "root",
+   "role": "part",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\FWD_wedge.png"
+   ],
+   "interface": "t=0 至 t=0.24L；后端面接中段主甲板前缘，原点取对接面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件",
+   "outline": "侧视为前收楔形（上缘近水平、下缘大幅下斜形成下颌）；俯视为前窄后宽的水滴；9 控制点样条可写出",
+   "height": "主台地 + 甲板面下沉 2cm + 前缘格栅凸台三层；无倒扣",
+   "assembly": "后端与中段斜接；上方被驾驶舱顶檐覆盖；下方挂下颌铲刃；两侧贴传感舱组",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "主承力楔形装甲，自有多折面截面",
+   "section_along": {
+    "type": "polyline",
+    "segments": 6,
+    "note": "沿 Y 轴纵切：上平、前斜下、下颌折转、下底、后端立壁"
+   },
+   "section_around": {
+    "type": "polyline",
+    "segments": 5,
+    "note": "横切为扁五边形：上平、左右斜下、底窄"
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MID_plate",
+   "name": "中段主侧甲大板",
+   "parent": "root",
+   "role": "part",
+   "count": 4,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MID_plate.png"
+   ],
+   "interface": "t=0.24L 至 t=0.69L；内表面贴 SPD_keel 与中段主体，外表面朝 +X；原点取内表面中心",
+   "symmetry": "镜像（X=0）；每侧前后共 2 块",
+   "repeat": "每侧 2 块，后块约为前块长度的 1.3 倍",
+   "outline": "侧视为长矩形带轻微收分，4 角 + 圆角可写出",
+   "height": "板面分缝 2-3 条、边缘 3.5cm 倒角、中部两处沉台锁孔；无倒扣",
+   "assembly": "内表面贴合主体，外表面外露；上下被边界条压住；分缝处露出下层深色结构",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "刚性装甲板，只有安装点跟主体，板面自有平面度",
+   "section_along": {
+    "type": "polyline",
+    "segments": 2,
+    "note": "沿 Y 轴纵切为直线，板面带极轻微拱起"
+   },
+   "section_around": {
+    "type": "polyline",
+    "segments": 4,
+    "note": "横切为带厚度的板，外表面平、内表面贴合"
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "ENG_housing",
+   "name": "主引擎舱体",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_housing.png"
+   ],
+   "interface": "t=0.69L 至 t=0.95L；坐在尾部主体上，喷口朝 +Y；原点取与主体的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "每侧 1 件，共 2 件",
+   "outline": "侧视为近方箱，前上角大倒角、后下角小切角；6-8 控制点可写出",
+   "height": "三层台地：舱体主体 + 散热窗下沉台 + 喷口凸台；无倒扣",
+   "assembly": "前端接中段尾缘、内侧接主龙骨、后端接喷口组；下方被副推进舱遮住一部分",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "独立舱段，有自有方正截面，靠接口定位于主体",
+   "section_along": {
+    "type": "polyline",
+    "segments": 6,
+    "note": "沿 Y 轴纵切：前斜上切角、上平、后立、下平、前下切角"
+   },
+   "section_around": {
+    "type": "polyline",
+    "segments": 6,
+    "note": "横切为切角矩形，外上角大倒角、内下角小切角"
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "FWD_grid",
+   "name": "前缘横向格栅条带",
+   "parent": "FWD_wedge",
+   "role": "mount",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\FWD_grid.png"
+   ],
+   "interface": "贴在舰首楔形前缘上表面与下唇上沿各一道，上带随楔形前缘走、下带压下唇板。读数：侧视 t=-0.002..0.103（x=62..150 px；spec.t_of_px）；侧视 Z=+5.49..+4.49 m（y=482..500 px；spec.z_of_px）；侧视 Z=+1.73..+0.73 m（y=550..568 px；spec.z_of_px）。原点取上带前缘中点（与 FWD_wedge 前缘共面）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 道（上缘 1 道 + 下唇 1 道），上带 4.8m、下带 2.5m",
+   "outline": "侧视为等宽横带，上带两端直角收口、下带前端随下唇上翘；5 控制点折线即可写出",
+   "height": "两道平贴带；栅片凸起 2cm、每带 6 组格栅；无倒扣",
+   "assembly": "上带贴楔形前缘上表面并用沉头螺栓固定，下带压下唇板前缘；两带在舰首尖点处留 2cm 落差分缝",
+   "surface": "hard",
+   "conform": true,
+   "conform_reason": "thin",
+   "conform_why": "1.8m 带宽仅 3cm 厚，随所贴前缘折面走，无独立截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为直线，带面随前缘微折",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为带厚度的板，上表面开栅齿",
+    "segments": 6
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "FWD_jaw",
+   "name": "下颌铲刃",
+   "parent": "root",
+   "role": "part",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\FWD_jaw.png"
+   ],
+   "interface": "吊在舰首下唇后下方，刃口朝前下；俯视无对应宽度，按单件薄刃。读数：侧视 t=0.082..0.170（x=132..206 px；spec.t_of_px）；侧视 Z=+0.84..-2.47 m（y=566..626 px；spec.z_of_px）。原点取刃根与下唇的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件；倾角与刃长固定，无变化参数",
+   "outline": "侧视为上宽下窄的薄刃，前缘由两段直线收成尖端；3 控制点折线 + 1 段圆弧可写出",
+   "height": "单层薄刃 + 根部 15cm 厚过渡块；刃口倒角 6mm；无倒扣",
+   "assembly": "根部搭接舰首下唇，上方被下唇压住 40mm，向后与腹板留 40mm 净距；不与 POD_lower 接触",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "独立薄刃构件，自有楔形截面与刃口角，不随下唇曲率",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：上平、前斜下、刃尖、根部立壁",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为扁菱形，中线最厚 15cm",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "FWD_chin",
+   "name": "前缘下唇收口板",
+   "parent": "root",
+   "role": "part",
+   "count": 1,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\FWD_chin.png"
+   ],
+   "interface": "兜在斜窗下沿，前端上翘成钩；与窗框下梁、楔形前缘三面相交。读数：侧视 t=-0.010..0.110（x=56..156 px；spec.t_of_px）；侧视 Z=+2.17..+0.29 m（y=542..576 px；spec.z_of_px）。原点取与窗框下梁的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件",
+   "outline": "侧视为薄长条，前端上翘 60° 成钩；4 控制点折线可写出",
+   "height": "单层板 + 前端折边 3.8cm + 下缘一道排水槽（凹 8mm）；无倒扣",
+   "assembly": "上表面接窗框下梁，前缘悬出 12cm 兜住玻璃下角，后端插进楔形前缘凹槽 30mm",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "收口板自有折角与折边截面，只靠两端接口定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：前端上翘、中段平、后端下折",
+    "segments": 3
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 L 形折板",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "FWD_sensor",
+   "name": "前部传感舱组",
+   "parent": "FWD_wedge",
+   "role": "mount",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\FWD_sensor.png"
+   ],
+   "interface": "贴在舰首上侧甲板靠后一段，4 个扁方块沿 Y 向错位排列；后排 2 块位置（待核）。读数：侧视 t=0.098..0.211（x=146..240 px；spec.t_of_px）；侧视 Z=+4.71..+2.28 m（y=496..540 px；spec.z_of_px）。原点取最前一块的底座中心，贴 FWD_wedge 侧上表面",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 组 4 块（3-5 块区间取 4）；后 2 块比前 2 块小 20%、低 30mm",
+   "outline": "单块为带圆角扁方盒，前面斜切 15°；6 控制点折线；组内错位由 t 偏移给出",
+   "height": "每块三层：底座 2cm + 凸台 6cm + 黑色视窗面（凹 1cm）；无倒扣",
+   "assembly": "底座贴楔形侧上表面，后缘进线缆，前缘与 FWD_grid 上带留 20mm 缝；组内块间留 35mm 分缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "每块是独立小盒，自有切角截面，只靠底座贴装（硬表面不跟形）",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：底座、前斜切、视窗面、后立壁",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为带切角扁盒",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "CPK_frame",
+   "name": "斜窗框（立梃 + 横梁 + 角接）",
+   "parent": "root",
+   "role": "part",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\CPK_frame.png"
+   ],
+   "interface": "座在舰首上甲板前段，框住斜窗玻璃；上梁压玻璃上缘、下梁托玻璃下角。读数：侧视 t=-0.002..0.113（x=62..158 px；spec.t_of_px）；侧视 Z=+4.82..+0.40 m（y=494..574 px；spec.z_of_px）。原点取框体与舰首上甲板的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件（左右各一根立梃，中间横梁 2 道）",
+   "outline": "侧视为前倾梯形框：上梁近水平、前立梃后倾 38°、下梁近水平；8 控制点折线可写出",
+   "height": "框面比玻璃凸出 3.5cm，内侧带 2cm 深沉台压条；转角 R6cm 圆角；无倒扣",
+   "assembly": "上梁压住玻璃上缘、下梁托玻璃下角、后立梃接座舱后壁；外缘与楔形甲板留 3.5cm 分缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "承力框自有梯形截面与倾角，不随甲板曲率",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：上梁平、前梃后倾、下梁、后立梃",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为带压条缺口的矩形框",
+    "segments": 6
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "CPK_glass",
+   "name": "镀膜玻璃面",
+   "parent": "CPK_frame",
+   "role": "mount",
+   "count": 1,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\CPK_glass.png"
+   ],
+   "interface": "嵌在斜窗框内，四边进框 2cm 沉台；外表面与框面齐平。读数：侧视 t=0.005..0.103（x=68..150 px；spec.t_of_px）；侧视 Z=+4.38..+1.06 m（y=502..562 px；spec.z_of_px）。原点取玻璃外表面中心，法向朝 -Y+Z 合成方向",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 面；曲率沿 X 向单曲",
+   "outline": "侧视为前倾平行四边形，4 角倒圆 R12cm；4 控制点 + 圆角可写出",
+   "height": "单层自由曲面，中部外凸 8cm；无倒扣",
+   "assembly": "四边嵌进框的 2cm 沉台，外侧齐平框面，内侧贴 8mm 密封条压缩 2mm",
+   "surface": "curved",
+   "conform": true,
+   "conform_reason": "thin",
+   "conform_why": "6m 级薄壳玻璃，曲率跟随框内缘，自身无独立截面",
+   "section_along": {
+    "type": "curve",
+    "note": "沿 Y 轴纵切为一段大半径圆弧（R≈9m）"
+   },
+   "section_around": {
+    "type": "curve",
+    "note": "绕 X 向一刀为微拱，矢高 8cm"
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "CPK_brow",
+   "name": "前伸顶檐（遮光罩）",
+   "parent": "root",
+   "role": "part",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\CPK_brow.png"
+   ],
+   "interface": "后根坐在舰首上甲板，前缘悬挑遮住玻璃上沿；与 FWD_grid 上带同层。读数：侧视 t=-0.010..0.120（x=56..164 px；spec.t_of_px）；侧视 Z=+6.37..+4.16 m（y=466..506 px；spec.z_of_px）。原点取顶檐后根与上甲板的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件；悬挑长度固定",
+   "outline": "侧视为前伸楔形板，前缘薄（3cm）、后根厚（18cm）；6 控制点折线可写出",
+   "height": "主台地 + 前缘下翻 4cm 檐口 + 顶面一道浅槽（深 1.5cm）；无倒扣",
+   "assembly": "后根坐甲板，前缘悬挑 1.2m，下表面与框上梁留 2cm 缝；两侧与楔形甲板斜接",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "悬挑板有自有多折截面，只靠后根定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：前缘薄、顶面微抬、后根厚、后立壁",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为前缘下翻的楔形",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "CPK_seat",
+   "name": "舰桥座椅",
+   "parent": "CPK_frame",
+   "role": "mount",
+   "count": 2,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\CPK_seat.png"
+   ],
+   "interface": "玻璃后可见 2 个浅色剪影，位于座舱中后段、并列朝 +Y；剪影只给位置，造型待核。读数：侧视 t=0.055..0.096（x=110..144 px；spec.t_of_px）；侧视 Z=+3.38..+1.17 m（y=520..560 px；spec.z_of_px）。原点取座椅底座中心，坐在座舱地板（未建模隐面）上",
+   "symmetry": "镜像（X=0）；两座并排 |X|=0.9m",
+   "repeat": "2 件；左右座同型",
+   "outline": "参考仅见模糊剪影，轮廓按舰桥规制自创：座盆 + 靠背 + 头枕；7 控制点折线",
+   "height": "座盆 45cm + 靠背 70cm + 头枕 12cm；座面微后倾 6°；无倒扣",
+   "assembly": "底座落在座舱地板，靠背朝 +Y，两侧扶手与仪表台留 60cm 操作净距；不与玻璃接触（留 25cm）",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "标准座具自有截面，只通过底座定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：座盆、坐垫、靠背、头枕",
+    "segments": 6
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为扶手外张的座框",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "CPK_console",
+   "name": "全息仪表台",
+   "parent": "CPK_frame",
+   "role": "mount",
+   "count": 1,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\CPK_console.png"
+   ],
+   "interface": "座舱前壁下方，台面朝 +Y 倾斜 15°；参考仅见玻璃内反光，造型与位置均待核。读数：侧视 t=0.010..0.041（x=72..98 px；spec.t_of_px）；侧视 Z=+2.61..+0.84 m（y=534..566 px；spec.z_of_px）。原点取台面中心，贴座舱前壁",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件；台面宽 3.2m",
+   "outline": "参考不可见，按规制：前倾 15° 台面 + 两侧立板 + 上沿斜切；6 控制点折线",
+   "height": "台面高 1.05m，屏面内凹 3cm，两侧立板凸 4cm；无倒扣",
+   "assembly": "台面压在座舱前壁，上沿接窗框下梁，下沿与地板上翻 10cm 踢脚留 2cm 缝",
+   "surface": "mixed",
+   "surface_note": "台体与立板是折面硬表面；全息屏为平面自发光面（几何仍为平面，靠材质出光）",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "台体有自有斜面截面，只靠前壁定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：台面、屏面、前立板",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 U 形台体",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "SPD_pipe",
+   "name": "纵向管束与卡箍",
+   "parent": "SPD_keel",
+   "role": "mount",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\SPD_pipe.png"
+   ],
+   "interface": "沿龙骨两侧各一道，卧在龙骨侧面管槽内；俯视可见管状走向与周期性卡箍。读数：俯视 t=0.393..0.703（x=392..650 px；spec.t_of_px）；俯视 X=-2.42..-3.64 m（y=254..276 px；俯视中轴 y0=210、M_PER_PX 换算）；俯视 X=+3.31..+2.09 m（y=150..172 px；俯视中轴 y0=210、M_PER_PX 换算）。原点取管束中段中心；管径与卡箍间距按 spec.STANDARD（pipe_d 45mm / clamp_pitch 1.0m），走向按俯视",
+   "symmetry": "镜像（X=0）",
+   "repeat": "每侧 1 组（主管 1 + 副管 2）；卡箍沿 t 每 1.0m 一处",
+   "outline": "参考可见管状走向与卡箍节距；管束为等距平行线，卡箍为 5 控制点折线块（按规制）",
+   "height": "管束凸出甲板 12cm，卡箍凸台 4cm；无倒扣",
+   "assembly": "管束卧在龙骨侧面管槽内，卡箍跨过管束锁进槽底螺母板；前段被 FWD 上甲板压住，后段进 ENG 舱",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "管束有自有多边形截面，只沿槽走向布置，不随甲板起伏",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为等高管线",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为八边形管 + 卡箍夹口",
+    "segments": 8
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "SPD_ring",
+   "name": "顶部环形舱口",
+   "parent": "SPD_keel",
+   "role": "mount",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\SPD_ring.png"
+   ],
+   "interface": "坐在龙骨顶面中段，俯视为大圆环；侧视只见 0.5m 高的低凸台。读数：俯视 t=0.273..0.434（x=292..426 px；spec.t_of_px）；俯视 X=+3.97..-3.42 m（y=138..272 px；俯视中轴 y0=210、M_PER_PX 换算）；侧视 Z=+6.81..+5.82 m（y=458..476 px；spec.z_of_px）。原点取环心（俯视约 359,205 px）在龙骨顶面的投影，凸台面朝 +Z",
+   "symmetry": "镜像（X=0）；圆环 1 件",
+   "repeat": "1 件；外径 7.2m、环宽 0.55m",
+   "outline": "俯视为正圆环 + 内侧一圈压条；侧视凸起仅 0.5m；圆心 6 控制点可写出",
+   "height": "环形台地：外环凸 0.45m + 内压条凹 0.08m + 舱口盖与甲板平；无倒扣",
+   "assembly": "环底焊在龙骨顶面，内侧压条压住舱口盖，四周留 12mm 排水缝；SPD_dome 坐在盖中央",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "圆环是独立环形台地，自有截面，不随龙骨纵坡",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿直径纵切：外环台、压条凹、盖面平、内环台",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "绕圆心一刀为环带截面（矩形 + 内倒角）",
+    "segments": 3
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "SPD_dome",
+   "name": "环形舱口内的雷达基座",
+   "parent": "SPD_ring",
+   "role": "mount",
+   "count": 1,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\SPD_dome.png"
+   ],
+   "interface": "坐在环形舱口盖中央，俯视为横跨环内的一根长条机械座（不是穹顶）。读数：俯视 t=0.319..0.415（x=330..410 px；spec.t_of_px）；俯视 X=+3.31..-2.20 m（y=150..250 px；俯视中轴 y0=210、M_PER_PX 换算）；侧视 Z=+6.81..+5.60 m（y=458..480 px；spec.z_of_px）。原点取转台中心，底面贴舱口盖；具体设备造型按规制自创",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 件；横向长 2.2m",
+   "outline": "参考为环内横向长条座 + 两端搭在压条上；侧视 6 控制点折线；设备造型按规制",
+   "height": "基座台 0.35m + 转台 0.25m + 顶部设备 0.4m；转台可 360° 回转；无倒扣",
+   "assembly": "转台坐在舱口盖中央，横梁两端搭在环内压条上并用 4 颗 M16 锁紧；与环壁留 40mm 转动净距",
+   "surface": "mixed",
+   "surface_note": "转台为回转曲面；基座与横梁为折面硬表面，靠材质区分",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "设备座自有回转/折面截面，只通过底法兰定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：基座、转台、设备体、顶盖",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "绕 Z 轴一刀为十二边形基座",
+    "segments": 12
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "SPD_channel",
+   "name": "龙骨两侧的纵向暗槽",
+   "parent": "SPD_keel",
+   "role": "detail",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\SPD_channel.png"
+   ],
+   "interface": "开在龙骨与两侧甲板的接缝上，俯视两道等宽暗带；侧视不可见。读数：俯视 t=0.393..0.703（x=392..650 px；spec.t_of_px）；俯视 X=+2.42..+1.54 m（y=166..182 px；俯视中轴 y0=210、M_PER_PX 换算）；俯视 X=-1.87..-2.64 m（y=244..258 px；俯视中轴 y0=210、M_PER_PX 换算）。原点取槽中段中心；槽宽按俯视暗带读（0.88m / 0.77m），深度按 4cm 规制",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 道；长度随中段甲板（t 0.39..0.70）",
+   "outline": "两条等宽纵向直槽，槽口两端 45° 收口；3 控制点折线即可写出",
+   "height": "减材：槽深 4cm、槽口倒角 1.5cm；无倒扣",
+   "assembly": "槽开在龙骨与侧甲接缝处，SPD_pipe 管束卧在槽内，槽口被 3mm 盖板压住并留排水孔",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "凹槽由龙骨本体减材切出，截面随龙骨自身折面，不跟随他件",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为等深直槽",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 V 形槽（60° 开口 + 3mm 平底）",
+    "segments": 3
+   },
+   "inherited": "none",
+   "route": "relief"
+  },
+  {
+   "id": "MID_seam",
+   "name": "装甲分缝网络",
+   "parent": "MID_plate",
+   "role": "detail",
+   "count": 1,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MID_seam.png"
+   ],
+   "interface": "只在 08 外侧甲板面上；参考可见主缝走向（长、贯通、正交），缝宽/间距按规制，具体分块待核。读数：侧视 t=0.422..0.657（x=416..612 px；spec.t_of_px）；侧视 Z=+4.60..-3.36 m（y=498..642 px；spec.z_of_px）。原点取 08 板面中心，缝底比板面低 8mm",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 组；约 5 块板、主缝 4 条 + 次缝 6 条",
+   "outline": "参考可见主缝正交贯通；按规制：主缝 3.0cm、次缝 1.6cm、板宽 1.8-2.4m（spec.STANDARD.seam_main/seam_sub）",
+   "height": "减材：缝深 8mm、缝口 3mm 倒角；无倒扣",
+   "assembly": "缝网把 08 大板分成 5 块，缝底露出下层骨架深色；缝走向避开门窗与编号板",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "缝是板面减材，截面随板面自身折面，不跟随他件",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为等深直缝",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 V 形缝（90° 开口 + 3mm 平底）",
+    "segments": 3
+   },
+   "inherited": "none",
+   "route": "relief"
+  },
+  {
+   "id": "MID_hatch",
+   "name": "检修盖（带四角螺栓）",
+   "parent": "MID_plate",
+   "role": "mount",
+   "count": 3,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MID_hatch.png"
+   ],
+   "interface": "第 1 处清晰可见（内凹矩形盖 + 四角螺栓 + 把手槽）；第 2 处按同族落在下层护带，第 3 处待核。读数：侧视 t=0.595..0.650（x=560..606 px；spec.t_of_px）；侧视 Z=+3.72..+2.22 m（y=514..541 px；spec.z_of_px）；侧视 t=0.475..0.528（x=460..504 px；spec.t_of_px）；侧视 Z=-1.92..-3.47 m（y=616..644 px；spec.z_of_px）。原点取盖板外框中心，盖面下沉 4cm（spec.STANDARD.hatch_sink）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "3 处；尺寸 1.6m x 0.9m，第 2/3 处位置待核",
+   "outline": "参考可见内凹矩形盖，四角倒圆 R8cm；第 2/3 处按同族规制排布，4 角 + 圆角可写出",
+   "height": "盖面下沉 4cm + 盖板凸 1.2cm + 把手槽凹 1.5cm；无倒扣",
+   "assembly": "盖板卧在沉台内，四角 M16 螺栓，四周留 6mm 缝；盖面与主缝错开 1 个板宽",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "盖板是独立小件，自带边框与下沉台，不随板面曲率",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：外框、沉台、盖面",
+    "segments": 3
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 U 形沉台 + 平盖",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MID_lock",
+   "name": "内凹锁孔与快拆座",
+   "parent": "MID_plate",
+   "role": "mount",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MID_lock.png"
+   ],
+   "interface": "参考只见两处小凹口，锁座造型按规制；两处位置均待核。读数：侧视 t=0.453..0.484（x=442..468 px；spec.t_of_px）；侧视 Z=+2.61..+1.28 m（y=534..558 px；spec.z_of_px）；侧视 t=0.635..0.664（x=594..618 px；spec.t_of_px）；侧视 Z=+3.94..+2.61 m（y=510..534 px；spec.z_of_px）。原点取凹坑中心，坑底法向朝 +X",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 处；凹坑 26x24cm",
+   "outline": "参考只见方形小凹口；按规制：方坑 + 十字快拆盘 + 2 颗 M16，5 控制点折线",
+   "height": "凹坑深 3cm + 快拆盘凸 1cm + 坑口倒角 8mm；无倒扣",
+   "assembly": "凹坑开在板面，快拆盘卧在坑底，外圈盖板压住盘缘 8mm",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "锁座是独立凹坑组件，自有台阶截面，不随板面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：坑口、坑壁、盘面、坑底",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为十字盘 + 方坑",
+    "segments": 3
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MID_stripe",
+   "name": "警示斜纹板",
+   "parent": "MID_plate",
+   "role": "mount",
+   "count": 1,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MID_stripe.png"
+   ],
+   "interface": "贴在 08 板上部主缝上方，与 08 编号同排；左端斜切 45° 收进板缝。读数：侧视 t=0.412..0.532（x=408..508 px；spec.t_of_px）；侧视 Z=+1.06..-0.37 m（y=562..588 px；spec.z_of_px）。原点取薄板中心，凸出板面 3mm",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 条；7 组箭头",
+   "outline": "参考为长条 + 7 组白斜块（每组 2 块，45° 同向）；两端斜切；可完全按像素读出",
+   "height": "薄板贴面：厚 3mm、边缘倒角 1mm；无倒扣",
+   "assembly": "贴 08 板上部主缝上方，左端压住前块板缝，右端与编号板留 80mm",
+   "surface": "hard",
+   "conform": true,
+   "conform_reason": "thin",
+   "conform_why": "3mm 标识薄板，完全随板面，无独立截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为薄板直线",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 3mm 薄板 + 1mm 倒角",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MID_number",
+   "name": "编号板 08",
+   "parent": "MID_plate",
+   "role": "mount",
+   "count": 1,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MID_number.png"
+   ],
+   "interface": "贴在 08 板中下部，避开主缝；参考清晰可读 08。读数：侧视 t=0.535..0.652（x=510..608 px；spec.t_of_px）；侧视 Z=+0.40..-2.25 m（y=574..622 px；spec.z_of_px）。原点取编号板中心，凸出板面 3mm（或刻字深 6mm，按材质阶段定）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "1 组 2 字符；字高 2.4m、字符间距 0.18m",
+   "outline": "参考为圆角方块字 0 与 8，字宽 1.5m；按像素轮廓 8-10 控制点可写出",
+   "height": "薄板贴面 3mm（备选刻字深 6mm）；无倒扣",
+   "assembly": "贴在 08 板中下部，上下各留 0.5m 板面，右侧与板缝留 80mm",
+   "surface": "hard",
+   "conform": true,
+   "conform_reason": "thin",
+   "conform_why": "3mm 标识薄板，随板面，无独立截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为薄板直线",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为薄板 + 倒角",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "POD_A1A",
+   "name": "A1.A 侧舱主体（凸出方筒）",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\POD_A1A.png"
+   ],
+   "interface": "挂在中段前部侧面，凸出主体；侧视为带前斜切角的方筒，俯视为前窄后宽楔形。读数：侧视 t=0.156..0.353（x=194..358 px；spec.t_of_px）；侧视 Z=+2.61..-4.02 m（y=534..654 px；spec.z_of_px）；俯视 X=+7.60..+4.85 m（y=72..122 px；俯视中轴 y0=210、M_PER_PX 换算）；俯视 X=-4.85..-7.60 m（y=298..348 px；俯视中轴 y0=210、M_PER_PX 换算）。原点取舱体内侧面中心；俯视外凸 X=+4.85..+7.60 m 为另一侧镜像（y 72..122 / 298..348 px）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1）；前后端面斜切角固定",
+   "outline": "侧视为带前斜切角的方筒，前端面竖（带散热鳍），后端面斜切 12°；俯视为前窄后宽楔形；8 控制点",
+   "height": "三层：筒体 + 前面板凸 6cm + 底部导轨凸 8cm；无倒扣",
+   "assembly": "内侧面贴中段侧甲，前端面悬出 0.9m 形成前脸，底部由 4 个耳座挂主体；与侧甲留 15mm 装配缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "独立方筒舱段，自有楔形与斜切截面，靠耳座定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：前端竖面、顶面、后斜切、底面、内立面",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为切角矩形（外上角大倒角）",
+    "segments": 6
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "POD_louver",
+   "name": "舱面百叶散热窗",
+   "parent": "POD_A1A",
+   "role": "mount",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\POD_louver.png"
+   ],
+   "interface": "嵌在 A1.A 侧舱外侧面凹槽内，横向 9 片百叶。读数：侧视 t=0.261..0.348（x=282..354 px；spec.t_of_px）；侧视 Z=-0.04..-2.03 m（y=582..618 px；spec.z_of_px）。原点取百叶窗外框中心，法向朝 +X",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 处（每侧 1）；9 片，间距 7.5cm（spec.STANDARD.louver_pitch）",
+   "outline": "参考可见 9 片等距水平百叶 + 四周压框；外框 6 控制点折线",
+   "height": "窗面凹进 2cm，叶片厚 1.2cm、40° 下倾；无倒扣",
+   "assembly": "嵌在侧舱凹槽内，四边压框压住叶片端，框缘与舱面齐平",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "百叶与压框是独立组件，自有框截面与叶片角",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为平直窗面",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为凹槽 + 倾斜叶片（40°）",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "POD_lower",
+   "name": "中段下方外挂舱",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\POD_lower.png"
+   ],
+   "interface": "吊在中段腹部下方；参考腹线在该段近乎平直、无可见下垂凸出，框标的是接合线，深度与位置待核。读数：侧视 t=0.400..0.523（x=398..500 px；spec.t_of_px）；侧视 Z=-2.70..-3.91 m（y=630..652 px；spec.z_of_px）。原点取舱体上表面与腹板的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1）；长度 5.2m、下垂 1.4m",
+   "outline": "参考不可见（腹线平直）；按规制做带斜切角的扁方舱，前窄后宽；7 控制点折线",
+   "height": "舱体 + 底部导轨凸 8cm + 前端斜切；无倒扣",
+   "assembly": "上表面贴中段腹板，前后各 2 个吊挂耳座，与主侧甲留 15cm 净距；不压 POD_cradle",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "独立吊舱，自有扁方截面，靠上表面接口定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：前端斜切、顶面、后端立壁、底面、导轨",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为切角扁方",
+    "segments": 6
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "POD_cradle",
+   "name": "外挂舱连接耳座",
+   "parent": "POD_A1A",
+   "role": "mount",
+   "count": 4,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\POD_cradle.png"
+   ],
+   "interface": "参考可见 2 处托架轮廓，耳座造型按规制：双耳板 + 销轴 + 4 颗 M16；另 2 处对称。读数：侧视 t=0.204..0.249（x=234..272 px；spec.t_of_px）；侧视 Z=-3.14..-4.69 m（y=638..666 px；spec.z_of_px）；侧视 t=0.281..0.326（x=298..336 px；spec.t_of_px）；侧视 Z=-3.03..-4.57 m（y=636..664 px；spec.z_of_px）。原点取耳座与舱体的焊接面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "4 处（每舱 2 处，前后各 1）",
+   "outline": "参考可见托架外轮廓；按规制：双耳板 3cm 厚 + 销轴 φ8cm + 底板；6 控制点折线",
+   "height": "耳板厚 3cm，销轴凸出 6cm，底板凸出舱体 12cm；无倒扣",
+   "assembly": "耳板焊在舱体下缘，销轴穿过主体吊耳，配合间隙 1mm；两耳座间距 2.8m",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "连接耳座是独立承力件，自有双耳截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：底板、耳板、销轴孔、顶缘",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为双耳夹口",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "TRS_wing",
+   "name": "最外侧悬挑护盾翼板",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\TRS_wing.png"
+   ],
+   "interface": "正视最外缘的竖立薄翼，上下端各有一个外翻钩头；侧视/俯视边界对不上，位置待核。读数：正视 X=-10.08..-7.66 m（x=954..998 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=+5.49..-3.25 m（y=482..640 px；spec.z_of_px）。原点取翼板内侧面中心；镜像在 X=+7.8..+9.9 m（x=1278..1318 px）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1）；高度 8.7m",
+   "outline": "正视为竖立薄翼，中段外凸 9cm，上下端外翻钩头；10 控制点折线可写出",
+   "height": "单层 3cm 薄翼 + 上下钩头 + 内侧加强肋 4 道；无倒扣",
+   "assembly": "内侧靠 6 根支臂跨接到主体，翼板与主体之间是镂空，最小净距 0.8m；严禁做成连体块",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "悬挑翼板自有竖立薄板截面，只靠支臂定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Z 轴纵切：上钩、外凸中段、下钩",
+    "segments": 6
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为薄翼 + 内侧加强肋",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "TRS_arm",
+   "name": "跨接支臂",
+   "parent": "root",
+   "role": "part",
+   "count": 6,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\TRS_arm.png"
+   ],
+   "interface": "在翼板与主体之间斜向跨接；参考只见上下 2 处，中间 2 根被遮挡，数量待核。读数：正视 X=-8.21..-6.11 m（x=988..1026 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=+4.49..+2.61 m（y=500..534 px；spec.z_of_px）；正视 Z=-1.59..-3.91 m（y=610..652 px；spec.z_of_px）。原点取内端耳座中心；共 6 根（每侧 3 根，上中下）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "6 根；上下 2 根长 2.1m、中间 2 根长 1.6m",
+   "outline": "参考可见粗管状支臂 + 端头法兰；按规制做两点式斜撑，单根 5 控制点折线",
+   "height": "管径 22cm（八边形截面）+ 两端法兰盘 4cm + 中间加强环；无倒扣",
+   "assembly": "外端法兰螺栓接翼板内侧加强肋，内端插进主体耳座，斜 22° 跨接",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "支臂是独立承力杆，自有八边形截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿杆轴纵切：法兰、杆身、加强环、法兰",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为八边形管",
+    "segments": 8
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "TRS_joint",
+   "name": "桁架节点（销轴 + 法兰）",
+   "parent": "TRS_wing",
+   "role": "mount",
+   "count": 6,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\TRS_joint.png"
+   ],
+   "interface": "在支臂与翼板的连接点；参考不可见（被翼板与臂端遮挡），按支臂端点配位，位置待核。读数：正视 X=-7.88..-6.56 m（x=994..1018 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=+3.83..+2.50 m（y=512..536 px；spec.z_of_px）；正视 Z=-2.47..-3.80 m（y=626..650 px；spec.z_of_px）。原点取销轴中心；共 6 处（与支臂一一对应）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "6 处；节点块 18cm 厚",
+   "outline": "参考不可见，按规制：双耳夹板 + 销轴 + 3 颗法兰螺栓；5 控制点折线",
+   "height": "节点块 18cm 厚，销轴凸出 6cm，法兰盘 φ14cm；无倒扣",
+   "assembly": "夹住支臂端法兰，外侧贴翼板内侧加强肋，销轴轴向沿 X；与翼板留 2mm 装配缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "节点是独立承力块，自有夹板截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 X 轴纵切：外夹板、销轴、内夹板",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为双耳 + 法兰盘",
+    "segments": 6
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "DUC_upper",
+   "name": "上层竖排涵道框",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\DUC_upper.png"
+   ],
+   "interface": "正视两侧竖立圆角长框的上层，开口朝前；侧视为中段侧面竖向切角。正视疑为尾视，开口朝向待核。读数：正视 X=-7.99..-5.01 m（x=992..1046 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=+2.39..-1.04 m（y=538..600 px；spec.z_of_px）；侧视 t=0.337..0.421（x=345..415 px；spec.t_of_px）。原点取框口中心；镜像在 X=+5.0..+8.0 m（x=1228..1282 px）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1 上层）；框高 4.3m、宽 3.6m",
+   "outline": "参考为圆角竖长框 + 内圈一周压边；外轮廓 8 控制点，内圈 8 控制点",
+   "height": "框体凸出侧甲 25cm，内圈凹 10cm；无倒扣",
+   "assembly": "外框贴侧甲，向后插进主体 1.2m，上缘被侧甲压住；与下层框留 2cm 横缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "涵道框是承力框，自有圆角框截面，不随侧甲",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Z 轴纵切：上框缘、内壁、下框缘",
+    "segments": 8
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "绕开口一周为八边形外框",
+    "segments": 8
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "DUC_lower",
+   "name": "下层竖排涵道框",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\DUC_lower.png"
+   ],
+   "interface": "正视两侧竖立圆角长框的下层，与上层同宽同深；侧视同为中段侧面竖向切角。读数：正视 X=-7.99..-5.01 m（x=992..1046 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=-1.04..-4.63 m（y=600..665 px；spec.z_of_px）；侧视 t=0.337..0.421（x=345..415 px；spec.t_of_px）。原点取框口中心；镜像在 X=+5.0..+8.0 m（x=1228..1282 px）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1 下层）；框高 3.5m",
+   "outline": "与上层同族：圆角竖长框 + 内圈压边，下端比上端多一道下斜切；8 控制点",
+   "height": "框体凸出侧甲 25cm，内圈凹 10cm，下端斜切 30°；无倒扣",
+   "assembly": "外框贴侧甲，上缘与上层框留 2cm 横缝，下端接腹带；导流叶片同上层",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "同上层，独立承力框自有截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Z 轴纵切：上框缘、内壁、下斜切",
+    "segments": 8
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "绕开口一周为八边形外框",
+    "segments": 8
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "DUC_vane",
+   "name": "导流叶片阵列",
+   "parent": "DUC_upper",
+   "role": "mount",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\DUC_vane.png"
+   ],
+   "interface": "在上/下层涵道框内；参考开口内只见竖向加强筋，叶片数量与翼型按规制自创。读数：正视 X=-7.66..-5.34 m（x=998..1040 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=+1.95..-0.71 m（y=546..594 px；spec.z_of_px）；正视 Z=-1.37..-3.91 m（y=606..652 px；spec.z_of_px）。原点取框口中心；每框 6 片等距，2 组 = 每侧上下层各一组",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 组；每框 6 片、共 24 片",
+   "outline": "参考不可辨叶片，按规制：6 片等距竖排叶片，弦长 0.55m，对称翼型；4 控制点折线 + 弧",
+   "height": "叶片厚 1.2cm，前后缘倒角 2mm，叶间净距 0.42m；无倒扣",
+   "assembly": "叶片两端插进框内滑槽，前端与唇边齐平，后端接整流锥；与框壁留 3mm 热胀缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "叶片是独立翼型件，自有弦长与安装角",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿弦向纵切：前缘、上表面、后缘、下表面",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 1.2cm 薄板 + 倒角",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "DUC_lip",
+   "name": "进气口唇边（内外双倒角）",
+   "parent": "DUC_upper",
+   "role": "mount",
+   "count": 4,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\DUC_lip.png"
+   ],
+   "interface": "每道涵道框口 1 道唇边，共 4 道；正视可见外唇圆角与内唇倒角。读数：正视 X=-7.88..-5.12 m（x=994..1044 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=+2.28..-0.93 m（y=540..598 px；spec.z_of_px）；正视 Z=-1.15..-4.52 m（y=602..663 px；spec.z_of_px）。原点取唇口平面中心；4 道 = 每侧上下框各 1 道",
+   "symmetry": "镜像（X=0）",
+   "repeat": "4 道；唇厚 2cm，外唇 R4cm、内唇倒角 1.5cm",
+   "outline": "参考可见外唇大圆角 + 内唇小倒角，双倒角截面；绕口一周 12 控制点可写出",
+   "height": "唇厚 2cm；外唇圆角凸 4cm、内唇倒角凹 1.5cm；无倒扣",
+   "assembly": "唇边嵌在框口凹槽内，内侧压住叶片端，四周 8 颗沉头螺栓；与框口齐平",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "唇边是独立环件，自有双倒角截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿径向纵切：外唇圆角、唇面、内唇倒角",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "绕口一周为十二边形唇缘",
+    "segments": 12
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "ENG_grille",
+   "name": "散热格栅窗（多层平行片）",
+   "parent": "ENG_housing",
+   "role": "mount",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_grille.png"
+   ],
+   "interface": "嵌在主引擎舱侧面凹槽内，横向 11 片平行片；每侧 1 处。读数：侧视 t=0.832..0.942（x=758..850 px；spec.t_of_px）；侧视 Z=+0.62..-1.26 m（y=570..604 px；spec.z_of_px）。原点取格栅窗外框中心，法向朝 +X",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 处（每侧 1）；11 片，间距 7.5cm",
+   "outline": "参考可见 11 片水平平行片 + 方框 + 两端收边；外框 6 控制点折线",
+   "height": "窗面凹进 4cm，叶片 2cm 厚，下沿带导流唇 2cm；无倒扣",
+   "assembly": "嵌在引擎舱侧面凹槽内，四角螺栓，下沿导流唇压住舱面；与舱体留 2mm 缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "格栅是独立窗组件，自有框截面与叶片角",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切为平直窗面",
+    "segments": 2
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为凹槽 + 多片平行片",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "ENG_nozzle",
+   "name": "主喷口（矩形带内腔）",
+   "parent": "ENG_housing",
+   "role": "mount",
+   "count": 4,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_nozzle.png"
+   ],
+   "interface": "尾端推进组，矩形带内腔；正视只见每侧 1 个外露喷口（疑为尾视），内侧第 2 个被舱体遮挡，数量待核。读数：正视 X=-7.33..-2.92 m（x=1004..1084 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=-3.03..-6.56 m（y=636..700 px；spec.z_of_px）；侧视 t=0.954..1.000（x=860..898 px；spec.t_of_px）。原点取喷口后端面中心，轴线朝 +Y；共 4 个（每侧 2）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "4 个；外露 2 个（左右各 1），内侧 2 个待核",
+   "outline": "参考可见圆筒状外缘，按矩形带内腔处理：外圈 10 控制点折线 + 内腔 8 控制点",
+   "height": "喷口凸出尾舱 0.5m，内腔深 0.9m，内壁两级台阶（每级 3cm）；无倒扣",
+   "assembly": "后端面接尾舱法兰，四周 12 颗螺栓，内侧接 ENG_core；与 ENG_lower 留 5cm 缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "喷口是独立承力筒，自有矩形内腔截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：外缘、法兰、内腔两级台阶、内端",
+    "segments": 7
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为带切角矩形内腔",
+    "segments": 8
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "ENG_core",
+   "name": "喷口内芯（高温回火渐变）",
+   "parent": "ENG_nozzle",
+   "role": "mount",
+   "count": 4,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_core.png"
+   ],
+   "interface": "在喷口内腔里；参考只见喷口内一圈暗色，内芯造型与位置均待核。读数：正视 X=-6.56..-3.69 m（x=1018..1070 px；正视中轴 x0=1137、M_PER_PX 换算）；正视 Z=-3.80..-6.34 m（y=650..696 px；spec.z_of_px）；侧视 t=0.966..0.990（x=870..890 px；spec.t_of_px）。原点取内芯前端面中心，轴线朝 +Y；退进唇口 0.35m",
+   "symmetry": "镜像（X=0）",
+   "repeat": "4 个（与喷口一一对应）",
+   "outline": "参考不可见，按规制：三级收敛段 + 中心锥的回转体；6 控制点轮廓线",
+   "height": "内芯面退进 0.35m，收敛段锥角 12°，中心锥凸出 0.25m；无倒扣（全在内腔内）",
+   "assembly": "外圈法兰挂在内腔第一级台阶上，8 颗耐热螺栓；与内壁留 15mm 热胀缝",
+   "surface": "mixed",
+   "surface_note": "内芯主体为回转曲面（车削面）；导流片与安装环为折面硬表面",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "内芯是独立回转件，自有收敛截面",
+   "section_along": {
+    "type": "curve",
+    "note": "沿轴纵切：收敛段三级折线 + 中心锥（曲线过渡）"
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "绕轴一刀为十二边形安装环",
+    "segments": 12
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "ENG_upper",
+   "name": "尾部上侧方舱",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_upper.png"
+   ],
+   "interface": "挂在尾段上侧，俯视为前端收窄、后端方切的方舱，顶面一块格栅散热板。读数：俯视 t=0.800..0.993（x=731..892 px；spec.t_of_px）；俯视 X=+6.39..+2.31 m（y=94..168 px；俯视中轴 y0=210、M_PER_PX 换算）；侧视 Z=+6.81..+2.56 m（y=458..535 px；spec.z_of_px）。原点取舱体内侧面中心；镜像在 X=-2.4..-6.3 m（y 252..326 px）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1）",
+   "outline": "俯视为前窄后宽的方舱，前端 8 控制点收窄；后端方切；顶上格栅板 6 控制点",
+   "height": "舱体 + 顶面下沉格栅台 4cm + 尾端法兰凸台 6cm；无倒扣",
+   "assembly": "内侧面贴尾段主体，前端搭在侧甲上，后端与喷口组留 5cm 缝；底面压住 ENG_strut 上端",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "独立方舱，自有收窄截面，靠内侧面与前端接口定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：前端收窄、顶面、格栅台、后端立壁、底面",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为带切角方舱",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "ENG_lower",
+   "name": "尾部下侧方舱",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_lower.png"
+   ],
+   "interface": "挂在尾段下侧，与上舱镜像；底面两条纵向导轨。读数：俯视 t=0.800..0.993（x=731..892 px；spec.t_of_px）；俯视 X=-2.31..-6.39 m（y=252..326 px；俯视中轴 y0=210、M_PER_PX 换算）；侧视 Z=-2.42..-6.01 m（y=625..690 px；spec.z_of_px）。原点取舱体内侧面中心；镜像在 X=+2.4..+6.3 m（y 94..168 px）",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1）",
+   "outline": "俯视为与上舱镜像的方舱，前端收窄、后端方切；6 控制点折线",
+   "height": "舱体 + 底面导轨凸 12cm + 尾端斜切 20°；无倒扣",
+   "assembly": "坐在尾段主体下侧，上表面贴腹板，后端接 AUX_module 前端，与主喷口留 5cm 缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "独立方舱，自有切角截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：前端收窄、顶面、后端斜切、底面、导轨",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为带切角方舱",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "ENG_strut",
+   "name": "引擎与主体的连接撑杆",
+   "parent": "root",
+   "role": "part",
+   "count": 4,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_strut.png"
+   ],
+   "interface": "在引擎舱与尾段主体之间斜向承力；参考被舱体遮挡、不可见，数量与位置待核。读数：侧视 t=0.760..0.791（x=698..724 px；spec.t_of_px）；侧视 Z=+4.27..+1.28 m（y=504..558 px；spec.z_of_px）。原点取内端耳板中心；4 根（每侧上下各 2），斜 28°",
+   "symmetry": "镜像（X=0）",
+   "repeat": "4 根；单根长 1.4m",
+   "outline": "参考不可见，按规制：扁箱形撑杆 + 两端耳板，单根 5 控制点折线",
+   "height": "撑杆截面 18x24cm，耳板厚 3cm，销轴 φ6cm；无倒扣",
+   "assembly": "一端焊在引擎舱内侧，一端插进主体吊耳，销轴固定；与舱体留 3cm 净距",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "撑杆是独立承力件，自有扁箱截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿杆轴纵切：外耳板、杆身、内耳板",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 18x24cm 扁箱",
+    "segments": 4
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "AUX_module",
+   "name": "腹侧倾斜副推进模块",
+   "parent": "root",
+   "role": "part",
+   "count": 2,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\AUX_module.png"
+   ],
+   "interface": "吊在尾段腹部，前高后低的斜置方舱；后端喷口朝 +Y，前端接 ENG_lower。读数：侧视 t=0.727..0.839（x=670..764 px；spec.t_of_px）；侧视 Z=-1.48..-7.01 m（y=608..708 px；spec.z_of_px）。原点取舱体上表面与腹板的接合面中心",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（左右各 1）；长 5.2m、下垂 1.5m",
+   "outline": "侧视为前高后低的斜置方舱，前端斜切 35°、后端收口；7 控制点折线",
+   "height": "舱体 + 外侧斜面板凸 5cm + 后端喷口凸台 12cm；无倒扣",
+   "assembly": "上表面贴尾段腹板，后端与主引擎留 20cm 净距，前后各 2 个万向座；与 ENG_lower 前端斜接",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "独立斜置舱段，自有斜切截面，靠上表面接口定位",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 Y 轴纵切：前端斜切、顶面、后立壁、喷口凸台、底面",
+    "segments": 6
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为切角梯形",
+    "segments": 6
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "AUX_link",
+   "name": "矢量作动连杆",
+   "parent": "AUX_module",
+   "role": "mount",
+   "count": 4,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\AUX_link.png"
+   ],
+   "interface": "在副推进模块与主体耳板之间；参考不可见，位置按万向座两端推定，待核。读数：侧视 t=0.717..0.760（x=662..698 px；spec.t_of_px）；侧视 Z=-2.92..-6.67 m（y=634..702 px；spec.z_of_px）。原点取缸体中点，轴线沿作动方向",
+   "symmetry": "镜像（X=0）",
+   "repeat": "4 根（每舱 2 根）",
+   "outline": "参考不可见，按规制：双端球铰的液压杆；5 控制点折线",
+   "height": "缸径 9cm + 杆径 4cm + 两端球铰，凸出舱体 14cm；无倒扣",
+   "assembly": "一端接 AUX_gimbal，一端接主体耳板，与舱体留 8cm 净距；行程 220mm",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "连杆是独立作动件，自有缸/杆两段截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿杆轴纵切：球铰、缸体、杆、球铰",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为八边形缸体",
+    "segments": 8
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "AUX_gimbal",
+   "name": "万向座",
+   "parent": "AUX_module",
+   "role": "mount",
+   "count": 2,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\AUX_gimbal.png"
+   ],
+   "interface": "在副推进模块后段侧面，承接连杆球头；参考不可见，位置待核。读数：侧视 t=0.758..0.799（x=696..730 px；spec.t_of_px）；侧视 Z=-4.46..-6.34 m（y=662..696 px；spec.z_of_px）。原点取座体法兰中心，法向朝 +X",
+   "symmetry": "镜像（X=0）",
+   "repeat": "2 件（每舱 1）",
+   "outline": "参考不可见，按规制：双轴叉耳 + 十字轴 + 底座法兰；6 控制点折线",
+   "height": "座体 16cm 高，法兰 φ24cm，凸出 6cm；无倒扣",
+   "assembly": "法兰螺栓接舱体侧面，叉耳夹住连杆球头，与舱体留 2cm 检修缝",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "万向座是独立标准件，自有叉耳截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 X 轴纵切：法兰、座体、叉耳、销轴",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "绕法兰轴一刀为十二边形座体",
+    "segments": 12
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MEC_bolt",
+   "name": "六角螺栓阵列",
+   "parent": "MID_plate",
+   "role": "detail",
+   "count": 320,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MEC_bolt.png"
+   ],
+   "interface": "全船外露板缘按 0.34m 间距布置（spec.STANDARD.bolt_pitch）；侧视示例为 08 板左缘一列紧固件（3 处）。读数：侧视 t=0.415..0.448（x=410..438 px；spec.t_of_px）；侧视 Z=+3.61..+1.62 m（y=516..552 px；spec.z_of_px）。原点取示例螺栓头中心，轴向沿板面法线",
+   "symmetry": "镜像（X=0）",
+   "repeat": "约 320 颗；按板缘走向成排，板角加密 1 颗",
+   "outline": "参考可见板缘 3 处点状紧固件；单颗六角头 + 垫圈造型按规制，8 控制点折线",
+   "height": "六角头 φ24mm、凸出 12mm，垫圈 φ30mm x 3mm；无倒扣",
+   "assembly": "沉进板面锥形沉孔，头面与板面齐平；孔心距板缘 24mm",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "标准件自有六角截面，不随板面曲率",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿轴纵切：头面、六角侧、垫圈、板面",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为六边形",
+    "segments": 6
+   },
+   "inherited": "none",
+   "route": "separate"
+  },
+  {
+   "id": "MEC_flange",
+   "name": "双/四管法兰夹",
+   "parent": "SPD_keel",
+   "role": "mount",
+   "count": 12,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MEC_flange.png"
+   ],
+   "interface": "扣在龙骨侧面管束上，俯视可见一处夹箍；其余按管路走向每 1.0m 一处。读数：俯视 t=0.405..0.451（x=402..440 px；spec.t_of_px）；俯视 X=+3.64..+1.98 m（y=144..174 px；俯视中轴 y0=210、M_PER_PX 换算）。原点取夹体中心，夹口朝管束",
+   "symmetry": "镜像（X=0）",
+   "repeat": "12 处（每侧 6）；双管夹 8 处、四管夹 4 处",
+   "outline": "参考可见夹体轮廓；按规制：夹体 + 2 颗 M16 + 底板，6 控制点折线",
+   "height": "夹体凸出管顶 6cm，底板 1.2cm；无倒扣",
+   "assembly": "夹体扣住管束，螺栓锁进龙骨上的焊接螺母板；与相邻卡箍间距 1.0m",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "法兰夹是独立标准件，自有夹口截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿管轴纵切：夹体、管腔、底板",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为双管/四管夹口",
+    "segments": 6
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MEC_rail",
+   "name": "外部抓握扶手杆",
+   "parent": "CPK_frame",
+   "role": "mount",
+   "count": 6,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MEC_rail.png"
+   ],
+   "interface": "侧视可见窗框下沿一道弯管扶手（前端下弯成钩）；全船 6 处，其余按同族分布待核。读数：侧视 t=-0.012..0.036（x=54..94 px；spec.t_of_px）；侧视 Z=+1.95..-0.48 m（y=546..590 px；spec.z_of_px）。原点取扶手两端立柱中心；管径 4.2cm",
+   "symmetry": "镜像（X=0）",
+   "repeat": "6 处（每侧 3）；前段下弯 90°",
+   "outline": "参考可见弯管 + 2 个立柱；轴线 5 控制点折线 + 弯头",
+   "height": "管中心离壁 14cm（spec.HUMAN.handle_lift），立柱 φ3cm，两端球头封口；无倒扣",
+   "assembly": "立柱焊在框下沿，与下唇留 9cm 抓握净距；中间立柱间距 1.6m",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "扶手杆是独立弯管件，自有管轴走向",
+   "section_along": {
+    "type": "curve",
+    "note": "沿管轴纵切：直段 + 下弯 90° 弧段"
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为八边形管",
+    "segments": 8
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MEC_ring",
+   "name": "U 型系留环",
+   "parent": "MID_plate",
+   "role": "mount",
+   "count": 8,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MEC_ring.png"
+   ],
+   "interface": "参考不可辨，按规制均布在甲板边缘；俯视示例框位置待核。读数：俯视 t=0.372..0.408（x=374..404 px；spec.t_of_px）；俯视 X=+5.73..+4.08 m（y=106..136 px；俯视中轴 y0=210、M_PER_PX 换算）。原点取底板中心，环体可翻倒 90°",
+   "symmetry": "镜像（X=0）",
+   "repeat": "8 处（每侧 4）；沿 t 每 6m 一处",
+   "outline": "参考不可见，按规制：U 形环 + 底板 + 2 颗沉头螺栓；5 控制点折线",
+   "height": "环内径 14cm（spec.STANDARD.ring_d），凸出甲板 9cm，卧倒后齐平；无倒扣",
+   "assembly": "底板贴甲板，2 颗 M16 沉头；环体绕销轴翻倒进凹槽",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "系留环是独立标准件，自有 U 形截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿环平面纵切：底板、销轴、U 形环",
+    "segments": 5
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为 U 形环截面（圆角方）",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MEC_rcs",
+   "name": "RCS 微喷口",
+   "parent": "FWD_wedge",
+   "role": "mount",
+   "count": 8,
+   "level": "L3",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MEC_rcs.png"
+   ],
+   "interface": "参考只见一处疑似小喷口，位置待核；按规制在首尾四角各 2 个。读数：侧视 t=0.189..0.233（x=222..258 px；spec.t_of_px）；侧视 Z=+4.71..+2.61 m（y=496..534 px；spec.z_of_px）。原点取喷口座中心，喷口朝 +X 与斜向",
+   "symmetry": "镜像（X=0）",
+   "repeat": "8 处（首 4 + 尾 4）",
+   "outline": "参考不可见清晰造型，按规制：方形喷口座 + 4 个小喷孔；5 控制点折线",
+   "height": "座体凹进 1cm，喷孔 φ6cm，喷口内锥 20°；无倒扣",
+   "assembly": "座体嵌在侧甲开孔内，四周密封胶；喷口面与甲板齐平",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "RCS 座是独立组件，自有方座截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿喷口轴纵切：座体、内锥、喷口面",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为方座 + 4 孔",
+    "segments": 5
+   },
+   "inherited": "none"
+  },
+  {
+   "id": "MEC_light",
+   "name": "航行灯座（左红右绿）",
+   "parent": "ENG_housing",
+   "role": "mount",
+   "count": 4,
+   "level": "L2",
+   "evidence": [
+    "X:\\General-Project\\Space-Ship\\gate\\crops\\MEC_light.png"
+   ],
+   "interface": "侧视可见 2 颗红色发亮点（引擎舱侧面凹槽内）；每侧 2 处（红/白），共 4 处。读数：侧视 t=0.791..0.837（x=724..762 px；spec.t_of_px）；侧视 Z=+1.28..-0.26 m（y=558..586 px；spec.z_of_px）。原点取灯座中心，灯面法向朝 +X",
+   "symmetry": "镜像（X=0）",
+   "repeat": "4 处（每侧 2）",
+   "outline": "参考可见点状灯面 + 遮光檐；单座为圆形灯面 + 檐口，6 控制点折线",
+   "height": "灯面凸出 3cm + 遮光檐 2cm；无倒扣",
+   "assembly": "灯座嵌在舱体侧面凹槽，线缆从内侧进入；与格栅窗留 10cm",
+   "surface": "hard",
+   "conform": false,
+   "conform_reason": "rigid",
+   "conform_why": "灯座是独立标准件，自有圆座截面",
+   "section_along": {
+    "type": "polyline",
+    "note": "沿 X 轴纵切：灯面、檐口、座体",
+    "segments": 4
+   },
+   "section_around": {
+    "type": "polyline",
+    "note": "横切为圆形灯面 + 方座",
+    "segments": 12
+   },
+   "inherited": "none"
+  }
+ ]
+}

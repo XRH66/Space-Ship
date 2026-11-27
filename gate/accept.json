@@ -1,0 +1,36 @@
+{
+ "compare_image": "",
+ "iou": null,
+ "iou_min": null,
+ "iou_min_note": "<及格线的理由（看结果前定；口径见 fitting.md §0）>",
+ "ious": [
+  {
+   "view": "<可选：多视图逐视图>",
+   "iou": null,
+   "iou_min": null
+  }
+ ],
+ "pieces": [
+  {
+   "node": "<节点 id>",
+   "closeup": "<模型特写路径>",
+   "ref_crop": "<参考同部位放大图路径>",
+   "verdict": "<像 / 不像 / 缺失：差在哪>"
+  }
+ ],
+ "differences": [
+  {
+   "node": "<节点 id>",
+   "what": "<差在哪>",
+   "class": "<遗漏 | 识别 | 族参数 | 构造 | 相机>",
+   "back_to": "<回到哪步：§1 / §3 / §4 …>",
+   "status": "<已修 | 用户接受>"
+  }
+ ],
+ "no_diff_basis": "<差异清单为空时写依据>",
+ "audits": {
+  "eval_audit": "",
+  "audit_objects": "",
+  "audit_instances": ""
+ }
+}

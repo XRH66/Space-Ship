@@ -1,0 +1,7 @@
+# dsh headless 叠加层：把默认模型对齐 web 档（opencode-go / deepseek-v4.1-flash / high）
+# 用法：dsh --profile headless --patch tools/dsh_headless_model.yml ...
+- id: agent-default-model
+  config:
+    provider: opencode-go
+    model: deepseek-v4.1-flash
+    reasoningEffort: high

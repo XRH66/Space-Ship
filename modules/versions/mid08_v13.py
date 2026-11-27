@@ -1,0 +1,1425 @@
+# -*- coding: utf-8 -*-
+"""B0 08 侧模块 v12 —— 主控架构：一个 Section + place_on + surface_patch + 全局裁切器
+
+坐标: 船头 -Y, Z 上, 只建 +X 侧。截面沿 Y 恒定（D = mid08_depth(618)），楔形头只靠
+clip_to_silhouette 把上斜面/上唇口在 Y_HEAD 前切掉。build_* 里不许出现写死的世界坐标。
+"""
+import bpy, bmesh, math, os, sys
+from mathutils import Vector, Matrix
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+SKILL = r"C:\Users\13179\.dsh\skills\blender-reference-modeling\scripts"
+if SKILL not in sys.path:
+    sys.path.insert(0, SKILL)
+import spec
+
+M = spec.MID08
+SD = spec.STANDARD
+C = spec.CORNER
+BT = spec.BEVEL_TIERS
+SEG = spec.BEVEL_SEGMENTS
+MPX = spec.M_PER_PX
+
+XO = M["x_out"]
+T = SD["armor_t"]
+SM = SD["seam_main"]
+D = spec.mid08_depth(618.0)                 # 恒定壳深（俯视后段）
+ZT = M["z_top"]; ZB = M["z_bot"]
+ZS = M["shoulder_z"]                        # 肩缝 z（截面肩折点吸附到它）
+ZBAND = M["lower_z"]                        # band 缝 z（下折点吸附到它）
+ZSTRIPE = M["seam_stripe_z"]                # 竖直带警示缝 z
+SHELL_T = M["shell_t"]
+LINER_GAP = M["liner_gap"]
+LINER_T = M["liner_t"]
+RIB_T = M["rib_pitch"]
+MOUNT_T = M["mount_pitch"]
+LIP_W = M["lip"]
+WELD = 0.0015                                # 贴面/搭接的统一让位（不共面，仍在 2 mm 接触内）
+
+Y_EDGE0 = spec.y_of(spec.t_of_px(404.0))
+Y_FRONT = spec.y_of(spec.t_of_px(413.0))
+Y_REAR = spec.y_of(spec.t_of_px(616.5))
+Y_HEAD0 = spec.y_of(spec.t_of_px(418.0))
+Y_HEAD1 = spec.y_of(spec.t_of_px(505.0))
+Y_RAISE0 = spec.y_of(spec.t_of_px(414.0))
+Y_RAISE1 = spec.y_of(spec.t_of_px(503.0))
+Y_NECK0 = spec.y_of(spec.t_of_px(613.0))
+Y_CAP0 = spec.y_of(spec.t_of_px(637.0))
+Y_CAP1 = spec.y_of(spec.t_of_px(666.0))
+
+HATCH_T = (spec.y_of(M["hatch_t"][0]), spec.y_of(M["hatch_t"][1]))
+HATCH_Z = (M["hatch_z"][0], M["hatch_z"][1])
+DOOR_SINK = 0.02
+DOOR_T = 0.04
+DOOR_GAP = 0.008
+WIN_Z = (spec.front_z(M["hatch_win_px"][3]), spec.front_z(M["hatch_win_px"][1]))
+WIN_Y = (spec.y_of(spec.t_of_px(563.0)), spec.y_of(spec.t_of_px(595.0)))
+
+BOLT_IN = 0.10
+BOSS_H = M["boss_h"]
+
+# 材质（6 种，主控定名）
+MATS = ["M_Orange", "M_Gunmetal", "M_Black", "M_White", "M_LabelGrey", "M_RedLamp"]
+OR, GU, BK, WH, LG, RL = 0, 1, 2, 3, 4, 5
+MAT_DEF = {
+    "M_Orange":     ((0.4793, 0.1170, 0.0360), 0.15, 0.50),
+    "M_Gunmetal":   ((0.058, 0.058, 0.066), 0.80, 0.38),
+    "M_Black":      ((0.012, 0.012, 0.014), 0.30, 0.20),
+    "M_White":      ((0.780, 0.770, 0.740), 0.00, 0.55),
+    "M_LabelGrey":  ((0.440, 0.440, 0.460), 1.00, 0.30),
+    "M_RedLamp":    ((0.600, 0.020, 0.012), 0.00, 0.40),
+}
+
+
+def _mats():
+    out = []
+    for name in MATS:
+        m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+        m.use_nodes = True
+        b = m.node_tree.nodes.get("Principled BSDF")
+        col, met, rough = MAT_DEF[name]
+        if b:
+            b.inputs["Base Color"].default_value = (col[0], col[1], col[2], 1.0)
+            b.inputs["Metallic"].default_value = met
+            b.inputs["Roughness"].default_value = rough
+            if name == "M_RedLamp":
+                if "Emission Color" in b.inputs:
+                    b.inputs["Emission Color"].default_value = (1.0, 0.05, 0.02, 1.0)
+                if "Emission Strength" in b.inputs:
+                    b.inputs["Emission Strength"].default_value = 4.0
+        m.diffuse_color = (col[0], col[1], col[2], 1.0)
+        out.append(m)
+    return out
+
+
+# ============================================================ 网格小工具
+def ear_clip(P):
+    n = len(P)
+    if n < 3:
+        return []
+    area = 0.0
+    for i in range(n):
+        x0, y0 = P[i]
+        x1, y1 = P[(i + 1) % n]
+        area += x0 * y1 - x1 * y0
+    idx = list(range(n)) if area > 0 else list(range(n))[::-1]
+
+    def cross(o, a, b):
+        return ((P[a][0] - P[o][0]) * (P[b][1] - P[o][1])
+                - (P[a][1] - P[o][1]) * (P[b][0] - P[o][0]))
+
+    def inside(p, a, b, c):
+        return cross(p, a, b) > 1e-12 and cross(p, b, c) > 1e-12 and cross(p, c, a) > 1e-12
+
+    out = []
+    guard = 0
+    while len(idx) > 3 and guard < 8000:
+        guard += 1
+        clipped = False
+        for k in range(len(idx)):
+            i0 = idx[k - 1]; i1 = idx[k]; i2 = idx[(k + 1) % len(idx)]
+            if cross(i0, i1, i2) <= 1e-12:
+                continue
+            bad = False
+            for m in idx:
+                if m in (i0, i1, i2):
+                    continue
+                if inside(m, i0, i1, i2):
+                    bad = True
+                    break
+            if not bad:
+                out.append((i0, i1, i2))
+                idx.pop(k)
+                clipped = True
+                break
+        if not clipped:
+            break
+    if len(idx) == 3:
+        out.append((idx[0], idx[1], idx[2]))
+    return out
+
+
+class SB:
+    "坐标焊接的多壳网格收集器；面带材质索引"
+
+    def __init__(self):
+        self.v = []
+        self.key = {}
+        self.f = []
+        self.fm = []
+
+    def vid(self, p):
+        k = (round(p[0], 6), round(p[1], 6), round(p[2], 6))
+        i = self.key.get(k)
+        if i is None:
+            i = len(self.v)
+            self.key[k] = i
+            self.v.append(k)
+        return i
+
+    def face(self, pts, mat):
+        ids = []
+        for p in pts:
+            i = self.vid(p)
+            if not ids or ids[-1] != i:
+                ids.append(i)
+        if len(ids) > 2 and ids[0] == ids[-1]:
+            ids.pop()
+        if len(ids) >= 3:
+            self.f.append(ids)
+            self.fm.append(mat)
+
+    def tri_cap(self, pts, mat, plane="xz"):
+        if plane == "xz":
+            P = [(p[0], p[2]) for p in pts]
+        elif plane == "yz":
+            P = [(p[1], p[2]) for p in pts]
+        else:
+            P = [(p[0], p[1]) for p in pts]
+        for a, b, c in ear_clip(P):
+            self.face([pts[a], pts[b], pts[c]], mat)
+
+    def quad(self, a, b, c, d, mat):
+        self.face([a, b, c, d], mat)
+
+
+def box(sb, x0, x1, y0, y1, z0, z1, mat):
+    a = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)]
+    b = [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    sb.face(a[::-1], mat)
+    sb.face(b, mat)
+    for i in range(4):
+        j = (i + 1) % 4
+        sb.quad(a[i], a[j], b[j], b[i], mat)
+
+
+def lbox(sb, x0, x1, y0, y1, z0, z1, mat, m4):
+    "局部盒子：x 沿 +Y_world, y 沿面内切向, z 沿外法向"
+    cs = []
+    for zz in (z0, z1):
+        for (xx, yy) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            cs.append(m4 @ Vector((xx, yy, zz)))
+    a = cs[:4]; b = cs[4:]
+    sb.face(a[::-1], mat)
+    sb.face(b, mat)
+    for i in range(4):
+        j = (i + 1) % 4
+        sb.quad(a[i], a[j], b[j], b[i], mat)
+
+
+def prism_y(sb, pts_xz, y0, y1, mat):
+    n = len(pts_xz)
+    A = [(x, y0, z) for x, z in pts_xz]
+    B = [(x, y1, z) for x, z in pts_xz]
+    sb.tri_cap(A, mat, "xz")
+    sb.tri_cap(B, mat, "xz")
+    for i in range(n):
+        j = (i + 1) % n
+        sb.quad(A[i], A[j], B[j], B[i], mat)
+
+
+def plate_y(sb, pts_xz, y, x_n, mat, t=0.004):
+    "面内薄板（沿 +X 挤出 t）"
+    A = [(x, y - 0, z) for x, z in pts_xz]
+    B = [(x + t, y - 0, z) for x, z in pts_xz]
+    sb.tri_cap(A, mat, "xz")
+    sb.tri_cap(B, mat, "xz")
+    n = len(pts_xz)
+    for i in range(n):
+        j = (i + 1) % n
+        sb.quad(A[i], A[j], B[j], B[i], mat)
+
+
+def lathe_x(sb, y, z, rings, seg, mat):
+    "沿 X 的回转体：rings=[(r, x)]"
+    loops = []
+    for r, x in rings:
+        loops.append([(x, y + r * math.cos(2 * math.pi * k / seg), z + r * math.sin(2 * math.pi * k / seg))
+                      for k in range(seg)])
+    sb.face(loops[0][::-1], mat)
+    sb.face(loops[-1], mat)
+    for a, b in zip(loops, loops[1:]):
+        for i in range(seg):
+            j = (i + 1) % seg
+            sb.quad(a[i], a[j], b[j], b[i], mat)
+
+
+def cyl_y(sb, x, z, y0, y1, r, seg, mat):
+    A = []; B = []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg
+        A.append((x + r * math.cos(a), y0, z + r * math.sin(a)))
+        B.append((x + r * math.cos(a), y1, z + r * math.sin(a)))
+    sb.face(A[::-1], mat); sb.face(B, mat)
+    for k in range(seg):
+        k2 = (k + 1) % seg
+        sb.quad(A[k], A[k2], B[k2], B[k], mat)
+
+
+def cyl_x(sb, y, z, x0, x1, r, seg, mat):
+    A = []; B = []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg
+        A.append((x0, y + r * math.cos(a), z + r * math.sin(a)))
+        B.append((x1, y + r * math.cos(a), z + r * math.sin(a)))
+    sb.face(A[::-1], mat); sb.face(B, mat)
+    for k in range(seg):
+        k2 = (k + 1) % seg
+        sb.quad(A[k], A[k2], B[k2], B[k], mat)
+
+
+def offset_path(pts, t):
+    "开放折线沿 (dz,-dx) 法向偏移 t（内侧顶点斜接）"
+    n = len(pts)
+    if n < 2:
+        return list(pts)
+    segs = []
+    for i in range(n - 1):
+        dx = pts[i + 1][0] - pts[i][0]
+        dz = pts[i + 1][1] - pts[i][1]
+        L = math.hypot(dx, dz) or 1e-9
+        segs.append((dz / L, -dx / L))
+    out = []
+    for i, p in enumerate(pts):
+        if i == 0:
+            ux, uz = segs[0]
+        elif i == n - 1:
+            ux, uz = segs[-1]
+        else:
+            ax, az = segs[i - 1]
+            bx, bz = segs[i]
+            sx, sz = ax + bx, az + bz
+            L = math.hypot(sx, sz)
+            if L < 1e-9:
+                ux, uz = ax, az
+            else:
+                ux, uz = sx / L, sz / L
+                c = ux * ax + uz * az
+                if abs(c) > 1e-6:
+                    ux /= c
+                    uz /= c
+        out.append((p[0] + ux * t, p[1] + uz * t))
+    return out
+
+
+def clip_z(poly, zmin, zmax):
+    "简单多边形按 z 半平面裁剪"
+    def half(pts, keep, cut):
+        out = []
+        n = len(pts)
+        for i in range(n):
+            a = pts[i]; b = pts[(i + 1) % n]
+            ia = keep(a); ib = keep(b)
+            if ia:
+                out.append(a)
+            if ia != ib:
+                t = (cut - a[1]) / (b[1] - a[1]) if abs(b[1] - a[1]) > 1e-12 else 0.0
+                out.append((a[0] + (b[0] - a[0]) * t, cut))
+        return out
+    p = half(poly, lambda q: q[1] >= zmin - 1e-9, zmin)
+    if len(p) < 3:
+        return []
+    p = half(p, lambda q: q[1] <= zmax + 1e-9, zmax)
+    return p if len(p) >= 3 else []
+
+
+def dedupe_poly(P, eps=0.002):
+    out = []
+    for p in P:
+        if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > eps:
+            out.append(p)
+    if len(out) > 2 and math.hypot(out[0][0] - out[-1][0], out[0][1] - out[-1][1]) <= eps:
+        out.pop()
+    return out
+# ============================================================ Section（XZ 截面，沿 Y 恒定）
+class Section:
+    """outer = 自开口上唇口绕外侧到下唇口的外表面折线；facets 给出各面片的点索引"""
+
+    def __init__(self):
+        px = M["shell_profile_px"]
+        p = [list(q) for q in [(XO - spec.front_frac(a[0]) * D, spec.front_z(a[1])) for a in px]]
+        p[2][1] = ZT                 # 顶尖
+        p[3] = [XO, ZS]              # 肩折点 = 肩缝
+        p[4] = [XO, ZBAND]           # 下折点 = band 缝
+        p[5][1] = ZB                 # 下唇口最低
+        self.outer = [tuple(q) for q in p]
+        self.facets = {"lip_up_end": (0, 1), "lip_up": (1, 2), "slope_up": (2, 3),
+                       "face": (3, 4), "slope_lo": (4, 5), "lip_lo": (5, 6), "lip_lo_end": (6, 7)}
+
+    def at(self, facet, u, depth=0.0):
+        "facet 上参数 u∈[0,1]，再沿外法向退 depth（depth>0 = 向壳内）"
+        i, j = self.facets[facet]
+        a, b = self.outer[i], self.outer[j]
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dz) or 1e-9
+        nx, nz = -dz / L, dx / L
+        return (a[0] + dx * u - nx * depth, a[1] + dz * u - nz * depth, nx, nz)
+
+    def z_to_u(self, facet, z):
+        i, j = self.facets[facet]
+        a, b = self.outer[i], self.outer[j]
+        if abs(b[1] - a[1]) < 1e-9:
+            return 0.0
+        return (z - a[1]) / (b[1] - a[1])
+
+    def offset(self, d):
+        "整条外廓沿内法向等距 d（d>0 向壳内）"
+        return offset_path(self.outer, d)
+
+    def band(self, facet, z0, z1, d0, d1):
+        "facet 上 z0..z1 段、深度 d0..d1 的截面四边形"
+        u0 = self.z_to_u(facet, z0)
+        u1 = self.z_to_u(facet, z1)
+        a = self.at(facet, u0, d0); b = self.at(facet, u1, d0)
+        c = self.at(facet, u1, d1); e = self.at(facet, u0, d1)
+        return [(a[0], a[1]), (b[0], b[1]), (c[0], c[1]), (e[0], e[1])]
+
+    def _trim(self, pts, lo, hi, at_start):
+        a = pts[0] if at_start else pts[-1]
+        b = pts[1] if at_start else pts[-2]
+        z = a[1]
+        if (lo is not None and z < lo - 1e-9) or (hi is not None and z > hi + 1e-9):
+            zc = lo if (lo is not None and z < lo) else hi
+            t = (zc - a[1]) / (b[1] - a[1]) if abs(b[1] - a[1]) > 1e-12 else 0.0
+            q = (a[0] + (b[0] - a[0]) * t, zc)
+            if at_start:
+                pts[0] = q
+            else:
+                pts[-1] = q
+        return pts
+
+    def path_of(self, facets, z0=None, z1=None):
+        "连续 facet 链 -> 外表面折线（两端按 z0/z1 截）"
+        idx = []
+        for f in facets:
+            i, j = self.facets[f]
+            if idx and idx[-1] == i:
+                idx.append(j)
+            else:
+                idx = [i, j]
+        pts = [self.outer[k] for k in idx]
+        if z0 is not None or z1 is not None:
+            pts = self._trim(list(pts), z0, z1, True)
+            pts = self._trim(list(pts), z0, z1, False)
+        return pts
+
+    def tangent(self, facet):
+        i, j = self.facets[facet]
+        a, b = self.outer[i], self.outer[j]
+        L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1e-9
+        return ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
+
+    def face_x(self):
+        return self.at("face", 0.5, 0.0)[0]
+
+    def facet_at(self, z):
+        "按 z 自动判 facet：肩折点以上 slope_up，band 缝以下 slope_lo，其余 face"
+        if z >= ZS:
+            return "slope_up"
+        if z <= ZBAND:
+            return "slope_lo"
+        return "face"
+
+
+SEC = Section()
+
+
+def place_on(facet, y, z, depth=0.0):
+    "面上定位：原点在壳面该点，Z=外法向，X=+Y，Y=面内切向（朝 z 增）"
+    x, zz, nx, nz = SEC.at(facet, SEC.z_to_u(facet, z), depth)
+    Z = Vector((nx, 0.0, nz))
+    X = Vector((0.0, 1.0, 0.0))
+    Y = Z.cross(X)
+    m = Matrix((X, Y, Z)).transposed().to_4x4()
+    m.translation = Vector((x, y, zz))
+    return m
+
+
+def place_at_x(x, y, z):
+    "x = 常数的竖直面上定位（Z=+X，X=+Y）"
+    m = Matrix(((0.0, 0.0, 1.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))).to_4x4()
+    m.translation = Vector((x, y, z))
+    return m
+
+
+def surface_patch(name, col, facets, y0, y1, z0, z1, d0, d1, mat, bevel=0.0, seal=False):
+    "跨折线面板：沿 facets 链取折线，深度 d0..d1，沿 Y 拉伸成实体"
+    path = SEC.path_of(facets, z0, z1)
+    a = offset_path(path, d0)
+    b = offset_path(path, d1)
+    sb = SB()
+    prism_y(sb, dedupe_poly(a + b[::-1]), y0, y1, mat)
+    return finish(name, sb, col, bevel, seal)
+
+
+def extrude(name, col, poly, y0, y1, mat, bevel=0.0):
+    sb = SB()
+    prism_y(sb, dedupe_poly(poly), y0, y1, mat)
+    return finish(name, sb, col, bevel, True)
+
+
+def finish(name, sb, col, bevel=0.0, seal=False):
+    mats = _mats()
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(sb.v, [], sb.f)
+    if len(me.polygons) != len(sb.f):
+        raise RuntimeError("%s: faces %d/%d" % (name, len(me.polygons), len(sb.f)))
+    used = sorted(set(sb.fm))
+    for g in used:
+        me.materials.append(mats[g])
+    loc = {g: k for k, g in enumerate(used)}
+    for k, p in enumerate(me.polygons):
+        p.material_index = loc[sb.fm[k]]
+        p.use_smooth = False
+    me.validate(verbose=False)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    col.objects.link(ob)
+    bmc = bmesh.new()
+    bmc.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bmc, faces=bmc.faces)
+    bmc.to_mesh(me)
+    bmc.free()
+    if seal:
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        be = [e for e in bm.edges if len(e.link_faces) == 1]
+        if be:
+            bmesh.ops.holes_fill(bm, edges=be, sides=0)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
+    if bevel > 0:
+        b = ob.modifiers.new("BEVEL", "BEVEL")
+        b.width = bevel
+        b.segments = SEG
+        b.limit_method = "ANGLE"
+        b.angle_limit = math.radians(40.0)
+        b.use_clamp_overlap = True
+        w = ob.modifiers.new("WN", "WEIGHTED_NORMAL")
+        w.keep_sharp = True
+    return ob
+
+
+def cut(ob, cutter):
+    "布尔减（cutter 用完即删）"
+    md = ob.modifiers.new("CUT", "BOOLEAN")
+    md.operation = "DIFFERENCE"
+    md.solver = "EXACT"
+    md.object = cutter
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.modifier_apply(modifier=md.name)
+    ob.select_set(False)
+    bpy.data.objects.remove(cutter, do_unlink=True)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.dissolve_degenerate(bm, dist=2e-4, edges=list(bm.edges))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+def groove_solid(col, facet, zc, y0, y1):
+    "沿 Y 通长的梯形刻线挖刀：表面宽 groove_w、深 groove_d、两侧 45°"
+    w = SD["groove_w"]; d = SD["groove_d"]
+    i, j = SEC.facets[facet]
+    a, b = SEC.outer[i], SEC.outer[j]
+    tx, tz = SEC.tangent(facet)
+    cx, cz, nx, nz = SEC.at(facet, SEC.z_to_u(facet, zc), 0.0)
+    hu = w * 0.5
+    hb = w * 0.5 - d
+    e = WELD
+    pts = []
+    for (su, sn) in ((-hu, -e), (hu, -e), (hb, d), (-hb, d)):
+        pts.append((cx + tx * su - nx * sn, cz + tz * su - nz * sn))
+    sb = SB()
+    prism_y(sb, pts, y0, y1, OR)
+    ob = finish("CUT_groove", sb, col, 0.0, True)
+    return ob
+
+
+# ---------------- 全局裁切器：侧视剪影沿 X 拉伸的棱柱，布尔 INTERSECT
+_CLIP = []
+
+
+def silhouette_prism(col):
+    if _CLIP:
+        return _CLIP[0]
+    poly = [(spec.y_of(spec.t_of_px(px)), spec.z_of_px(py)) for px, py in M["outline_px"]]
+    sb = SB()
+    prism_x(sb, poly, XO - D - 1.0, XO + 1.0, GU)
+    ob = finish("CLIP_prism", sb, col, 0.0, True)
+    _CLIP.append(ob)
+    return ob
+
+
+def clip_to_silhouette(ob):
+    pr = silhouette_prism(bpy.data.collections[ob.users_collection[0].name])
+    md = ob.modifiers.new("CLIP", "BOOLEAN")
+    md.operation = "INTERSECT"
+    md.solver = "EXACT"
+    md.object = pr
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.modifier_apply(modifier=md.name)
+    ob.select_set(False)
+
+
+# ---------------- Y 布局
+RIB_MARGIN = 0.30
+_k = max(1, int(round((Y_REAR - Y_FRONT - 2 * RIB_MARGIN) / RIB_T)))
+RIBS = [Y_FRONT + RIB_MARGIN + (Y_REAR - Y_FRONT - 2 * RIB_MARGIN) * i / _k for i in range(_k + 1)]
+MOUNTS = RIBS[1::2]
+YB = spec.y_of(spec.t_of_px(525.0))   # band 竖缝（侧视 x525）
+# ============================================================ 派生常数（build_* 里只用名字）
+RIB_W = 0.18            # C 形肋沿法向的宽度
+RIB_T3 = 0.08           # 肋厚（沿 Y）
+STR_T = 0.12            # 纵梁方管边长
+STRUT_T = 0.10          # 竖撑方管边长
+GUS_T = 0.05            # 三角撑厚
+GUS_L = 0.46            # 三角撑水平边长
+GUS_D = 1.25            # 三角撑下垂高
+LIP_RAIL = 0.10         # 唇口护条边长
+STIFF_D = 0.06          # 加强筋厚
+MOUNT_R = 0.255
+MOUNT_L = 0.40
+MOUNT_BORE = 0.05
+EDGE_T = 0.02           # 小件倒角/边缘
+STRIPE_HB = 0.35        # 警示 V 纹半高
+STRIPE_A = 0.12         # V 纹尖角参数
+NUM_W_K = 0.62          # 08 字形宽/高
+NUM_T_K = 0.16          # 08 笔画粗/高
+NUM_GAP_K = 0.12        # 08 两字间距/高
+LOCK_R0 = 0.044
+LOCK_R1 = 0.056
+LOCK_H = 0.0085
+LAB_W = 0.42
+LAB_H = 0.15
+LAB_T = 0.008
+BOLT_RISE = 0.012
+DECAL_T = SD["decal_t"]
+NECK_D = 0.50           # 连接颈内缩
+NECK_RIB = 0.06
+CAP_RIB = 0.35
+LAMP_R = 0.075
+LAMP_H = 0.06
+CELL_SINK = M["cell_sink"]
+CELL_WALL = 0.02
+BLADE_W = 0.06
+
+
+BEVELS = {}
+SKIPPED = []
+
+
+def want_bevel(ob, w):
+    if w and w > 0:
+        BEVELS[ob.name] = w
+
+
+def chamfer_plane(ob, co, no):
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces), dist=1e-6,
+                           plane_co=co, plane_no=no, clear_outer=True)
+    be = [e for e in bm.edges if len(e.link_faces) == 1]
+    if be:
+        bmesh.ops.holes_fill(bm, edges=be, sides=0)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+def add_bevel(ob, w):
+    b = ob.modifiers.new("BEVEL", "BEVEL")
+    b.width = w
+    b.segments = SEG
+    b.limit_method = "ANGLE"
+    b.angle_limit = math.radians(40.0)
+    b.use_clamp_overlap = True
+    wn = ob.modifiers.new("WN", "WEIGHTED_NORMAL")
+    wn.keep_sharp = True
+
+
+# ============================================================ 外板
+def build_shell(col):
+    made = []
+    y0 = Y_EDGE0 + WELD
+    y1 = Y_REAR - WELD
+    made.append(extrude("MID_armor_up_01", col,
+                        SEC.band("face", ZSTRIPE + SM * 0.5, ZS - SM * 0.5, 0.0, SHELL_T),
+                        y0, y1, OR))
+    made.append(extrude("MID_armor_mid_01", col,
+                        SEC.band("face", ZBAND + SM * 0.5, ZSTRIPE - SM * 0.5, 0.0, SHELL_T),
+                        y0, y1, OR))
+    made.append(surface_patch("MID_armor_shoulder_01", col, ["lip_up_end", "lip_up", "slope_up"],
+                              y0, y1, ZS + SM * 0.5, None, 0.0, SHELL_T, OR, 0.0, True))
+    made.append(surface_patch("MID_armor_band_01", col, ["slope_lo", "lip_lo", "lip_lo_end"],
+                              y0, YB - SM * 0.5, None, ZBAND - SM * 0.5, 0.0, SHELL_T, OR, 0.0, True))
+    made.append(surface_patch("MID_armor_band_02", col, ["slope_lo", "lip_lo", "lip_lo_end"],
+                              YB + SM * 0.5, y1, None, ZBAND - SM * 0.5, 0.0, SHELL_T, OR, 0.0, True))
+    # 检修门洞：只从 up + shoulder 上开「门板 + 8 mm 缝」，没有别的洞、没有补板
+    for ob in (made[0], made[2]):
+        cutter = surface_patch("CUT_door", col, ["slope_up", "face"],
+                               HATCH_T[0] - DOOR_GAP, HATCH_T[1] + DOOR_GAP,
+                               HATCH_Z[0] - DOOR_GAP, HATCH_Z[1] + DOOR_GAP,
+                               -DOOR_T, SHELL_T + DOOR_T, OR)
+        cut(ob, cutter)
+    # band_02 前上角 45° 切角（直角边各 band_seam_jog），切口后放黑色背板
+    jog = M["band_seam_jog"]
+    y0b = YB + SM * 0.5
+    z0b = ZBAND - SM * 0.5
+    chamfer_plane(made[4], (0.0, y0b, z0b - jog), (0.0, -0.70710678, 0.70710678))
+    sb = SB()
+    m5 = EDGE_T * 2.5
+    tri = [(y0b - m5, z0b + m5), (y0b + jog + m5, z0b + m5), (y0b - m5, z0b - jog - m5)]
+    dep = 0.02   # 黑背板放在切口浅处：深处会被内衬（shell_t..shell_t+liner_t）挡住
+    A = []
+    nrm = None
+    for (yy, zz) in tri:
+        u = SEC.z_to_u("slope_lo", zz)
+        x5, z5, nx5, nz5 = SEC.at("slope_lo", u, dep)
+        A.append((x5, yy, z5))
+        nrm = (nx5, nz5)
+    B = [(a[0] + nrm[0] * 0.01, a[1], a[2] + nrm[1] * 0.01) for a in A]
+    sb.face(A, BK)
+    sb.face(B[::-1], BK)
+    for i in range(3):
+        j = (i + 1) % 3
+        sb.quad(A[i], A[j], B[j], B[i], BK)
+    made.append(finish("MID_backplate_01", sb, col, 0.0, True))
+    for ob in made:
+        clip_to_silhouette(ob)
+        want_bevel(ob, 0.0)
+    return made
+
+
+def build_raise(col):
+    # 凸起叠板：单一对象，坐在 shoulder 上（底面压进壳面 1.5 mm，不与壳面共面）
+    ob = surface_patch("MID_raise_01", col, ["slope_up"], Y_RAISE0, Y_RAISE1,
+                       spec.z_of_px(534.0), spec.z_of_px(503.0),
+                       -SD["stack1_h"], WELD, OR)
+    clip_to_silhouette(ob)
+    add_bevel(ob, BT["small"])
+    return ob
+
+
+def build_hatch(col):
+    made = []
+    door = surface_patch("MID_hatch_01", col, ["slope_up", "face"], HATCH_T[0], HATCH_T[1],
+                         HATCH_Z[0], HATCH_Z[1], DOOR_SINK, DOOR_SINK + DOOR_T, OR, 0.0)
+    # 观察窗：门板上开洞，黑玻璃沉到门板背面
+    wc = surface_patch("CUT_win", col, ["slope_up"], WIN_Y[0], WIN_Y[1], WIN_Z[0], WIN_Z[1],
+                       DOOR_SINK - DOOR_T, DOOR_SINK + DOOR_T * 2, OR)
+    cut(door, wc)
+    glass = surface_patch("MID_hatch_02", col, ["slope_up"], WIN_Y[0], WIN_Y[1], WIN_Z[0], WIN_Z[1],
+                          DOOR_SINK + DOOR_T * 0.5, DOOR_SINK + DOOR_T, BK)
+    # 门板刻线：30 mm 宽 / 15 mm 深 / 45° 侧棱（沿 Y 两条 + 沿折线两条）
+    yc = 0.5 * (HATCH_T[0] + HATCH_T[1])
+    half = (HATCH_T[1] - HATCH_T[0]) * 0.5 - LIP_W
+    z0 = HATCH_Z[0] + LIP_W
+    z1 = HATCH_Z[1] - LIP_W
+    for (facet, zc) in (("face", z0), ("slope_up", z1)):
+        g = groove_prism(col, facet, yc, zc, half)
+        cut(door, g)
+    for yy in (HATCH_T[0] + LIP_W, HATCH_T[1] - LIP_W):
+        for (facet, za, zb) in (("face", z0, ZS), ("slope_up", ZS, z1)):
+            g = groove_prism(col, facet, yy, 0.5 * (za + zb), abs(zb - za) * 0.5)
+            cut(door, g)
+    clip_to_silhouette(door)
+    add_bevel(door, BT["tiny"])
+    made.append(door)
+    made.append(glass)
+    # 窗框：明确凸起（贴门板法向，6 mm 高，自带倒角）
+    sb = SB()
+    for (facet, zc, hy, hu) in (("slope_up", WIN_Z[0], 0.5 * (WIN_Y[1] - WIN_Y[0]) + EDGE_T, EDGE_T),
+                                ("slope_up", WIN_Z[1], 0.5 * (WIN_Y[1] - WIN_Y[0]) + EDGE_T, EDGE_T)):
+        m = place_on(facet, 0.5 * (WIN_Y[0] + WIN_Y[1]), zc, DOOR_SINK)
+        lbox(sb, -hy, hy, -hu, hu, 0.0, EDGE_T, GU, m)
+    for yy in (WIN_Y[0] - EDGE_T * 0.5, WIN_Y[1] + EDGE_T * 0.5):
+        m = place_on("slope_up", yy, 0.5 * (WIN_Z[0] + WIN_Z[1]), DOOR_SINK)
+        lbox(sb, -EDGE_T, EDGE_T, -(0.5 * (WIN_Z[1] - WIN_Z[0]) + EDGE_T), 0.5 * (WIN_Z[1] - WIN_Z[0]) + EDGE_T,
+             0.0, EDGE_T, GU, m)
+    # 铰链：两个圆柱轴套，明确凸起在门板左侧
+    hy0 = HATCH_T[0] + LIP_W * 2.0
+    for zz in (HATCH_Z[0] + (HATCH_Z[1] - HATCH_Z[0]) * 0.25, HATCH_Z[0] + (HATCH_Z[1] - HATCH_Z[0]) * 0.55):
+        facet = "face" if zz < ZS else "slope_up"
+        m = place_on(facet, hy0, zz, DOOR_SINK)
+        cyl_hw(sb, m, MOUNT_BORE, EDGE_T * 1.5, 0.0, EDGE_T * 1.6, GU)
+    hw = finish("MID_hatch_03", sb, col, 0.0, True)
+    add_bevel(hw, BT["tiny"])
+    made.append(hw)
+    return made
+
+
+def cyl_hw(sb, m4, r, h, n0, n1, mat):
+    "局部坐标下沿 X（=+Y world）的短圆柱"
+    seg = 14
+    A = []; B = []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg
+        A.append(m4 @ Vector((-h, r * math.cos(a), n0 + r * math.sin(a))))
+        B.append(m4 @ Vector((h, r * math.cos(a), n0 + r * math.sin(a))))
+    sb.face([tuple(p) for p in A][::-1], mat)
+    sb.face([tuple(p) for p in B], mat)
+    for k in range(seg):
+        k2 = (k + 1) % seg
+        sb.quad(tuple(A[k]), tuple(A[k2]), tuple(B[k2]), tuple(B[k]), mat)
+
+
+def groove_prism(col, facet, yc, zc, half_span):
+    "刻线挖刀：局部梯形截面（表面 ±w/2，深 d 处 ±(w/2-d)）沿面内切向拉伸"
+    w = SD["groove_w"]; d = SD["groove_d"]
+    hu = w * 0.5
+    hb = w * 0.5 - d
+    e = WELD
+    m = place_on(facet, yc, zc, 0.0)
+    quad = [(-hu, -e), (hu, -e), (hb, d), (-hb, d)]
+    A = [m @ Vector((u, -half_span, v)) for (u, v) in quad]
+    B = [m @ Vector((u, half_span, v)) for (u, v) in quad]
+    sb = SB()
+    sb.face([tuple(p) for p in A][::-1], OR)
+    sb.face([tuple(p) for p in B], OR)
+    for i in range(4):
+        j = (i + 1) % 4
+        sb.quad(tuple(A[i]), tuple(A[j]), tuple(B[j]), tuple(B[i]), OR)
+    return finish("CUT_groove", sb, col, 0.0, True)
+
+
+# ============================================================ 端框 / 内衬 / 骨架
+def build_ends(col):
+    made = []
+    for nm, y0 in (("MID_endframe_front_01", Y_FRONT + WELD),
+                   ("MID_endframe_rear_01", Y_REAR - SHELL_T - WELD)):
+        ring = (SEC.offset(SHELL_T + LINER_T + WELD) +
+                SEC.offset(SHELL_T + LINER_T + WELD + LIP_W)[::-1])
+        ob = extrude(nm, col, ring, y0, y0 + SHELL_T, OR)
+        clip_to_silhouette(ob)
+        made.append(ob)
+    return made
+
+
+def build_liner(col):
+    band = SEC.offset(SHELL_T) + SEC.offset(SHELL_T + LINER_T)[::-1]
+    ob = extrude("MID_liner_01", col, band, Y_FRONT + SHELL_T, Y_REAR - SHELL_T, GU)
+    clip_to_silhouette(ob)
+    return ob
+
+
+def build_ribs(col):
+    sb = SB()
+    band = (SEC.offset(SHELL_T + LINER_T + WELD) +
+            SEC.offset(SHELL_T + LINER_T + WELD + RIB_W)[::-1])
+    for y in RIBS:
+        prism_y(sb, band, y - RIB_T3 * 0.5, y + RIB_T3 * 0.5, GU)
+    # 上 / 下斜面纵梁：方管，坐肋，通长
+    for facet in ("slope_up", "slope_lo"):
+        x, z, nx, nz = SEC.at(facet, 0.5, SHELL_T + LINER_T)
+        tx, tz = -nz, nx
+        pts = []
+        for (su, sn) in ((-STR_T * 0.5, 0.0), (STR_T * 0.5, 0.0),
+                         (STR_T * 0.5, -STR_T), (-STR_T * 0.5, -STR_T)):
+            pts.append((x + tx * su + nx * sn, z + tz * su + nz * sn))
+        prism_y(sb, pts, Y_HEAD1, Y_REAR, GU)
+    # 竖撑：舱口内侧方管，每肋一站
+    bx = XO - spec.front_frac(M["strut_x_px"]) * D
+    zt = spec.front_z(M["strut_y_px"][0]); zb = spec.front_z(M["strut_y_px"][1])
+    for y in RIBS:
+        box(sb, bx - STRUT_T, bx, y - STRUT_T * 0.5, y + STRUT_T * 0.5, zb, zt, GU)
+    # 三角撑：舱底到 slope_lo 内面
+    for y in RIBS:
+        a = SEC.at("slope_lo", 0.5, SHELL_T + LINER_T)
+        prism_y(sb, [(bx, zb), (bx + GUS_L, zb), (bx + GUS_L, zb - GUS_D)],
+                y - GUS_T * 0.5, y + GUS_T * 0.5, GU)
+    # 贴内衬的分段加强筋（只落在肋与肋之间，不与肋重叠）
+    stf = SEC.band("face", ZBAND + SM, ZSTRIPE - SM,
+                   SHELL_T + LINER_T + WELD, SHELL_T + LINER_T + WELD + STIFF_D)
+    for k in range(len(RIBS) - 1):
+        ya = RIBS[k] + RIB_T3
+        yb = RIBS[k + 1] - RIB_T3
+        n = max(1, int((yb - ya) / (RIB_T * 0.5)))
+        seg = (yb - ya - (n - 1) * RIB_T3) / n
+        for i in range(n):
+            y0 = ya + i * (seg + RIB_T3)
+            prism_y(sb, stf, y0, y0 + seg, GU)
+    # 唇口护条：lip_lo 端头方钢，全长
+    xr, zr, nrx, nrz = SEC.at("lip_lo", 1.0, 0.0)
+    box(sb, xr - LIP_RAIL, xr + WELD, Y_FRONT, Y_REAR, zr - LIP_RAIL, zr + WELD, GU)
+    ob = finish("MID_frame_int_01", sb, col, 0.0, True)
+    clip_to_silhouette(ob)
+    return ob
+
+
+def build_bay(col):
+    "设备舱：bay_px 多边形 × extrude；舱口内侧面开两块检修格（下沉）+ 两格之间 4 道横百叶"
+    px = M["bay_px"]
+    poly = [(XO - spec.front_frac(a[0]) * D, spec.front_z(a[1])) for a in px]
+    sb = SB()
+    prism_y(sb, poly, Y_HEAD1, Y_REAR - SHELL_T, GU)
+    ob = finish("MID_bay_01", sb, col, 0.0, True)
+    xw = XO - spec.front_frac(992.0) * D
+    zc1 = sorted((spec.front_z(551.0), spec.front_z(566.0)))
+    zc2 = sorted((spec.front_z(587.0), spec.front_z(604.0)))
+    ybs = 0.5 * (Y_HEAD1 + Y_REAR - SHELL_T)
+    half_y = (Y_REAR - SHELL_T - Y_HEAD1) * 0.5 - LIP_W
+    plates = SB()
+    for (za, zb_) in (zc1, zc2):
+        hz = (zb_ - za) * 0.5
+        m = place_at_x(xw, ybs, 0.5 * (za + zb_))
+        cutc = SB()
+        lbox(cutc, -half_y, half_y, -hz, hz, -WELD, CELL_SINK, OR, m)
+        cut(ob, finish("CUT_cell", cutc, col, 0.0, True))
+        lbox(plates, -half_y + WELD, half_y - WELD, -hz + WELD, hz - WELD,
+             CELL_SINK - WELD, CELL_SINK, BK, m)
+        lbox(plates, -half_y * 0.35, -half_y * 0.1, -hz * 0.25, hz * 0.25,
+             CELL_SINK, CELL_SINK + CELL_WALL, LG, m)
+        lbox(plates, half_y * 0.45, half_y * 0.8, -hz * 0.12, hz * 0.12,
+             CELL_SINK, CELL_SINK + CELL_WALL, LG, m)
+    z0b, z1b = zc2[1], zc1[0]
+    for k in range(4):
+        zz = z0b + (z1b - z0b) * (k + 0.5) / 4.0
+        m = place_at_x(xw, ybs, zz)
+        lbox(plates, -half_y, half_y, -EDGE_T, EDGE_T, 0.0, BLADE_W, GU, m)
+    ob2 = finish("MID_bay_02", plates, col, 0.0, True)
+    clip_to_silhouette(ob)
+    clip_to_silhouette(ob2)
+    return [ob, ob2]
+
+
+def build_mounts(col):
+    sb = SB()
+    cx = XO - spec.front_frac(M["mount_px"][0]) * D
+    cz = spec.front_z(0.5 * (M["mount_px"][1] + M["mount_px"][3]))
+    for y in MOUNTS:
+        cyl_y(sb, cx, cz, y - MOUNT_L * 0.5, y + MOUNT_L * 0.5, MOUNT_R, 24, GU)
+        cyl_y(sb, cx, cz, y - MOUNT_L * 0.5 - RIB_T3, y - MOUNT_L * 0.5, MOUNT_R * 1.15, 24, GU)
+        cyl_y(sb, cx, cz, y + MOUNT_L * 0.5, y + MOUNT_L * 0.5 + RIB_T3, MOUNT_R * 1.15, 24, GU)
+    ob = finish("MID_mount_01", sb, col, 0.0, True)
+    clip_to_silhouette(ob)
+    return ob
+def prism_x(sb, pts_yz, x0, x1, mat):
+    A = [(x0, y, z) for y, z in pts_yz]
+    B = [(x1, y, z) for y, z in pts_yz]
+    sb.tri_cap(A, mat, "yz")
+    sb.tri_cap(B, mat, "yz")
+    n = len(pts_yz)
+    for i in range(n):
+        j = (i + 1) % n
+        sb.quad(A[i], A[j], B[j], B[i], mat)
+
+
+def hex_head(sb, m4, af, rise, mat):
+    r = af * 0.5 / math.cos(math.radians(30.0))
+    A = []; B = []
+    for k in range(6):
+        a = math.radians(60.0 * k + 30.0)
+        A.append(m4 @ Vector((r * math.cos(a), r * math.sin(a), 0.0)))
+        B.append(m4 @ Vector((r * math.cos(a), r * math.sin(a), rise)))
+    sb.face([tuple(p) for p in A][::-1], mat)
+    sb.face([tuple(p) for p in B], mat)
+    for k in range(6):
+        j = (k + 1) % 6
+        sb.quad(tuple(A[k]), tuple(A[j]), tuple(B[j]), tuple(B[k]), mat)
+
+
+def ring_plate(sb, m4, r0, r1, n0, n1, mat, seg=20):
+    "局部坐标下的圆环板（锁点座）"
+    loops = []
+    for (r, n) in ((r0, n0), (r1, n0), (r1, n1), (r0, n1)):
+        loops.append([m4 @ Vector((r * math.cos(2 * math.pi * k / seg),
+                                   r * math.sin(2 * math.pi * k / seg), n)) for k in range(seg)])
+    m = len(loops)
+    for k in range(m):
+        a = loops[k]; b = loops[(k + 1) % m]
+        for i in range(seg):
+            j = (i + 1) % seg
+            sb.quad(tuple(a[i]), tuple(a[j]), tuple(b[j]), tuple(b[i]), mat)
+
+
+# ============================================================ 局部坐标通用件
+def revolve_z(sb, m4, prof, seg, mat):
+    "把闭合 (r,z) 轮廓绕局部 Z 轴转一圈（r>0）"
+    loops = []
+    for r, z in prof:
+        loops.append([m4 @ Vector((r * math.cos(2 * math.pi * k / seg),
+                                   r * math.sin(2 * math.pi * k / seg), z)) for k in range(seg)])
+    n = len(loops)
+    for i in range(n):
+        a = loops[i]; b = loops[(i + 1) % n]
+        for k in range(seg):
+            k2 = (k + 1) % seg
+            sb.quad(tuple(a[k]), tuple(a[k2]), tuple(b[k2]), tuple(b[k]), mat)
+
+
+def local_plate(sb, m4, quads, loops, t0, t1, mat):
+    "局部 XY 平面上的面片集合 + 边界环，挤出 t0..t1 成封闭实体"
+    for q in quads:
+        A = [tuple(m4 @ Vector((p[0], p[1], t0))) for p in q]
+        B = [tuple(m4 @ Vector((p[0], p[1], t1))) for p in q]
+        sb.face(A[::-1], mat)
+        sb.face(B, mat)
+    for lp in loops:
+        n = len(lp)
+        for i in range(n):
+            a = lp[i]; b = lp[(i + 1) % n]
+            sb.quad(tuple(m4 @ Vector((a[0], a[1], t0))), tuple(m4 @ Vector((b[0], b[1], t0))),
+                    tuple(m4 @ Vector((b[0], b[1], t1))), tuple(m4 @ Vector((a[0], a[1], t1))), mat)
+
+
+def local_plate_z(sb, m4, pts_xy, z0, z1, mat):
+    "局部 XY 多边形沿局部 Z 挤出的封闭棱柱"
+    A = [tuple(m4 @ Vector((x, y, z0))) for x, y in pts_xy]
+    B = [tuple(m4 @ Vector((x, y, z1))) for x, y in pts_xy]
+    sb.face(A, mat)
+    sb.face(B[::-1], mat)
+    n = len(pts_xy)
+    for i in range(n):
+        j = (i + 1) % n
+        sb.quad(A[i], A[j], B[j], B[i], mat)
+
+
+def lbox2(sb, m4, x0, x1, y0, y1, z0, z1, mat):
+    lbox(sb, x0, x1, y0, y1, z0, z1, mat, m4)
+
+
+# ============================================================ 标识与紧固件
+def stripe_pieces():
+    pieces = []
+    q = STRIPE_A * 0.5 * math.sqrt(2.0)
+    st0 = spec.y_of(M["stripe_t"][0])
+    st1 = spec.y_of(M["stripe_t"][1])
+    pitch = (st1 - st0) / 12.0
+    clear = SM * 0.5 + BT["small"] + WELD
+    for i in range(12):
+        if i == 0:
+            continue
+        yv = st0 + (i + 0.5) * pitch
+        poly = [(yv - STRIPE_HB + q, ZSTRIPE + STRIPE_HB + q),
+                (yv + q, ZSTRIPE),
+                (yv - STRIPE_HB + q, ZSTRIPE - STRIPE_HB - q),
+                (yv - STRIPE_HB - q, ZSTRIPE - STRIPE_HB + q),
+                (yv - q, ZSTRIPE),
+                (yv - STRIPE_HB - q, ZSTRIPE + STRIPE_HB - q)]
+        for pts in (clip_z(poly, ZSTRIPE + clear, ZSTRIPE + STRIPE_HB),
+                    clip_z(poly, ZSTRIPE - STRIPE_HB, ZSTRIPE - clear)):
+            if len(pts) >= 3:
+                pieces.append(pts)
+    return pieces
+
+
+def build_marks(col):
+    xf = SEC.face_x()
+    sb_st = SB()
+    for pts in stripe_pieces():
+        if min(p[0] for p in pts) < Y_FRONT + BOLT_IN:
+            continue
+        prism_x(sb_st, pts, xf + WELD, xf + WELD + DECAL_T, WH)
+    ob_s = finish("MID_stripe_01", sb_st, col, 0.0, True)
+    # 08：每个笔画都是封闭方柱
+    z0, z1 = M["num_z"]
+    h = z1 - z0
+    w = NUM_W_K * h
+    t = NUM_T_K * h
+    gap = NUM_GAP_K * h
+    total = 2.0 * w + gap
+    nu0 = spec.y_of(M["num_t"][0])
+    nu1 = spec.y_of(M["num_t"][1])
+    g0 = nu0 + (nu1 - nu0 - total) * 0.5
+    sb = SB()
+
+    def bar(ya, yb, za, zb_):
+        box(sb, xf + WELD, xf + WELD + DECAL_T, ya, yb, za, zb_, WH)
+
+    for (ya, yb, za, zb_) in ((g0, g0 + w, z1 - t, z1), (g0, g0 + w, z0, z0 + t),
+                              (g0, g0 + t, z0, z1), (g0 + w - t, g0 + w, z0, z1)):
+        bar(ya, yb, za, zb_)
+    g8 = g0 + w + gap
+    zm = 0.5 * (z0 + z1)
+    for (ya, yb, za, zb_) in ((g8, g8 + w, z1 - t, z1), (g8, g8 + w, zm - t * 0.5, zm + t * 0.5),
+                              (g8, g8 + w, z0, z0 + t),
+                              (g8, g8 + t, z0 + t * 0.5, zm + t * 0.5),
+                              (g8 + w - t, g8 + w, z0 + t * 0.5, zm + t * 0.5),
+                              (g8, g8 + t, zm - t * 0.5, z1 - t * 0.5),
+                              (g8 + w - t, g8 + w, zm - t * 0.5, z1 - t * 0.5)):
+        bar(ya, yb, za, zb_)
+    ob_n = finish("MID_number_01", sb, col, 0.0, True)
+    return [ob_s, ob_n]
+
+
+LABEL_PTS = [(430, 597), (460, 585), (430, 623), (653, 607)]
+LOCK_PTS = [(428, 543), (427, 600), (553, 522), (553, 530), (612, 548)]
+
+
+def facet_of(z):
+    return "face" if ZBAND <= z <= ZS else ("slope_lo" if z < ZBAND else "slope_up")
+
+
+def build_labels(col):
+    sb = SB()
+    for (px, py) in LABEL_PTS:
+        y = spec.y_of(spec.t_of_px(px))
+        z = spec.z_of_px(py)
+        facet = facet_of(z)
+        if facet == "face" and spec.t_of_px(px) > spec.t_of_px(637.0):
+            continue
+        m = place_on(facet, y, z, WELD)
+        lbox(sb, -LAB_W * 0.5, LAB_W * 0.5, -LAB_H * 0.5, LAB_H * 0.5, 0.0, EDGE_T * 0.5, GU, m)
+        lbox(sb, -LAB_W * 0.5 + EDGE_T, LAB_W * 0.5 - EDGE_T, -LAB_H * 0.5 + EDGE_T,
+             LAB_H * 0.5 - EDGE_T, EDGE_T * 0.5, EDGE_T, LG, m)
+        lbox(sb, -LAB_W * 0.4, LAB_W * 0.4, -LAB_H * 0.3, LAB_H * 0.3, EDGE_T, EDGE_T * 1.4, LG, m)
+    ob = finish("MID_label_01", sb, col, 0.0, True)
+    clip_to_silhouette(ob)
+    return ob
+
+
+def build_locks(col):
+    sb = SB()
+    for (px, py) in LOCK_PTS:
+        y = spec.y_of(spec.t_of_px(px))
+        z = spec.z_of_px(py)
+        facet = facet_of(z)
+        if facet == "face" and spec.t_of_px(px) > spec.t_of_px(637.0):
+            continue
+        m = place_on(facet, y, z, WELD)
+        ring_plate(sb, m, LOCK_R0, LOCK_R1, 0.0, LOCK_H, GU)
+        hex_head(sb, m, LOCK_R0, LOCK_H * 1.2, BK)
+    ob = finish("MID_lockpt_01", sb, col, 0.0, True)
+    clip_to_silhouette(ob)
+    return ob
+
+
+def build_fasteners(col):
+    sb = SB()
+    head = SD["bolt_M16_head"]
+    pitch = SD["bolt_pitch"]
+    rows = []
+    for dz in (BOLT_IN, -BOLT_IN):
+        rows.append((facet_of(ZSTRIPE + dz), ZSTRIPE + dz))
+        rows.append((facet_of(ZS - dz), ZS - dz))
+        rows.append((facet_of(ZBAND + dz), ZBAND + dz))
+    for (facet, z) in rows:
+        n = int((Y_REAR - Y_FRONT - 2 * BOLT_IN) / pitch)
+        for k in range(n + 1):
+            y = Y_FRONT + BOLT_IN + k * pitch
+            if y > Y_REAR - BOLT_IN:
+                break
+            m = place_on(facet, y, z, WELD)
+            hex_head(sb, m, head, BOLT_RISE, LG)
+    ob = finish("MID_fastener_01", sb, col, 0.0, True)
+    clip_to_silhouette(ob)
+    return ob
+
+
+# ============================================================ 连接颈 / 端盖 / 红灯
+def build_cap(col):
+    made = []
+    # 连接颈：C 形带 + 5 道环形肋
+    band = (SEC.offset(NECK_D) + SEC.offset(NECK_D + SHELL_T)[::-1])
+    sb = SB()
+    prism_y(sb, band, Y_NECK0, Y_CAP0, GU)
+    rib = (SEC.offset(NECK_D - NECK_RIB) + SEC.offset(NECK_D)[::-1])
+    for i in range(5):
+        yc = Y_NECK0 + (Y_CAP0 - Y_NECK0) * (i + 1) / 6.0
+        prism_y(sb, rib, yc - NECK_RIB * 0.5, yc + NECK_RIB * 0.5, GU)
+    made.append(finish("MID_collar_01", sb, col, 0.0, True))
+    # 端盖：截面沿 Y 按 cap_profile_px 收分
+    base = SEC.outer + [SEC.outer[0]]
+    zt2 = spec.z_of_px(524.0); zb2 = spec.z_of_px(620.0)
+    Yta = spec.y_of(spec.t_of_px(656.0)); Ytl = spec.y_of(spec.t_of_px(666.0))
+    Ybb = spec.y_of(spec.t_of_px(653.0))
+    st = []
+    for px in (637.0, 645.0, 650.0, 653.0, 656.0, 660.0, 663.0, 666.0):
+        y = spec.y_of(spec.t_of_px(px))
+        zt = ZT if y <= Yta else ZT + (y - Yta) / (Ytl - Yta) * (zt2 - ZT)
+        zb = ZB if y <= Ybb else ZB + (y - Ybb) / (Ytl - Ybb) * (zb2 - ZB)
+        k = (zt - zb) / (ZT - ZB)
+        st.append((y, [(x, zb + (z - ZB) * k) for (x, z) in base]))
+    sb2 = SB()
+    loft_y(sb2, st, OR)
+    cap_ob = finish("MID_cap_01", sb2, col, 0.0, True)
+    want_bevel(cap_ob, BT["small"])
+    made.append(cap_ob)
+    # 端盖前缘竖向警示纹（薄板贴面 + 自带边缘）
+    sb3 = SB()
+    xf = SEC.face_x()
+    yb0 = Y_CAP0 + spec.M_PER_PX
+    yb1 = yb0 + spec.M_PER_PX * 4.0
+    z0 = ZBAND + BOLT_IN; z1 = ZS - BOLT_IN
+    seg = (z1 - z0) / 8.0
+    for i in range(8):
+        za = z0 + i * seg
+        poly = [(yb0, za + WELD), (yb1, za - 0.22 + WELD),
+                (yb1, za - 0.22 + seg - WELD), (yb0, za + seg - WELD)]
+        prism_x(sb3, poly, xf + WELD, xf + WELD + DECAL_T, WH if i % 2 == 0 else GU)
+    made.append(finish("MID_cap_02", sb3, col, 0.0, True))
+    # 顶部红灯 x2（端盖与主体之间的连接颈上）
+    sb4 = SB()
+    for k in range(2):
+        yc = Y_NECK0 + (Y_CAP0 - Y_NECK0) * (k + 1) / 3.0
+        x, z, nx, nz = SEC.at("lip_up", 0.5, 0.0)
+        box(sb4, x - LAMP_R, x + LAMP_R, yc - LAMP_R * 0.5, yc + LAMP_R * 0.5, z, z + LAMP_H, RL)
+    made.append(finish("MID_lamp_01", sb4, col, 0.0, True))
+    return made
+
+
+def loft_y(sb, stations, mat):
+    loops = [[(x, y, z) for x, z in pts] for y, pts in stations]
+    n = len(loops[0])
+    for a, b in zip(loops, loops[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            sb.quad(a[i], a[j], b[j], b[i], mat)
+    sb.tri_cap(loops[0], mat, "xz")
+    sb.tri_cap(loops[-1], mat, "xz")
+
+
+
+# ============================================================ D021 细节层（D1–D11）
+def cap_zt_zb(y):
+    "端盖在 y 处的上下边界（与 build_cap 同一套收分）"
+    zt2 = spec.z_of_px(524.0)
+    zb2 = spec.z_of_px(620.0)
+    Yta = spec.y_of(spec.t_of_px(656.0))
+    Ytl = spec.y_of(spec.t_of_px(666.0))
+    Ybb = spec.y_of(spec.t_of_px(653.0))
+    zt = ZT if y <= Yta else ZT + (y - Yta) / (Ytl - Yta) * (zt2 - ZT)
+    zb = ZB if y <= Ybb else ZB + (y - Ybb) / (Ytl - Ybb) * (zb2 - ZB)
+    return zt, zb
+
+
+def detail_frame(y, z):
+    "像素换算点 -> 表面点上的局部坐标系（原点在表面，+Z 外法向，+X = 船 +Y）"
+    if y > Y_CAP0:
+        zt, zb = cap_zt_zb(y)
+        k = (zt - zb) / (ZT - ZB)
+        zs = ZB + (z - zb) / max(k, 1e-6)
+        f = SEC.facet_at(zs)
+        m = place_on(f, y, zs, 0.0)
+        m.translation.z = z
+        return m, f
+    f = SEC.facet_at(z)
+    return place_on(f, y, z, 0.0), f
+
+
+def parent_of(y, z):
+    if y > Y_CAP0:
+        return "MID_cap_01"
+    if z <= ZBAND:
+        return "MID_armor_band_01" if y < YB else "MID_armor_band_02"
+    if z >= ZS:
+        return "MID_armor_shoulder_01"
+    if z >= ZSTRIPE:
+        return "MID_armor_up_01"
+    return "MID_armor_mid_01"
+
+
+def local_prism(sb, m4, pts_xz, y0, y1, mat):
+    "局部 (x,z) 多边形沿局部 Y 拉伸"
+    A = [tuple(m4 @ Vector((x, y0, z))) for x, z in pts_xz]
+    B = [tuple(m4 @ Vector((x, y1, z))) for x, z in pts_xz]
+    sb.face(A[::-1], mat)
+    sb.face(B, mat)
+    n = len(pts_xz)
+    for i in range(n):
+        j = (i + 1) % n
+        sb.quad(A[i], A[j], B[j], B[i], mat)
+
+
+def cyl_local_x(sb, m4, r, x0, x1, seg, mat):
+    A = []; B = []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg
+        A.append(tuple(m4 @ Vector((x0, r * math.cos(a), r * math.sin(a)))))
+        B.append(tuple(m4 @ Vector((x1, r * math.cos(a), r * math.sin(a)))))
+    sb.face(A[::-1], mat)
+    sb.face(B, mat)
+    for k in range(seg):
+        k2 = (k + 1) % seg
+        sb.quad(A[k], A[k2], B[k2], B[k], mat)
+
+
+def cut_box(m4, w, h, depth, sb):
+    lbox(sb, -w * 0.5, w * 0.5, -h * 0.5, h * 0.5, -depth, WELD, OR, m4)
+
+
+def gen_round_cap(sb, m4, w, h, size, mat):
+    d = size["d"]; hh = size["h"]
+    b = min(EDGE_T * 0.4, hh * 0.3)
+    hr = size.get("hole", 0.03)
+    prof = [(d * 0.5, 0.0), (d * 0.5, hh - b), (d * 0.5 - b, hh), (hr, hh), (hr, 0.0)]
+    revolve_z(sb, m4, prof, 24, mat)
+
+
+def gen_ring_decal(sb, m4, w, h, size, mat):
+    d = size["d"]; bw = size["w"]
+    r0, r1 = d * 0.5 - bw, d * 0.5
+    revolve_z(sb, m4, [(r0, 0.0), (r1, 0.0), (r1, DECAL_T), (r0, DECAL_T)], 28, mat)
+    revolve_z(sb, m4 @ Matrix.Translation((0.0, 0.0, DECAL_T * 0.15)),
+              [(0.004, 0.0), (0.03, 0.0), (0.03, DECAL_T * 0.9), (0.004, DECAL_T * 0.9)], 18, BK)
+
+
+def gen_louver(sb, m4, w, h, size, mat):
+    n = int(size.get("slats", 5))
+    d = size.get("depth", 0.04)
+    t = d * 0.28
+    step = (h - t) / n
+    for i in range(n):
+        yc = -h * 0.5 + t * 0.5 + i * step
+        local_prism(sb, m4, [(-w * 0.5 + t, 0.0), (w * 0.5 - t, 0.0),
+                             (w * 0.5 - t, t * 1.6), (-w * 0.5 + t, t * 1.6)],
+                    yc - t * 0.5, yc + t * 0.5, mat)
+
+
+def gen_slot(sb, m4, w, h, size, mat):
+    t = EDGE_T * 0.4
+    lbox(sb, -w * 0.5 + t, w * 0.5 - t, -h * 0.5 + t, h * 0.5 - t, 0.0, t, mat, m4)
+
+
+def gen_label(sb, m4, w, h, size, mat):
+    t = EDGE_T * 0.5
+    lbox(sb, -w * 0.5 + t, w * 0.5 - t, -h * 0.5 + t, h * 0.5 - t, 0.0, t, mat, m4)
+    lbox(sb, -w * 0.34, w * 0.34, -h * 0.16, h * 0.16, t, t * 1.8, LG, m4)
+
+
+def gen_label_framed(sb, m4, w, h, size, mat):
+    t = EDGE_T * 0.5
+    fw = size.get("frame", 0.03)
+    lbox(sb, -w * 0.5 + t, w * 0.5 - t, -h * 0.5 + t, h * 0.5 - t, 0.0, t, mat, m4)
+    lbox(sb, -w * 0.34, w * 0.34, -h * 0.18, h * 0.18, t, t * 1.8, WH, m4)
+    e = WELD * 2.0
+    ox0, ox1 = -w * 0.5, w * 0.5
+    oy0, oy1 = -h * 0.5, h * 0.5
+    for (x0, x1, y0, y1) in ((ox0, ox1, oy0, oy0 + fw), (ox0, ox1, oy1 - fw, oy1),
+                             (ox0, ox0 + fw, oy0 + e, oy1 - e), (ox1 - fw, ox1, oy0 + e, oy1 - e)):
+        lbox(sb, x0, x1, y0, y1, t, t + EDGE_T, mat, m4)
+
+
+def gen_pocket(sb, m4, w, h, size, mat):
+    d = size.get("depth", 0.15)
+    z0 = d * 0.42
+    r = 0.06
+    cyl_local_x(sb, m4, r, -w * 0.5 + d * 0.3, w * 0.5 - d * 0.3, 16, mat)
+    for xs in (-w * 0.5 + d * 0.3 + 0.02, w * 0.5 - d * 0.3 - 0.02 - 0.04):
+        cyl_local_x(sb, m4, 0.10, xs, xs + 0.04, 18, mat)
+    for xs in (-0.35, 0.35):
+        lbox(sb, xs - 0.03, xs + 0.03, -0.10, 0.10, 0.0, r * 2.2, mat, m4)
+    hx0 = -w * 0.26
+    hx1 = hx0 + d * 0.9
+    for xs in (hx0, hx1 - 0.05):
+        lbox(sb, xs, xs + 0.05, 0.12, 0.19, 0.0, 0.08 + 0.05, mat, m4)
+    lbox(sb, hx0, hx1, 0.12, 0.19, 0.08, 0.13, mat, m4)
+
+
+GEN = {"round_cap": gen_round_cap, "ring_decal": gen_ring_decal, "louver": gen_louver,
+       "slot": gen_slot, "label": gen_label, "label_framed": gen_label_framed, "pocket": gen_pocket}
+
+
+def resolve(px, size):
+    out = []
+    if isinstance(px, tuple):
+        x0, y0, x1, y1 = px
+        y = spec.y_of(spec.t_of_px(0.5 * (x0 + x1)))
+        z = spec.z_of_px(0.5 * (y0 + y1))
+        w = abs(spec.y_of(spec.t_of_px(x1)) - spec.y_of(spec.t_of_px(x0)))
+        h = abs(spec.z_of_px(y0) - spec.z_of_px(y1))
+        out.append((y, z, w, h))
+    else:
+        for (x, yy) in px:
+            w = size.get("w", size.get("d", 0.2))
+            h = size.get("h", size.get("d", 0.2))
+            out.append((spec.y_of(spec.t_of_px(x)), spec.z_of_px(yy), w, h))
+    return out
+
+
+def cutter_for(mode, kind, m4, w, h, size, col):
+    sb = SB()
+    if kind == "round_cap":
+        d = size["d"]
+        revolve_z(sb, m4, [(0.002, -size.get("depth", 0.02)), (d * 0.5, -size.get("depth", 0.02)),
+                           (d * 0.5, WELD), (0.002, WELD)], 24, OR)
+    elif kind == "ring_decal":
+        d = size["d"]; bw = size["w"]
+        dep = DECAL_T + 0.001
+        revolve_z(sb, m4, [(d * 0.5 - bw, -dep), (d * 0.5, -dep), (d * 0.5, WELD),
+                           (d * 0.5 - bw, WELD)], 28, OR)
+    else:
+        cut_box(m4, w, h, size.get("depth", 0.02), sb)
+    return finish("CUT_det", sb, col, 0.0, True)
+
+
+def build_details(col):
+    made = []
+    skipped = []
+    for (did, kind, px, size, mode, mat, note) in spec.MID08_DETAILS:
+        sb = SB()
+        mi = MATS.index(mat) if isinstance(mat, str) else mat
+        ok = True
+        for (y, z, w, h) in resolve(px, size):
+            m4, facet = detail_frame(y, z)
+            parent = parent_of(y, z)
+            par = bpy.data.objects.get(parent)
+            if par is None:
+                ok = False
+                skipped.append((did, "父件不存在:" + parent))
+                continue
+            if mode in ("inset", "decal"):
+                depth = size.get("depth", 0.02) if mode == "inset" else DECAL_T + 0.001
+                cut(par, cutter_for(mode, kind, m4, w, h, size, col))
+                mm = m4 @ Matrix.Translation((0.0, 0.0, -depth))
+            else:
+                mm = m4
+            GEN[kind](sb, mm, w, h, size, mi)
+        if not ok:
+            continue
+        ob = finish("MID_det_" + did, sb, col, 0.0, True)
+        made.append(ob)
+    return made, skipped
+
+
+# ============================================================ 入口
+def build(ctx):
+    col = ctx["collection"]
+    made = []
+    made += build_shell(col)
+    made.append(build_raise(col))
+    made += build_hatch(col)
+    made += build_ends(col)
+    made.append(build_liner(col))
+    made.append(build_ribs(col))
+    made += build_bay(col)
+    made.append(build_mounts(col))
+    made += build_marks(col)
+    made.append(build_labels(col))
+    made.append(build_locks(col))
+    made.append(build_fasteners(col))
+    made += build_cap(col)
+    det, skipped = build_details(col)
+    made += det
+    SKIPPED[:] = skipped
+    for nm in list(BEVELS.keys()):
+        ob2 = bpy.data.objects.get(nm)
+        if ob2 is not None:
+            add_bevel(ob2, BEVELS[nm])
+    BEVELS.clear()
+    print("DSH_DETAILS %d skipped %s" % (len(det), skipped))
+    for pr in _CLIP:
+        bpy.data.objects.remove(pr, do_unlink=True)
+    _CLIP.clear()
+    for ob in made:
+        if ob is None:
+            continue
+        bpy.context.view_layer.objects.active = ob
+        ob.select_set(True)
+        for md in list(ob.modifiers):
+            bpy.ops.object.modifier_apply(modifier=md.name)
+        ob.select_set(False)
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.dissolve_degenerate(bm, dist=6e-4, edges=list(bm.edges))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(ob.data)
+        bm.free()
+    return [o.name for o in made if o is not None]

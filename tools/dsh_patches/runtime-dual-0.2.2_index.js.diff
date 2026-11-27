@@ -1,0 +1,20 @@
+--- X:/Aiapp/dsh-mcp-control/runtime-dual-0.2.2/lib/index.js.bak-20261126-before-anon-auth	2026-11-26 19:39:48.182197600 +0000
++++ X:/Aiapp/dsh-mcp-control/runtime-dual-0.2.2/lib/index.js	2026-11-26 19:40:32.021698000 +0000
+@@ -126,7 +126,7 @@
+     const unload = new AbortController();
+     const deps = { ctx, config: resolved, unload: unload.signal };
+     const inFlight = new Set();
+-    const report = (error) => { ctx.logger.warn('mcp-control: %s', error.message); };
++    const report = (error) => { ctx.logger.warn('mcp-control: %s', error.message); console.error('[mcp-control-debug]', error && error.stack); };
+     const handler = createMcpHandler(() => createControlServer(deps), {
+         legacy: 'stateless', onerror: report, maxRequestBodySize: resolved.maxRequestBytes,
+     });
+@@ -140,6 +140,8 @@
+     const route = {
+         kind: 'exact',
+         path: resolved.path,
++        // dsh 0.2.3+ host gate: this route enforces loopback + its own bearer token itself
++        auth: 'anonymous',
+         handler: (request, response) => {
+             const entry = {
+                 // The handler answers every refusal itself, so this settlement is the

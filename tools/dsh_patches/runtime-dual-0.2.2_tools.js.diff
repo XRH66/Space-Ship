@@ -1,0 +1,13 @@
+--- X:/Aiapp/dsh-mcp-control/runtime-dual-0.2.2/lib/tools.js.bak-20261126-before-root-fix	2026-11-26 19:41:03.405116600 +0000
++++ X:/Aiapp/dsh-mcp-control/runtime-dual-0.2.2/lib/tools.js	2026-11-26 19:41:03.420243200 +0000
+@@ -199,8 +199,8 @@
+ /** Register `session_start`: create or adopt a root session, then submit one prompt. */
+ const startSlotsByContext = new WeakMap();
+ function registerSessionStart(server, deps) {
+-    const startSlots = startSlotsByContext.get(deps.ctx.root) ?? new Map();
+-    startSlotsByContext.set(deps.ctx.root, startSlots);
++    const startSlots = startSlotsByContext.get(deps.ctx) ?? new Map();
++    startSlotsByContext.set(deps.ctx, startSlots);
+     const permissionPresetSchema = z.enum(deps.ctx.permissionPresets.names)
+         .describe(`Native DSH permission preset applied before the first prompt. Available: ${deps.ctx.permissionPresets.names.join(', ')}.`);
+     server.registerTool('session_start', {

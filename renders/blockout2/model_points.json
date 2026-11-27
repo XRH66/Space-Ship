@@ -1,0 +1,38 @@
+{
+ "blend": "build\\samples\\blockout_v1.blend",
+ "points": {
+  "nose_tip": {
+   "Y": -23.0,
+   "Z": 4.385,
+   "X": 0.0
+  },
+  "canopy_front": {
+   "Y": -22.356,
+   "Z": 2.6
+  },
+  "ring_center": {
+   "Y": -7.37,
+   "X": 0.0,
+   "Z": 6.2
+  },
+  "nozzle_face": {
+   "Y": 20.77,
+   "Z": 0.55
+  },
+  "side_armor_edge": {
+   "X": 8.88
+  },
+  "pod_front": {
+   "Y": -16.054,
+   "Z": 0.9
+  }
+ },
+ "counts": {
+  "FWD": 412,
+  "CPK": 188,
+  "SPD": 544,
+  "MID": 408,
+  "ENG": 320,
+  "POD": 500
+ }
+}
