@@ -267,33 +267,39 @@ def look_at(cob, loc, target, up_hint=None):
     cob.rotation_euler = dirv.to_track_quat("-Z", "Y").to_euler()
 
 
-def render_views(cob, bb, out_base, views, scene):
+def render_views(cob, bb, out_base, views, scene, is_mid08=False):
     cam = cob.data
     lo, hi = bb[0], bb[1]
     cx = 0.5 * (lo[0] + hi[0]); cy = 0.5 * (lo[1] + hi[1]); cz = 0.5 * (lo[2] + hi[2])
     ys = hi[1] - lo[1]; zs = hi[2] - lo[2]; xs = hi[0] - lo[0]
+    span = max(xs, ys, zs, 2.0)
     files = {}
     for v in views:
         if v == "side":
-            cam.type = "ORTHO"; cam.ortho_scale = ys + 1.6; cam.sensor_fit = "HORIZONTAL"
+            cam.type = "ORTHO"; cam.ortho_scale = max(ys + 1.6, zs * 1.9 + 1.2); cam.sensor_fit = "HORIZONTAL"
             cam.shift_x = 0; cam.shift_y = 0
-            look_at(cob, (hi[0] + 30.0, cy, cz), (hi[0], cy, cz))
+            look_at(cob, (hi[0] + max(30.0, span * 2.0), cy, cz), (hi[0], cy, cz))
         elif v == "top":
-            cam.type = "ORTHO"; cam.ortho_scale = ys + 1.6; cam.sensor_fit = "HORIZONTAL"
-            cob.location = (cx, cy, hi[2] + 30.0)
+            cam.type = "ORTHO"; cam.ortho_scale = max(ys + 1.6, xs * 2.2 + 1.2); cam.sensor_fit = "HORIZONTAL"
+            cob.location = (cx, cy, hi[2] + max(30.0, span * 2.0))
             cob.rotation_euler = (0.0, 0.0, math.radians(90.0))
         elif v == "front":
             cam.type = "ORTHO"; cam.sensor_fit = "VERTICAL"
-            cam.ortho_scale = zs + 1.4
-            cob.location = (cx, lo[1] - 30.0, cz)
+            cam.ortho_scale = max(zs + 1.4, xs * 0.9 + 1.0)
+            cob.location = (cx, lo[1] - max(30.0, span * 2.0), cz)
             cob.rotation_euler = (math.radians(90.0), 0.0, 0.0)
         elif v == "oblique":
             cam.type = "PERSP"; cam.lens = 40.0
             c = Vector((cx, cy, cz)); d = Vector((0.62, -0.62, 0.46)).normalized()
-            look_at(cob, c + d * 26.0, (cx, cy, cz))
+            dist = 26.0 if is_mid08 else max(16.0, span * 1.25)
+            look_at(cob, c + d * dist, (cx, cy, cz))
         elif v == "close":
             cam.type = "PERSP"; cam.lens = 35.0
-            look_at(cob, (hi[0] + 6.9, -0.2, hi[2] + 2.3), (hi[0] - 0.1, 2.5, 2.9))
+            if is_mid08:
+                look_at(cob, (hi[0] + 6.9, -0.2, hi[2] + 2.3), (hi[0] - 0.1, 2.5, 2.9))
+            else:
+                c = Vector((cx, cy, cz)); d = Vector((0.55, 0.55, 0.45)).normalized()
+                look_at(cob, c + d * max(12.0, span * 0.85), (cx, cy, cz))
         else:
             continue
         path = "%s_%s.png" % (out_base, v)
@@ -667,12 +673,22 @@ def dark_ratio(scene, cam, side_png, y0, y1, z0, z1):
 # ---------------------------------------------------------------- 主流程
 def main():
     t0 = time.time()
+    prev_undo = bpy.context.preferences.edit.use_global_undo
+    bpy.context.preferences.edit.use_global_undo = False
+    try:
+        _run_main(t0)
+    finally:
+        bpy.context.preferences.edit.use_global_undo = prev_undo
+
+
+def _run_main(t0):
+    is_mid08 = ("mid08" in OUT_NAME.lower()) or ("mid08" in os.path.basename(MOD_PATH).lower())
     clear_scene()
     ensure_materials()
     scene = bpy.context.scene
     coll = bpy.data.collections.new("COL_" + OUT_NAME)
     scene.collection.children.link(coll)
-    ctx = {"spec": spec, "collection": coll, "side": "R", "batch": "B0"}
+    ctx = {"spec": spec, "collection": coll, "side": "R", "batch": "B0" if is_mid08 else "B1"}
 
     spec_mod = importlib.util.spec_from_file_location("mod_" + OUT_NAME, MOD_PATH)
     mod = importlib.util.module_from_spec(spec_mod)
@@ -798,23 +814,26 @@ def main():
         if ob is not None:
             c90[nm] = corner90(ob, dg)
 
-    proj = model_proj(names, dg)
-    oc = outline_check(proj)
-    stc = steps_check(proj)
+    proj = model_proj(names, dg) if is_mid08 else []
+    oc = outline_check(proj) if is_mid08 else []
+    stc = steps_check(proj) if is_mid08 else []
 
-    ycut = 0.5 * (spec.y_of(spec.MID08["t0"]) + spec.y_of(spec.MID08["t1"]))
-    secm = section_metrics(dg, ycut)
+    ycut = 0.5 * (spec.y_of(spec.MID08["t0"]) + spec.y_of(spec.MID08["t1"])) if is_mid08 else (
+        0.5 * (bbox[0][1] + bbox[1][1]) if bbox else 0.0
+    )
+    secm = section_metrics(dg, ycut) if is_mid08 else None
 
     files = {}
     bands = {}
+    dr = None
     cob = None
     if DO_RENDER:
         setup_render(scene, SAMPLES)
         cob = setup_rig(scene, bbox)
         bpy.context.view_layer.update()
         files = render_views(cob, bbox, os.path.join(RENDERS, OUT_NAME),
-                             [v for v in VIEWS if v != "section"], scene)
-        if "side" in files:
+                             [v for v in VIEWS if v != "section"], scene, is_mid08=is_mid08)
+        if is_mid08 and "side" in files:
             cam = cob.data
             lo, hi = bbox[0], bbox[1]
             cam.type = "ORTHO"

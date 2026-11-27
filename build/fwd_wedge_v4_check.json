@@ -1,0 +1,254 @@
+{
+ "v3": "build/samples/fwd_wedge_v3.blend",
+ "v4": "build/samples/fwd_wedge_v4.blend",
+ "freeze": {
+  "FWD_core_fwd_01": {
+   "same": true,
+   "hash": "79fb2662a086b066c234",
+   "tris": 22,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_core_mid_01": {
+   "same": true,
+   "hash": "528288a9cf7943c111dc",
+   "tris": 16,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_bow_wedge_01": {
+   "same": true,
+   "hash": "4f3f518f248a457c4f00",
+   "tris": 274,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_shoulder_front_01": {
+   "same": true,
+   "hash": "69082fca83d4a4842060",
+   "tris": 162,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_shoulder_aft_01": {
+   "same": true,
+   "hash": "67b16e31e9591cb632a9",
+   "tris": 154,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_deck_mid_01": {
+   "same": true,
+   "hash": "03ec68d81cb97fcad837",
+   "tris": 264,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_seam_baffle_01": {
+   "same": true,
+   "hash": "801776395db3725c6925",
+   "tris": 60,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_waist_truss_01": {
+   "same": true,
+   "hash": "ffda5b3fd152ff9dc249",
+   "tris": 5692,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_bow_hardware_01": {
+   "same": true,
+   "hash": "37eae1dc0ef2d846ddf7",
+   "tris": 2900,
+   "nm": 0,
+   "dg": 0
+  },
+  "FWD_bolts_01": {
+   "same": true,
+   "hash": "194660102e99ac17a1b3",
+   "tris": 1440,
+   "nm": 0,
+   "dg": 0
+  }
+ },
+ "bolt_support": {
+  "n": 18,
+  "bad": [],
+  "all": [
+   {
+    "x": 3.6,
+    "y": -9.28,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 4.05,
+    "y": -9.28,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 4.5,
+    "y": -9.28,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 3.52,
+    "y": -9.05,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 5.32,
+    "y": -8.7,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 3.52,
+    "y": -8.3,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 5.32,
+    "y": -7.95,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 3.52,
+    "y": -7.55,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 5.32,
+    "y": -7.2,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 3.52,
+    "y": -6.8,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 5.32,
+    "y": -6.45,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 3.52,
+    "y": -6.05,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 5.32,
+    "y": -5.5,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 3.52,
+    "y": -5.4,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 3.66,
+    "y": -5.32,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 4.24,
+    "y": -5.32,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 4.82,
+    "y": -5.32,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   },
+   {
+    "x": 5.28,
+    "y": -5.32,
+    "z0": 4.828,
+    "hit": 4.83,
+    "gap": -0.002,
+    "ok": true
+   }
+  ]
+ },
+ "armor": {
+  "hash": "7bd4f721e4e823d88cec",
+  "verts": 2766,
+  "tris": 5400,
+  "nm": 0,
+  "dg": 0,
+  "slots": [
+   "M_Orange",
+   "M_Gunmetal",
+   "M_Black",
+   "M_LabelGrey"
+  ],
+  "bbox": [
+   [
+    0.40013,
+    5.79
+   ],
+   [
+    -17.34214,
+    9.26077
+   ],
+   [
+    4.51049,
+    5.25
+   ]
+  ]
+ },
+ "freeze_drift": []
+}

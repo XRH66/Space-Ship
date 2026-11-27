@@ -1,0 +1,296 @@
+# -*- coding: utf-8 -*-
+"""B1 SPD_keel —— 中轴脊柱主龙骨 v1（L1/L2 主体恒定截面与规整外廓）
+
+本轮范围（只此一步，不加螺栓 / 管线 / 散热片 / 圆环舱盖）：
+  1 SPD_core_01          内部通长承力龙骨芯（垫主缝，防透空）
+  2 SPD_cradle_01        前部圆环舱座平台（45° 前肩 + 圆井）
+  3 SPD_cradle_rim_01    圆环舱座独立半圆低矮护圈（顶内外棱 45° 倒棱）
+  4 SPD_deck_fwd_01      前脊柱平台（缝 1 缝 2 之间）
+  5 SPD_deck_ramp_01     爬坡过渡 + 散热仓前段（恒定截面 + 单斜平面切 D023）
+  6 SPD_deck_mid_01      中后高位主脊（缝 3 缝 4 之间）
+  7 SPD_ribs_01          中后主脊中央凹槽两道横向浅加强肋
+  8 SPD_deck_aft_01      尾管束仓主脊（缝 4 到主脊后壁，45° 后上收口）
+  9 SPD_cheek_01         前外扩阶梯侧颊
+ 10 SPD_cheek_02         后外扩阶梯侧颊
+ 11 SPD_tail_01          尾部降阶机匣收口块
+
+规范：
+  - 只建 +X 右舷，X=0 对称面封闭成独立流形体；镜像由 tools/build_ship.py 统一完成，本模块无 MIRROR。
+  - 全部坐标/尺寸/截面点取自 spec.SPD_KEEL；沿 Y 变化一律「恒定截面 + kit.chamfer_plane 平面切」（D023）。
+  - 几何原语复用 modules/ship_kit.py（D020–D025 / D032），不重抄基础网格工具。
+  - 倒角在全部布尔/平面切之后统一挂，修改器不塌陷（BEVEL + WEIGHTED_NORMAL）。
+"""
+import json
+import math
+import os
+
+import bpy
+from mathutils import Vector
+
+import spec
+from modules import ship_kit as kit
+
+K = spec.SPD_KEEL
+BT = spec.BEVEL_TIERS
+GU, BK = kit.GU, kit.BK
+
+HS = K["seam_w"] * 0.5          # 主缝半宽 15 mm：相邻段各退一步，缝里见深色龙骨芯
+CUT_X0 = -0.02                  # 仓位 cutter 越过对称面的余量，保证 X=0 处开口干净
+CUT_TOP = 7.20                  # 仓位 cutter 上界（高于最高截面 z_crest 6.76）
+D45 = 0.70710678                # 45° 平面法向分量
+FRONT_SHOULDER = 0.85           # 圆环座前外角 45° 前肩切距（派单给定，非规格覆盖）
+CHEEK_TOP_CH = 0.12             # 侧颊顶外棱 45° 切距
+
+BEVELS = []                     # 收尾统一挂倒角：(ob, width)
+
+
+# ---------------------------------------------------------------- 公共小工具
+def _keep_bevel(ob, w):
+    """登记收尾统一挂倒角：所有布尔/平面切完成后再挂，修改器留在最终拓扑上不塌陷。"""
+    BEVELS.append((ob, w))
+    return ob
+
+
+def _cut_box(name, col, x0, x1, y0, y1, z0, z1):
+    """仓位 cutter 实体：kit.cut 后即删，不进最终资产。"""
+    sb = kit.SB()
+    kit.box(sb, x0, x1, y0, y1, z0, z1, GU)
+    return kit.finish(name, sb, col, bevel=0.0, seal=False)
+
+
+def _flat_x0(ob):
+    """对称面切平：清掉 x<0 的一切并封口，保证 X=0 严格平齐（D023 平面切）。"""
+    kit.chamfer_plane(ob, (0.0, 0.0, 0.0), (-1.0, 0.0, 0.0))
+    return ob
+
+
+# ---------------------------------------------------------------- 1. 内部龙骨芯
+def build_core(col):
+    # 通长承力龙骨芯 | 垫在 4 条 30 mm 主结构缝下方防透空，顶面严格低于圆井底 5.30 / 散热槽底 5.60 / 
+    # 尾管槽底 5.95 | 整体被外壳与凹槽背衬包住，不冒出任何可见面
+    y0 = K["core_y0"]
+    y_mid = K["y_main_rear"] - 0.20
+    y_end = K["y_tail_rear"] - 0.15
+    z0, z_fwd, z_aft = K["core_z0"], K["core_z_fwd"], K["core_z_aft"]
+    x_core = K["core_x"]
+    # 尾段宽度取 sec_tail 顶面平台内缘 1.35 m（规格函数：尾段 X <= 1.35）
+    x_tail = min(x for x, z in K["sec_tail_xz"] if abs(z - K["z_tail_top"]) < 1e-6)
+
+    # 全长主芯（侧视 YZ 轮廓沿 X 拉伸）：前段低顶 5.22 -> 缝 2 抬到 5.52 -> 尾段保持 5.52
+    sb = kit.SB()
+    kit.prism_x(sb, [(y0, z0), (y0, z_fwd), (K["y_seam_2"], z_fwd), (K["y_seam_2"], z_aft),
+                     (y_end, z_aft), (y_end, z0)], CUT_X0, x_tail, BK)
+    main = kit.finish("_TMP_core_main", sb, col, 0.0, False)
+
+    # 中后段加宽块：x 到 core_x，与主芯相交 5 cm 后布尔并成单一流形体
+    sb = kit.SB()
+    kit.prism_x(sb, [(y0, z0), (y0, z_fwd), (K["y_seam_2"], z_fwd), (K["y_seam_2"], z_aft),
+                     (y_mid, z_aft), (y_mid, z0)], x_tail - 0.05, x_core, BK)
+    wide = kit.finish("_TMP_core_wide", sb, col, 0.0, False)
+
+    core = kit.union_objects([main, wide], "SPD_core_01")
+    _flat_x0(core)
+    return core                # 内部件不挂倒角（不可见，倒角只烧面数）
+
+
+# ---------------------------------------------------------------- 2. 圆环舱座平台
+def build_cradle(col):
+    # 圆环舱座平台 | y_front..y_seam_1（圆心 y_ring_c 落在段内），承 B10 的 SPD_ring / SPD_dome | 
+    # 前段截面沿 Y 拉伸，前外角 45° 前肩，中央挖圆井（井底 5.30），最后切平对称面
+    y0 = K["y_front"]
+    y1 = K["y_seam_1"] - HS
+    x_out = max(x for x, z in K["sec_fwd_xz"])
+    ob = kit.extrude_y("SPD_cradle_01", col, K["sec_fwd_xz"], y0, y1, GU, bevel=0.0, seal=True)
+    # 前肩 45°：平面过 (x_out-0.85, y_front)，法向 (+X,-Y)，切出规整斜肩
+    kit.chamfer_plane(ob, (x_out - FRONT_SHOULDER, y0, K["z_base"]), (D45, -D45, 0.0))
+    # 圆井：半径 ring_r_well、圆心 (0, y_ring_c)，井底 z_cradle_well；cutter 半径 +1.5 mm 避免与护圈内壁共面
+    sb = kit.SB()
+    kit.cyl_z(sb, 0.0, K["y_ring_c"], K["z_cradle_well"], CUT_TOP,
+              K["ring_r_well"] + kit.WELD, int(K["ring_segs"]) * 2, GU)
+    cutter = kit.finish("_CUT_cradle_well", sb, col, 0.0, False)
+    kit.cut(ob, cutter)
+    _flat_x0(ob)
+    return _keep_bevel(ob, BT["small"])
+
+
+def build_cradle_rim(col):
+    # 半圆低矮护圈 | 同心 (0, y_ring_c)，套在圆井外缘 2.12..2.48，露出 0.30 m 提示舱口 | 
+    # 独立流形对象（不上底座做曲面布尔，避免碎三角）：θ∈[0,π] 扫 24 段，端头落 X=0 封口
+    yc = K["y_ring_c"]
+    r_out = K["ring_r_out"]
+    r_in = K["ring_r_well"]
+    z0 = K["z_fwd_deck"] - 0.05        # 嵌入底座 5 cm 零悬空
+    z1 = K["z_cradle_rim"]
+    c = BT["large"]                     # 顶外棱 / 顶内棱各 45° 倒棱 0.06
+    prof = [(r_out, z0), (r_out, z1 - c), (r_out - c, z1), (r_in + c, z1), (r_in, z1 - c), (r_in, z0)]
+    segs = int(K["ring_segs"])
+    rings = []
+    for i in range(segs + 1):
+        th = math.pi * i / segs
+        st, ct = math.sin(th), math.cos(th)
+        rings.append([(r * st, yc + r * ct, z) for r, z in prof])
+    sb = kit.SB()
+    for a, b in zip(rings, rings[1:]):
+        for k in range(len(prof)):
+            j = (k + 1) % len(prof)
+            sb.quad(a[k], a[j], b[j], b[k], GU)
+    sb.tri_cap(rings[0], GU, "yz")      # θ=0 端头（位于 X=0）
+    sb.tri_cap(rings[-1], GU, "yz")     # θ=π 端头（位于 X=0）
+    ob = kit.finish("SPD_cradle_rim_01", sb, col, 0.0, False)
+    return _keep_bevel(ob, BT["small"])
+
+
+# ---------------------------------------------------------------- 3. 主脊各段
+def build_deck_fwd(col):
+    # 前脊柱平台 | 缝 1 与缝 2 之间（两端各退 15 mm 留主缝）| 前段恒定截面沿 Y 拉伸，两端平接
+    ob = kit.extrude_y("SPD_deck_fwd_01", col, K["sec_fwd_xz"],
+                       K["y_seam_1"] + HS, K["y_seam_2"] - HS, GU, bevel=0.0, seal=True)
+    return _keep_bevel(ob, BT["small"])
+
+
+def build_deck_ramp(col):
+    # 爬坡过渡段 + 散热仓前段 | 缝 2 到缝 3，坡顶落在 y_ramp_top | 高位截面拉伸后单斜平面一次切出 16° 斜坡，
+    # 再挖散热仓位（x<=1.32 / 槽底 5.60），最后切平对称面
+    ob = kit.extrude_y("SPD_deck_ramp_01", col, K["sec_aft_xz"],
+                       K["y_seam_2"] + HS, K["y_seam_3"] - HS, GU, bevel=0.0, seal=True)
+    p0 = Vector((0.0, K["y_seam_2"], K["z_fwd_top"]))
+    p1 = Vector((0.0, K["y_ramp_top"], K["z_crest"]))
+    dy, dz = p1.y - p0.y, p1.z - p0.z
+    no = Vector((0.0, -dz, dy)).normalized()
+    kit.chamfer_plane(ob, tuple(p0), tuple(no))
+    bay = K["bay_rad"]
+    kit.cut(ob, _cut_box("_CUT_bay_rad", col, CUT_X0, bay["x_half"],
+                         bay["y0"], bay["y1"], bay["z_floor"], CUT_TOP))
+    _flat_x0(ob)
+    return _keep_bevel(ob, BT["small"])
+
+
+def build_deck_mid(col):
+    # 中后高位主脊 | 缝 3 到缝 4 | 高位恒定截面沿 Y 拉伸；4.8 m 长顶面靠 SPD_ribs_01 分格
+    ob = kit.extrude_y("SPD_deck_mid_01", col, K["sec_aft_xz"],
+                       K["y_seam_3"] + HS, K["y_seam_4"] - HS, GU, bevel=0.0, seal=True)
+    return _keep_bevel(ob, BT["small"])
+
+
+def build_ribs(col):
+    # 横向浅加强肋 x2 | 落在中后主脊中央凹槽（X<=1.50、顶面 z_crest_deck），沿缝 3-缝 4 均分 | 
+    # 肋底压进壳面 10 mm，与主壳紧贴（不共面），凸起 60 mm 仍低于双护栏 6.76
+    y0 = K["y_seam_3"] + HS
+    y1 = K["y_seam_4"] - HS
+    span = y1 - y0
+    z_top = K["z_crest_deck"]
+    sb = kit.SB()
+    for f in (1.0 / 3.0, 2.0 / 3.0):
+        yc = y0 + span * f
+        kit.box(sb, 0.0, 1.50, yc - 0.07, yc + 0.07, z_top - 0.01, z_top + 0.06, GU)
+    ob = kit.finish("SPD_ribs_01", sb, col, 0.0, False)
+    return _keep_bevel(ob, BT["tiny"])
+
+
+def build_deck_aft(col):
+    # 尾管束仓主脊 | 缝 4 之后到主脊后壁 y_main_rear | 高位截面拉伸，中央挖尾管束仓（槽底 5.95），
+    # 后端顶棱一刀 45° 后上切角（切点 y_main_rear-0.24），最后切平对称面
+    ob = kit.extrude_y("SPD_deck_aft_01", col, K["sec_aft_xz"],
+                       K["y_seam_4"] + HS, K["y_main_rear"], GU, bevel=0.0, seal=True)
+    bay = K["bay_conduit"]
+    kit.cut(ob, _cut_box("_CUT_bay_conduit", col, CUT_X0, bay["x_half"],
+                         bay["y0"], bay["y1"], bay["z_floor"], CUT_TOP))
+    kit.chamfer_plane(ob, (0.0, K["y_main_rear"] - 0.24, K["z_crest"]), (0.0, D45, D45))
+    _flat_x0(ob)
+    return _keep_bevel(ob, BT["small"])
+
+
+# ---------------------------------------------------------------- 4. 侧颊 / 尾部
+def build_cheek(name, col, d):
+    # 外扩阶梯侧颊 | 俯视实测外肩 X=3.45，x0=3.04 搭进主脊侧壁 0.06 防悬空缝 | 
+    # 方块落位后前后外立棱 + 顶外棱各切 45°，与主脊侧壁形成阶梯
+    sb = kit.SB()
+    kit.box(sb, d["x0"], d["x1"], d["y0"], d["y1"], d["z0"], d["z1"], GU)
+    ob = kit.finish(name, sb, col, 0.0, False)
+    # 前后外立棱 45° 切距：钳制到侧颊宽度 70%，保底留 >= 0.12 m 侧边实体（主控口径）。
+    # 不钳制时 ch=0.38 / 0.45 会越过 x0（0.41 m 宽）并与顶棱 45° 切面交出三面尖点，BEVEL 出退化碎面
+    ch = min(d["ch"], (d["x1"] - d["x0"]) * 0.70)
+    zc = 0.5 * (d["z0"] + d["z1"])
+    kit.chamfer_plane(ob, (d["x1"] - ch, d["y0"], zc), (D45, -D45, 0.0))      # 前外立棱
+    kit.chamfer_plane(ob, (d["x1"] - ch, d["y1"], zc), (D45, D45, 0.0))       # 后外立棱
+    kit.chamfer_plane(ob, (d["x1"], 0.5 * (d["y0"] + d["y1"]), d["z1"] - CHEEK_TOP_CH),
+                      (D45, 0.0, D45))                                        # 顶外棱
+    return _keep_bevel(ob, BT["small"])
+
+
+def build_tail(col):
+    # 尾部降阶机匣收口 | 前端搭进主脊后壁 50 mm，末端 y_tail_rear（在喷口面之前）| 
+    # 尾部恒定截面沿 Y 拉伸，后上棱 0.35 与后立棱 0.25 各切 45° 收口
+    ob = kit.extrude_y("SPD_tail_01", col, K["sec_tail_xz"],
+                       K["y_main_rear"] - 0.05, K["y_tail_rear"], GU, bevel=0.0, seal=True)
+    kit.chamfer_plane(ob, (0.0, K["y_tail_rear"] - 0.35, K["z_tail_top"]), (0.0, D45, D45))
+    x_out = max(x for x, z in K["sec_tail_xz"])
+    kit.chamfer_plane(ob, (x_out - 0.25, K["y_tail_rear"], 0.5 * (K["z_skirt"] + K["z_tail_top"])),
+                      (D45, D45, 0.0))
+    return _keep_bevel(ob, BT["small"])
+
+
+# ---------------------------------------------------------------- 自检
+def _report(names):
+    """交付前自检：网格缺陷 / 三角面 / 材质槽 / 求值后 X 范围 / 修改器清单。"""
+    objs = [bpy.data.objects[n] for n in names]
+    a = kit.audit_objects(objs)
+    dg = bpy.context.evaluated_depsgraph_get()
+    xr = []
+    for ob in objs:
+        obe = ob.evaluated_get(dg)
+        me = obe.to_mesh()
+        if len(me.vertices):
+            xr.append((min(v.co.x for v in me.vertices), max(v.co.x for v in me.vertices)))
+        obe.to_mesh_clear()
+    boxes = {}
+    degen = {}
+    for ob in objs:
+        obe = ob.evaluated_get(dg)
+        me = obe.to_mesh()
+        if len(me.vertices):
+            vs = [obe.matrix_world @ v.co for v in me.vertices]
+            boxes[ob.name] = [[round(min(v[i] for v in vs), 4) for i in range(3)],
+                              [round(max(v[i] for v in vs), 4) for i in range(3)]]
+        bad = []
+        for f in me.polygons:
+            if f.area < 1e-6:
+                bad.append([[round(c, 4) for c in (obe.matrix_world @ me.vertices[i].co)] for i in f.vertices])
+        if bad:
+            degen[ob.name] = bad[:4]
+        obe.to_mesh_clear()
+    out = dict(a)
+    out.update({
+        "min_x": round(min(x[0] for x in xr), 5),
+        "max_x": round(max(x[1] for x in xr), 5),
+        "mirror": [o.name for o in objs if any(m.type == "MIRROR" for m in o.modifiers)],
+        "mods": {o.name: [m.type for m in o.modifiers] for o in objs},
+        "boxes": boxes,
+        "degen": degen,
+    })
+    print("DSH_SPD_AUDIT " + json.dumps(out, ensure_ascii=False))
+    return out
+
+
+# ---------------------------------------------------------------- 入口
+def build(ctx):
+    col = ctx["collection"]
+    made = []
+    made.append(build_core(col))
+    made.append(build_cradle(col))
+    made.append(build_cradle_rim(col))
+    made.append(build_deck_fwd(col))
+    made.append(build_deck_ramp(col))
+    made.append(build_deck_mid(col))
+    made.append(build_ribs(col))
+    made.append(build_deck_aft(col))
+    made.append(build_cheek("SPD_cheek_01", col, K["cheek_fwd"]))
+    made.append(build_cheek("SPD_cheek_02", col, K["cheek_aft"]))
+    made.append(build_tail(col))
+    # 倒角最后统一挂：保证修改器作用在布尔/平面切后的最终拓扑上，且不塌陷
+    for ob, w in BEVELS:
+        kit.add_bevel(ob, w)
+    BEVELS.clear()
+    names = [o.name for o in made]
+    _report(names)
+    return names

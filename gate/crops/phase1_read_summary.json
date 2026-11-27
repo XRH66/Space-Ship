@@ -1,0 +1,231 @@
+{
+  "bg_rgb": [
+    160.0,
+    164.0,
+    167.0
+  ],
+  "targets": {
+    "SPD_keel": {
+      "image": "X:\\General-Project\\Space-Ship\\gate\\crops\\SPD_keel_read.png",
+      "samples": {
+        "150": {
+          "y_world_m": -18.257,
+          "side_top_px": 486,
+          "z_top_m": 5.165,
+          "top_dark_edge_px": null,
+          "x_dark_half_m": null
+        },
+        "250": {
+          "y_world_m": -12.741,
+          "side_top_px": 484,
+          "z_top_m": 5.276,
+          "top_dark_edge_px": null,
+          "x_dark_half_m": null
+        },
+        "345": {
+          "y_world_m": -7.501,
+          "side_top_px": 466,
+          "z_top_m": 6.267,
+          "top_dark_edge_px": 164,
+          "x_dark_half_m": 2.782
+        },
+        "415": {
+          "y_world_m": -3.64,
+          "side_top_px": 478,
+          "z_top_m": 5.606,
+          "top_dark_edge_px": 150,
+          "x_dark_half_m": 3.553
+        },
+        "505": {
+          "y_world_m": 1.324,
+          "side_top_px": 471,
+          "z_top_m": 5.992,
+          "top_dark_edge_px": 150,
+          "x_dark_half_m": 3.553
+        },
+        "585": {
+          "y_world_m": 5.736,
+          "side_top_px": 455,
+          "z_top_m": 6.873,
+          "top_dark_edge_px": 157,
+          "x_dark_half_m": 3.168
+        },
+        "650": {
+          "y_world_m": 9.321,
+          "side_top_px": 457,
+          "z_top_m": 6.763,
+          "top_dark_edge_px": 150,
+          "x_dark_half_m": 3.553
+        },
+        "750": {
+          "y_world_m": 14.837,
+          "side_top_px": 459,
+          "z_top_m": 6.653,
+          "top_dark_edge_px": 150,
+          "x_dark_half_m": 3.553
+        },
+        "820": {
+          "y_world_m": 18.698,
+          "side_top_px": 458,
+          "z_top_m": 6.708,
+          "top_dark_edge_px": 153,
+          "x_dark_half_m": 3.388
+        }
+      }
+    },
+    "FWD_wedge": {
+      "image": "X:\\General-Project\\Space-Ship\\gate\\crops\\FWD_wedge_read.png",
+      "samples": {
+        "64": {
+          "y_world_m": -23.0,
+          "side_top_px": 499,
+          "z_top_m": 4.449,
+          "side_bot_px": 507,
+          "z_bot_m": 4.009,
+          "plan_org_y_px": 174,
+          "x_org_half_m": 2.231
+        },
+        "80": {
+          "y_world_m": -22.118,
+          "side_top_px": 495,
+          "z_top_m": 4.67,
+          "side_bot_px": 524,
+          "z_bot_m": 3.072,
+          "plan_org_y_px": 165,
+          "x_org_half_m": 2.727
+        },
+        "120": {
+          "y_world_m": -19.911,
+          "side_top_px": 483,
+          "z_top_m": 5.331,
+          "side_bot_px": 576,
+          "z_bot_m": 0.207,
+          "plan_org_y_px": 157,
+          "x_org_half_m": 3.168
+        },
+        "162": {
+          "y_world_m": -17.595,
+          "side_top_px": 489,
+          "z_top_m": 5.0,
+          "side_bot_px": 691,
+          "z_bot_m": -6.128,
+          "plan_org_y_px": 148,
+          "x_org_half_m": 3.663
+        },
+        "200": {
+          "y_world_m": -15.499,
+          "side_top_px": 487,
+          "z_top_m": 5.11,
+          "side_bot_px": 691,
+          "z_bot_m": -6.128,
+          "plan_org_y_px": 131,
+          "x_org_half_m": 4.6
+        },
+        "264": {
+          "y_world_m": -11.969,
+          "side_top_px": 483,
+          "z_top_m": 5.331,
+          "side_bot_px": 691,
+          "z_bot_m": -6.128,
+          "plan_org_y_px": 85,
+          "x_org_half_m": 7.134
+        },
+        "340": {
+          "y_world_m": -7.777,
+          "side_top_px": 470,
+          "z_top_m": 6.047,
+          "side_bot_px": 649,
+          "z_bot_m": -3.814,
+          "plan_org_y_px": 109,
+          "x_org_half_m": 5.812
+        },
+        "414": {
+          "y_world_m": -3.695,
+          "side_top_px": 478,
+          "z_top_m": 5.606,
+          "side_bot_px": 658,
+          "z_bot_m": -4.31,
+          "plan_org_y_px": 96,
+          "x_org_half_m": 6.528
+        }
+      }
+    },
+    "ENG_housing": {
+      "image": "X:\\General-Project\\Space-Ship\\gate\\crops\\ENG_housing_read.png",
+      "samples": {
+        "666": {
+          "y_world_m": 10.204,
+          "side_top_px": 457,
+          "z_top_m": 6.763,
+          "side_bot_px": 679,
+          "z_bot_m": -5.467,
+          "plan_outer_y_px": 59,
+          "x_outer_half_m": 8.566
+        },
+        "685": {
+          "y_world_m": 11.252,
+          "side_top_px": 457,
+          "z_top_m": 6.763,
+          "side_bot_px": 686,
+          "z_bot_m": -5.852,
+          "plan_outer_y_px": 102,
+          "x_outer_half_m": 6.198
+        },
+        "725": {
+          "y_world_m": 13.458,
+          "side_top_px": 457,
+          "z_top_m": 6.763,
+          "side_bot_px": 684,
+          "z_bot_m": -5.742,
+          "plan_outer_y_px": 93,
+          "x_outer_half_m": 6.693
+        },
+        "780": {
+          "y_world_m": 16.492,
+          "side_top_px": 458,
+          "z_top_m": 6.708,
+          "side_bot_px": 677,
+          "z_bot_m": -5.357,
+          "plan_outer_y_px": 55,
+          "x_outer_half_m": 8.787
+        },
+        "825": {
+          "y_world_m": 18.974,
+          "side_top_px": 459,
+          "z_top_m": 6.653,
+          "side_bot_px": 676,
+          "z_bot_m": -5.302,
+          "plan_outer_y_px": 55,
+          "x_outer_half_m": 8.787
+        },
+        "855": {
+          "y_world_m": 20.628,
+          "side_top_px": 458,
+          "z_top_m": 6.708,
+          "side_bot_px": 671,
+          "z_bot_m": -5.026,
+          "plan_outer_y_px": 53,
+          "x_outer_half_m": 8.897
+        },
+        "882": {
+          "y_world_m": 22.118,
+          "side_top_px": 523,
+          "z_top_m": 3.127,
+          "side_bot_px": 646,
+          "z_bot_m": -3.649,
+          "plan_outer_y_px": 53,
+          "x_outer_half_m": 8.897
+        },
+        "896": {
+          "y_world_m": 22.89,
+          "side_top_px": 544,
+          "z_top_m": 1.97,
+          "side_bot_px": 626,
+          "z_bot_m": -2.547,
+          "plan_outer_y_px": 58,
+          "x_outer_half_m": 8.622
+        }
+      }
+    }
+  }
+}

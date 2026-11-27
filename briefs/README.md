@@ -1,18 +1,19 @@
 # 派活单目录
 
-> 更新：2026-11-26 23:31。模板与写法见 `Handoffs/Handoff202611262331.md` §5。文件一律保留，不删；下表标明用途。
+> 更新：2026-11-27 01:52。模板与写法见 `Handoffs/Handoff202611262331.md` §5。文件一律保留，不删；下表标明用途。
 
 ## 现行 / 范例
 | 文件 | 说明 |
 |---|---|
-| `B0_mid08_v13f.md` | v13f（现版）：颈部 clip_path_z 修复 |
+| `B0_mid08_v13f.md` | v13f（白模封版）：颈部 clip_path_z 修复 |
 | `B0_mid08_v13e.md` | 颈部横块数据来源（D024）、08 切角斜杠、百叶 |
 | `B0_mid08_v13c.md`、`B0_mid08_v13d.md` | 范例：根因表 + 精确参数 + 冻结 + 校验；派前审核后版本 |
 | `B0_mid08_v12_code.md` | **代码架构模板**（D020），铺开全船照抄 |
 | `B0_mid08_v13.md` | 细节层数据表结构（D021） |
 
 ## 历史（理解来龙去脉用）
-`B0_mid08_sample.md`（小样最初需求）、`B0_mid08_rework2/3/3b.md`、`B0_mid08_v9*.md`、`B0_mid08_v10*.md`、`B0_mid08_v11.md`、`B0_mid08_v12_steer1/2.md`（并入 v12）、`B1_blockout.md`、`B1_ident.md`（全船白模 / 识别，铺开时还要用）
+- **白模线**：`B0_mid08_sample.md`（小样最初需求）、`B0_mid08_rework2/3/3b.md`、`B0_mid08_v9*.md`、`B0_mid08_v10*.md`、`B0_mid08_v11.md`、`B0_mid08_v12_steer1/2.md`（并入 v12）、`B1_blockout.md`、`B1_ident.md`（全船白模 / 识别，铺开时还要用）
+- **材质线**：`B0_mid08_m1.md`（首轮纯程序化基线）、`B0_mid08_m2.md`（Noise 动态范围拉伸与 Brick 实验，后者已弃用；m3–m6 标杆由主控直写定型，见 `docs/MID08_m6_materials.md`）
 
 ## 作废（未发或被取代，勿再派）
 `B0_mid08_v12b.md`（老大要求其他不变，作废）、`B0_mid08_v13b.md`（被 v13c 取代）、`B0_mid08_rework1.md`、`rework3c–3f.md`（被后续版本取代）

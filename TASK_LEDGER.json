@@ -1,7 +1,7 @@
 {
   "project": "Space-Ship",
   "created": "2026-11-26T09:05:00-08:00",
-  "updated": "2026-11-26 23:31",
+  "updated": "2026-11-27 06:40",
   "legend": {
     "state_machine": [
       "pending",
@@ -32,9 +32,17 @@
   "summary": {
     "total": 48,
     "by_state": {
-      "pending": 47,
-      "passed": 1
+      "pending": 41,
+      "passed": 7
     },
+    "reconciled_into_B0": [
+      "MID_seam",
+      "MID_hatch",
+      "MID_lock",
+      "MID_stripe",
+      "MID_number"
+    ],
+    "note": "MID_plate + B4 共 6 条已随 B0 08 封版核销(D032)；SPD_keel v3 (L3) 获老大认可 passed，余 41 件待建",
     "by_batch": {
       "B1": 4,
       "B2": 5,
@@ -58,7 +66,7 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B1",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -178,9 +186,9 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B1",
-      "status": "pending",
-      "module": null,
-      "notes": ""
+      "status": "passed",
+      "module": "modules/mod_B1_spd_keel.py",
+      "notes": "v3 (L3 重工细节深化对标 08 v13f：20 对象 / 28412 tris 单侧，非流形 0 / 退化 0，镜像合龙 ship_assembly_v3 69 对象 / 78788 tris 非流形 0，老大 06:40 认可 passed，快照 modules/versions/spd_keel_v3.py)"
     },
     {
       "id": "SPD_pipe",
@@ -240,7 +248,7 @@
       "batch": "B1",
       "status": "passed",
       "module": "modules/mod_B0_mid08.py",
-      "notes": "B0 小样 v13f：老大 2026-11-26 23:3x 认可，白模封版（build/epochs/mid08_epoch1_clay_done.blend）；下一步材质（D026）"
+      "notes": "B0 小样 v13f 白模封版(build/epochs/mid08_epoch1_clay_done.blend)；m6 双材质标杆封版(mid08_epoch2_textured.blend + mid08_epoch2_damaged.blend，D026–D031)"
     },
     {
       "id": "MID_seam",
@@ -250,9 +258,9 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B4",
-      "status": "pending",
-      "module": null,
-      "notes": ""
+      "status": "passed",
+      "module": "modules/mod_B0_mid08.py",
+      "notes": "已并入 B0 08 模块(mod_B0_mid08.py v13f 几何分缝 + m6 SDF 工艺浮雕)封版核销(D032)"
     },
     {
       "id": "MID_hatch",
@@ -262,9 +270,9 @@
       "target_level": "L3",
       "source": "ref+rule",
       "batch": "B4",
-      "status": "pending",
-      "module": null,
-      "notes": ""
+      "status": "passed",
+      "module": "modules/mod_B0_mid08.py",
+      "notes": "已并入 B0 08 模块(MID_hatch_01/02 + 观察窗百叶)封版核销(D032)"
     },
     {
       "id": "MID_lock",
@@ -274,9 +282,9 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B4",
-      "status": "pending",
-      "module": null,
-      "notes": ""
+      "status": "passed",
+      "module": "modules/mod_B0_mid08.py",
+      "notes": "按 D024 删多余锁点 MID_lockpt_01，以环心螺栓(D2/D5)与快拆结构合并入 B0 08 模块核销，不再单建(D032)"
     },
     {
       "id": "MID_stripe",
@@ -286,9 +294,9 @@
       "target_level": "L2",
       "source": "ref",
       "batch": "B4",
-      "status": "pending",
-      "module": null,
-      "notes": ""
+      "status": "passed",
+      "module": "modules/mod_B0_mid08.py",
+      "notes": "已并入 B0 08 模块(MID_stripe_01 + 端盖警示纹)封版核销(D032)"
     },
     {
       "id": "MID_number",
@@ -298,9 +306,9 @@
       "target_level": "L2",
       "source": "ref",
       "batch": "B4",
-      "status": "pending",
-      "module": null,
-      "notes": ""
+      "status": "passed",
+      "module": "modules/mod_B0_mid08.py",
+      "notes": "已并入 B0 08 模块(MID_number_01 切角带斜杠 08)封版核销(D032)"
     },
     {
       "id": "POD_A1A",
@@ -442,7 +450,7 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B1",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },

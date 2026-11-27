@@ -1,17 +1,25 @@
 # tools/ 索引
 
-> 形成：2026-11-26 23:5x（America/Los_Angeles）　维护：主控
-> 项目不是 git 仓库：版本靠 `modules/versions/`、`build/samples/`、`build/epochs/` 与本索引留档。
+> 更新：2026-11-27 03:13（America/Los_Angeles）　维护：主控
+> 项目已接入 Git（分支 `main`）；大资产与版本快照同时靠 `modules/versions/`、`build/samples/`、`build/epochs/` 与本索引留档。
 
-## 现行（v13f 复现与日常流程必用）
+## 现行（v13f 几何复现、m6 材质标杆、全船合龙与日常流程必用）
 
 | 文件 | 干什么 | 怎么用 |
 |---|---|---|
 | `run_module.py` | 无头跑一个构件模块 `build(ctx)`，落盘样件 `.blend`（唯一允许写样件的入口） | `blender.exe -b --factory-startup --python tools/run_module.py -- modules/mod_B0_mid08.py mid08_v13f` |
+| `build_ship.py` | 全船无头合龙验证脚本：挂载已封版正式模块（统一镜像 X=0）+ 叠加 B1 半透明参考框架与总成包围框，审计并可选出 4 视图 | `blender.exe -b --factory-startup --python tools/build_ship.py -- --out=ship_assembly_v0 --mid08=epoch1 --render` |
+| `gen_phase1_crops.py` | 生成第一阶段主骨架（`SPD_keel` / `FWD_wedge` / `ENG_housing`）三视工具实测读图核对图与坐标摘要 | `python tools/gen_phase1_crops.py` |
+| `../modules/ship_kit.py` | 全船公共硬表面原语库（自 v13f 沉淀：`SB` / `SectionXZ` / `clip_path_z` / `chamfer_plane` / `raycast_frame` / 细节生成器） | 新建 `modules/mod_*.py` 内 `from modules import ship_kit as kit` |
+| `gen_mid08_maps.py` | 按 `spec.py` 与真实螺栓坐标生成 08 标准服役 6 张 4K 贴图（含 SDF 45° 倒角装甲浮雕与连接颈管线） | `python tools/gen_mid08_maps.py` |
+| `gen_mid08_damage_maps.py` | 生成 08 战损变体 2 张 4K 多层贴图（单向迎流掠射、锯齿弹片、鱼鳞焊补丁、湿亮油渍） | `python tools/gen_mid08_damage_maps.py` |
+| `run_mat_mid08.py` | 标准材质无头运行器：复制 `epoch1_clay_done.blend` → 应用 `mat_B0_mid08.py` → 冻结与 sha256 校验 → OPTIX 出 6 图 | `blender.exe -b --factory-startup --python tools/run_mat_mid08.py -- mid08_m6_std` |
+| `run_mat_mid08_damaged.py` | 战损材质自包含无头运行器：复制 `epoch2_textured.blend` → 应用 `mat_B0_mid08_damaged.py` → 冻结与 sha256 校验 → OPTIX 出 6 图 | `blender.exe -b --factory-startup --python tools/run_mat_mid08_damaged.py -- mid08_m6_damaged` |
 | `checks_mid08_v13f.py` | v13f 验收校验（依赖 `modules/versions/mid08_v13e.py`、`_probe/side_fixed_mid08_v13{e,f}.png`） | `blender.exe -b --factory-startup --python tools/checks_mid08_v13f.py` |
 | `closeups_mid08_v13f.py` | v13f 近景出图 | 同上 |
 | `diff_mid08_v11.py` | **固定机位 side 正交出图 + 像素差**；第 71 行写 `_probe/side_fixed_<名>.png`（checks 依赖它） | 参数在 `--` 之后，见文件头 `ARGV` |
 | `gui_open.py` | 送显：GUI 当前场景另存 `build/gui/before_*.blend`，再开样件副本 `build/gui/view_*.blend` | `python tools/gui_open.py build/samples/<名>.blend` |
+| `gui_restart.py` | 安全重启 GUI Blender：先备份当前 GUI 场景 → 优雅退出（卡死兜底）→ 重拉 GUI 打开样件副本并复验 9876 重连 | `python tools/gui_restart.py build/samples/<名>.blend` |
 | `ds.sh` | 派单给 DeepSeek（dsh web 3080）：`start / send / wait / status` | 见 `Handoffs/Handoff202611262331.md` §3 |
 | `restart_dsh_web.ps1` | 重启 dsh web（从用户环境变量注入 token，不落盘） | PowerShell 运行 |
 | `health.ps1` | 心跳初筛（进程 / 端口 / 存档年龄 / 内存）；终判必须靠 `rt_do` | PowerShell 运行 |

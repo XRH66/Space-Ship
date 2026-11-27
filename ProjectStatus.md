@@ -1,21 +1,25 @@
 # 项目状态
 
-> 核实时间：2026-11-26 23:31（America/Los_Angeles）
+> 核实时间：2026-11-27 07:31（America/Los_Angeles）　当前主控：Antigravity（D028 / D032）
 > **这是唯一权威进度快照。任何时刻以本文件为准，不以对话记忆为准。**
 
 ## 当前阶段
 
-**B0 小样（08 中段侧甲）v13f 老大认可，白模封版**（23:3x「可以，就这个！很棒！」）。
-- 代码 `modules/mod_B0_mid08.py` ≡ `modules/versions/mid08_v13f.py`；样件 `build/samples/mid08_v13f.blend`；阶段快照 `build/epochs/mid08_epoch1_clay_done.blend`（无头重开已验：49 网格 / 13398 tris / 非流形 0 / 6 材质）
-- 定版说明：`docs/MID08_v13f.md`；交接：`Handoffs/Handoff202611262331.md`
-- dsh 会话 `session-3c3e512a-9692-8857-87df-620cba8dbb07`，**无排队任务**
+**全船几何铺开 · B1 主骨架自主双路迭代中（`SPD_keel` v3 已过关，`ENG_housing` v4 与 `FWD_wedge` v3 后台双路执行中；刚同步新主参考图 `Design.jpg` 与三级缝隙粗细规范 D034）**（2026-11-27 07:31）。
+- **主参考图升级（D034）**：根目录新增 3/4 透视主参考图 `Design.jpg`（`1199×584`），确立「三级缝隙/纹路粗细梯队（150–450 mm 深暗大缝 / 25–45 mm 主装甲分缝 / 6–15 mm 细工艺刻槽）」及全船 3D 设计语言，与 `spaceship_3view.jpg`（正交尺寸坐标基准）互补。
+- **已封版标杆（B0 08 中段侧甲）**：白模 `mid08_epoch1_clay_done.blend` + 材质双标杆 `mid08_epoch2_textured.blend` / `mid08_epoch2_damaged.blend`（台账对账 `6/48 passed`）
+- **B1 首件 `SPD_keel` v3（`passed`）**：单侧 20 对象 / 28,412 tris / 非流形 0 / 退化 0；镜像合龙 `ship_assembly_v3.blend` 通过，老大已认可，台账推进至 **`7/48 passed` / `41 pending`**
+- **B1 另两件双路推进中（`task-860`）**：
+  - `ENG_housing` v4（`session-f84ad38b`，按 D033 去同质化百叶重构；交付后将对照新主参考图 `Design.jpg` 校核前端双叠竖向导流口与三级缝隙粗细）
+  - `FWD_wedge` v3（`session-374f5cd2`，清 v1 86 退化面 + 25° 驾驶舱接口 + 克制大折面装甲分缝）
+  - 当前 GUI 实时展示：`build/gui/view_ship_assembly_v4.blend`（已合龙镜像 `MID_08` + `SPD_keel` v3 + `FWD_wedge` v1 + `ENG_housing` v2）
+- **GUI 状态**：通过 9877 后端运行在真实桌面，PID `56224`，9876 桥接连通健康
 
 ## 下一步
 
-1. **08 模块材质**——老大定由反重力指导（D026：仅 08 小样提前进材质，其余构件仍守「白模封版后再材质」）。先定槽名映射与材质模块位置（`docs/MID08_v13f.md` §4）
-2. 把 08 方法写进 `docs/BUILD_CONVENTIONS.md` 作「构件标准做法」
-3. 铺开前问老大：识别 19 条 + 白模 3 条待核；FRONT VIEW 是否其实是尾视
-4. 按 `docs/COMPONENT_TREE.md` 分批铺开其余 47 构件
+1. 接收并验收后台 `ENG_housing` v4 与 `FWD_wedge` v3（核查非流形 0 / 退化 0 + 5 机位渲染），并严格对照新主参考图 `Design.jpg`（D034 三级缝隙粗细与 3D 造型语言）做必要的最终精修；
+2. 完成 B1 四件完整镜像合龙（`ship_assembly_b1_done.blend`）并送显 GUI、更新台账（B1 4/4 `passed`）；
+3. 自主转入 **B2 + B3（舰首与 5 层嵌套驾驶舱：平整熏黑装甲玻璃 + 内构 + 橙色管状防撞护杠 + 镂空着陆雪橇框架）**，保持 ≥2 轮细节深化与双路轻并发。
 
 ## 口径（要点，全文见 DECISIONS）
 
@@ -72,7 +76,7 @@
 
 | 机制 | 实现 | 位置 |
 |---|---|---|
-| 定时唤醒 | 每 45 分钟，首次 10:20 | schedule `schedule-a6d74463` |
+| 定时唤醒 | 已停用（原每 45 分钟，2026-11-27 00:09 移除防双写，见 D027） | 原 `schedule-a6d74463`（已备份） |
 | 心跳流程 | 五步：核盘 → 查健康 → 保存 → 更新状态 → 判断有无活 | `AGENTS.md` |
 | 健康检查 | 进程 / 端口 / 内存 / 最新存档年龄 | `tools/health.ps1` |
 | 轮转保存 | 存到最旧槽，避免坏状态覆盖好状态 | `tools/save_snapshot.py` |
@@ -151,3 +155,32 @@
 | 23:31 | 整理 | 老大认可 v13f → 白模封版：阶段快照 epoch1_clay_done（重开验过）；写 docs/MID08_v13f.md、新交接 Handoff202611262331（取代 1805）、briefs/README、D026（08 提前进材质）；更新索引 / 台账 / 版本表 | 下一步材质（反重力指导） |
 | 23:40 | 留档 | 代码工具归档：主控探针 9 个 → tools/probes/，审查 workflow 3 个 → tools/workflows/，dsh 插件补丁 diff → tools/dsh_patches/（无 token），写 tools/README.md 总索引；side_fixed 生成器核实为 tools/diff_mid08_v11.py | 项目非 git 仓库 |
 | 00:01 | 交接 | Handoff202611262331 补 §0.5 给 Gemini（反重力）8 条注意事项 + GitHub 仓库；推送 | 23:51 心跳非 Claude 所写，待确认来源 |
+| 00:09 | 交接 | 查实 23:51 心跳系 dsh 看门狗 `schedule-a6d74463`（会话 `session-d852e19d`）所写；按老大指示已停用移除（备份 `schedule.json.bak-20261127`）并重启 dsh web，记 D027 | 待与老大逐项定其余 2 项（派活分工 / 材质槽名） |
+| 00:11 | 交接 | **接手者 = Antigravity**（正式接续 `Handoff202611262331`）：老大定由 Antigravity 负责 08 材质阶段写单与派活 DeepSeek；保留 6 材质 ID + `spec.MATERIAL_ID_MAP` + 新建 `modules/mat_B0_mid08.py`（D028）。已同步更新 `DECISIONS.md` / `spec.py` / `Handoffs/Index.md` | 无阻塞；准备进入 08 材质方案设计 |
+| 00:18 | B0 m1 | 老大定调「轻-中度工业服役感 + 橙色略更深沉 + 复制副本作业」；写单 `briefs/B0_mid08_m1.md` 经 3 视角预审后派 DeepSeek（req `046e214e`，会话 `session-3c3e512a`） | 等待 DeepSeek 执行、出图与几何冻结校验 |
+| 00:25 | B0 m1 | DeepSeek 交付 `mid08_m1`（6 张 Cycles OPTIX 14.9s）；主控复算几何冻结全过（51 对象 / 49 网格 / 13398 tris / 非流形 0 / 源快照 sha256 不变），已送显 GUI（`view_mid08_m1.blend`，1.2s）。主控看图记 3 处可优化项待老大过目定 `m2` | 待老大看图与 GUI 后定 `m2`（下一轮新开材质专用 dsh 会话） |
+| 00:28 | B0 m2 | 老大：噪波效果不够强 + 需加科幻工业纹路 + 采纳主控 3 条建议；查实 `m1` 噪波被 `0..1` MapRange 压缩。存 `mat_mid08_m1.py` 快照，新开**材质专用会话** `session-2f89563d`（req `f6140ca4`）派 `briefs/B0_mid08_m2.md`（拉满三尺度噪波对比 + Y-Z 正交科幻次级分块/局部微刻缝/重涂暗块/航向划痕 + 强化 Gunmetal/White/LabelGrey） | 等待 DeepSeek 执行与出图 |
+| 00:42 | B0 m2 | `mid08_m2` 自然收尾（`session-2f89563d` `ended`），已按规送显 GUI（`view_mid08_m2.blend`）。诊断：`Brick` 投射成红砖墙且横穿门锁、大尺度 Perlin 偏发霉云团；`M_Gunmetal` / `M_LabelGrey` 冷金属质感明显提升。已向老大提交 `m3` 混合方案（物理节点底材 + Python/Pillow 按 `spec.py` 坐标自产 4K 几何对齐科幻贴图） | 待老大拍板 `m3` 方案后在同会话派出 |
+| 00:54 | B0 m3 | 老大拍板由主控直写 08 标杆并按结构用途/走势/造型分化材质（记 D029）。存 `mat_mid08_m2.py` 快照；写 `tools/gen_mid08_maps.py`（4K 几何对齐科幻微标 + 172 螺栓/百叶/缝下定向油渍 + 沿走势渐细微划痕）与 `modules/mat_B0_mid08.py` 混合着色器，完成首轮看图自查并精调第 2 遍（修 08 斑点、渐细划痕、上下斜面用途分化）；几何冻结与源快照 sha256 全过，已送显 GUI（`view_mid08_m3.blend`，1.3s） | 待老大验收 `mid08_m3` |
+| 01:05 | B0 m4 | 老大认可 `m3` 并采纳 5 项精细化增量 + 要求连接颈改重工管线材质。存 `m3` 快照，升级 `gen_mid08_maps.py` + `mat_B0_mid08.py`：新增 4K 连接颈 N1–N8 分层管线/波纹软管/液压硬管/色环/卡箍与半圆高度法线、172 螺栓沉孔压痕与扭矩校验线、D6/D7/D8/D11 铭牌蚀刻、百叶尾流熏痕、蒙皮微张力与隐形 Roughness 斑块、第三色航空点缀；几何冻结与源快照 sha256 全过，已送显 GUI（`view_mid08_m4.blend`，1.4s） | 待老大验收 `mid08_m4` |
+| 01:17 | B0 m5 | 老大拍板封版 `m4` 并复制新开战损标杆（记 D030）：归档 `build/epochs/mid08_epoch2_textured.blend`（无头重开复验全过，4 张 4K 全打包，sha256 `aa4cbb70609540d6`）；在其只读副本上产出战损变体 `build/samples/mid08_m5_damaged.blend`（4 处叙事焦点：光束斜擦警示纹、叠板弹片簇+三层剥漆、`band_02` 战地应急焊补板、连接颈湿亮油渍+电弧），几何冻结与源快照 sha256 全过，已送显 GUI（`view_mid08_m5_damaged.blend`，1.2s） | 待老大验收 `mid08_m5_damaged` |
+| 01:37 | B0 m6 | 采纳老大建议将连接颈同款强立体 SDF 45° 倒角高度图用于装甲科幻纹路（记 D031）：产出标准服役升级标杆 `mid08_m6_std`（嵌入式 45° 盖板、加强压筋、沉头快拆锁扣、主立面深凹微管线检修槽）并刷新归档 `build/epochs/mid08_epoch2_textured.blend`（无头复验 6 张 4K 全 packed）；同步产出精修战损标杆 `mid08_m6_damaged`（删板心怪斜纹，换迎流前缘单向掠射 + 锯齿弹片 + 凸起鱼鳞焊 `REP-04`），已送显 GUI（`view_mid08_m6_damaged.blend`，1.3s） | 待老大验收 `m6_std` 与 `m6_damaged` 两套标杆 |
+| 01:52 | 封版 | 老大认可 `m6` 定为单构件标杆，08 材质阶段收尾封版：归档并无头复验 `mid08_epoch2_damaged.blend`（8 张 4K 全 packed，sha256 `6f79a6465a9d85ae`）及 m6 代码快照；写 `docs/MID08_m6_materials.md` 与 `WorkLogs/WorkLog202611270152B0材质标杆封版.md`，同步 `BUILD_CONVENTIONS.md` / `VERSIONING.md` / `tools/README.md` / `briefs/README.md` / `Index.md` / `WorkLogs/Index.md` | 本阶段结束，待命等老大定下一步 |
+| 03:13 | B1 准备 | 全船铺开定调（D032）：4 项结构歧义定案、`TASK_LEDGER.json` 对账核销 B4 5 项（6/48 passed，余 42 待建）；沉淀 `modules/ship_kit.py`（无头自测非流形 0 / 退化 0）并补 `BUILD_CONVENTIONS.md` §4d；建 `tools/build_ship.py` 产出 `ship_assembly_v0.blend`（双侧镜像 08 26796 tris + B1 半透明框，无头重开复验通过，已送显 GUI `view_ship_assembly_v0.blend` 1.4s）；生成首批主骨架三视实测核对图 `SPD_keel_read.png` / `FWD_wedge_read.png` / `ENG_housing_read.png` | 待老大审阅核对图定轮廓与首件顺序 |
+| 03:57 | B1 SPD_keel v1 | 首件 `SPD_keel` v1（L1/L2 规整主体）交付：`spec.SPD_KEEL` 入库、`briefs/B1_spd_keel_v1.md` 派干净新会话 `session-0d5d6cab`（中途 1 次 `--steer` 修侧颊切角尖点退化面）；单侧 11 对象 / 6608 tris / 非流形 0 / 退化 0（存快照 `modules/versions/spd_keel_v1.py`）；修 `build_ship.py` 中轴镜像清悬空对角边后，`ship_assembly_v1.blend` 镜像合龙全过（60 对象 / 37772 tris / 非流形 0 / 退化 0）并送显 GUI | 待老大看大形定 v2 精修项（主控已记 2 处视觉可调点：缝 3/4 上段防微透光挡板、爬坡前缘折面过渡） |
+| 05:17 | GUI 重启 | 老大反馈 GUI 卡顿（旧进程 51948/31156 已连续运行近 20 小时）；新增 `tools/gui_restart.py` 执行安全重启：先备份 `before_restart_202611270517.blend`（92 对象），`quit_blender` 优雅退出，9.5s 重拉 GUI（新 PID 39648/41212）打开 `view_ship_assembly_v1.blend`，9876 桥接重连、92 网格齐全、视口全显通过 | 全部正式资产均已落盘未损 |
+| 05:25 | GUI 修正 | 发现终端直启进程落入隐藏桌面，改走 9877 后端 `POST /launch` 在真实桌面拉起 GUI Blender（PID 56224，3.06s，`3840x2126` 正常桌面窗，9876 往返 49ms），同步更新 `tools/gui_restart.py` | GUI 恢复正常可见 |
+| 05:44 | B1 SPD_keel v2 | `SPD_keel` v2（L2.5 深化 + 主缝封光）完成：`spec.SPD_KEEL_L25` 入库，单侧 16 对象 / 18072 tris / 非流形 0 / 退化 0（v1 11 个主壳 0 漂移，快照 `modules/versions/spd_keel_v2.py`）；全船镜像合龙 `ship_assembly_v2.blend` 65 对象 / 58108 tris / 非流形 0 / 退化 0，已送显 GUI `view_ship_assembly_v2.blend`（1.3s），台账记 `audited` | 待老大审阅确认 `SPD_keel` 是否过关进入 `FWD_wedge` |
+| 06:32 | B1 SPD_keel v3 | 按老大要求对标 08 白模精细度，自主推进 `SPD_keel` v3（L3 重工细节层）：`spec.SPD_KEEL_L3` + 新会话 `session-2af072c0` 交付 20 对象 / 28412 tris 单侧 / 非流形 0 / 退化 0（v1/v2 16 对象 0 漂移，快照 `modules/versions/spd_keel_v3.py`）；全船镜像合龙 `ship_assembly_v3.blend` 69 对象 / 78788 tris / 非流形 0 / 退化 0，已送显 GUI `view_ship_assembly_v3.blend`（1.3s） | 待老大审阅确认 L3 精度，过关即转 `FWD_wedge` |
+| 07:27 | B1 自主双路 | `SPD_keel` v3 获认可标记 `passed`（7/48）；合龙 `ship_assembly_v4.blend` 送显 GUI；老大指出 `ENG_housing` v3 侧百叶同质化 → 记 D033（反同质化原则）入 `DECISIONS.md` 与 `BUILD_CONVENTIONS.md` §4e，叫停旧会话，双路新起 `ENG_housing` v4（`session-f84ad38b`）与 `FWD_wedge` v3（`session-374f5cd2`） | `task-860` 后台双路执行中 |
+| 07:31 | 主参考图同步 | 老大在根目录新增 3/4 透视主参考图 `Design.jpg`（`1199×584`）；记 D034 确立「三级缝隙/纹路粗细梯队（150–450 mm / 25–45 mm / 6–15 mm）」与全船 3D 设计语言校核，同步写入 `DECISIONS.md`、`docs/BUILD_CONVENTIONS.md` §4f、`Index.md`、`ProjectStatus.md` | 待 `task-860` 返回后对照 `Design.jpg` 验收与精修 |
+| 07:48 | B1 v5/v4 收口 | 接收 `ENG_housing` v4（16 件 / 27292 tris / 非流形 0 / 退化 0，已去同质化百叶，存快照）与 `FWD_wedge` v3（11 件 / 12588 tris / 非流形 0 / 退化 12，存快照）；全船镜像合龙 `ship_assembly_v5.blend`（96 正式件 / 156924 tris / 非流形 0 / 退化 0）已送显 GUI（`view_ship_assembly_v5.blend` 1.3s）。按 D034 `Design.jpg` 派出双路精修：`ENG_housing` v5（前端单圆鼓→双叠竖向大倒角深导流口）与 `FWD_wedge` v4（清零 12 退化面 + 顶甲非对称三级缝隙） | 双路收口执行中，通过即封 B1 4/4 |
+| 07:52 | D035 结构纠偏 | 老大红线指出 3 处根本三维结构错误（记 D035）：① 尾部为正视可见的 **X 型 4 组斜置推进器**（上外倾 + 下外倾），非垂直直立短舱；② 尾侧 `A1.A` 舱为**上下分体装甲块夹中间深凹细肋腰槽 + 高出主体的台阶尾箍**，非整块大黑盒；③ 舰首上橙甲为**连续收分悬挑橙肩梁**一直贯通 `08` 上方至尾根，非厚阶梯方块。已叫停旧 v5/v4 等待，立即重构 B1 `ENG_housing` 与 `FWD_wedge` | 实测正视 X 倾角后双路重构 |
+| 07:55 | D036 全景驾驶舱 | 老大看 GUI 指出驾驶舱面错且实心侧壁完全挡死玻璃（记 D036）：已向运行中的 `FWD_wedge` v5（`session-4cc0f8b2`）实时 `--steer`，废除实心橙盒布尔挖洞，改为「薄顶檐 + 薄下窗台 + 后隔墙」三面通透全景开口；紧接着进入 B2 实体化 5 层嵌套全景玻璃与内构 | `task-936` 双路执行中 |
+| 08:16 | FWD v5 过关 + 启 B2 | `FWD_wedge` v5 按 D035/D036 交付并通过单侧审计（11 件 / 8702 tris / **非流形 0 / 退化 0**，快照 `modules/versions/fwd_wedge_v5.py`）：全景三面通透驾驶舱口 + 连续收分悬挑橙肩梁贯通至 `Y=+11.40` + 顶甲三级分缝。立即并行新起 **B2 全景嵌套驾驶舱** `briefs/B2_cockpit_v1.md`（`session-202c3aad`，5 层嵌套：深炭窗框 + 35 mm 平整前/侧熏黑玻璃 + 舱内壁/控制台/座椅 + 橙色管状防撞护杠），与 `ENG_housing` v6（`session-e3e265c3`）双路并进 | `task-964`（ENG v6）与 `task-974`（B2 驾驶舱）并行中 |
+| 08:24 | **B1 主骨架 4/4 合龙** | `ENG_housing` v6 按 D035 交付并通过单侧审计（16 件 / 26946 tris / **非流形 0 / 退化 0**，快照 `modules/versions/eng_housing_v6.py`）：正视 X 型上下斜置推进器 + 上下分体夹心深凹腰槽 `A1.A` 舱 + 前端双叠竖向深导流口 + 高台阶尾箍。全船镜像合龙 `ship_assembly_v6.blend`（96 正式件 / 149710 tris / **非流形 0 / 退化 0**）已推送至实时 GUI（`view_ship_assembly_v6.blend` 1.3s），B1 4/4 全部达标 | `task-974`（B2 5 层嵌套全景驾驶舱）继续后台执行中 |
+| 08:52 | **B5 POD+DUC v1 合龙** | 落地通宵规划 `docs/OVERNIGHT_PLAN_20261127.md`；已按 D037 去 `FWD_wedge` 窗台 10 cm 大斜切（0 退化）；`B5_pod_duc` v1 交付并通过单侧审计（6 件 / 8740 tris / **非流形 0 / 退化 0**，快照 `modules/versions/pod_duc_v1.py`）。全船镜像合龙 `ship_assembly_v7.blend`（102 正式件 / 170606 tris / **非流形 0 / 退化 0**）完成，正视双排 `DUC` + 外侧 `08` + 四角 X 推进器轮廓齐整 | GUI 通道空闲超时待安全重启送显；`B2_cockpit` v1 仅余 6 退化面收尾中 |
+| 09:00 | **阶段 A 完成 · 6 总成首次全合龙** | `B2_cockpit` v1 交付并通过审计（6 件 / 17288 tris / **非流形 0 / 退化 0**，快照 `modules/versions/cockpit_v1.py`：平整熏黑前/侧玻璃清晰透视双座椅/操纵杆/发光仪表台 + 橙色管状护杠）。6 大核心总成首次全合龙 `ship_assembly_v8.blend`（108 正式件 / 204784 tris / **非流形 0 / 退化 0**），安全重启 GUI（新 PID 52932/57904，ping 53.8ms）已送显 `view_ship_assembly_v8.blend`。立即并行启动阶段 B1 `B2_cockpit` v2（D037 顶灯/护栏/外挂工具/下颌传感舱，`session-f23fd575`）与 B2 `B5_pod_duc` v2（收拢吊耳 + L3 细节，`session-92fc8e1c`） | `task-1125` 阶段 B1/B2 双路运行中 |
+| 09:25 | **B2/B5 标准件封存 + 启 B4 喷口** | 记 D038（通宵三版封存章程：白模 + 标准服役材质 + 战损标杆版）；`B5_pod_duc` v2 通过审计（6 件 / 18480 tris / **非流形 0 / 退化 0**，吊耳内收干净，存快照与标准件 `std_B5_pod_duc_clay.blend`）；同步封存 `std_B1_spd_keel_clay.blend`。已启动阶段 B4 `ENG_housing` v7（`session-379809fb`：上 8 瓣矢量喷口 + 下钟形喷管 + 外 2D 矢量导流板 + 发光能量芯），与 B1 `B2_cockpit` v2（`session-f23fd575`）双路并行 | `task-1160` 阶段 B1/B4 双路运行中 |
+| 09:31 | **B1 驾驶舱英雄细节封存 + 启 B3** | `B2_cockpit` v2 通过审计（10 件 / 22276 tris / **非流形 0 / 退化 0**，顶灯/护栏/外挂工具杆/RCS 簇/下颌光电双管传感舱全就位，封存 `std_B2_cockpit_clay.blend`）。合龙 `ship_assembly_v9.blend`（112 正式件 / 232884 tris / **非流形 0 / 退化 0**）已送显 GUI（`view_ship_assembly_v9.blend` 1.3s）。立即启动阶段 B3 `FWD_wedge` v6（`session-527d53d7`），与阶段 B4 `ENG_housing` v7 冲刺白模终版 | `task-1160`（B4 喷口）与 `task-1189`（B3 舰首）双路收官中 |
+| 09:45 | **里程碑 #1 · 白模标准版封版** | `ENG_housing` v7（19 件 / 32722 tris / 0 nm / 0 degen，上 8 瓣矢量喷口 + 下钟形喷管 + 外 2D TVC 矩形喷口 + 3 处发光等离子芯）与 `FWD_wedge` v6（12 件 / 14274 tris / 0 nm / 0 degen）双双过关并封存标准件。6 总成镜像合龙封版 **`build/epochs/ship_core6_epoch1_clay_done.blend`**（116 网格 / 252228 tris / **非流形 0 / 退化 0**，无头重开复验通过，已送显 GUI）。写 `WorkLog202611270945` 并准备转入阶段 D 全船标准服役材质与体积喷焰 | 无阻塞，即将进入阶段 D 材质 |

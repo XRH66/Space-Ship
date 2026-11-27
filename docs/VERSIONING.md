@@ -21,6 +21,16 @@
 
 快照命令（主控在 Git Bash）：`cp modules/mod_B0_mid08.py modules/versions/mid08_vN.py`。
 
+## 08 材质线快照（2026-11-27 01:52 更新，对应 `docs/MID08_m6_materials.md`）
+
+| 文件 | 状态 |
+|---|---|
+| `mat_mid08_m6.py` / `gen_mid08_maps_m6.py` | **当前标准服役标杆** ≡ `modules/mat_B0_mid08.py`、`tools/gen_mid08_maps.py`；对应快照 `build/epochs/mid08_epoch2_textured.blend`（6 张 4K 全 packed，sha256 `34c5887a291ac5b6`） |
+| `mat_mid08_m6_damaged.py` / `gen_mid08_damage_maps_m6.py` | **当前战损变体标杆** ≡ `modules/mat_B0_mid08_damaged.py`、`tools/gen_mid08_damage_maps.py`；对应快照 `build/epochs/mid08_epoch2_damaged.blend`（8 张 4K 全 packed，sha256 `6f79a6465a9d85ae`） |
+| `mat_mid08_m4.py` / `gen_mid08_maps_m4.py` | 含连接颈 4K 管线束与 5 项工艺细节的服役版（未含装甲 45° SDF 立体浮雕），可回退点 |
+| `mat_mid08_m3.py` / `gen_mid08_maps_m3.py` | 混合架构首版（4K 几何对齐科幻微标 + 定向油渍） |
+| `mat_mid08_m1.py`、`mat_mid08_m2.py` | 纯程序化早期探索（`m1` 噪波区间偏窄；`m2` `Brick` 投射成砖墙，已弃用） |
+
 ## 旧 mid_plate 线快照（已被 B0_mid08 取代，仅历史）
 
 | 文件 | 状态描述 |

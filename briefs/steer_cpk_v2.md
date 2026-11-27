@@ -1,0 +1,1 @@
+请勿再反复通读前 6 个冻结函数，直接按 `briefs/B2_cockpit_v2.md` 在 `modules/mod_B2_cockpit.py` 末尾追加 4 个新函数（`build_roof_lights`、`build_roof_rails`、`build_ext_tools`、`build_fwd_sensor`）并注册到 `build(ctx)`，将 `_report` 面数上限放宽至 28000，立刻运行无头自检与 `cockpit_v2` 渲染交付。
