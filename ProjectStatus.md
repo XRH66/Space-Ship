@@ -32,6 +32,7 @@
 | 时间 | 批次 | 完成 | 异常 |
 |---|---|---|---|
 | 14:00 | B0 | 小样 v3 | 老大指出厚度面太方 → 实测截面八边形（D012）→ v3 交老大 |
+| 23:51 | — | **B0 passed=1** | 心跳：**台账首次出现 passed=1**（B0 08 侧模块通过）；23:40 出 `Handoff202611262331.md` 新交接 + `MID08_v13f.md` 派活单；23:42 起用 Git 管理（`.gitignore`/`.gitattributes`）。通道正常、Blender 324MB。本会话无活，待命 |
 | 23:06 | — | — | 心跳：**v13e 产出**（22:59 `ds_v13e_result.json`），并出 5 张局部特写 `close_{d9,win,num,neck30,neck}`，22:59 留 `before_202611262259.blend` 送显前备份。Blender 回到 2 进程 499MB。本会话无活，待命 |
 | 22:21 | — | — | 心跳：**v13c 产出并出全套核对图**（22:20 `mid08_v13c.blend` + compare/overlay/section/close/diff/close_raise/close_capdec 共 7 张）。Blender 进程增至 3 个、RSS 869MB（无头渲染中，未到 8GB 阈值）。本会话无活，待命 |
 | 21:35 | — | — | 心跳：B0 推进至 **v13**（21:31 派 `B0_mid08_v13.md`，同步更新 spec/DECISIONS），21:30 出 `MID08_details_read.png` 细节读图，`mod_B0_mid08.py` 21:33 在写。通道正常、Blender 505MB（较上轮 360MB 升）。本会话无活，待命 |
@@ -149,3 +150,4 @@
 | 23:32 | B0 v13f | 大 X 修掉：clip_path_z 逐段裁剪，颈 11 件全部在船内（出界 0），横块拆 N1–N8、芯墙改黑，side 里分块清楚；颈区外像素差 1.67，非流形 0，回归全过；已送 GUI（view_mid08_v13f.blend，51 对象）。未完：N1/N8 z 校验选点法错、颈穿透深度未量化（非几何问题） | 待老大看 |
 | 23:31 | 整理 | 老大认可 v13f → 白模封版：阶段快照 epoch1_clay_done（重开验过）；写 docs/MID08_v13f.md、新交接 Handoff202611262331（取代 1805）、briefs/README、D026（08 提前进材质）；更新索引 / 台账 / 版本表 | 下一步材质（反重力指导） |
 | 23:40 | 留档 | 代码工具归档：主控探针 9 个 → tools/probes/，审查 workflow 3 个 → tools/workflows/，dsh 插件补丁 diff → tools/dsh_patches/（无 token），写 tools/README.md 总索引；side_fixed 生成器核实为 tools/diff_mid08_v11.py | 项目非 git 仓库 |
+| 00:01 | 交接 | Handoff202611262331 补 §0.5 给 Gemini（反重力）8 条注意事项 + GitHub 仓库；推送 | 23:51 心跳非 Claude 所写，待确认来源 |
