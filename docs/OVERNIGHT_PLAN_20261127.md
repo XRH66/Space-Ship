@@ -40,24 +40,17 @@
 - [x] **C1 · 全船白模标准件合龙**：已封存 **`build/epochs/ship_core6_epoch1_clay_done.blend`**（116 正式网格 / 252,228 tris / 非流形 0 / 退化 0），无头重开复验通过，4 机位 1600×900 高清图已落盘并送显实时 GUI。
 - [x] **C2 · 阶段文档与台账同步**：已更新 `ProjectStatus.md`、`WorkLogs/WorkLog202611270945核心6总成白模标准版封版.md` 并完成里程碑 #1 本地 `git commit`。
 
-### 阶段 D：对标 `08` `m6_std` 标杆推进全船 6 大总成标准服役材质（几何 100% 冻结）
-- [ ] **D1 · 抽离/复用 `08` 材质节点体系**（`modules/mat_ship_core.py`）：
-  - 在 `ship_core6_epoch1_clay_done.blend` 副本上作业（几何严格冻结、逐件 `nonmanifold=0` 门禁）；
-  - 为 `M_Orange`、`M_Gunmetal`、`M_Black`、`M_LabelGrey`、`M_Glass_Canopy`、`M_Emissive_Core`、`M_RedLamp` 统一升级至 `08` `m6_std` 同档重工物理着色器（逐件烤漆色差、AO 缝脏、凸棱冷钢磨损、蒙皮微张力与粗糙度反光差、熏黑多层反光装甲玻璃 + 喷口钛金属热回火蓝紫铜渐变 + 仪表微发光）；
-  - **科幻引擎能量喷射尾焰（独立可开关集合 `FX_THRUSTER_PLUMES`）**：采用 Cycles 双层混合方案——内层锐利渐变发光核（白热 → 电光青蓝，高 Emission 25–40 + 噪波扰动）+ 外层 `Principled Volume` 体积等离子尾焰锥（噪波丝缕密度 + 尾端自然消散）+ 合成器 `Glare (Fog Glow)` 镜头辉光，一键可切换「开机喷射 / 停机展示」；
-  - 补充核心区结构对齐程序化贴图/标识（前/尾 `A1.A` 标、警示斜纹、关键区 45° 工艺浮雕与螺栓定向油渍，全部 `pack()` 打包）。
-- [ ] **D2 · 全船标准服役材质封版（里程碑 #2 + 本地 `git commit`）**：
-  - 归档 **`build/epochs/ship_core6_epoch2_textured.blend`**（无头重开复验 + 贴图全 packed）；
-  - 渲染 4 机位 + 驾驶舱/尾引擎/腰部特写高清 Cycles OPTIX 成品图，送显实时 GUI。
+### 阶段 D：对标 `08` `m6_std` 标杆推进全船 6 大总成标准服役材质（几何 100% 冻结 ✅）
+- [x] **D1 · 抽离/复用 `08` 材质节点体系**（`modules/mat_ship_core.py` + `tools/run_ship_materials.py`）：
+  - 在 `ship_core6_epoch1_clay_done.blend` 副本上作业（116 网格 / 252,228 tris / 非流形 0 / 退化 0 严格冻结）；保留 `MID_08` 已封版 `m6_std` 6×4K 浮雕/贴花，其余 5 总成按功能与迎流分化升级为同档工业烤漆/深炭拉丝/裸钢/熏黑防弹玻璃 + 尾喷口钛金属高温蓝紫铜热回火 + 前/尾 `A1.A` 2K 丝印贴花 + 独立可开关集合 `FX_THRUSTER_PLUMES`（6 组双层 Cycles 体积等离子喷焰）+ 合成器 `Glare (Fog Glow)`。
+- [x] **D2 · 全船标准服役材质封版（里程碑 #2 ✅）**：
+  - 已封存 **`build/epochs/ship_core6_epoch2_textured.blend`**（无头重开复验通过：131 对象 / 128 网格含 12 喷焰体 / 8 张贴图全 packed）；
+  - 已出 5 机位 1600×900 Cycles OPTIX 成品图 `renders/final/ship_core6_epoch2_textured_*.png`，并送显实时 GUI（`view_ship_core6_epoch2_textured.blend`，1.3s）。
 
-### 阶段 E：全船 6 大总成战损标杆版（在 `epoch2_textured` 只读副本上无损叠加，零几何改动）
-- [ ] **E1 · 按构件作业用途、迎流走势与结构脆弱点定制全船战损**（`modules/mat_ship_core_damaged.py`，对标 `08` `m6_damaged`）：
-  - **75% 保持干净服役面，25% 叙事焦点战损**（绝不乱撒脏斑）：
-  - 舰首顶甲与驾驶舱顶檐前缘：迎流单向掠射擦伤、微崩漆露底漆与冷钢、防撞护杠刮蹭；
-  - 前 `A1.A` 舱与 `DUC` 进气唇口：迎流碎石/动能弹片崩边、进气口下方微烟熏；
-  - 中段 `08` C 壳：完整保留已封版 `m6_damaged` 标杆（掠射熔槽、`REP-04` 鱼鳞焊补板、连接颈湿亮黑油渗漏）；
-  - 尾部 X 型斜置推进器与分体 `A1.A` 尾舱：喷口/腰槽热回火变色、排热烟熏拖尾、液压管接头微油渍与尾箍擦痕。
-- [ ] **E2 · 全船战损版封版与通宵收工总览（里程碑 #3 + 本地 `git commit`，绝不 push）**：
-  - 归档 **`build/epochs/ship_core6_epoch2_damaged.blend`**（无头重开复验 + 贴图全 packed）；
-  - 渲染 4 机位 + 驾驶舱/尾引擎/腰部 3 张特写高清 Cycles OPTIX 成品图，送显实时 GUI；
-  - 写通宵收工总报告 `WorkLogs/WorkLog20261128*通宵收工总报告.md`，更新 `ProjectStatus.md` 与 `Index.md` 后进入待命。
+### 阶段 E：全船 6 大总成战损标杆版（在 `epoch2_textured` 基础上无损叠加，零几何改动 ✅）
+- [x] **E1 · 按构件作业用途、迎流走势与结构脆弱点定制全船战损**：
+  - 保留 `MID_08` 已封版 `m6_damaged`（8×4K 贴图含掠射熔槽、`REP-04` 鱼鳞焊补板、连接颈油渍），其余 5 总成保持 75% 干净服役面 + 25% 迎流/热源叙事战损（舰首窗台/防撞护杠三层剥漆、顶甲与前 `A1.A` 迎流烟熏擦伤、尾引擎/喷口高温钛变色与接头湿亮黑油渗漏）。
+- [x] **E2 · 全船战损版封版与通宵收工总览（里程碑 #3 + 本地 `git commit` ✅）**：
+  - 已封存 **`build/epochs/ship_core6_epoch2_damaged.blend`**（无头重开复验通过：131 对象 / 128 网格 / 10 张贴图全 packed）；
+  - 已出 5 机位 1600×900 Cycles OPTIX 成品图 `renders/final/ship_core6_epoch2_damaged_*.png`；
+  - 已落盘通宵收工总报告 `WorkLogs/WorkLog202611270955通宵收工总报告.md`，更新 `ProjectStatus.md` 与 `Index.md`，完成本地 `git commit`（未 push），进入待命。

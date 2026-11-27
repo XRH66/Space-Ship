@@ -1,0 +1,712 @@
+# -*- coding: utf-8 -*-
+"""modules/mat_ship_core.py —— 全船 6 大核心总成材质与科幻引擎体积喷焰构建器（Stage D 标准服役 + Stage E 战损标杆）
+
+原则（D029–D031 / D038）：
+- 严格几何冻结：绝不修改 116 个正式船体网格的任何顶点/边/面/UV；
+- 保留已封版 MID_08 标杆材质（epoch2_textured / epoch2_damaged），仅将其余 5 大核心总成升级至同等重工物理水准；
+- 按构件功能、迎流走势与热源/结构位置分化材质：
+  * M_Orange：深度工业橙烤漆 + 逐件色差 + 迎流向微拉丝 + 朝上微褪/朝下深暗 + AO 缝脏 + 凸棱冷钢磨损 + 蒙皮微张力；
+  * M_Gunmetal：重工深炭拉丝金属 + 凸棱亮钢磨损 + AO 缝脏；
+  * M_Nozzle_Titanium：专用于尾部三大喷口（上 8 瓣 / 下钟形 / 外 2D 矢量口），含沿 Y 轴出口高温钛金属热回火蓝紫铜渐变与碳黑烟熏；
+  * M_Glass_Canopy：多层熏黑防弹装甲玻璃（透视舱内座椅/发光仪表台 + 锐利高光反射）；
+  * M_Emissive_Core：白热→电光青蓝高能等离子核（配合合成器 Glare Fog Glow）；
+  * 4K/2K 几何对齐 A1.A 与警示标识贴图自动生成并 pack() 进 .blend；
+  * 独立可开关集合 FX_THRUSTER_PLUMES：6 组双层混合 Cycles 体积等离子喷焰（内锐利发光核 + 外 Principled Volume 羽流）。
+- Stage E（damaged=True）：在标准服役材质基础上，按 75% 干净 / 25% 迎流与热源叙事焦点无损叠加战损（迎流掠射擦伤、三层崩漆、排热碳黑烟熏、液压接头湿亮黑油）。
+"""
+import math
+import os
+import bpy
+from mathutils import Vector, Euler
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEX_DIR = os.path.join(ROOT, "build", "textures")
+os.makedirs(TEX_DIR, exist_ok=True)
+
+
+# ------------------------------------------------------------------ 节点辅助
+def _new(nt, bl_idname, loc=(0, 0), **props):
+    n = nt.nodes.new(bl_idname)
+    n.location = loc
+    for k, v in props.items():
+        setattr(n, k, v)
+    return n
+
+
+def _in(nt, sock, v):
+    if isinstance(v, bpy.types.NodeSocket):
+        nt.links.new(v, sock)
+    elif isinstance(v, (tuple, list)):
+        if len(sock.default_value) == 4 and len(v) == 3:
+            v = (v[0], v[1], v[2], 1.0)
+        sock.default_value = v
+    else:
+        sock.default_value = float(v)
+
+
+def _math(nt, op, a, b=None, clamp=False):
+    n = _new(nt, "ShaderNodeMath", operation=op, use_clamp=clamp)
+    _in(nt, n.inputs[0], a)
+    if b is not None:
+        _in(nt, n.inputs[1], b)
+    return n.outputs[0]
+
+
+def _mix_col(nt, fac, a, b):
+    n = _new(nt, "ShaderNodeMix", data_type="RGBA", clamp_factor=True)
+    _in(nt, n.inputs[0], fac)
+    _in(nt, n.inputs[6], a)
+    _in(nt, n.inputs[7], b)
+    return n.outputs[2]
+
+
+def _mix_f(nt, fac, a, b):
+    n = _new(nt, "ShaderNodeMix", data_type="FLOAT", clamp_factor=True)
+    _in(nt, n.inputs[0], fac)
+    _in(nt, n.inputs[2], a)
+    _in(nt, n.inputs[3], b)
+    return n.outputs[0]
+
+
+def _mr(nt, val, f0, f1, t0=0.0, t1=1.0, smooth=True):
+    n = _new(nt, "ShaderNodeMapRange", clamp=True)
+    if smooth:
+        n.interpolation_type = "SMOOTHSTEP"
+    _in(nt, n.inputs["Value"], val)
+    n.inputs["From Min"].default_value = f0
+    n.inputs["From Max"].default_value = f1
+    n.inputs["To Min"].default_value = t0
+    n.inputs["To Max"].default_value = t1
+    return n.outputs["Result"]
+
+
+def _cscale(nt, col, s):
+    n = _new(nt, "ShaderNodeVectorMath", operation="SCALE")
+    _in(nt, n.inputs[0], col)
+    _in(nt, n.inputs["Scale"], s)
+    return n.outputs[0]
+
+
+def _noise(nt, vec, scale, detail=5.0, rough=0.6):
+    n = _new(nt, "ShaderNodeTexNoise")
+    _in(nt, n.inputs["Vector"], vec)
+    n.inputs["Scale"].default_value = scale
+    n.inputs["Detail"].default_value = detail
+    n.inputs["Roughness"].default_value = rough
+    return n.outputs["Fac"]
+
+
+def _ao(nt, dist, inside=False):
+    n = _new(nt, "ShaderNodeAmbientOcclusion", samples=8, inside=inside)
+    n.inputs["Distance"].default_value = dist
+    return n.outputs["AO"]
+
+
+def _bump(nt, h, strength, dist, normal_in=None):
+    n = _new(nt, "ShaderNodeBump")
+    _in(nt, n.inputs["Height"], h)
+    n.inputs["Strength"].default_value = strength
+    n.inputs["Distance"].default_value = dist
+    if normal_in is not None:
+        _in(nt, n.inputs["Normal"], normal_in)
+    return n.outputs["Normal"]
+
+
+def _sep_xyz(nt, vec):
+    n = _new(nt, "ShaderNodeSeparateXYZ")
+    _in(nt, n.inputs["Vector"], vec)
+    return n.outputs["X"], n.outputs["Y"], n.outputs["Z"]
+
+
+def _vec_mul(nt, vec, scale_xyz):
+    n = _new(nt, "ShaderNodeVectorMath", operation="MULTIPLY")
+    _in(nt, n.inputs[0], vec)
+    _in(nt, n.inputs[1], scale_xyz)
+    return n.outputs[0]
+
+
+# ------------------------------------------------------------------ A1.A 侧视标识贴图生成（Pillow）
+def generate_a1a_decals():
+    """生成前橙舱与尾暗舱的 A1.A 标识与警示微标（2048x1024 RGBA，随后 pack 进 .blend）。"""
+    paths = {}
+    font_paths = [
+        r"C:\Windows\Fonts\arialbd.ttf",
+        r"C:\Windows\Fonts\bahnschrift.ttf",
+        r"C:\Windows\Fonts\consolab.ttf",
+    ]
+    def _font(sz):
+        for fp in font_paths:
+            if os.path.isfile(fp):
+                try:
+                    return ImageFont.truetype(fp, sz)
+                except Exception:
+                    pass
+        return ImageFont.load_default()
+
+    # 1. 前橙舱 POD_a1a (Y in [-15.95, -9.90], Z in [-3.00, 2.65])
+    p_fwd = os.path.join(TEX_DIR, "ship_pod_a1a_decal.png")
+    im = Image.new("RGBA", (2048, 1024), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    # 黑色工业丝印 "A1.A" 位于前橙舱中上留白区
+    dr.text((760, 270), "A1", fill=(28, 28, 32, 235), font=_font(168))
+    dr.text((1005, 345), ".A", fill=(28, 28, 32, 235), font=_font(82))
+    # 细科技导引线与微标
+    dr.rectangle([760, 468, 1210, 476], fill=(28, 28, 32, 180))
+    dr.text((760, 488), "UNIT-01 // INTAKE-R", fill=(32, 32, 36, 175), font=_font(34))
+    # 右上小警示黑斜纹
+    for k in range(5):
+        x0 = 1520 + k * 34
+        dr.polygon([(x0, 150), (x0 + 18, 150), (x0 - 8, 200), (x0 - 26, 200)], fill=(25, 25, 28, 210))
+    im.save(p_fwd)
+    paths["fwd_a1a"] = p_fwd
+
+    # 2. 尾暗舱 ENG_pod_lower (Y in [13.70, 20.55], Z in [-3.25, -0.75])
+    p_aft = os.path.join(TEX_DIR, "ship_eng_a1a_decal.png")
+    im2 = Image.new("RGBA", (2048, 1024), (0, 0, 0, 0))
+    dr2 = ImageDraw.Draw(im2)
+    # 浅灰白丝印 "A1.A" + 黄色警示角标（完全对齐 Design.jpg 尾舱！）
+    dr2.text((620, 320), "A1", fill=(225, 224, 218, 230), font=_font(196))
+    dr2.text((905, 412), ".A", fill=(225, 224, 218, 230), font=_font(96))
+    # 黄色小警告三角/斜纹
+    for k in range(4):
+        x0 = 430 + k * 34
+        dr2.polygon([(x0, 380), (x0 + 18, 380), (x0 - 10, 450), (x0 - 28, 450)], fill=(235, 190, 42, 225))
+    dr2.rectangle([620, 550, 1280, 560], fill=(220, 218, 210, 165))
+    dr2.text((620, 578), "THRUST-MOD // CAUTION EXHAUST", fill=(220, 218, 210, 175), font=_font(36))
+    im2.save(p_aft)
+    paths["aft_a1a"] = p_aft
+    return paths
+
+
+def _load_packed_image(path, colorspace="sRGB"):
+    name = os.path.basename(path)
+    img = bpy.data.images.get(name)
+    if img is None:
+        img = bpy.data.images.load(path, check_existing=True)
+    img.colorspace_settings.name = colorspace
+    try:
+        img.pack()
+    except Exception:
+        pass
+    return img
+
+
+# ------------------------------------------------------------------ 核心材质构建器
+def _clear_tree(mat):
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = _new(nt, "ShaderNodeOutputMaterial", (900, 0))
+    bsdf = _new(nt, "ShaderNodeBsdfPrincipled", (550, 0))
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return nt, bsdf, out
+
+
+def _world_damage_mask(nt, pos, normal, is_leading=True, intensity=1.0):
+    """按迎流走势（-Y 迎流前缘 + 局部集中叙事斑块，75% 保持干净）生成战损遮罩。"""
+    _, wy, wz = _sep_xyz(nt, pos)
+    _, ny, nz = _sep_xyz(nt, normal)
+    # 沿 Y 轴拉长的迎流掠射噪波（低频定位焦点，避免满身发霉）
+    streak_vec = _vec_mul(nt, pos, (0.55, 0.14, 0.55))
+    n_macro = _noise(nt, streak_vec, scale=1.2, detail=6.0, rough=0.65)
+    n_fine = _noise(nt, _vec_mul(nt, pos, (2.2, 0.35, 2.2)), scale=4.5, detail=8.0, rough=0.72)
+    # 只保留最高 22% 峰值区间，确保 75%+ 干净服役面！
+    m_patch = _mr(nt, n_macro, 0.56, 0.69, 0.0, 1.0)
+    m_detail = _mr(nt, n_fine, 0.44, 0.66, 0.25, 1.0)
+    mask = _math(nt, "MULTIPLY", m_patch, m_detail, clamp=True)
+    if is_leading:
+        # 偏重迎流朝前/朝上折面（ny < 0.15 或 nz > 0.35）
+        front_bias = _mr(nt, ny, 0.35, -0.55, 0.35, 1.0)
+        top_bias = _mr(nt, nz, -0.2, 0.85, 0.45, 1.0)
+        dir_bias = _math(nt, "MAXIMUM", front_bias, top_bias, clamp=True)
+        mask = _math(nt, "MULTIPLY", mask, dir_bias, clamp=True)
+    return _math(nt, "MULTIPLY", mask, intensity, clamp=True)
+
+
+def build_orange_mat(mat, damaged=False, decal_img=None, decal_bounds=None):
+    """M_Orange（对标 08 m6_std 深度工业橙烤漆，含迎流走势分化、AO 缝脏、凸棱冷钢磨损、可选 A1.A 贴花与战损）。"""
+    nt, bsdf, _ = _clear_tree(mat)
+    geo = _new(nt, "ShaderNodeNewGeometry", (-1000, 0))
+    obj_info = _new(nt, "ShaderNodeObjectInfo", (-1000, 260))
+    pos = geo.outputs["Position"]
+    nor = geo.outputs["Normal"]
+    nx, ny, nz = _sep_xyz(nt, nor)
+
+    # 1. 基础工业橙 + 逐件微色差 + 上迎光微褪/下船腹深沉分化
+    base_a = (0.375, 0.084, 0.023, 1.0)
+    base_b = (0.432, 0.106, 0.031, 1.0)
+    n_fade = _noise(nt, pos, scale=0.38, detail=4.0, rough=0.55)
+    f_warm = _mr(nt, n_fade, 0.34, 0.66, 0.15, 0.85)
+    col = _mix_col(nt, f_warm, base_a, base_b)
+
+    # 逐件随机微色差 (±6%)
+    piece_s = _mr(nt, obj_info.outputs["Random"], 0.0, 1.0, 0.94, 1.06)
+    col = _cscale(nt, col, piece_s)
+
+    # 朝上微褪 + 朝下偏深厚重
+    up_fac = _mr(nt, nz, 0.25, 0.95, 1.0, 1.09)
+    dn_fac = _mr(nt, nz, -0.95, -0.15, 0.78, 1.0)
+    col = _cscale(nt, col, _math(nt, "MULTIPLY", up_fac, dn_fac))
+
+    # 沿 Y 轴迎流微拉丝变化（克制收敛，严格对齐 08 m6_std 缎面质感，杜绝发霉云团感）
+    flow_n = _noise(nt, _vec_mul(nt, pos, (1.6, 0.28, 1.6)), scale=2.4, detail=5.0, rough=0.58)
+    flow_s = _mr(nt, flow_n, 0.34, 0.66, 0.96, 1.03)
+    col = _cscale(nt, col, flow_s)
+
+    # 可选 A1.A 侧视投影贴花（仅作用于 abs(nx) > 0.72 外立面，防侧面拉丝）
+    if decal_img is not None and decal_bounds is not None:
+        y0, y1, z0, z1 = decal_bounds
+        wx, wy, wz = _sep_xyz(nt, pos)
+        u = _mr(nt, wy, y0, y1, 0.0, 1.0, smooth=False)
+        v = _mr(nt, wz, z0, z1, 0.0, 1.0, smooth=False)
+        comb = _new(nt, "ShaderNodeCombineXYZ")
+        _in(nt, comb.inputs["X"], u)
+        _in(nt, comb.inputs["Y"], v)
+        tex = _new(nt, "ShaderNodeTexImage", image=decal_img, extension="CLIP")
+        _in(nt, tex.inputs["Vector"], comb.outputs["Vector"])
+        side_m = _mr(nt, _math(nt, "ABSOLUTE", nx), 0.70, 0.88, 0.0, 1.0)
+        decal_a = _math(nt, "MULTIPLY", tex.outputs["Alpha"], side_m, clamp=True)
+        col = _mix_col(nt, decal_a, col, tex.outputs["Color"])
+
+    # 2. AO 缝隙深暗积垢
+    ao_ext = _ao(nt, 0.28, inside=False)
+    grime_f = _mr(nt, ao_ext, 0.22, 0.88, 0.72, 0.0)
+    col = _mix_col(nt, grime_f, col, _cscale(nt, col, 0.24))
+
+    # 3. 凸棱冷钢磨损（AO inside * 高频噪波）
+    ao_in = _ao(nt, 0.045, inside=True)
+    n_chip = _noise(nt, pos, scale=6.5, detail=7.0, rough=0.68)
+    edge_raw = _mr(nt, ao_in, 0.96, 0.56, 0.0, 1.0)
+    chip_m = _math(nt, "MULTIPLY", edge_raw, _mr(nt, n_chip, 0.38, 0.64, 0.0, 0.78), clamp=True)
+    steel_col = (0.34, 0.36, 0.40, 1.0)
+    col = _mix_col(nt, chip_m, col, steel_col)
+
+    # 粗糙度 & 金属度（对齐 08 缎面工业烤漆，避免高光斑块过跳）
+    n_rough = _noise(nt, pos, scale=3.6, detail=5.0, rough=0.58)
+    rough = _mr(nt, n_rough, 0.34, 0.66, 0.32, 0.48)
+    rough = _mix_f(nt, grime_f, rough, 0.68)
+    rough = _mix_f(nt, chip_m, rough, 0.24)
+    metallic = _mix_f(nt, chip_m, 0.10, 0.92)
+
+    # 4. 蒙皮微张力 + 烤漆细颗粒凹凸
+    h_oil = _noise(nt, pos, scale=0.85, detail=3.0, rough=0.45)
+    h_grain = _noise(nt, pos, scale=36.0, detail=6.0, rough=0.62)
+    norm_out = _bump(nt, h_oil, 0.045, 0.004)
+    norm_out = _bump(nt, h_grain, 0.16, 0.0008, norm_out)
+
+    # 5. Stage E 战损叠加（三层剥漆：面漆→米灰底漆窄边→裸露冷钢 + 迎流烟熏）
+    if damaged:
+        dmg = _world_damage_mask(nt, pos, nor, is_leading=True, intensity=1.0)
+        # 烟晕软边
+        soot = _mr(nt, dmg, 0.06, 0.45, 0.0, 0.68)
+        col = _mix_col(nt, soot, col, (0.025, 0.022, 0.020, 1.0))
+        # 米灰底漆窄环
+        primer = _mr(nt, dmg, 0.32, 0.52, 0.0, 0.85)
+        col = _mix_col(nt, primer, col, (0.48, 0.45, 0.40, 1.0))
+        # 深层冷钢刮痕/弹坑
+        bare = _mr(nt, dmg, 0.50, 0.72, 0.0, 0.95)
+        col = _mix_col(nt, bare, col, (0.30, 0.32, 0.36, 1.0))
+        metallic = _mix_f(nt, bare, metallic, 0.94)
+        rough = _mix_f(nt, soot, rough, 0.78)
+        rough = _mix_f(nt, bare, rough, 0.26)
+        norm_out = _bump(nt, bare, 0.55, 0.012, norm_out)
+
+    _in(nt, bsdf.inputs["Base Color"], col)
+    _in(nt, bsdf.inputs["Metallic"], metallic)
+    _in(nt, bsdf.inputs["Roughness"], rough)
+    if "Coat Weight" in bsdf.inputs:
+        _in(nt, bsdf.inputs["Coat Weight"], 0.16)
+        _in(nt, bsdf.inputs["Coat Roughness"], 0.24)
+    _in(nt, bsdf.inputs["Normal"], norm_out)
+    mat.diffuse_color = (0.45, 0.12, 0.035, 1.0)
+
+
+def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, nozzle_heat=False):
+    """M_Gunmetal（重工深炭拉丝金属，支持尾舱 A1.A 标识、喷口高温钛金属热回火、以及战损油渍烟熏）。"""
+    nt, bsdf, _ = _clear_tree(mat)
+    geo = _new(nt, "ShaderNodeNewGeometry", (-1000, 0))
+    obj_info = _new(nt, "ShaderNodeObjectInfo", (-1000, 260))
+    pos = geo.outputs["Position"]
+    nor = geo.outputs["Normal"]
+    nx, ny, nz = _sep_xyz(nt, nor)
+    wx, wy, wz = _sep_xyz(nt, pos)
+
+    # 拉丝金属底色 + 逐件变化
+    n_brush = _noise(nt, _vec_mul(nt, pos, (6.0, 0.45, 6.0)), scale=4.5, detail=7.0, rough=0.65)
+    f_b = _mr(nt, n_brush, 0.34, 0.66, 0.0, 1.0)
+    col = _mix_col(nt, f_b, (0.072, 0.076, 0.086, 1.0), (0.104, 0.102, 0.098, 1.0))
+    piece_s = _mr(nt, obj_info.outputs["Random"], 0.0, 1.0, 0.91, 1.09)
+    col = _cscale(nt, col, piece_s)
+
+    # 喷口专用：高温钛金属热回火蓝紫焦铜渐变 + 尾口碳黑烟熏
+    if nozzle_heat:
+        heat_t = _mr(nt, wy, 20.4, 22.8, 0.0, 1.0)
+        ramp = _new(nt, "ShaderNodeValToRGB")
+        cr = ramp.color_ramp
+        cr.elements[0].position = 0.0
+        cr.elements[0].color = (0.08, 0.08, 0.09, 1.0)   # 暗钛基色
+        cr.elements[1].position = 0.48
+        cr.elements[1].color = (0.28, 0.16, 0.07, 1.0)   # 焦铜回火
+        e2 = cr.elements.new(0.76)
+        e2.color = (0.12, 0.15, 0.34, 1.0)               # 高温蓝紫钛
+        e3 = cr.elements.new(0.95)
+        e3.color = (0.025, 0.025, 0.030, 1.0)            # 喷口极缘碳黑烟熏
+        _in(nt, ramp.inputs["Fac"], heat_t)
+        col = _mix_col(nt, 0.78, col, ramp.outputs["Color"])
+
+    # 可选尾舱 A1.A 贴花
+    if decal_img is not None and decal_bounds is not None:
+        y0, y1, z0, z1 = decal_bounds
+        u = _mr(nt, wy, y0, y1, 0.0, 1.0, smooth=False)
+        v = _mr(nt, wz, z0, z1, 0.0, 1.0, smooth=False)
+        comb = _new(nt, "ShaderNodeCombineXYZ")
+        _in(nt, comb.inputs["X"], u)
+        _in(nt, comb.inputs["Y"], v)
+        tex = _new(nt, "ShaderNodeTexImage", image=decal_img, extension="CLIP")
+        _in(nt, tex.inputs["Vector"], comb.outputs["Vector"])
+        side_m = _mr(nt, _math(nt, "ABSOLUTE", nx), 0.70, 0.88, 0.0, 1.0)
+        decal_a = _math(nt, "MULTIPLY", tex.outputs["Alpha"], side_m, clamp=True)
+        col = _mix_col(nt, decal_a, col, tex.outputs["Color"])
+
+    # AO 缝脏 & 凸棱亮钢磨损
+    ao_ext = _ao(nt, 0.20, inside=False)
+    grime_f = _mr(nt, ao_ext, 0.20, 0.85, 0.72, 0.0)
+    col = _mix_col(nt, grime_f, col, _cscale(nt, col, 0.26))
+
+    ao_in = _ao(nt, 0.026, inside=True)
+    edge_m = _mr(nt, ao_in, 0.97, 0.56, 0.0, 0.65)
+    col = _mix_col(nt, edge_m, col, _cscale(nt, col, 2.0))
+
+    rough = _mr(nt, n_brush, 0.34, 0.66, 0.32, 0.56)
+    rough = _mix_f(nt, edge_m, rough, 0.22)
+    rough = _mix_f(nt, grime_f, rough, 0.70)
+    metallic = 0.92 if nozzle_heat else 0.88
+    norm_out = _bump(nt, n_brush, 0.18, 0.0009)
+
+    if damaged:
+        dmg = _world_damage_mask(nt, pos, nor, is_leading=False, intensity=0.95)
+        # 液压接头/缝隙湿亮黑油渗漏（Roughness 0.09）+ 烟熏
+        oil = _math(nt, "MULTIPLY", grime_f, _mr(nt, dmg, 0.12, 0.55, 0.0, 1.0), clamp=True)
+        col = _mix_col(nt, oil, col, (0.014, 0.014, 0.016, 1.0))
+        rough = _mix_f(nt, oil, rough, 0.09)
+        scuff = _mr(nt, dmg, 0.45, 0.72, 0.0, 0.85)
+        col = _mix_col(nt, scuff, col, (0.32, 0.34, 0.38, 1.0))
+        rough = _mix_f(nt, scuff, rough, 0.24)
+        norm_out = _bump(nt, scuff, 0.38, 0.006, norm_out)
+
+    _in(nt, bsdf.inputs["Base Color"], col)
+    _in(nt, bsdf.inputs["Metallic"], metallic)
+    _in(nt, bsdf.inputs["Roughness"], rough)
+    _in(nt, bsdf.inputs["Normal"], norm_out)
+    mat.diffuse_color = (0.08, 0.085, 0.095, 1.0)
+
+
+def build_steel_mat(mat, damaged=False):
+    """M_LabelGrey（裸钢、螺栓、作动连杆、进气唇环）。"""
+    nt, bsdf, _ = _clear_tree(mat)
+    geo = _new(nt, "ShaderNodeNewGeometry", (-800, 0))
+    pos = geo.outputs["Position"]
+    n_b = _noise(nt, pos, scale=14.0, detail=6.0, rough=0.6)
+    col = _mix_col(nt, _mr(nt, n_b, 0.34, 0.66, 0.0, 1.0), (0.36, 0.38, 0.42, 1.0), (0.48, 0.50, 0.54, 1.0))
+    ao_ext = _ao(nt, 0.10, inside=False)
+    grime = _mr(nt, ao_ext, 0.20, 0.85, 0.55 if not damaged else 0.75, 0.0)
+    col = _mix_col(nt, grime, col, (0.08, 0.08, 0.09, 1.0))
+    rough = _mr(nt, n_b, 0.34, 0.66, 0.16, 0.38)
+    _in(nt, bsdf.inputs["Base Color"], col)
+    _in(nt, bsdf.inputs["Metallic"], 0.94)
+    _in(nt, bsdf.inputs["Roughness"], rough)
+    _in(nt, bsdf.inputs["Normal"], _bump(nt, n_b, 0.14, 0.0007))
+    mat.diffuse_color = (0.42, 0.44, 0.48, 1.0)
+
+
+def build_black_mat(mat):
+    """M_Black（深黑隔热腔体与缝底）。"""
+    nt, bsdf, _ = _clear_tree(mat)
+    geo = _new(nt, "ShaderNodeNewGeometry", (-600, 0))
+    n = _noise(nt, geo.outputs["Position"], scale=18.0, detail=5.0, rough=0.65)
+    _in(nt, bsdf.inputs["Base Color"], (0.010, 0.010, 0.012, 1.0))
+    _in(nt, bsdf.inputs["Metallic"], 0.0)
+    _in(nt, bsdf.inputs["Roughness"], _mr(nt, n, 0.34, 0.66, 0.78, 0.94))
+    for k in ("Specular IOR Level", "Specular"):
+        if k in bsdf.inputs:
+            _in(nt, bsdf.inputs[k], 0.08)
+    _in(nt, bsdf.inputs["Normal"], _bump(nt, n, 0.08, 0.0005))
+    mat.diffuse_color = (0.01, 0.01, 0.012, 1.0)
+
+
+def build_glass_mat(mat, damaged=False):
+    """M_Glass_Canopy（多层熏黑防弹装甲玻璃，透视舱内双座椅与发光仪表台）。"""
+    nt, bsdf, _ = _clear_tree(mat)
+    geo = _new(nt, "ShaderNodeNewGeometry", (-600, 0))
+    n = _noise(nt, geo.outputs["Position"], scale=3.5, detail=4.0, rough=0.55)
+    _in(nt, bsdf.inputs["Base Color"], (0.07, 0.11, 0.14, 1.0))
+    _in(nt, bsdf.inputs["Metallic"], 0.02)
+    _in(nt, bsdf.inputs["Roughness"], _mr(nt, n, 0.34, 0.66, 0.03, 0.09 if not damaged else 0.16))
+    if "IOR" in bsdf.inputs:
+        _in(nt, bsdf.inputs["IOR"], 1.52)
+    for k in ("Transmission Weight", "Transmission"):
+        if k in bsdf.inputs:
+            _in(nt, bsdf.inputs[k], 0.76)
+    if "Alpha" in bsdf.inputs:
+        _in(nt, bsdf.inputs["Alpha"], 0.34)
+    if "Coat Weight" in bsdf.inputs:
+        _in(nt, bsdf.inputs["Coat Weight"], 0.65)
+        _in(nt, bsdf.inputs["Coat Roughness"], 0.04)
+    mat.diffuse_color = (0.08, 0.12, 0.15, 0.35)
+
+
+def build_emissive_core_mat(mat):
+    """M_Emissive_Core（高能等离子核、探照灯透镜与舱内 HUD 发光）。"""
+    nt, bsdf, _ = _clear_tree(mat)
+    geo = _new(nt, "ShaderNodeNewGeometry", (-600, 0))
+    n = _noise(nt, geo.outputs["Position"], scale=6.0, detail=5.0, rough=0.6)
+    ec = _mix_col(nt, _mr(nt, n, 0.34, 0.66, 0.0, 1.0), (0.18, 0.76, 1.0, 1.0), (0.78, 0.96, 1.0, 1.0))
+    _in(nt, bsdf.inputs["Base Color"], (0.30, 0.85, 1.0, 1.0))
+    _in(nt, bsdf.inputs["Roughness"], 0.15)
+    if "Emission Color" in bsdf.inputs:
+        _in(nt, bsdf.inputs["Emission Color"], ec)
+    if "Emission Strength" in bsdf.inputs:
+        _in(nt, bsdf.inputs["Emission Strength"], 26.0)
+    mat.diffuse_color = (0.25, 0.85, 1.0, 1.0)
+
+
+def build_redlamp_mat(mat):
+    nt, bsdf, _ = _clear_tree(mat)
+    _in(nt, bsdf.inputs["Base Color"], (0.60, 0.02, 0.012, 1.0))
+    _in(nt, bsdf.inputs["Roughness"], 0.18)
+    if "Emission Color" in bsdf.inputs:
+        _in(nt, bsdf.inputs["Emission Color"], (1.0, 0.05, 0.02, 1.0))
+    if "Emission Strength" in bsdf.inputs:
+        _in(nt, bsdf.inputs["Emission Strength"], 8.0)
+    mat.diffuse_color = (0.85, 0.06, 0.04, 1.0)
+
+
+# ------------------------------------------------------------------ 科幻引擎双层体积等离子喷焰（独立可开关集合）
+def _make_plume_core_mat():
+    name = "M_FX_Plasma_Core"
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = _new(nt, "ShaderNodeOutputMaterial", (700, 0))
+    mix_sh = _new(nt, "ShaderNodeMixShader", (460, 0))
+    transp = _new(nt, "ShaderNodeBsdfTransparent", (200, 120))
+    emit = _new(nt, "ShaderNodeEmission", (200, -80))
+
+    tc = _new(nt, "ShaderNodeTexCoord", (-700, 0))
+    gx, gy, gz = _sep_xyz(nt, tc.outputs["Generated"])
+    # Generated Z: 0 = 喷口根部, 1 = 尾焰尖端
+    n_turb = _noise(nt, _vec_mul(nt, tc.outputs["Object"], (2.5, 2.5, 0.55)), scale=2.6, detail=6.0, rough=0.65)
+    t_dist = _math(nt, "ADD", gz, _mr(nt, n_turb, 0.34, 0.66, -0.14, 0.14), clamp=True)
+
+    ramp = _new(nt, "ShaderNodeValToRGB", (-100, -60))
+    cr = ramp.color_ramp
+    cr.elements[0].position = 0.0
+    cr.elements[0].color = (0.95, 0.99, 1.0, 1.0)     # 白热核心
+    cr.elements[1].position = 0.38
+    cr.elements[1].color = (0.14, 0.78, 1.0, 1.0)     # 电光青蓝
+    e2 = cr.elements.new(0.85)
+    e2.color = (0.04, 0.22, 0.85, 1.0)                # 深蓝尾段
+    _in(nt, ramp.inputs["Fac"], t_dist)
+
+    # 沿喷射方向平滑渐隐（根部实、尖端全透明）+ 边缘菲涅耳软化
+    lw = _new(nt, "ShaderNodeLayerWeight", (-280, 180))
+    lw.inputs["Blend"].default_value = 0.35
+    edge_soft = _mr(nt, lw.outputs["Facing"], 0.0, 0.72, 1.0, 0.0)
+    len_fade = _mr(nt, t_dist, 0.0, 0.96, 1.0, 0.0)
+    alpha = _math(nt, "MULTIPLY", len_fade, edge_soft, clamp=True)
+
+    _in(nt, emit.inputs["Color"], ramp.outputs["Color"])
+    _in(nt, emit.inputs["Strength"], _mr(nt, len_fade, 0.0, 1.0, 0.0, 34.0))
+    nt.links.new(alpha, mix_sh.inputs["Fac"])
+    nt.links.new(transp.outputs["BSDF"], mix_sh.inputs[1])
+    nt.links.new(emit.outputs["Emission"], mix_sh.inputs[2])
+    nt.links.new(mix_sh.outputs["Shader"], out.inputs["Surface"])
+    m.diffuse_color = (0.20, 0.80, 1.0, 0.25)
+    return m
+
+
+def _make_plume_vol_mat():
+    name = "M_FX_Plasma_Volume"
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = _new(nt, "ShaderNodeOutputMaterial", (700, 0))
+    vol = _new(nt, "ShaderNodeVolumePrincipled", (380, 0))
+
+    tc = _new(nt, "ShaderNodeTexCoord", (-700, 0))
+    gx, gy, gz = _sep_xyz(nt, tc.outputs["Generated"])
+    # 径向距离（相对 Generated 中心 0.5, 0.5）
+    dx = _math(nt, "SUBTRACT", gx, 0.5)
+    dy = _math(nt, "SUBTRACT", gy, 0.5)
+    r2 = _math(nt, "ADD", _math(nt, "MULTIPLY", dx, dx), _math(nt, "MULTIPLY", dy, dy))
+    r_fade = _mr(nt, r2, 0.0, 0.22, 1.0, 0.0)
+    z_fade = _mr(nt, gz, 0.0, 0.95, 1.0, 0.0)
+
+    n_wisp = _noise(nt, _vec_mul(nt, tc.outputs["Object"], (2.2, 2.2, 0.35)), scale=1.8, detail=5.0, rough=0.62)
+    wisp = _mr(nt, n_wisp, 0.36, 0.66, 0.20, 1.0)
+    env = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", r_fade, z_fade), wisp, clamp=True)
+
+    _in(nt, vol.inputs["Color"], (0.14, 0.65, 1.0, 1.0))
+    _in(nt, vol.inputs["Density"], _math(nt, "MULTIPLY", env, 0.22))
+    _in(nt, vol.inputs["Emission Color"], (0.16, 0.72, 1.0, 1.0))
+    _in(nt, vol.inputs["Emission Strength"], _math(nt, "MULTIPLY", env, 4.8))
+    nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
+    m.diffuse_color = (0.15, 0.65, 1.0, 0.12)
+    return m
+
+
+def build_thruster_plumes(scene):
+    """在独立集合 FX_THRUSTER_PLUMES 中创建 6 组双层科幻喷焰（一键可隐藏开关，绝不污染正式船体网格）。"""
+    old = bpy.data.collections.get("FX_THRUSTER_PLUMES")
+    if old is not None:
+        for ob in list(old.objects):
+            bpy.data.objects.remove(ob, do_unlink=True)
+        bpy.data.collections.remove(old)
+
+    col = bpy.data.collections.new("FX_THRUSTER_PLUMES")
+    scene.collection.children.link(col)
+    m_core = _make_plume_core_mat()
+    m_vol = _make_plume_vol_mat()
+
+    # 3 组右舷喷口中心与尺寸（左侧通过 sx=-1 对称镜像）：
+    # (tag, (x, y, z), rx, rz, length, roll_deg)
+    specs = [
+        ("upper", (4.85, 22.35, 4.70), 0.72, 0.72, 7.8, 28.0),
+        ("lower", (4.70, 20.55, -3.15), 0.62, 0.62, 6.4, -28.0),
+        ("aft",   (7.48, 22.85, -0.15), 0.65, 2.25, 8.6, 0.0),
+    ]
+
+    created = []
+    for side_tag, sx in (("R", 1.0), ("L", -1.0)):
+        for tag, (px, py, pz), rx, rz, length, roll_deg in specs:
+            for layer, scale_r, scale_l, mat in (("core", 0.72, 0.76, m_core), ("vol", 1.18, 1.0, m_vol)):
+                bpy.ops.mesh.primitive_cone_add(
+                    vertices=24,
+                    radius1=1.0,
+                    radius2=0.14 if layer == "core" else 0.36,
+                    depth=1.0,
+                    location=(0.0, 0.0, 0.5),
+                )
+                ob = bpy.context.active_object
+                ob.name = f"FX_plume_{tag}_{side_tag}_{layer}"
+                # 把局部原点移到喷口根部 (z=0)，再旋转让局部 +Z 指向船尾 +Y
+                for v in ob.data.vertices:
+                    v.co.z += 0.5
+                    v.co.x *= rx * scale_r
+                    v.co.y *= rz * scale_r
+                    v.co.z *= length * scale_l
+                ob.location = (px * sx, py, pz)
+                # 局部 +Z 旋转 -90° 绕 X 轴即指向世界 +Y；绕 Y 轴 roll 对齐 X 型倾角
+                ob.rotation_euler = Euler((-math.pi * 0.5, math.radians(roll_deg * sx), 0.0), "XYZ")
+                ob.data.materials.clear()
+                ob.data.materials.append(mat)
+                ob.display_type = "WIRE" if layer == "vol" else "SOLID"
+                for c in list(ob.users_collection):
+                    c.objects.unlink(ob)
+                col.objects.link(ob)
+                created.append(ob.name)
+    return created
+
+
+def setup_compositor_glow(scene):
+    """开启 Cycles 合成器 Fog Glow 镜头辉光（让喷口等离子核与探照灯自然泛光）。"""
+    scene.use_nodes = True
+    nt = scene.node_tree
+    nt.nodes.clear()
+    rl = _new(nt, "CompositorNodeRLayers", (-300, 0))
+    glare = _new(nt, "CompositorNodeGlare", (60, 0))
+    glare.glare_type = "FOG_GLOW"
+    glare.quality = "HIGH"
+    glare.threshold = 1.6
+    glare.size = 7
+    glare.mix = 0.0
+    comp = _new(nt, "CompositorNodeComposite", (380, 0))
+    nt.links.new(rl.outputs["Image"], glare.inputs["Image"])
+    nt.links.new(glare.outputs["Image"], comp.inputs["Image"])
+
+
+# ------------------------------------------------------------------ 总入口
+def apply_ship_materials(scene, damaged=False, with_plumes=True):
+    """对当前全船合龙场景执行材质升级（MID_08 保持已封版标杆材质不动）。"""
+    decals = generate_a1a_decals()
+    img_fwd = _load_packed_image(decals["fwd_a1a"], "sRGB")
+    img_aft = _load_packed_image(decals["aft_a1a"], "sRGB")
+
+    # 1. 先隔离 MID_08 已封版标杆材质，防止被全局通用槽覆盖
+    mid_coll = bpy.data.collections.get("ASM_MID_08")
+    mid_objs = set(mid_coll.objects) if mid_coll else set()
+    mid_mats = {}
+    for ob in mid_objs:
+        if ob.type != "MESH":
+            continue
+        for slot in ob.material_slots:
+            if slot.material and not slot.material.name.startswith("MID08_"):
+                old_m = slot.material
+                if old_m.name not in mid_mats:
+                    nm = old_m.copy()
+                    nm.name = "MID08_" + old_m.name
+                    mid_mats[old_m.name] = nm
+                slot.material = mid_mats[old_m.name]
+
+    # 2. 为其余 5 大总成构建统一且按功能分化的重工物理材质
+    m_orange = bpy.data.materials.get("M_Orange") or bpy.data.materials.new("M_Orange")
+    build_orange_mat(m_orange, damaged=damaged)
+
+    m_orange_a1a = bpy.data.materials.get("M_Orange_POD_A1A") or bpy.data.materials.new("M_Orange_POD_A1A")
+    build_orange_mat(m_orange_a1a, damaged=damaged, decal_img=img_fwd, decal_bounds=(-15.95, -9.90, -3.00, 2.65))
+
+    m_gun = bpy.data.materials.get("M_Gunmetal") or bpy.data.materials.new("M_Gunmetal")
+    build_gunmetal_mat(m_gun, damaged=damaged)
+
+    m_gun_a1a = bpy.data.materials.get("M_Gunmetal_ENG_A1A") or bpy.data.materials.new("M_Gunmetal_ENG_A1A")
+    build_gunmetal_mat(m_gun_a1a, damaged=damaged, decal_img=img_aft, decal_bounds=(13.70, 20.55, -3.25, -0.75))
+
+    m_nozzle = bpy.data.materials.get("M_Nozzle_Titanium") or bpy.data.materials.new("M_Nozzle_Titanium")
+    build_gunmetal_mat(m_nozzle, damaged=damaged, nozzle_heat=True)
+
+    m_steel = bpy.data.materials.get("M_LabelGrey") or bpy.data.materials.new("M_LabelGrey")
+    build_steel_mat(m_steel, damaged=damaged)
+
+    m_black = bpy.data.materials.get("M_Black") or bpy.data.materials.new("M_Black")
+    build_black_mat(m_black)
+
+    m_glass = bpy.data.materials.get("M_Glass_Canopy") or bpy.data.materials.new("M_Glass_Canopy")
+    build_glass_mat(m_glass, damaged=damaged)
+
+    m_em = bpy.data.materials.get("M_Emissive_Core") or bpy.data.materials.new("M_Emissive_Core")
+    build_emissive_core_mat(m_em)
+
+    m_red = bpy.data.materials.get("M_RedLamp") or bpy.data.materials.new("M_RedLamp")
+    build_redlamp_mat(m_red)
+
+    # 3. 按构件功能精准挂载专属材质（喷口热回火钛 / 前尾 A1.A 贴花）
+    nozzle_names = {"ENG_upper_nozzle_01", "ENG_lower_nozzle_01", "ENG_aft_nozzle_01", "ENG_aft_collar_01"}
+    for ob in bpy.data.objects:
+        if ob.type != "MESH" or ob in mid_objs or ob.name.startswith("FX_"):
+            continue
+        for slot in ob.material_slots:
+            if not slot.material:
+                continue
+            mn = slot.material.name
+            if ob.name == "POD_a1a_shell_01" and mn == "M_Orange":
+                slot.material = m_orange_a1a
+            elif ob.name == "ENG_pod_lower_01" and mn == "M_Gunmetal":
+                slot.material = m_gun_a1a
+            elif ob.name in nozzle_names and mn == "M_Gunmetal":
+                slot.material = m_nozzle
+            elif mn == "M_Glass":
+                slot.material = m_glass
+
+    # 4. 科幻引擎双层体积等离子喷焰 + 合成器 Fog Glow
+    plumes = build_thruster_plumes(scene) if with_plumes else []
+    setup_compositor_glow(scene)
+
+    # 5. 确保全部外部贴图 pack() 进 .blend
+    try:
+        bpy.ops.file.pack_all()
+    except Exception:
+        pass
+    return {"plumes": len(plumes), "damaged": damaged, "packed_images": sum(1 for i in bpy.data.images if i.packed_file)}

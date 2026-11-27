@@ -1,25 +1,21 @@
 # 项目状态
 
-> 核实时间：2026-11-27 07:31（America/Los_Angeles）　当前主控：Antigravity（D028 / D032）
+> 核实时间：2026-11-27 09:55（America/Los_Angeles）　当前主控：Antigravity（D028 / D032 / D038）
 > **这是唯一权威进度快照。任何时刻以本文件为准，不以对话记忆为准。**
 
 ## 当前阶段
 
-**全船几何铺开 · B1 主骨架自主双路迭代中（`SPD_keel` v3 已过关，`ENG_housing` v4 与 `FWD_wedge` v3 后台双路执行中；刚同步新主参考图 `Design.jpg` 与三级缝隙粗细规范 D034）**（2026-11-27 07:31）。
-- **主参考图升级（D034）**：根目录新增 3/4 透视主参考图 `Design.jpg`（`1199×584`），确立「三级缝隙/纹路粗细梯队（150–450 mm 深暗大缝 / 25–45 mm 主装甲分缝 / 6–15 mm 细工艺刻槽）」及全船 3D 设计语言，与 `spaceship_3view.jpg`（正交尺寸坐标基准）互补。
-- **已封版标杆（B0 08 中段侧甲）**：白模 `mid08_epoch1_clay_done.blend` + 材质双标杆 `mid08_epoch2_textured.blend` / `mid08_epoch2_damaged.blend`（台账对账 `6/48 passed`）
-- **B1 首件 `SPD_keel` v3（`passed`）**：单侧 20 对象 / 28,412 tris / 非流形 0 / 退化 0；镜像合龙 `ship_assembly_v3.blend` 通过，老大已认可，台账推进至 **`7/48 passed` / `41 pending`**
-- **B1 另两件双路推进中（`task-860`）**：
-  - `ENG_housing` v4（`session-f84ad38b`，按 D033 去同质化百叶重构；交付后将对照新主参考图 `Design.jpg` 校核前端双叠竖向导流口与三级缝隙粗细）
-  - `FWD_wedge` v3（`session-374f5cd2`，清 v1 86 退化面 + 25° 驾驶舱接口 + 克制大折面装甲分缝）
-  - 当前 GUI 实时展示：`build/gui/view_ship_assembly_v4.blend`（已合龙镜像 `MID_08` + `SPD_keel` v3 + `FWD_wedge` v1 + `ENG_housing` v2）
-- **GUI 状态**：通过 9877 后端运行在真实桌面，PID `56224`，9876 桥接连通健康
+**待命 · 通宵目标（`docs/OVERNIGHT_PLAN_20261127.md` 阶段 A–E）全部完成，现有 6 大核心总成三版里程碑全部封版复验通过并送显 GUI**（2026-11-27 09:55）。
+- **里程碑 #1（白模标准版）**：`build/epochs/ship_core6_epoch1_clay_done.blend`（116 正式网格 / 252,228 tris / **非流形 0 / 退化 0**）+ 6 件独立标准件 `.blend` 全封存。
+- **里程碑 #2（标准服役材质版）**：`build/epochs/ship_core6_epoch2_textured.blend`（几何 100% 冻结，8 张贴图全 packed + 喷口高温钛金属热回火 + 独立可开关 `FX_THRUSTER_PLUMES` 6 组双层体积等离子喷焰 + 合成器 Fog Glow，5 机位 1600×900 成品图已出，**当前实时 GUI 展示中**）。
+- **里程碑 #3（战损标杆版）**：`build/epochs/ship_core6_epoch2_damaged.blend`（几何 100% 冻结，10 张贴图全 packed，75% 干净面 + 25% 迎流三层剥漆/烟熏/热变色/湿亮黑油，5 机位 1600×900 成品图已出）。
+- **收工总报告**：`WorkLogs/WorkLog202611270955通宵收工总报告.md`；本地 `git commit` 已留档（未 push）。
+- **GUI 状态**：运行健康（PID `52932/57904`，`view_ship_core6_epoch2_textured.blend` 已全显）。
 
 ## 下一步
 
-1. 接收并验收后台 `ENG_housing` v4 与 `FWD_wedge` v3（核查非流形 0 / 退化 0 + 5 机位渲染），并严格对照新主参考图 `Design.jpg`（D034 三级缝隙粗细与 3D 造型语言）做必要的最终精修；
-2. 完成 B1 四件完整镜像合龙（`ship_assembly_b1_done.blend`）并送显 GUI、更新台账（B1 4/4 `passed`）；
-3. 自主转入 **B2 + B3（舰首与 5 层嵌套驾驶舱：平整熏黑装甲玻璃 + 内构 + 橙色管状防撞护杠 + 镂空着陆雪橇框架）**，保持 ≥2 轮细节深化与双路轻并发。
+1. 待老大醒来审阅 3 版封存资产与 `renders/final/ship_core6_epoch2_{textured,damaged}_*.png`；
+2. 验收通过后开启尚未动工的 `TRS`（侧翼护盾桁架）与底部镂空着陆雪橇框架（`POD_blk_03`）。
 
 ## 口径（要点，全文见 DECISIONS）
 
@@ -184,3 +180,4 @@
 | 09:25 | **B2/B5 标准件封存 + 启 B4 喷口** | 记 D038（通宵三版封存章程：白模 + 标准服役材质 + 战损标杆版）；`B5_pod_duc` v2 通过审计（6 件 / 18480 tris / **非流形 0 / 退化 0**，吊耳内收干净，存快照与标准件 `std_B5_pod_duc_clay.blend`）；同步封存 `std_B1_spd_keel_clay.blend`。已启动阶段 B4 `ENG_housing` v7（`session-379809fb`：上 8 瓣矢量喷口 + 下钟形喷管 + 外 2D 矢量导流板 + 发光能量芯），与 B1 `B2_cockpit` v2（`session-f23fd575`）双路并行 | `task-1160` 阶段 B1/B4 双路运行中 |
 | 09:31 | **B1 驾驶舱英雄细节封存 + 启 B3** | `B2_cockpit` v2 通过审计（10 件 / 22276 tris / **非流形 0 / 退化 0**，顶灯/护栏/外挂工具杆/RCS 簇/下颌光电双管传感舱全就位，封存 `std_B2_cockpit_clay.blend`）。合龙 `ship_assembly_v9.blend`（112 正式件 / 232884 tris / **非流形 0 / 退化 0**）已送显 GUI（`view_ship_assembly_v9.blend` 1.3s）。立即启动阶段 B3 `FWD_wedge` v6（`session-527d53d7`），与阶段 B4 `ENG_housing` v7 冲刺白模终版 | `task-1160`（B4 喷口）与 `task-1189`（B3 舰首）双路收官中 |
 | 09:45 | **里程碑 #1 · 白模标准版封版** | `ENG_housing` v7（19 件 / 32722 tris / 0 nm / 0 degen，上 8 瓣矢量喷口 + 下钟形喷管 + 外 2D TVC 矩形喷口 + 3 处发光等离子芯）与 `FWD_wedge` v6（12 件 / 14274 tris / 0 nm / 0 degen）双双过关并封存标准件。6 总成镜像合龙封版 **`build/epochs/ship_core6_epoch1_clay_done.blend`**（116 网格 / 252228 tris / **非流形 0 / 退化 0**，无头重开复验通过，已送显 GUI）。写 `WorkLog202611270945` 并准备转入阶段 D 全船标准服役材质与体积喷焰 | 无阻塞，即将进入阶段 D 材质 |
+| 09:55 | **里程碑 #2 & #3 封版 · 通宵收工待命** | 写 `modules/mat_ship_core.py` + `tools/run_ship_materials.py`，在冻结白模副本上产出并无头重开复验 **里程碑 #2 标准服役版 `ship_core6_epoch2_textured.blend`**（8 贴图全 packed + 喷口热回火钛 + 6 组双层体积等离子喷焰 + Fog Glow，5 机位 1600×900 成品图）与 **里程碑 #3 战损标杆版 `ship_core6_epoch2_damaged.blend`**（10 贴图全 packed，75% 干净 / 25% 迎流三层剥漆与油渍，5 机位 1600×900 成品图），已送显 GUI（`view_ship_core6_epoch2_textured.blend` 1.3s），写收工总报告 `WorkLog202611270955` 并本地 `git commit`（未 push） | **通宵任务全部完成，待命** |
