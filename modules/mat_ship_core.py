@@ -697,9 +697,15 @@ def setup_compositor_glow(scene):
     glare = _new(nt, "CompositorNodeGlare", (60, 0))
     glare.glare_type = "FOG_GLOW"
     glare.quality = "HIGH"
-    glare.threshold = 1.6
-    glare.size = 7
-    glare.mix = 0.0
+    # Blender 4.5 LTS 合成器 Glare 参数迁移至输入接口（旧属性 threshold/mix 不再生效）
+    if "Threshold" in glare.inputs:
+        glare.inputs["Threshold"].default_value = 4.5
+        glare.inputs["Strength"].default_value = 0.28
+        glare.inputs["Size"].default_value = 0.35
+    else:
+        glare.threshold = 4.5
+        glare.size = 6
+        glare.mix = -0.35
     comp = _new(nt, "CompositorNodeComposite", (380, 0))
     nt.links.new(rl.outputs["Image"], glare.inputs["Image"])
     nt.links.new(glare.outputs["Image"], comp.inputs["Image"])
@@ -772,6 +778,7 @@ def apply_dark_grey_differentiation(damaged=False):
 def _inject_ortho_detail_layer(
     nt, bsdf, relief_img, col_img, decal_img, bounds,
     axis="TOP_XY", bump_str=0.88, bump_dist=0.036, logo_r_img=None,
+    emissive_img=None, emissive_strength=7.5,
 ):
     """将 4K SDF 2.5D 表面工程细节贴图（Relief R=Height/G=AO/B=Curv + Col RGBA + Decal RGBA + 可选单侧 Logo）
     无损叠加到已有 Principled BSDF 上。全 Object-Space 坐标，完美跟随 PIVOT_* 旋转，且自动越界裁切归零。
@@ -860,6 +867,24 @@ def _inject_ortho_detail_layer(
         cur_col = _mix_col(nt, log_a, cur_col, t_log.outputs["Color"])
         cur_rgh = _mix_f(nt, log_a, cur_rgh, 0.42)
 
+    # 5. 可选轨道 B 4K 嵌槽自发光微光层（与 45° SDF 凹缝/斜百叶像素级重合，支持多层叠加不覆盖）
+    if emissive_img is not None and "Emission Color" in bsdf.inputs:
+        t_em = _new(nt, "ShaderNodeTexImage", (-680, -1460), image=emissive_img, extension="CLIP")
+        _in(nt, t_em.inputs["Vector"], uv)
+        em_mask = _math(nt, "MULTIPLY", face_mask, t_em.outputs["Alpha"], clamp=True)
+        em_scaled = _cscale(nt, t_em.outputs["Color"], _math(nt, "MULTIPLY", em_mask, emissive_strength))
+        sock_ec = bsdf.inputs["Emission Color"]
+        if sock_ec.is_linked:
+            prev_ec = sock_ec.links[0].from_socket
+            nt.links.remove(sock_ec.links[0])
+            add_ec = _new(nt, "ShaderNodeVectorMath", (-240, -1460), operation="ADD")
+            _in(nt, add_ec.inputs[0], prev_ec)
+            _in(nt, add_ec.inputs[1], em_scaled)
+            _in(nt, sock_ec, add_ec.outputs[0])
+        else:
+            _in(nt, sock_ec, em_scaled)
+        _in(nt, bsdf.inputs["Emission Strength"], 1.0)
+
     _in(nt, bsdf.inputs["Base Color"], cur_col)
     _in(nt, bsdf.inputs["Metallic"], cur_met)
     _in(nt, bsdf.inputs["Roughness"], cur_rgh)
@@ -914,8 +939,11 @@ def apply_top_detail_maps(damaged=False):
     side_cargo = _load_detail_set("side_cargo")
     side_eng = _load_detail_set("side_eng")
     side_eng_logo_r = _reload_packed_image(os.path.join(TEX_DIR, "side_eng_logo_r.png"), "sRGB")
+    fwd_top_em = _reload_packed_image(os.path.join(TEX_DIR, "top_fwd_emissive.png"), "sRGB")
+    spd_top_em = _reload_packed_image(os.path.join(TEX_DIR, "top_spd_emissive.png"), "sRGB")
+    side_fwd_pod_em = _reload_packed_image(os.path.join(TEX_DIR, "side_fwd_pod_emissive.png"), "sRGB")
 
-    # 1. FWD 橙甲（顶面 top_fwd + 翼肩侧壁 side_fwd_pod 双正交无冲突叠加）
+    # 1. FWD 橙甲（顶面 top_fwd + 翼肩侧壁 side_fwd_pod 双正交无冲突叠加 + 45° 嵌槽自发光）
     if any(fwd_top) or any(side_fwd_pod):
         m_fwd = bpy.data.materials.get("M_Orange_FwdTop") or bpy.data.materials.new("M_Orange_FwdTop")
         build_orange_mat(m_fwd, damaged=damaged)
@@ -924,11 +952,13 @@ def apply_top_detail_maps(damaged=False):
             _inject_ortho_detail_layer(
                 m_fwd.node_tree, bsdf, *fwd_top,
                 bounds=(-23.0, 8.4, -6.8, 6.8), axis="TOP_XY", bump_str=0.88, bump_dist=0.036,
+                emissive_img=fwd_top_em, emissive_strength=7.5,
             )
         if any(side_fwd_pod):
             _inject_ortho_detail_layer(
                 m_fwd.node_tree, bsdf, *side_fwd_pod,
                 bounds=(-17.5, -5.0, -3.5, 5.2), axis="SIDE_YZ", bump_str=0.88, bump_dist=0.036,
+                emissive_img=side_fwd_pod_em, emissive_strength=9.0,
             )
         for ob in bpy.data.objects:
             if ob.type == "MESH" and ob.name.startswith("FWD_"):
@@ -937,7 +967,7 @@ def apply_top_detail_maps(damaged=False):
                         slot.material = m_fwd
                         stats["fwd_top_slots"] += 1
 
-    # 2. SPD 中轴背脊顶甲（top_spd）
+    # 2. SPD 中轴背脊顶甲（top_spd + 局部 45° 短槽微光）
     if any(spd_top):
         m_spd = bpy.data.materials.get("M_Dark_Armor_SpdTop") or bpy.data.materials.new("M_Dark_Armor_SpdTop")
         build_gunmetal_mat(m_spd, damaged=damaged, variant="armor_matte")
@@ -945,6 +975,7 @@ def apply_top_detail_maps(damaged=False):
         _inject_ortho_detail_layer(
             m_spd.node_tree, bsdf, *spd_top,
             bounds=(-11.5, 22.0, -4.2, 4.2), axis="TOP_XY", bump_str=0.90, bump_dist=0.038,
+            emissive_img=spd_top_em, emissive_strength=7.0,
         )
         for ob in bpy.data.objects:
             if ob.type == "MESH" and ob.name.startswith("SPD_"):
