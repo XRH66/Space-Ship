@@ -946,6 +946,27 @@ POD_A1A_V3 = {
     "cargo_gap": 0.15,
 }
 
+# 舰首腹下重工起落滑撬与公用机械架（爆炸图 02 LOWER UTILITY & SENSOR CHIN，三视实测 spec Z 基准）
+LDG_FWD = {
+    "y_guard_tip":  -19.50,
+    "y_skid_front": -18.35,
+    "y_core_front": -16.80,
+    "y_core_rear":  -11.80,
+    "y_skid_rear":  -11.40,
+    "y_strut_rear":  -9.70,
+    "z_floor_root":  -3.25,   # 埋入 FWD_core_floor (-3.30) 50 mm 生根
+    "z_skid_bot":    -6.10,   # 实测底线 py689-692 (-6.02..-6.18)
+    "x_half_max":     2.30,   # 实测正视半宽 2.37 m 内收，避开两侧下推进器
+    "skid_x":       (1.15, 1.95),   # 左右双主滑撬脚（+X 侧）
+    "core_x":       (0.00, 1.40),
+    "cheek_x":      (1.40, 2.10),
+    "shelf":        {"x1": 1.65, "y0": -18.80, "y1": -16.60, "z0": -3.45, "z1": -2.85},
+    "guard_d":       0.14,
+    "guard_x":       2.15,
+    "belly_rails_y": (-9.50, 7.00),
+    "belly_rails_z": (-3.62, -3.28),
+}
+
 MASKS = {
     # D018 分区掩膜：本轮改动区（世界 Y 区间）不计像素差，其余 < 3/255
     "R1_spd_v4a":  {"y": (-10.30, 20.45), "z": (4.50, 6.90)},
@@ -962,6 +983,9 @@ MASKS = {
         ("TRS_mid",   "FWD_wedge"),    # 桁架墙贴芯壁 X=4.35 + 吊座嵌入
         ("TRS_mid",   "MID_08"),       # 横框端板与端盖悬臂挂接 08 内框（50 mm）
         ("SPD_keel",  "TRS_mid"),      # 端盖悬臂脊柱侧竖向连接件
+        ("FWD_wedge", "LDG_fwd"),      # 腹下起落架埋入 FWD_core_floor 50 mm 生根
+        ("POD_duc",   "LDG_fwd"),      # 腹下后斜撑与货舱底轨衔接
+        ("POD_duc",   "TRS_mid"),      # 错落腹挂货舱 2/3 顶部与 TRS 底纵梁/底槛挂接
     ],
 }
 

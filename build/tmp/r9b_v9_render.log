@@ -1,0 +1,354 @@
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+Fra:1 Mem:17.40M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_fwd_01
+Fra:1 Mem:17.40M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pod_lower_01
+Fra:1 Mem:17.40M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_nozzle_01
+Fra:1 Mem:17.41M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_lower_thruster_01
+Fra:1 Mem:17.42M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pipes_01
+Fra:1 Mem:19.44M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_bolts_01
+Fra:1 Mem:19.45M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_seam_collar_01
+Fra:1 Mem:23.39M (Peak 26.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:19.08M (Peak 26.14M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:19.08M (Peak 26.14M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:19.08M (Peak 26.14M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:19.08M (Peak 26.14M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.23 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.23 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.23 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.23 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.23 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.23 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.23 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.23 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.23 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.23 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.23 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:19.92M (Peak 47.18M) | Time:00:00.23 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH light 22/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_fwd_01 2/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_nozzle_01 4/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_seam_collar_01 19/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_bolts_01 20/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_lower_thruster_01 15/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_lower_thruster_01 15/21 | Building OptiX acceleration structure
+Fra:1 Mem:20.83M (Peak 47.18M) | Time:00:00.23 | Mem:0.84M, Peak:0.84M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building BVH
+Fra:1 Mem:21.01M (Peak 47.18M) | Time:00:00.23 | Mem:0.84M, Peak:0.84M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:1.48M, Peak:2.55M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:1.48M, Peak:2.55M | Scene, ViewLayer | Updating Scene BVH | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:1.48M, Peak:2.55M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:1.48M, Peak:2.55M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.24 | Mem:1.48M, Peak:2.55M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.51M, Peak:3.51M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.63M, Peak:3.71M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:28.64M (Peak 47.18M) | Time:00:00.26 | Mem:581.22M, Peak:581.22M | Scene, ViewLayer | Sample 0/128
+Fra:1 Mem:139.38M (Peak 139.38M) | Time:00:00.27 | Remaining:00:01.68 | Mem:691.96M, Peak:691.96M | Scene, ViewLayer | Sample 1/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:01.50 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Sample 128/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:01.50 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Finished
+Saved: 'X:\General-Project\Space-Ship\renders\sample\eng_housing_v9_side.png'
+Time: 00:01.71 (Saving: 00:00.13)
+
+Fra:1 Mem:19.47M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_fwd_01
+Fra:1 Mem:19.47M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_nozzle_01
+Fra:1 Mem:19.48M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pod_waist_core_01
+Fra:1 Mem:19.55M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_collar_01
+Fra:1 Mem:19.58M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_nozzle_01
+Fra:1 Mem:19.64M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pipes_01
+Fra:1 Mem:19.67M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_bolts_01
+Fra:1 Mem:19.71M (Peak 28.87M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SUN
+Fra:1 Mem:23.39M (Peak 28.87M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:19.08M (Peak 28.87M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:19.08M (Peak 28.87M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:19.08M (Peak 28.87M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:19.08M (Peak 28.87M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.24 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.24 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.24 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.24 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.24 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.24 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.24 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.24 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.24 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.24 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.24 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:19.92M (Peak 47.18M) | Time:00:00.24 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH light 22/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_nozzle_01 4/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_aft_collar_01 12/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_seam_collar_01 19/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.24 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_bolts_01 20/21 | Building OptiX acceleration structure
+Fra:1 Mem:20.89M (Peak 47.18M) | Time:00:00.24 | Mem:0.77M, Peak:0.77M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building BVH
+Fra:1 Mem:20.89M (Peak 47.18M) | Time:00:00.24 | Mem:0.77M, Peak:0.77M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.25 | Mem:1.48M, Peak:2.51M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.25 | Mem:1.48M, Peak:2.51M | Scene, ViewLayer | Updating Scene BVH | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.25 | Mem:1.48M, Peak:2.51M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.25 | Mem:1.48M, Peak:2.51M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:1.48M, Peak:2.51M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.51M, Peak:3.51M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.25 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.63M, Peak:3.71M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.25 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:28.64M (Peak 47.18M) | Time:00:00.27 | Mem:581.22M, Peak:581.22M | Scene, ViewLayer | Sample 0/128
+Fra:1 Mem:139.38M (Peak 139.38M) | Time:00:00.28 | Remaining:00:01.70 | Mem:691.96M, Peak:691.96M | Scene, ViewLayer | Sample 1/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:01.57 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Sample 128/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:01.57 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Finished
+Saved: 'X:\General-Project\Space-Ship\renders\sample\eng_housing_v9_top.png'
+Time: 00:01.79 (Saving: 00:00.13)
+
+Fra:1 Mem:19.47M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_fwd_01
+Fra:1 Mem:19.47M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_top_grille_01
+Fra:1 Mem:19.48M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_collar_01
+Fra:1 Mem:19.48M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_vents_01
+Fra:1 Mem:19.52M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pylon_01
+Fra:1 Mem:19.53M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_seam_collar_01
+Fra:1 Mem:19.62M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_bolts_01
+Fra:1 Mem:23.39M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:19.08M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:19.08M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:19.08M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:19.08M (Peak 29.05M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:19.92M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH light 22/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH light 22/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_nozzle_01 4/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_lower_thruster_01 15/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_lower_thruster_01 15/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.71M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.71M | Scene, ViewLayer | Updating Scene BVH | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.71M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.71M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.71M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.51M, Peak:3.51M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.63M, Peak:3.71M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:28.64M (Peak 47.18M) | Time:00:00.25 | Mem:581.22M, Peak:581.22M | Scene, ViewLayer | Sample 0/128
+Fra:1 Mem:139.38M (Peak 139.38M) | Time:00:00.26 | Remaining:00:01.26 | Mem:691.96M, Peak:691.96M | Scene, ViewLayer | Sample 1/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:01.01 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Sample 128/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:01.01 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Finished
+Saved: 'X:\General-Project\Space-Ship\renders\sample\eng_housing_v9_front.png'
+Time: 00:01.21 (Saving: 00:00.13)
+
+Fra:1 Mem:19.47M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_fwd_01
+Fra:1 Mem:19.47M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_mech_01
+Fra:1 Mem:19.47M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_top_grille_01
+Fra:1 Mem:19.48M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pod_upper_01
+Fra:1 Mem:19.49M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pod_waist_core_01
+Fra:1 Mem:19.51M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_collar_01
+Fra:1 Mem:19.65M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_nozzle_01
+Fra:1 Mem:19.77M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_vents_01
+Fra:1 Mem:19.81M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_lower_thruster_01
+Fra:1 Mem:20.04M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pipes_01
+Fra:1 Mem:20.30M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_bolts_01
+Fra:1 Mem:23.39M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:19.08M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:19.08M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:19.08M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:19.08M (Peak 30.63M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.22 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:19.92M (Peak 47.18M) | Time:00:00.22 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH light 22/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_fwd_01 2/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_nozzle_01 4/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_pod_upper_01 8/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_aft_nozzle_01 13/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_lower_nozzle_01 16/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_bolts_01 20/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.99M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_lower_thruster_01 15/21 | Building BVH
+Fra:1 Mem:19.99M (Peak 47.18M) | Time:00:00.22 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_pipes_01 18/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.57M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.57M | Scene, ViewLayer | Updating Scene BVH | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.57M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.57M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.57M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.51M, Peak:3.51M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.63M, Peak:3.71M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:28.64M (Peak 47.18M) | Time:00:00.24 | Mem:581.22M, Peak:581.22M | Scene, ViewLayer | Sample 0/128
+Fra:1 Mem:139.38M (Peak 139.38M) | Time:00:00.26 | Remaining:00:02.55 | Mem:691.96M, Peak:691.96M | Scene, ViewLayer | Sample 1/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:02.12 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Sample 128/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:02.12 | Mem:691.97M, Peak:739.44M | Scene, ViewLayer | Finished
+Saved: 'X:\General-Project\Space-Ship\renders\sample\eng_housing_v9_oblique.png'
+Time: 00:02.33 (Saving: 00:00.14)
+
+Fra:1 Mem:19.47M (Peak 29.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_fwd_01
+Fra:1 Mem:19.47M (Peak 29.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_front_ducts_01
+Fra:1 Mem:19.48M (Peak 29.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_vents_01
+Fra:1 Mem:19.48M (Peak 29.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pipes_01
+Fra:1 Mem:19.51M (Peak 29.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_seam_collar_01
+Fra:1 Mem:19.65M (Peak 29.53M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_bolts_01
+Fra:1 Mem:23.39M (Peak 29.53M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:19.08M (Peak 29.53M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:19.08M (Peak 29.53M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:19.08M (Peak 29.53M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:19.08M (Peak 29.53M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.21 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.21 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.21 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.21 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.21 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:19.16M (Peak 47.18M) | Time:00:00.21 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.21 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.21 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.21 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.21 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:19.17M (Peak 47.18M) | Time:00:00.21 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:19.92M (Peak 47.18M) | Time:00:00.21 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH light 22/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_top_grille_01 7/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_aft_nozzle_01 13/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_pylon_01 17/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_pipes_01 18/21 | Building BVH
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_seam_collar_01 19/21 | Building OptiX acceleration structure
+Fra:1 Mem:20.10M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_bolts_01 20/21 | Building BVH
+Fra:1 Mem:20.19M (Peak 47.18M) | Time:00:00.21 | Mem:0.76M, Peak:0.76M | Scene, ViewLayer | Updating Geometry BVH ENG_bolts_01 20/21 | Building OptiX acceleration structure
+Fra:1 Mem:21.23M (Peak 47.18M) | Time:00:00.21 | Mem:0.87M, Peak:0.87M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building BVH
+Fra:1 Mem:21.23M (Peak 47.18M) | Time:00:00.21 | Mem:0.87M, Peak:0.87M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:1.48M, Peak:2.53M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:1.48M, Peak:2.53M | Scene, ViewLayer | Updating Scene BVH | Building OptiX acceleration structure
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:1.48M, Peak:2.53M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:19.91M (Peak 47.18M) | Time:00:00.22 | Mem:1.48M, Peak:2.53M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:1.48M, Peak:2.53M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.51M, Peak:3.51M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.52M, Peak:3.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:21.95M (Peak 47.18M) | Time:00:00.23 | Mem:3.60M, Peak:3.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.71M, Peak:3.71M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.63M, Peak:3.71M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:22.07M (Peak 47.18M) | Time:00:00.23 | Mem:3.72M, Peak:3.72M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:28.64M (Peak 47.18M) | Time:00:00.24 | Mem:581.22M, Peak:581.22M | Scene, ViewLayer | Sample 0/128
+Fra:1 Mem:139.38M (Peak 139.38M) | Time:00:00.26 | Remaining:00:02.54 | Mem:691.96M, Peak:691.96M | Scene, ViewLayer | Sample 1/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:02.39 | Mem:691.97M, Peak:739.43M | Scene, ViewLayer | Sample 128/128
+Fra:1 Mem:202.68M (Peak 297.60M) | Time:00:02.39 | Mem:691.97M, Peak:739.43M | Scene, ViewLayer | Finished
+Saved: 'X:\General-Project\Space-Ship\renders\sample\eng_housing_v9_close.png'
+Time: 00:02.63 (Saving: 00:00.16)
+
+Fra:1 Mem:16.06M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_fwd_01
+Fra:1 Mem:16.07M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_upper_mech_01
+Fra:1 Mem:16.07M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pod_upper_01
+Fra:1 Mem:16.07M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_front_ducts_01
+Fra:1 Mem:16.08M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_aft_collar_01
+Fra:1 Mem:16.09M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_lower_thruster_01
+Fra:1 Mem:16.13M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_pipes_01
+Fra:1 Mem:16.16M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ENG_bolts_01
+Fra:1 Mem:16.45M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SUN
+Fra:1 Mem:18.18M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:15.57M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:15.57M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:15.57M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:15.57M (Peak 19.88M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:15.66M (Peak 43.68M) | Time:00:00.20 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:15.67M (Peak 43.68M) | Time:00:00.20 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:15.67M (Peak 43.68M) | Time:00:00.20 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:15.67M (Peak 43.68M) | Time:00:00.20 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.02M, Peak:0.02M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Geometry BVH light 22/21 | Building BVH
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_fwd_01 2/21 | Building BVH
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Geometry BVH ENG_upper_fwd_01 2/21 | Building OptiX acceleration structure
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Geometry BVH ENG_front_ducts_01 11/21 | Building BVH
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Geometry BVH ENG_aft_collar_01 12/21 | Building BVH
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building BVH
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.20 | Mem:0.39M, Peak:0.39M | Scene, ViewLayer | Updating Geometry BVH SUN 21/21 | Building OptiX acceleration structure
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.21 | Mem:0.77M, Peak:1.25M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.21 | Mem:0.77M, Peak:1.25M | Scene, ViewLayer | Updating Scene BVH | Building OptiX acceleration structure
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.21 | Mem:0.77M, Peak:1.25M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:16.04M (Peak 43.68M) | Time:00:00.21 | Mem:0.77M, Peak:1.25M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:0.77M, Peak:1.25M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:1.80M, Peak:1.80M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:1.80M, Peak:1.80M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:1.80M, Peak:1.80M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:1.80M, Peak:1.80M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:1.80M, Peak:1.80M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:1.89M, Peak:1.89M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:17.07M (Peak 43.68M) | Time:00:00.21 | Mem:1.89M, Peak:1.89M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:17.19M (Peak 43.68M) | Time:00:00.21 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:17.19M (Peak 43.68M) | Time:00:00.21 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:17.19M (Peak 43.68M) | Time:00:00.21 | Mem:1.92M, Peak:2.00M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:17.19M (Peak 43.68M) | Time:00:00.21 | Mem:2.01M, Peak:2.01M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:17.19M (Peak 43.68M) | Time:00:00.21 | Mem:2.01M, Peak:2.01M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:17.19M (Peak 43.68M) | Time:00:00.21 | Mem:2.01M, Peak:2.01M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:23.76M (Peak 43.68M) | Time:00:00.22 | Mem:579.51M, Peak:579.51M | Scene, ViewLayer | Sample 0/128
+Fra:1 Mem:134.50M (Peak 134.50M) | Time:00:00.23 | Remaining:00:01.01 | Mem:690.25M, Peak:690.25M | Scene, ViewLayer | Sample 1/128
+Fra:1 Mem:197.80M (Peak 292.72M) | Time:00:00.88 | Mem:690.26M, Peak:737.72M | Scene, ViewLayer | Sample 128/128
+Fra:1 Mem:197.80M (Peak 292.72M) | Time:00:00.88 | Mem:690.26M, Peak:737.72M | Scene, ViewLayer | Finished
+Saved: 'X:\General-Project\Space-Ship\renders\sample\eng_housing_v9_section.png'
+Time: 00:01.11 (Saving: 00:00.14)
+
+DSH_ENG_AUDIT {"objects": 19, "tris": 35938, "nonmanifold": 0, "degenerate": 0, "bad_slots": [], "bbox": [[3.55, 10.5547, -4.9454], [9.005, 23.34, 6.7662]], "tilt_eq_up": true, "tilt_eq_lo": true, "up_tilt_dx_at_top": 0.4695, "lo_tilt_dx_at_bottom": 0.4695, "up_sec_world": [3.118, 3.919, 3.281, 3.266, 4.782, 2.468, 5.414, 2.698, 6.705, 5.126, 6.498, 5.802, 5.086, 6.553, 4.409, 6.347], "lo_sec_world": [4.154, -4.723, 4.56, -4.847, 6.149, -4.002, 6.273, -3.596, 5.264, -1.698, 4.858, -1.574, 3.269, -2.419, 3.144, -2.825], "tris_per_object": {"ENG_upper_fwd_01": 596, "ENG_upper_aft_01": 1956, "ENG_upper_nozzle_01": 1984, "ENG_upper_mech_01": 5144, "ENG_intake_vanes_01": 864, "ENG_top_grille_01": 1404, "ENG_pod_upper_01": 1212, "ENG_pod_lower_01": 768, "ENG_pod_waist_core_01": 2268, "ENG_front_ducts_01": 3556, "ENG_aft_collar_01": 2308, "ENG_aft_nozzle_01": 316, "ENG_aft_vents_01": 60, "ENG_lower_thruster_01": 5774, "ENG_lower_nozzle_01": 1216, "ENG_pylon_01": 1068, "ENG_pipes_01": 4424, "ENG_seam_collar_01": 60, "ENG_bolts_01": 960}, "boxes": {"ENG_upper_fwd_01": [[3.55, 10.5547, 2.4013], [6.7415, 15.35, 6.7662]], "ENG_upper_aft_01": [[3.55, 15.335, 2.3999], [6.711, 21.46, 6.7075]], "ENG_upper_nozzle_01": [[3.7222, 21.0, 3.3141], [6.0592, 22.66, 5.6511]], "ENG_upper_mech_01": [[5.3077, 11.053, 2.7607], [6.7951, 21.0, 6.6116]], "ENG_intake_vanes_01": [[3.7169, 10.8658, 3.1886], [6.3637, 12.0483, 6.0015]], "ENG_top_grille_01": [[5.085, 16.4, 5.8795], [6.1946, 17.6, 6.5425]], "ENG_pod_upper_01": [[6.15, 13.7, 0.65], [8.99, 20.55, 2.75]], "ENG_pod_lower_01": [[6.15, 13.7, -3.25], [8.99, 20.55, -0.75]], "ENG_pod_waist_core_01": [[6.15, 13.85, -0.88], [8.9, 20.45, 0.78]], "ENG_front_ducts_01": [[6.35, 13.03, -3.24], [8.55, 13.7, 2.59]], "ENG_aft_collar_01": [[6.15, 20.8, -3.55], [8.88, 22.925, 3.5511]], "ENG_aft_nozzle_01": [[6.64, 21.72, -2.56], [8.36, 23.34, 2.462]], "ENG_aft_vents_01": [[8.826, 21.3, 1.316], [8.836, 21.92, 2.348]], "ENG_lower_thruster_01": [[3.55, 10.96, -4.9454], [6.3713, 20.6, -0.92]], "ENG_lower_nozzle_01": [[3.6347, 19.32, -4.1153], [5.6653, 20.73, -2.0847]], "ENG_pylon_01": [[3.55, 12.845, -2.35], [6.25, 20.62, 2.95]], "ENG_pipes_01": [[5.86, 13.95, 2.6], [6.13, 20.15, 3.62]], "ENG_seam_collar_01": [[3.55, 12.42, -3.245], [8.7, 20.86, 6.478]], "ENG_bolts_01": [[3.6123, 10.945, -4.1605], [9.005, 22.915, 4.9211]]}, "em_faces": {"ENG_upper_nozzle_01": 102, "ENG_aft_nozzle_01": 48, "ENG_lower_nozzle_01": 18}, "em_nozzles": ["ENG_aft_nozzle_01", "ENG_lower_nozzle_01", "ENG_upper_nozzle_01"], "mirror": [], "mods": {"ENG_upper_fwd_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_upper_aft_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_upper_nozzle_01": [], "ENG_upper_mech_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_intake_vanes_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_top_grille_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_pod_upper_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_pod_lower_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_pod_waist_core_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_front_ducts_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_aft_collar_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_aft_nozzle_01": [], "ENG_aft_vents_01": [], "ENG_lower_thruster_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_lower_nozzle_01": [], "ENG_pylon_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_pipes_01": ["BEVEL", "WEIGHTED_NORMAL"], "ENG_seam_collar_01": [], "ENG_bolts_01": []}, "x_ok": true, "tris_ok": true, "nozzles_ok": true, "topology_ok": true, "v8": {"collar_flat_top": 6.7662, "vnotch_rear": 6.4936, "cowl_front_vnotch": 6.4946, "cowl_platform_top": 6.7075, "cowl_tail_top": 6.2769, "cowl_tail_y": 21.46, "nozzle_bbox": [[3.7222, 21.0, 3.3141], [6.0592, 22.66, 5.6511]], "nozzle_drift": 0.0, "ok": true}, "v9": {"pod_upper_box": [[6.15, 13.7, 0.65], [8.99, 20.55, 2.75]], "pod_lower_box": [[6.15, 13.7, -3.25], [8.99, 20.55, -0.75]], "aft_collar_box": [[6.15, 20.8, -3.55], [8.88, 22.925, 3.5511]], "pod_upper_step_x": 8.99, "pod_upper_outer_y": [14.0553, 20.1935], "pod_upper_inner_x": 8.85, "pod_lower_step_x": 8.99, "pod_lower_outer_y": [14.0553, 20.1934], "pod_lower_inner_x": 8.85, "neck_x_max": 8.7, "step_out": 0.14, "neck_gap": 0.25, "collar_rise": 0.8, "collar_drop": 0.3, "frozen_drift": {"ENG_upper_aft_01": 0.0, "ENG_upper_nozzle_01": 0.0, "ENG_lower_nozzle_01": 0.0, "ENG_aft_nozzle_01": 0.0}, "ok": true}}
+Info: Saved as "eng_housing_v9.blend"
+DSH_RESULT {"ok": true, "name": "eng_housing_v9", "module": "modules\\mod_B1_eng_housing.py", "objects": ["ENG_upper_fwd_01", "ENG_upper_aft_01", "ENG_upper_nozzle_01", "ENG_upper_mech_01", "ENG_intake_vanes_01", "ENG_top_grille_01", "ENG_pod_upper_01", "ENG_pod_lower_01", "ENG_pod_waist_core_01", "ENG_front_ducts_01", "ENG_aft_collar_01", "ENG_aft_nozzle_01", "ENG_aft_vents_01", "ENG_lower_thruster_01", "ENG_lower_nozzle_01", "ENG_pylon_01", "ENG_pipes_01", "ENG_seam_collar_01", "ENG_bolts_01"], "object_count": 19, "triangles": 35938, "nonmanifold": 0, "degenerate": 0, "bad_material_slots": [], "per_object": [{"name": "ENG_upper_fwd_01", "tris": 596, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal"], "slots_assigned": true}, {"name": "ENG_upper_aft_01", "tris": 1956, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Orange", "M_Black"], "slots_assigned": true}, {"name": "ENG_upper_nozzle_01", "tris": 1984, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey", "M_Emissive_Core"], "slots_assigned": true}, {"name": "ENG_upper_mech_01", "tris": 5144, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Orange", "M_Gunmetal", "M_Black", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_intake_vanes_01", "tris": 864, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_top_grille_01", "tris": 1404, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_pod_upper_01", "tris": 1212, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black"], "slots_assigned": true}, {"name": "ENG_pod_lower_01", "tris": 768, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black"], "slots_assigned": true}, {"name": "ENG_pod_waist_core_01", "tris": 2268, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_front_ducts_01", "tris": 3556, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_aft_collar_01", "tris": 2308, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_LabelGrey", "M_RedLamp"], "slots_assigned": true}, {"name": "ENG_aft_nozzle_01", "tris": 316, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey", "M_Emissive_Core"], "slots_assigned": true}, {"name": "ENG_aft_vents_01", "tris": 60, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Black"], "slots_assigned": true}, {"name": "ENG_lower_thruster_01", "tris": 5774, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_lower_nozzle_01", "tris": 1216, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey", "M_Emissive_Core"], "slots_assigned": true}, {"name": "ENG_pylon_01", "tris": 1068, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_Black", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_pipes_01", "tris": 4424, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Gunmetal", "M_LabelGrey"], "slots_assigned": true}, {"name": "ENG_seam_collar_01", "tris": 60, "nonmanifold": 0, "degenerate": 0, "slots": ["M_Black"], "slots_assigned": true}, {"name": "ENG_bolts_01", "tris": 960, "nonmanifold": 0, "degenerate": 0, "slots": ["M_LabelGrey"], "slots_assigned": true}], "bbox": [[3.549999952316284, 10.554685592651367, -4.945355415344238], [9.005000114440918, 23.34000015258789, 6.766229629516602]], "body_bbox": null, "bbox_expected": {"y_len": 11.72062350119904, "z_h": 7.602395209580838, "x_out": 8.8, "y0": -4.247002398081534, "y1": 7.473621103117505, "z_top": 4.228958083832335, "z_bot": -3.3734371257485023}, "bbox_delta": {}, "overlaps": [], "overlaps_object_bbox": [], "visibility": {}, "section": null, "corners90": {"ENG_upper_fwd_01": [0, [], 25], "ENG_upper_aft_01": [0, [], 22], "ENG_upper_nozzle_01": [0, [], 10], "ENG_upper_mech_01": [0, [], 21], "ENG_intake_vanes_01": [0, [], 21], "ENG_top_grille_01": [0, [], 16], "ENG_pod_upper_01": [0, [], 12], "ENG_pod_lower_01": [0, [], 12], "ENG_pod_waist_core_01": [0, [], 16], "ENG_front_ducts_01": [0, [], 14], "ENG_aft_collar_01": [0, [], 14], "ENG_aft_nozzle_01": [0, [], 9], "ENG_aft_vents_01": [0, [], 4], "ENG_lower_thruster_01": [0, [], 20], "ENG_lower_nozzle_01": [0, [], 10], "ENG_pylon_01": [0, [], 20], "ENG_pipes_01": [0, [], 14], "ENG_seam_collar_01": [1, [[20.86, -3.25, 90.0]], 7], "ENG_bolts_01": [1, [[10.95, -4.16, 90.0]], 10]}, "stripe_y0": null, "dark_ratio_front": null, "dark_top_faces": [["ENG_intake_vanes_01", 46, [3.75, 10.88, 3.75, 6.36, 12.04, 6.0]], ["ENG_top_grille_01", 132, [5.14, 16.41, 5.98, 6.19, 17.59, 6.54]], ["ENG_upper_fwd_01", 59, [3.63, 10.56, 3.82, 6.54, 15.34, 6.77]], ["ENG_upper_mech_01", 152, [5.32, 11.3, 3.74, 6.71, 20.94, 6.61]], ["ENG_upper_nozzle_01", 71, [3.9, 21.16, 3.74, 5.91, 22.41, 5.65]]], "outline": [], "steps": [], "bands": {}, "renders": {"side": "X:\\General-Project\\Space-Ship\\renders\\sample\\eng_housing_v9_side.png", "top": "X:\\General-Project\\Space-Ship\\renders\\sample\\eng_housing_v9_top.png", "front": "X:\\General-Project\\Space-Ship\\renders\\sample\\eng_housing_v9_front.png", "oblique": "X:\\General-Project\\Space-Ship\\renders\\sample\\eng_housing_v9_oblique.png", "close": "X:\\General-Project\\Space-Ship\\renders\\sample\\eng_housing_v9_close.png", "section": "X:\\General-Project\\Space-Ship\\renders\\sample\\eng_housing_v9_section.png"}, "blend": "X:\\General-Project\\Space-Ship\\build\\samples\\eng_housing_v9.blend", "samples": 128, "seconds": 11.2}
+
+Blender quit

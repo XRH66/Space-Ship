@@ -49,6 +49,8 @@ REGISTERED_MODULES = [
     {"id": "CPK_cockpit", "path": "modules/mod_B2_cockpit.py", "batch": "B2", "centerline": True, "enabled": True},
     {"id": "TRS_mid", "path": "modules/mod_B3_trs_mid.py", "batch": "B3", "centerline": False,
      "enabled": os.path.isfile(os.path.join(ROOT, "modules", "mod_B3_trs_mid.py"))},
+    {"id": "LDG_fwd", "path": "modules/mod_B6_ldg_fwd.py", "batch": "B6", "centerline": True,
+     "enabled": os.path.isfile(os.path.join(ROOT, "modules", "mod_B6_ldg_fwd.py"))},
 ]
 
 # 若某总成已有正式模块，从 REF_BLOCKOUT 中剔除对应旧白模代理块（避免视觉遮挡）

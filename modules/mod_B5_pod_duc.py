@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
-"""B5 前外挂 A1.A 橙舱 v3 + DUC 双层竖排进气涵道 + 腰部 3 块竖向暗甲货舱
+"""B5 前外挂 A1.A 橙舱 v4 + DUC 双层竖排进气涵道 + 腰舱错落腹挂货舱
 
-R6b 改法（依据 briefs/R6b_pod_a1a_v3.md、spec.POD_A1A_V3、INTERFACES["POD_DUC"]）：
-  1 前框模块独立成件：DUC 竖框外壳与主箱之间留 40 mm 二级缝 + 竖向护条；
-  2 主箱上前角 35° 大切角 0.80 m（沿斜面），polytope_from_planes 切出；
-  3 侧板整体内嵌 0.06 m，中部只保留 1 条横向压筋带（spec 5 道 / 深 0.04，不铺百叶）；
-  4 顶面独立上层盖板，向外悬挑 0.15 m，盖板下方一级暗缝 0.15 m；
-  5 底裙 2 级内收台阶（0.15 / 0.25），阶梯 extrude_y；
-  6 货舱块生根面 X=4.275、总长 -9.65..-4.55 不变，3 块之间各拉开 0.15 m（0.30→0.45），
-    缝内深黑连接骨 + 上下横梁 + 竖向腹板。
+R9a 改法（依据 briefs/R9a_pod_waist_rhythm.md、爆炸图 06. MODULAR VENTRAL CARGO PODS）：
+  1 下排 3 个矮壮腹挂货舱（原 3 根细高竖砖）：Z -4.25..0.35，比 08 底沿 -3.3734 探出 0.88 m；
+     X 4.275..6.82（< 7.05，与 08 内缘 7.0922 留 0.27 m 净隙）；四角 45° 切角 + 底部重工
+     围框脚架 + 中部横向卡箍（黑槽 + 上下凸筋）+ 检修盖 + 拉手槽；
+  2 纵向错落下沉：Y -9.65..-6.55 / -5.75..-2.65 / -1.95..+1.15（各 3.10 m，缝 0.80 / 0.70），
+     后两舱探入 08 前下方内侧，底部拉出两级阶梯；
+  3 上排 2 道横向叠放深炭装甲箱（Y -9.70..-4.35 / X 4.275..6.86）：
+     下箱 Z 0.55..1.65、上箱 Z 1.85..2.95，中间 0.20 m 大暗缝（深黑背板 + 4 道 GU 连接骨），
+     外表面上下双条装甲板 + 横向深黑工艺槽 + 3 道竖向加强筋；
+  4 腰舱连接件收进吊架压板：A 形吊架脚座改压在装甲箱顶 Z=2.95，挂点 X/Y 冻结。
 
-冻结：DUC_intake_01 叶片 / 进气口位置与 bbox 零漂移；POD_mounts_01 挂点位置不动；
-      生根面 X=4.30（货舱块 4.275）埋入 FWD_core_wall X=4.35 共 50–75 mm。
+冻结：A1.A 前框/主箱/顶盖/DUC_intake_01 外形与位置零漂移；DUC bbox 冻结校验保留；
+      生根面 X=4.275（A1.A 4.30）埋入 FWD_core_wall X=4.35 共 50–75 mm。
 Z 一律 spec 基准；坐标系 +X 右舷，只建单侧。
 """
 import json
@@ -45,8 +47,6 @@ Z_TOP = 2.65
 Z_BODY_BOT = -2.55
 Z_STEP1 = -2.80
 Z_BOT = -3.05
-X_BLK_OUT = 6.95
-Z_BLK_BOT, Z_BLK_TOP = -2.95, 1.85
 BLK_ROOT = IF_POD["waist_x_in"]         # 4.275
 DUC_X0, DUC_X1 = 4.65, 7.35
 DUC_PORTS = ((0.05, 2.40), (-2.75, -0.35))
@@ -80,23 +80,27 @@ RIB_Z0, RIB_DZ = -1.34, 0.22
 RIBS_Z = tuple(RIB_Z0 + i * RIB_DZ for i in range(V3["mid_ribs_n"]))
 RIB_Y0, RIB_Y1 = -12.80, -10.55
 
-# 货舱块：总长 -9.65..-4.55 不变，缝宽 0.30 -> 0.30 + cargo_gap
-BLK_F, BLK_B = -9.65, -4.55
-BLK_GAP = 0.30 + V3["cargo_gap"]
-BLK_L = ((BLK_B - BLK_F) - 2.0 * BLK_GAP) / 3.0
-Y_BLOCKS = [(BLK_F, BLK_F + BLK_L),
-            (BLK_F + BLK_L + BLK_GAP, BLK_F + 2.0 * BLK_L + BLK_GAP),
-            (BLK_F + 2.0 * (BLK_L + BLK_GAP), BLK_B)]
-GAPS = [(Y_BLOCKS[0][1], Y_BLOCKS[1][0]), (Y_BLOCKS[1][1], Y_BLOCKS[2][0])]
-GAP_C = [round(0.5 * (a + b), 4) for a, b in GAPS]
-
 COL_TOP = 2.63
-BLK_XZ = kit.chamfer_rect(BLK_ROOT, X_BLK_OUT, Z_BLK_BOT, Z_BLK_TOP, 0.30)
-BLK_LIP_XZ = kit.chamfer_rect(4.45, 6.68, -3.03, -2.86, 0.035)
-BELT_Z = (-1.15, 0.72)
-BEAM_X = (4.30, 4.92)
-BEAM_Z = (2.08, 2.42)
-REAR_Y = (-4.63, -4.48)
+
+# R9a 腰舱重排：下排 3 个矮壮腹挂货舱（错落下沉）+ 上排 2 道横向叠放装甲箱
+POD_Z0, POD_Z1 = -4.25, 0.35            # 腹挂货舱 Z（比 08 底沿 -3.3734 探出 0.88）
+POD_X0, POD_X1 = BLK_ROOT, 6.82         # X < 7.05（08 内缘 7.0922，净隙 0.27）
+POD_CH = 0.55                           # 侧视四角 45° 切角
+POD_XF = 6.844                          # Y > -4.0 区域外凸上限（< 6.85）
+POD_FZ = -3.55                          # 底托框顶面
+Y_PODS = ((-9.65, -6.55), (-5.75, -2.65), (-1.95, 1.15))
+BELT_Z0, BELT_Z1 = -1.70, -1.20         # 中部横向卡箍带
+BELT_GROOVE = (-1.58, -1.32)            # 卡箍中间深黑槽
+HANDLE_Z = -3.05                        # 外立面拉手槽中心
+HATCH_Z_POD = -2.55                     # 外立面检修盖中心
+BOX_Y0, BOX_Y1 = -9.70, -4.35           # 上排横箱 Y
+BOX_X1 = 6.86                           # 横箱主箱体外表面
+BOX_Z_LO = (0.55, 1.65)                 # 下横箱
+BOX_Z_HI = (1.85, 2.95)                 # 上横箱
+BOX_SEAM_Z = (1.65, 1.85)               # 两箱之间 0.20 大暗缝
+CARGO_SEAM_Z = (0.35, 0.55)             # 舱顶与下横箱之间 0.20 暗缝
+BOX_RIBS_Y = (BOX_Y0 + 1.01, 0.5 * (BOX_Y0 + BOX_Y1), BOX_Y1 - 1.01)
+HYD_YC = 0.5 * (Y_PODS[0][1] + Y_PODS[1][0])
 
 # L 型三级刻槽中心线（YZ 立面，13 mm 宽 / 6 mm 面差）
 L_SLOT = [(-12.348, -0.18), (-12.348, 1.90), (-12.16, 2.088), (-10.92, 2.088)]
@@ -157,32 +161,6 @@ def _ring_xy(sb, xo0, xo1, yo0, yo1, xi0, xi1, yi0, yi1, z0, z1, mat):
         sb.quad(A[i], A[j], B[j], B[i], mat)
         sb.quad(a[j], a[i], b[i], b[j], mat)
 
-
-def _strut(sb, a, b, w, mat, ext=0.02):
-    """两点间方截面斜撑（端部各多伸 ext，保证嵌进上下接头）。"""
-    A = Vector(a)
-    B = Vector(b)
-    d = B - A
-    L = d.length
-    if L < 1e-6:
-        return
-    Z = d / L
-    up = Vector((0.0, 0.0, 1.0))
-    if abs(Z.dot(up)) > 0.95:
-        up = Vector((1.0, 0.0, 0.0))
-    X = up.cross(Z).normalized()
-    Y = Z.cross(X).normalized()
-    m = Matrix((X, Y, Z)).transposed().to_4x4()
-    m.translation = A
-    kit.lbox(sb, -w * 0.5, w * 0.5, -w * 0.5, w * 0.5, -ext, L + ext, mat, m)
-
-
-def _pad(sb, cx, cy, z_surf, mat=GU, sx=0.30, sy=0.22, h=0.045):
-    """贴在水平顶面的吊架脚座（下沉 12 mm 进母体）。"""
-    x0, x1 = cx - sx * 0.5, cx + sx * 0.5
-    z0, z1 = z_surf - 0.012, z_surf + h
-    kit.prism_y(sb, [(x0, z0), (x1, z0), (x1, z1), (x0, z1)],
-                cy - sy * 0.5, cy + sy * 0.5, mat)
 
 
 def _bolt_x(sb, x, y, z, af=0.042, rise=0.010):
@@ -294,12 +272,26 @@ def _hatch_z(sb, x0, x1, y0, y1, z_surf):
             kit.cyl_z(sb, xx, yy, zc, zc + 0.010, 0.028, 8, LG)
 
 
-def _handle_slot(sb, yc, zc):
-    """外立面下沿拉手槽 | 框凸 22 mm、槽底黑衬、LG 横杆凹于框面 | 焊在货舱块外立面。"""
-    x0, xf = 6.948, 6.974
+def _hatch_pod(sb, yc, zc, wy, hz):
+    """腰舱外立面嵌入式检修盖 | 黑缝底衬 + 14 mm 厚盖板 + 中央锁芯 | 埋入箱体 4 mm。"""
+    w, h = wy * 0.5, hz * 0.5
+    e = 0.040
+    kit.prism_x(sb, [(yc - w - e, zc - h - e), (yc + w + e, zc - h - e),
+                     (yc + w + e, zc + h + e), (yc - w - e, zc + h + e)],
+                 POD_X1 - 0.014, POD_X1 + 0.0005, BK)
+    kit.prism_x(sb, [(yc - w, zc - h), (yc + w, zc - h),
+                     (yc + w, zc + h), (yc - w, zc + h)],
+                POD_X1 - 0.004, POD_X1 + 0.010, GU)
+    xc = POD_X1 + 0.010
+    kit.cyl_y(sb, xc - 0.002, zc, yc - 0.070, yc + 0.070, 0.013, 10, LG)
+
+
+def _handle_slot(sb, yc, zc, x_surf=POD_X1):
+    """外立面下沿拉手槽 | 框凸 20 mm、槽底黑衬、LG 横杆凹于框面 | 焊在货舱外立面。"""
+    x0, xf = x_surf - 0.002, x_surf + 0.020
     kit.prism_x(sb, [(yc - 0.2315, zc - 0.1115), (yc + 0.2315, zc - 0.1115),
                      (yc + 0.2315, zc + 0.1115), (yc - 0.2315, zc + 0.1115)],
-                6.9315, 6.9515, BK)
+                x_surf - 0.0185, x_surf + 0.0015, BK)
     kit.prism_x(sb, [(yc - 0.290, zc + 0.110), (yc + 0.290, zc + 0.110),
                      (yc + 0.290, zc + 0.160), (yc - 0.290, zc + 0.160)], x0, xf, GU)
     kit.prism_x(sb, [(yc - 0.290, zc - 0.160), (yc + 0.290, zc - 0.160),
@@ -308,10 +300,10 @@ def _handle_slot(sb, yc, zc):
                      (yc - 0.230, zc + 0.114), (yc - 0.290, zc + 0.114)], x0, xf, GU)
     kit.prism_x(sb, [(yc + 0.230, zc - 0.114), (yc + 0.290, zc - 0.114),
                      (yc + 0.290, zc + 0.114), (yc + 0.230, zc + 0.114)], x0, xf, GU)
-    kit.cyl_y(sb, 6.956, zc, yc - 0.160, yc + 0.160, 0.014, 10, LG)
+    kit.cyl_y(sb, x_surf + 0.006, zc, yc - 0.160, yc + 0.160, 0.014, 10, LG)
     for yy in (yc - 0.160, yc + 0.160):
-        kit.prism_y(sb, [(6.9515, zc - 0.030), (6.972, zc - 0.030),
-                         (6.972, zc + 0.030), (6.9515, zc + 0.030)],
+        kit.prism_y(sb, [(x_surf + 0.0015, zc - 0.030), (x_surf + 0.018, zc - 0.030),
+                         (x_surf + 0.018, zc + 0.030), (x_surf + 0.0015, zc + 0.030)],
                     yy - 0.012, yy + 0.012, LG)
 
 
@@ -472,61 +464,79 @@ def build_duc(col):
     return kit.finish("DUC_intake_01", sb, col, bevel=0.006, bevel_segments=1)
 
 
-# ================================================================ 7. 腰部 3 块暗甲货舱（大暗缝）
+# ================================================================ 7. 腰舱：3 腹挂货舱 + 2 横向装甲箱（R9a）
 def build_waist(col):
+    """R9a 腰舱重排：下排 3 个矮壮腹挂货舱（错落下沉，Z -4.25..0.35）+ 上排 2 道横向装甲箱。
+
+    - 货舱四角 45° 切角、底部重工围框脚架、中部横向卡箍（黑槽 + 上下凸筋）、检修盖、拉手槽；
+    - 横箱 Y -9.70..-4.35：Z 0.55..1.65 / 1.85..2.95，中间 0.20 m 黑缝 + GU 连接骨；
+    - 外表面上下双条装甲板 + 横向深黑工艺槽 + 3 道竖向加强筋；生根面 X=4.275 埋入芯壁 75 mm。
+    """
     sb = kit.SB()
-    for (y0, y1) in Y_BLOCKS:
+    # ---- 下排 3 个矮壮腹挂货舱：错落下沉，探出 08 下沿 0.88 m ----
+    for (y0, y1) in Y_PODS:
         yc = 0.5 * (y0 + y1)
-        kit.prism_y(sb, BLK_XZ, y0, y1, GU)
-        for zc in BELT_Z:
-            _ring_xy(sb, BLK_ROOT, X_BLK_OUT + 0.035, y0 - 0.045, y1 + 0.045,
-                     BLK_ROOT + 0.05, X_BLK_OUT - 0.015, y0 + 0.020, y1 - 0.020,
-                     zc - 0.045, zc + 0.045, GU)
-        kit.prism_y(sb, BLK_LIP_XZ, y0 + 0.04, y1 - 0.04, GU)
-        for yy in (y0 + 0.30, y1 - 0.30):
-            kit.prism_y(sb, kit.chamfer_rect(4.94, 5.34, 1.83, 1.90, 0.02),
-                        yy - 0.20, yy + 0.20, GU)
-            poly = [(5.02, 1.90), (5.24, 1.90), (5.24, 2.08),
-                    (5.18, 2.14), (5.02, 2.14)]
-            for sy in (-1.0, 1.0):
-                yA = yy + sy * 0.088 - 0.018
-                yB = yy + sy * 0.088 + 0.018
-                kit.prism_y(sb, poly, yA, yB, GU)
-            kit.cyl_y(sb, 5.13, 2.01, yy - 0.13, yy + 0.13, 0.032, 14, LG)
-        _handle_slot(sb, yc, -1.52)
-        for ya, yb in ((y0 + 0.02, y0 + 0.30), (y1 - 0.30, y1 - 0.02)):
-            kit.prism_y(sb, [(6.687, -2.899), (6.729, -2.941),
-                             (6.941, -2.729), (6.899, -2.687)], ya, yb, GU)
-    # 0.45 m 一级大暗缝：深黑连接骨（背板）+ 上下横梁 + 竖向腹板
-    for (ga, gb) in GAPS:
-        c = 0.5 * (ga + gb)
-        kit.prism_y(sb, kit.chamfer_rect(BLK_ROOT + 0.025, 6.56, -2.62, 1.56, 0.03),
-                    ga + 0.004, gb - 0.004, BK)
-        for (z0, z1) in ((-2.45, -2.20), (1.40, 1.65)):
-            kit.prism_y(sb, kit.chamfer_rect(BLK_ROOT + 0.025, 6.62, z0, z1, 0.025),
-                        ga - 0.08, gb + 0.08, GU)
-        kit.prism_y(sb, kit.chamfer_rect(BLK_ROOT + 0.025, 6.28, -2.10, 1.18, 0.03),
-                    c - 0.035, c + 0.035, GU)
-    # 2 根重工液压跨接管 | 两条大暗缝中央、上下错开 | 两端穿进相邻块体
-    for (yc, zc) in ((GAP_C[0], 0.55), (GAP_C[1], -1.30)):
-        kit.cyl_y(sb, 6.88, zc, yc - 0.28, yc + 0.28, 0.075, 12, LG)
-        for yf0, yf1 in ((yc - 0.160, yc - 0.105), (yc + 0.105, yc + 0.160)):
-            kit.cyl_y(sb, 6.88, zc, yf0, yf1, 0.112, 12, GU)
-        for yb in (yc - 0.115, yc + 0.115):
-            _clamp_y(sb, 6.88, zc, yb - 0.020, yb + 0.020, ro=0.105, ri=0.079)
-    # 通长黑色主承力纵梁 | 贴 core 外壁 Z 2.08..2.42
-    kit.prism_y(sb, kit.chamfer_rect(BEAM_X[0], BEAM_X[1], BEAM_Z[0], BEAM_Z[1], 0.03),
-                -9.88, -4.58, BK)
-    for (y0, y1) in Y_BLOCKS:
-        yc = 0.5 * (y0 + y1)
-        kit.prism_y(sb, kit.chamfer_rect(4.28, 4.94, 2.06, 2.44, 0.025),
-                    yc - 0.06, yc + 0.06, GU)
-        for yy in (yc - 0.30, yc + 0.30):
-            kit.prism_y(sb, kit.chamfer_rect(4.62, 4.90, 1.82, 2.12, 0.03),
-                        yy - 0.035, yy + 0.035, GU)
-    _ring_y(sb, kit.chamfer_rect(4.30, 6.80, -2.92, 1.82, 0.05),
-            kit.chamfer_rect(4.62, 6.48, -2.62, 1.55, 0.05),
-            REAR_Y[0], REAR_Y[1], GU)
+        kit.prism_x(sb, kit.chamfer_rect(y0, y1, POD_Z0, POD_Z1, POD_CH), POD_X0, POD_X1, GU)
+        # 底部重工围框脚架：单件环绕托框，比舱体宽一级、四角同 45° 切角
+        kit.prism_x(sb, kit.chamfer_rect(y0 - 0.05, y1 + 0.05, POD_Z0 - 0.002, POD_FZ, 0.26),
+                    4.302, POD_XF, GU)
+        # 托框外立面 2 道横向压线（黑槽内衬，凸 4 mm）
+        for zc in (-4.10, -3.72):
+            kit.box(sb, POD_XF - 0.012, POD_XF + 0.004, y0 + 0.12, y1 - 0.12,
+                    zc - 0.030, zc + 0.030, BK)
+        # 舱体与底托框之间的深黑分缝（读作独立托框）
+        kit.box(sb, POD_X1 - 0.014, POD_X1 + 0.006, y0 + 0.10, y1 - 0.10, -3.60, -3.52, BK)
+        # 中部横向卡箍：上下 GU 凸筋夹一条深黑槽
+        kit.box(sb, POD_X1 - 0.008, POD_X1 + 0.012, y0 + 0.05, y1 - 0.05,
+                BELT_GROOVE[0], BELT_GROOVE[1], BK)
+        for (za, zb) in ((BELT_Z0, BELT_GROOVE[0] - 0.003),
+                         (BELT_GROOVE[1] + 0.003, BELT_Z1)):
+            kit.box(sb, POD_X1 - 0.002, POD_X1 + 0.020, y0 + 0.05, y1 - 0.05, za, zb, GU)
+        # 舱体上部横向分模压线
+        kit.box(sb, POD_X1 - 0.010, POD_X1 + 0.008, y0 + 0.12, y1 - 0.12, 0.06, -0.04, BK)
+        # 外立面检修盖 + 下沿拉手槽
+        _hatch_pod(sb, yc, HATCH_Z_POD, 0.62, 0.44)
+        _handle_slot(sb, yc, HANDLE_Z, POD_X1)
+    # 货舱之间 0.80 / 0.70 大暗缝：深黑内衬背板（缝底读作船体内部暗腔）
+    for (ga, gb) in ((Y_PODS[0][1], Y_PODS[1][0]), (Y_PODS[1][1], Y_PODS[2][0])):
+        kit.box(sb, 4.32, 6.60, ga + 0.02, gb - 0.02, -4.10, 0.28, BK)
+    # 舱 3 尾端重工封框（贴尾面外扩一级）
+    kit.prism_x(sb, kit.chamfer_rect(1.148, 1.290, POD_Z0 + 0.02, POD_Z1 - 0.02, 0.03),
+                4.305, 6.840, GU)
+    # ---- 上排 2 道横向叠放深炭装甲箱 ----
+    for (z0, z1) in (BOX_Z_LO, BOX_Z_HI):
+        kit.prism_x(sb, kit.chamfer_rect(BOX_Y0, BOX_Y1, z0, z1, 0.18), BLK_ROOT, BOX_X1, GU)
+        # 外装甲板分上下两条，中间 0.10 m 深黑横向工艺槽（保持横向长条连续感）
+        zc = 0.5 * (z0 + z1)
+        kit.box(sb, BOX_X1 - 0.004, BOX_X1 + 0.022, BOX_Y0 + 0.06, BOX_Y1 - 0.06,
+                z0 + 0.08, zc - 0.05, GU)
+        kit.box(sb, BOX_X1 - 0.004, BOX_X1 + 0.022, BOX_Y0 + 0.06, BOX_Y1 - 0.06,
+                zc + 0.05, z1 - 0.08, GU)
+        kit.box(sb, BOX_X1 - 0.002, BOX_X1 + 0.020, BOX_Y0 + 0.06, BOX_Y1 - 0.06,
+                zc - 0.05, zc + 0.05, BK)
+        # 3 道竖向加强筋（跨上下两条装甲板，凸 0.020）
+        for yy in BOX_RIBS_Y:
+            kit.box(sb, BOX_X1 + 0.020, BOX_X1 + 0.042, yy - 0.085, yy + 0.085,
+                    z0 + 0.12, z1 - 0.12, GU)
+    # 两横箱之间 0.20 m 大暗缝：深黑背板 + 4 道 GU 竖向连接骨
+    kit.box(sb, 4.32, 6.72, BOX_Y0 + 0.03, BOX_Y1 - 0.03,
+            BOX_SEAM_Z[0] + 0.005, BOX_SEAM_Z[1] - 0.005, BK)
+    for yy in (-9.20, -7.90, -6.60, -5.30):
+        kit.prism_y(sb, kit.chamfer_rect(4.36, 6.80, BOX_SEAM_Z[0] - 0.05,
+                                         BOX_SEAM_Z[1] + 0.05, 0.05),
+                    yy - 0.06, yy + 0.06, GU)
+    # 舱顶与下横箱之间 0.20 m 暗缝：深黑背板 + 4 道 GU 连接骨
+    kit.box(sb, 4.32, 6.70, -9.62, -4.37, CARGO_SEAM_Z[0] + 0.005, CARGO_SEAM_Z[1] - 0.005, BK)
+    for yy in (-9.30, -8.10, -6.90, -5.60):
+        kit.prism_y(sb, kit.chamfer_rect(4.36, 6.76, CARGO_SEAM_Z[0] - 0.04,
+                                         CARGO_SEAM_Z[1] + 0.05, 0.04),
+                    yy - 0.06, yy + 0.06, GU)
+    # 重工液压跨接管 | 舱 1/2 之间大暗缝，贴外表面横跨，两端穿进相邻舱体
+    kit.cyl_y(sb, 6.915, -1.52, HYD_YC - 0.40, HYD_YC + 0.40, 0.085, 12, LG)
+    for (f0, f1) in ((HYD_YC - 0.32, HYD_YC - 0.26), (HYD_YC + 0.26, HYD_YC + 0.32)):
+        kit.cyl_y(sb, 6.915, -1.52, f0, f1, 0.115, 12, GU)
+    for yb in (HYD_YC - 0.28, HYD_YC + 0.28):
+        _clamp_y(sb, 6.915, -1.52, yb - 0.020, yb + 0.020, ro=0.110, ri=0.086)
     return kit.finish("POD_waist_blocks_01", sb, col, bevel=0.006, bevel_segments=1)
 
 
@@ -543,13 +553,15 @@ def build_mounts(col):
         kit.prism_y(sb, kit.chamfer_rect(4.30, 5.58, 3.08, 3.15, 0.02),
                     y - 0.11, y + 0.11, GU)
     for yc in MOUNT_YC:
+        # 顶部横梁（挂点 X/Y 冻结，Z 3.01..3.14）
         kit.prism_y(sb, kit.chamfer_rect(4.30, 5.34, 3.01, 3.14, 0.03),
                     yc - 0.34, yc + 0.34, GU)
-        kit.prism_y(sb, kit.chamfer_rect(4.30, 4.66, 2.40, 3.02, 0.025),
+        # 压在装甲箱顶（Z=2.95）的承力压板，陷 0.03 进箱体
+        kit.prism_y(sb, kit.chamfer_rect(4.30, 5.50, 2.92, 3.06, 0.03),
+                    yc - 0.30, yc + 0.30, GU)
+        # 压板与横梁之间的竖向腹板
+        kit.prism_y(sb, kit.chamfer_rect(4.86, 5.34, 2.98, 3.05, 0.02),
                     yc - 0.05, yc + 0.05, GU)
-        for yy in (yc - 0.30, yc + 0.30):
-            _pad(sb, 5.35, yy, Z_BLK_TOP, sx=0.34, sy=0.28, h=0.05)
-            _strut(sb, (5.35, yy, Z_BLK_TOP + 0.04), (5.04, yc, 3.02), 0.12, GU)
     return kit.finish("POD_mounts_01", sb, col, bevel=0.006, bevel_segments=1)
 
 
@@ -577,11 +589,18 @@ def build_bolts(col):
     # 40 mm 缝口竖向护条 4 颗
     for zc in (-2.05, -0.85, 0.55, 1.90):
         _bolt_x(sb, X_OUT + 0.032, -14.13, zc, af=0.024, rise=0.006)
-    # 抱箍筋外立面 3 颗 × 6 道
-    for (y0, y1) in Y_BLOCKS:
-        for zc in BELT_Z:
-            for yy in (y0 + 0.35, 0.5 * (y0 + y1), y1 - 0.35):
-                _bolt_x(sb, 6.988, yy, zc, af=0.040, rise=0.009)
+    # 腹挂货舱卡箍：上下凸筋各 2 颗/舱（朝 +X）
+    for (y0, y1) in Y_PODS:
+        yc = 0.5 * (y0 + y1)
+        for zc in (-1.32, -1.66):
+            for yy in (yc - 0.72, yc + 0.72):
+                _bolt_x(sb, POD_X1 + 0.020, yy, zc, af=0.024, rise=0.006)
+        # 拉手槽 2 颗/舱
+        for yy in (yc - 0.255, yc + 0.255):
+            _bolt_x(sb, POD_X1 + 0.020, yy, HANDLE_Z, af=0.021, rise=0.005)
+        # 外立面检修盖 2 颗/舱
+        for yy in (yc - 0.17, yc + 0.17):
+            _bolt_x(sb, POD_X1 + 0.011, yy, HATCH_Z_POD, af=0.022, rise=0.006)
     # 底裙第一级立面 2 颗
     for y in (-14.60, -10.10):
         _bolt_x(sb, X_OUT - 0.147, y, -2.67, af=0.036, rise=0.008)
@@ -597,24 +616,17 @@ def build_bolts(col):
     for y in (-13.18, -11.60, -10.03):
         for x in (5.02, 7.40):
             _bolt_z(sb, x, y, Z_LID1, af=0.026, rise=0.008)
-    # 拉手槽 2 颗/块
-    for (y0, y1) in Y_BLOCKS:
-        for yy in (0.5 * (y0 + y1) - 0.255, 0.5 * (y0 + y1) + 0.255):
-            _bolt_x(sb, 6.974, yy, -1.52, af=0.022, rise=0.006)
-    # 箱顶吊装耳座底座 2 颗/组（朝上）
-    for (y0, y1) in Y_BLOCKS:
-        for yy in (y0 + 0.30, y1 - 0.30):
-            for xx in (5.00, 5.28):
-                _bolt_z(sb, xx, yy, 1.90, af=0.022, rise=0.006)
-    # A 形吊架脚座 1 颗/座（朝上，挂点冻结）
+    # 上横箱竖向加强筋：每筋 1 颗（朝 +X）
+    for (z0, z1) in (BOX_Z_LO, BOX_Z_HI):
+        for yy in BOX_RIBS_Y:
+            _bolt_x(sb, BOX_X1 + 0.042, yy, 0.5 * (z0 + z1), af=0.026, rise=0.007)
+    # A 形吊架压板 1 颗/侧（朝上，落在压板外端）
     for yc in MOUNT_YC:
-        for yy in (yc - 0.30, yc + 0.30):
-            _bolt_z(sb, 5.55, yy, 1.90, af=0.024, rise=0.006)
+        for yy in (yc - 0.22, yc + 0.22):
+            _bolt_z(sb, 5.42, yy, 3.06, af=0.024, rise=0.008)
     # 液压管箍 1 颗/箍（朝 +X）
-    for zc in (0.55, -1.30):
-        for yy in ((zc == 0.55 and (GAP_C[0] - 0.115, GAP_C[0] + 0.115)) or
-                   (GAP_C[1] - 0.115, GAP_C[1] + 0.115)):
-            _bolt_x(sb, 6.985, yy, zc, af=0.022, rise=0.006)
+    for yy in (HYD_YC - 0.28, HYD_YC + 0.28):
+        _bolt_x(sb, 7.020, yy, -1.52, af=0.022, rise=0.006)
     return kit.finish("POD_bolts_01", sb, col, bevel=0.0, seal=False)
 
 
@@ -632,13 +644,13 @@ def _audit(names):
     lo, hi = a["bbox"]
     fails = []
     checks = (("min_x", lo[0], 4.20, ">="), ("max_x", hi[0], 7.83, "<="),
-              ("min_y", lo[1], -16.75, ">="), ("max_y", hi[1], -4.40, "<="))
+              ("min_y", lo[1], -16.75, ">="), ("max_y", hi[1], 1.40, "<="))
     for key, val, lim, op in checks:
         ok = val >= lim - 1e-6 if op == ">=" else val <= lim + 1e-6
         if not ok:
             fails.append("%s %.4f %s %.4f" % (key, val, op, lim))
     out = dict(a)
-    out["limits"] = {"min_x": 4.20, "max_x": 7.83, "min_y": -16.75, "max_y": -4.40}
+    out["limits"] = {"min_x": 4.20, "max_x": 7.83, "min_y": -16.75, "max_y": 1.40}
     # 分件 bbox 与硬指标
     bb = {n: _bb(n) for n in names}
     out["bboxes"] = {k: v for k, v in bb.items() if v}
@@ -669,20 +681,31 @@ def _audit(names):
         out["waist_min_x"] = round(wbb[0][0], 4)
         if wbb[0][0] > 4.28 + 1e-6:
             fails.append("货舱块生根面漂移 min_x %.4f > 4.28" % wbb[0][0])
+        # R9a：货舱底 Z=-4.25、Y>-4.0 区域 max_x <= 6.85（08 内缘 7.0922，零穿模）
+        wob = bpy.data.objects.get("POD_waist_blocks_01")
+        dg = bpy.context.evaluated_depsgraph_get()
+        obe = wob.evaluated_get(dg)
+        me = obe.to_mesh()
+        mw = obe.matrix_world
+        ws = [mw @ v.co for v in me.vertices]
+        zlo = min(p.z for p in ws)
+        aft = [p.x for p in ws if p.y > -4.0]
+        obe.to_mesh_clear()
+        out["waist_min_z"] = round(zlo, 4)
+        out["waist_max_x_aft"] = round(max(aft), 4) if aft else None
+        if abs(zlo - POD_Z0) > 0.05:
+            fails.append("腹挂货舱底 min_z %.4f != %.2f±0.05" % (zlo, POD_Z0))
+        if not aft or max(aft) > 6.85 + 1e-6:
+            fails.append("Y>-4.0 区域 max_x %s > 6.85" % out["waist_max_x_aft"])
     if dbb is not None:
         drift = max(abs(dbb[i][j] - DUC_BBOX_FROZEN[i][j]) for i in range(2) for j in range(3))
         out["duc_bbox_drift"] = round(drift, 6)
         if drift > 2e-4:
             fails.append("DUC bbox 漂移 %.6f" % drift)
-    g = []
-    for (y0, y1) in Y_BLOCKS:
-        g.append(round(y1 - y0, 4))
-    out["block_lengths"] = g
-    out["block_gaps"] = [round(b[0] - a[1], 4) for a, b in zip(Y_BLOCKS, Y_BLOCKS[1:])]
-    if any(abs(v - (0.30 + V3["cargo_gap"])) > 1e-3 for v in out["block_gaps"]):
-        fails.append("货舱块拉缝尺寸不符 %s" % out["block_gaps"])
-    if a["tris"] > 24000:
-        fails.append("tris %d > 24000" % a["tris"])
+    out["pod_lengths"] = [round(y1 - y0, 4) for (y0, y1) in Y_PODS]
+    out["pod_gaps"] = [round(Y_PODS[i + 1][0] - Y_PODS[i][1], 4) for i in range(len(Y_PODS) - 1)]
+    if a["tris"] > 26000:
+        fails.append("tris %d > 26000" % a["tris"])
     # 吊架专项：顶高 <=3.18、外缘 <=5.85、底 >=1.80（v2 门禁保持）
     mob = bpy.data.objects.get("POD_mounts_01")
     if mob is not None:

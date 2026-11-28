@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""B1 FWD_wedge —— 舰首主楔形 v7b（FWD_core 空心化 + FWD_aux_pod + 27° 边切补板）
+"""B1 FWD_wedge —— 舰首主楔形 v7c（R8b 下颌重雕：橙色围裙 + 深凹设备舱 + 检修门 + 竖护肋）
 
 对象清单（v7b 共 15 件，全部只建 +X 右舷，无 MIRROR；合龙时由主控镜像）：
   1  FWD_core_wall_01    L1 空心芯壁（外面 X=4.35 严格保持；0.25 m 薄壁分 7 段 + 前段随舰首侧切）
   2  FWD_core_deck_01    L1 顶部承台（Z 3.95..4.50，3 段 Y × 4 条 X 分块，每块实心 < 8 m³）
   3  FWD_core_floor_01   L1 腹底板（3 块底板 + 2 道纵筋 + 横框 + 外下角 45° 斜切 0.70）
   4  FWD_ring_frames_01  L0 内部八角环框（1.5 m 间距 15 道，内孔八角走廊）
-  5  FWD_chin_front_01   L1 下颌前壁（|X|<=2.20 保持 Y=-17.495 承 FWD_sensor；外侧后退 -14.65）
+  5  FWD_chin_front_01   L1 下颌橙色装甲围裙 + 深凹公用设备舱 + 检修门 + 竖护肋（v7c）
   6  FWD_aux_pod_01      L2 前辅助推进舱「001」（11 片横向百叶 + 深炭机械舱）
   7  FWD_bow_wedge_01    舰首主楔：全景开放驾驶舱（冻结）
   8  FWD_deck_fwd_01     前高甲板（补齐 27° 边切斜板 X 2.90..3.60）
@@ -17,6 +17,20 @@
  13  FWD_waist_truss_01  腰舱主桁梁 / 45° 斜撑 / 冷却主管（竖肋并入芯壁）
  14  FWD_bow_hardware_01 系留耳座 / 航行红灯 / 系留槽口
  15  FWD_bolts_01        预留（v7b 不派发，保留函数）
+
+v7c 相对 v7b（R8b 老大截图实指：下颌中央 |X|<=2.20 是一整块扁平灰黑大方盒）：
+  - FWD_chin_front_01 彻底重构：删掉原 X 0..2.20 / Y -17.495..-17.245 / Z -3.18..1.15 的
+    单块 Gunmetal 平板，改为三层立体下颌——① 橙色装甲围裙 X 0..2.12 / Y -17.65..-17.05 /
+    Z -2.85..-1.95，外下角 45° 大切角 0.35 + 中部水平凹槽饰条，底面 -2.85 与 LDG_fwd 保险杠台
+    平接；② 设备舱口 Z -1.95..-0.60 内凹 0.25 到 Y=-17.40 深炭背板，中央 X 0..0.95 凸橙检修门
+    （45° 四角切 + 双沉头锁扣），X 1.00..1.58 两根 Ø64 mm 裸钢竖管 + 传感器盒；③ 双侧橙色竖护肋
+    X 1.65..2.08 上下 45° 斜切，与 FWD_aux_pod 之间自然形成清晰暗缝。
+  - FWD_sensor_01 生根面不动：|X|<=2.12 / Z -0.56..1.15 仍守住 Y=-17.495 实心面，耳板埋深 95 mm。
+  - FWD_core_floor_01 最前端收至 Y=-16.80（原 -17.49）+ 板厚 45° 上斜切前缘，正视图下颌下方
+    不再露出平板灰砖；纵筋同步收短。
+  - FWD_aux_pod_01 外下角与前下棱各补 0.28 m 45° 切角（平面让开百叶口，11 片百叶尺寸不变）。
+  - 冻结件全部未动：FWD_bow_wedge_01 / deck_fwd·aft / cheek / core_wall(X=4.35) / core_deck /
+    ring_frames。
 
 v7b 相对 v7a 的结构改动（D040 R4 / spec.FWD_CORE_V2 / spec.AUX_POD）：
   - 删除旧实心 FWD_core_fwd_01 / FWD_core_mid_01（约 250 m3 大黑砖），改空心骨架：
@@ -122,6 +136,12 @@ CAP_Z0, CAP_Z1 = CORE["deck_z"]          # 3.95 / 4.50
 FLR_Z0, FLR_Z1 = CORE["floor_z"]         # -3.30 / -2.60
 CHIN_X = CORE["chin_keep_x_max"]         # 2.20（FWD_sensor 耳板埋入 95 mm）
 CHIN_STEP_Y = -14.65                     # |X| > 2.20 颌前壁后退面
+# ---- R8b 下颌中央重构（老大截图实指：|X|<=2.20 平灰大方盒）
+CHIN_W = 2.12                            # 围裙/设备舱外缘（护肋 X 1.65..2.08）
+CHIN_Y_FACE = -17.65                     # 围裙前脸（较原 -17.495 前凸 155 mm）
+CHIN_Y_REAR = -17.05                     # 围裙后缘
+CHIN_Y_BACK = -17.40                     # 设备舱深炭背板面（内凹 0.25）
+CHIN_Z_BOT = -2.85                       # 围裙底（与 LDG_fwd 保险杠台顶 -2.85 平接）
 EXT_Z0 = 0.25                            # 前段薄壁下沿（FWD_aux_pod 顶 0.10 + 0.15 暗缝）
 RIB_YS = (-8.50, -7.00, -5.50)           # 1.50 m 肋距，只落在露空腰舱带（与腰舱工字肋合一）
 RING_YS = [round(-16.0 + 1.50 * k, 3) for k in range(17)]   # -16.0 .. +8.0
@@ -507,15 +527,23 @@ def build_core_deck(col):
 
 
 def build_core_floor(col):
-    """L1 腹底板：3 块底板 + 2 道纵筋 + 横框 + 舭部 45° 斜切 0.70；吊舱区前缘 -14.78 让位。"""
+    """L1 腹底板：3 块底板 + 2 道纵筋 + 横框 + 舭部 45° 斜切 0.70；吊舱区前缘 -14.78 让位。
+
+    R8b：最前端收至 Y=-16.80 并做板厚 45° 上斜切前缘，正视图下颌下方不再露出一截平板灰砖。
+    """
     sb = kit.SB()
-    for (y0, y1) in FLR_YS:
+    y1_0 = FLR_YS[0][1]
+    # 首块 + 板厚 45° 上斜切前缘（Y -16.80 底 → -16.66 顶）一体化棱柱，无重叠壳
+    kit.prism_x(sb, [(-16.80, FLR_Z0), (y1_0, FLR_Z0), (y1_0, -3.16), (-16.66, -3.16)],
+                0.0, 3.42, GU)
+    flr = ((-16.66, y1_0),) + FLR_YS[1:]
+    for (y0, y1) in flr[1:]:
         kit.box(sb, 0.0, 3.42, y0, y1, FLR_Z0, -3.16, GU)
     cham = [(3.40, FLR_Z0), (4.35, FLR_Z0), (4.35, FLR_Z1), (WALL_XI, FLR_Z1)]
     for (y0, y1) in ((-14.78, -8.31), (-8.29, 1.02), (1.04, CORE_Y1)):
         kit.prism_y(sb, cham, y0, y1, GU)
     for gx in (1.45, 2.90):
-        for (y0, y1) in FLR_YS:
+        for (y0, y1) in flr:
             if gx > 2.0 and y0 < -14.78:
                 y0 = -14.78
             if y1 - y0 < 0.05:
@@ -543,19 +571,74 @@ def build_ring_frames(col):
 
 
 def build_chin_front(col):
-    """L1 下颌前壁：|X|<=2.20 保持 Y=-17.495（FWD_sensor 耳板埋入 95 mm）；外侧后退 -14.65。"""
-    f = _box_cut("_chin_f", col, 0.0, CHIN_X, CORE_Y0, CORE_Y0 + 0.25, -3.18, 1.15,
-                 [((0.0, CORE_Y0, 1.09), Vector((0.0, -1.0, 1.0)).normalized())])
-    s = _box_cut("_chin_s", col, 1.95, CHIN_X, CORE_Y0 + 0.24, CHIN_STEP_Y + 0.02, -3.18, 1.15,
+    """L1 下颌（R8b 重构）：橙色装甲围裙 + 深凹公用设备舱 + 中央检修门 + 双侧竖护肋。
+
+    - 围裙 X 0..2.12 / Y -17.65..-17.05 / Z -2.85..-1.95：外下角 45° 大切角 0.35，
+      中部水平凹槽饰条；底面 -2.85 与 LDG_fwd 保险杠台顶平接。
+    - 设备舱口 Z -1.95..-0.60 内凹 0.25 到 Y=-17.40 深炭背板；中央 X 0..0.95 凸橙检修门
+      （45° 切角 + 双沉头锁扣），X 1.00..1.58 两根裸钢竖管 + 传感器盒。
+    - 竖护肋 X 1.65..2.08 上下 45° 斜切，与 FWD_aux_pod 之间形成清晰暗缝。
+    - sensor 承托面守住 Y=-17.495（|X|<=2.12, Z -0.56..1.15 实心），耳板埋深仍 95 mm。
+    """
+    YF, YR, YB = CHIN_Y_FACE, CHIN_Y_REAR, CHIN_Y_BACK
+    sb = kit.SB()
+
+    # ---- 1 橙色装甲围裙：上段 / 水平凹槽饰条（前脸内缩 50）/ 下段 45° 大切角 0.35
+    kit.box(sb, 0.0, CHIN_W, YF, YR, -2.36, -1.93, OR)
+    kit.box(sb, 0.0, CHIN_W, YF + 0.05, YR, -2.48, -2.32, BK)
+    kit.prism_y(sb, [(0.0, -2.85), (1.77, -2.85), (2.12, -2.50),
+                     (2.12, -2.46), (0.0, -2.46)], YF, YR, OR)
+
+    # ---- 2 深凹设备舱：上/下梁 + 中/外竖框 + 深炭背板（凹深 0.25）
+    kit.box(sb, 0.0, CHIN_W, YF, YB + 0.02, -1.97, -1.89, OR)      # 上梁
+    kit.box(sb, 0.0, CHIN_W, YF, YB + 0.02, -0.66, -0.44, OR)      # 下梁
+    kit.box(sb, 0.0, 0.07, YF, YB + 0.02, -1.91, -0.64, OR)        # 中框（镜像后成中线竖条）
+    kit.box(sb, 2.05, CHIN_W, YF, YB + 0.02, -1.91, -0.64, OR)     # 外框
+    kit.box(sb, 0.0, CHIN_W, YB, YR, -1.97, -0.44, BK)             # 深炭机械背板
+    for (xb, zb) in ((0.99, -1.80), (2.00, -1.80), (0.99, -0.74), (2.00, -0.74)):
+        kit.box(sb, xb - 0.034, xb + 0.034, YB - 0.010, YB + 0.03, zb - 0.034, zb + 0.034, GU)
+
+    # ---- 3 中央橙色检修门（八边形 45° 切角，凸出背板 70 mm，双沉头锁扣）
+    kit.prism_y(sb, [(0.10, -1.85), (0.85, -1.85), (0.95, -1.75), (0.95, -0.85),
+                     (0.85, -0.75), (0.10, -0.75), (0.0, -0.85), (0.0, -1.75)],
+                -17.47, YB + 0.02, OR)
+    kit.box(sb, 0.06, 0.89, -17.478, -17.462, -1.32, -1.28, GU)            # 横向压筋
+    for xc in (0.26, 0.69):
+        kit.box(sb, xc - 0.045, xc + 0.045, -17.481, -17.462, -1.44, -1.35, GU)   # 沉台
+        kit.cyl_y(sb, xc, -1.395, -17.484, -17.470, 0.020, 10, BK)                # 沉头孔
+        kit.cyl_y(sb, xc, -1.395, -17.482, -17.474, 0.009, 8, LG)                 # 锁销头
+
+    # ---- 4 竖管 + 传感器盒（设备舱右半，X 1.00..1.58）
+    for xc in (1.09, 1.27):
+        kit.cyl_z(sb, xc, YB - 0.032, -1.80, -0.78, 0.032, 10, LG)
+        for zc in (-1.56, -1.08):
+            kit.box(sb, xc - 0.048, xc + 0.048, YB - 0.060, YB + 0.02, zc - 0.030, zc + 0.030, GU)
+    kit.box(sb, 1.33, 1.57, -17.505, YB + 0.03, -1.60, -1.22, GU)
+    kit.box(sb, 1.36, 1.54, -17.512, -17.496, -1.55, -1.27, BK)
+    kit.box(sb, 1.40, 1.50, -17.518, -17.508, -1.48, -1.34, LG)
+    kit.cyl_y(sb, 1.45, -1.41, -17.520, -17.512, 0.026, 12, BK)
+
+    # ---- 5 双侧橙色竖向护肋（上下 45° 斜切，前凸 30 mm）
+    kit.prism_y(sb, [(1.77, -1.95), (1.96, -1.95), (2.08, -1.83), (2.08, -0.64),
+                     (1.96, -0.52), (1.77, -0.52), (1.65, -0.64), (1.65, -1.83)],
+                -17.68, YB + 0.02, OR)
+
+    # ---- 6 上段 sensor 承托板（前面严格 Y=-17.495；压筋外凸不改承托面）
+    kit.box(sb, 0.0, CHIN_W, CORE_Y0, YR, -0.56, 1.15, OR)
+    for xc in (0.90, 1.20, 1.95):
+        kit.box(sb, xc - 0.030, xc + 0.030, CORE_Y0 - 0.012, CORE_Y0 + 0.05, -0.42, 1.05, GU)
+    kit.box(sb, 0.0, CHIN_W, CORE_Y0 - 0.010, CORE_Y0 + 0.05, 0.34, 0.40, GU)
+
+    main = kit.finish("_TMP_chin_main", sb, col, bevel=0.0, seal=False)
+    # ---- 7 侧退面 / 外段（保留 v7b 形态）：s 前段底收至 -2.85，后段补生根板埋 floor
+    s = _box_cut("_chin_s", col, 1.95, CHIN_X, CORE_Y0 + 0.24, CHIN_STEP_Y + 0.02, CHIN_Z_BOT, 1.15,
                  [((CHIN_X - 0.06, 0.0, 1.09), Vector((1.0, 0.0, 1.0)).normalized())])
+    sb2 = kit.SB()
+    kit.box(sb2, 1.95, CHIN_X, -16.80, CHIN_STEP_Y + 0.02, -3.18, -2.84, GU)
+    reg = kit.finish("_TMP_chin_reg", sb2, col, bevel=0.0, seal=False)
     o = _box_cut("_chin_o", col, 2.19, WALL_XI + 0.01, CHIN_STEP_Y, CHIN_STEP_Y + 0.25, -3.18, 1.15,
                  [((0.0, CHIN_STEP_Y, 1.09), Vector((0.0, -1.0, 1.0)).normalized())])
-    ob = _join_objects([f, s, o], "FWD_chin_front_01")
-    sb = kit.SB()
-    kit.box(sb, 1.88, 1.90, CORE_Y0 - 0.002, CORE_Y0 + 0.02, -3.14, 1.08, BK)
-    kit.box(sb, 0.02, 2.16, CORE_Y0 - 0.002, CORE_Y0 + 0.02, -1.60, -1.578, BK)
-    det = kit.finish("_TMP_chin_det", sb, col, bevel=0.0, seal=False)
-    ob = _join_objects([ob, det], "FWD_chin_front_01")
+    ob = _join_objects([main, s, reg, o], "FWD_chin_front_01")
     return _baked_bevel(ob, 0.006, segments=2, angle_deg=45.0)
 
 
@@ -609,6 +692,9 @@ def build_aux_pod(col):
     kit.box(sb, 3.28, 3.42, -16.63, -16.57, -3.18, -2.71, GU)
     kit.box(sb, 3.20, 3.50, -16.72, -16.48, -2.79, -2.71, GU)
     ob = kit.finish("FWD_aux_pod_01", sb, col, bevel=0.0, seal=False)
+    # R8b 轮廓精修：外下角 / 前下棱各补 0.28 m 45° 切角（平面严格让开百叶口）
+    kit.chamfer_plane(ob, (x1 - 0.28, 0.0, z0), Vector((1.0, 0.0, -1.0)).normalized())
+    kit.chamfer_plane(ob, (0.0, y0 + 0.28, z0), Vector((0.0, -1.0, -1.0)).normalized())
     return _baked_bevel(ob, 0.004, segments=1, angle_deg=50.0)
 
 
@@ -1474,9 +1560,17 @@ def _core_probe(dg):
         c1 = _ray(chin, (1.00, -25.0, 0.20), (0.0, 1.0, 0.0))
         c2 = _ray(chin, (1.90, -25.0, 0.60), (0.0, 1.0, 0.0))
         c3 = _ray(chin, (1.00, -25.0, -2.00), (0.0, 1.0, 0.0))
+        c4 = _ray(chin, (1.00, -25.0, -2.20), (0.0, 1.0, 0.0))      # 围裙前脸
+        c5 = _ray(chin, (1.20, -25.0, -1.30), (0.0, 1.0, 0.0))      # 设备舱背板
+        c6 = _ray(chin, (0.50, -25.0, -1.30), (0.0, 1.0, 0.0))      # 检修门面
+        c7 = _ray(chin, (1.90, -25.0, -1.30), (0.0, 1.0, 0.0))      # 竖护肋前面
         res["chin_y_x1"] = None if c1 is None else round(c1[0].y, 4)
         res["chin_y_x1_9"] = None if c2 is None else round(c2[0].y, 4)
         res["chin_y_x1_z-2"] = None if c3 is None else round(c3[0].y, 4)
+        res["chin_skirt_y"] = None if c4 is None else round(c4[0].y, 4)
+        res["chin_cavity_back_y"] = None if c5 is None else round(c5[0].y, 4)
+        res["chin_door_y"] = None if c6 is None else round(c6[0].y, 4)
+        res["chin_rib_y"] = None if c7 is None else round(c7[0].y, 4)
     if "FWD_aux_pod_01" in bpy.data.objects:
         pod = bpy.data.objects["FWD_aux_pod_01"]
         pf = _ray(pod, (3.00, -20.0, -1.20), (0.0, 1.0, 0.0))

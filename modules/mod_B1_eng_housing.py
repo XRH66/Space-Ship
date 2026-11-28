@@ -1,5 +1,13 @@
 # -*- coding: utf-8 -*-
-"""B1 ENG_housing —— 尾部主引擎舱总成 v8（D040 暗领口 / V 口 / 橙罩 6.71 / 35° 尾切）
+"""B1 ENG_housing —— 尾部主引擎舱总成 v9（R9b 双层阶梯外甲 / 独立尾箍暗颈）
+
+v9（R9b，2026-11-28）：
+  - ENG_pod_upper_01 / ENG_pod_lower_01：内层斜肩基体不变，外侧叠独立二级主装甲块
+    （X 8.75..8.99 外凸 0.14 / Y 14.05..20.20 / 上下各内缩 0.35 露出内层大斜肩），
+    四角 45° 切角 + 25 mm 暗缝边；上块对齐原 45 mm 分缝分成前后两段；
+  - ENG_aft_collar_01：前端 20.62 -> 20.80（与主箱后壁 20.55 拉开 0.25 m 暗颈，
+    内部为缩窄 0.30 m 的深黑连接颈），顶底 +-3.40 -> +-3.55（相对主箱 +0.80 / -0.30 包箍阶梯）；
+  - 冻结：ENG_upper_fwd/aft_01、下推进器、三组喷口及挂点、X >= 3.55。
 
 v8（R6a，D040-2/3，2026-11-27）：
   - ENG_upper_fwd_01：暗领口世界顶 6.77（Y 10.55..13.95 平顶），后斜面落到 Y 15.35 / V 口底 6.49；
@@ -30,18 +38,18 @@ D035 三项根本结构修正：
   ENG_upper_mech_01     上推进器非对称机械外构（外框 / 斜撑 / 蓄能罐 / 护檐 / 三角护耳 + 销轴 / 作动盒）
   ENG_intake_vanes_01   上推进器深喉导流叶
   ENG_top_grille_01     橙罩顶部 1.20×1.20 方形格栅（v8 唯一方栅）
-  ENG_pod_upper_01      A1.A 上厚装甲块（干净绷紧，1 条二级分缝）
-  ENG_pod_lower_01      A1.A 下厚装甲块（A1.A 标识留白区 + 下沿防撞棱边）
+  ENG_pod_upper_01      A1.A 上厚装甲块（内层斜肩 + 双层阶梯外甲 + 1 条二级分缝）
+  ENG_pod_lower_01      A1.A 下厚装甲块（A1.A 标识留白区 + 双层阶梯外甲 + 下沿防撞棱边）
   ENG_pod_waist_core_01 中间向内深凹 0.50 m 的黑底细肋腰槽 + 2 根竖向拉紧柱
   ENG_front_ducts_01    前端上下双叠大倒角深进气/导流口（0.45 m 深喉 + 3 片倾斜导流叶）
-  ENG_aft_collar_01     高出主体的台阶厚尾箍（顶部 +0.65 m）+ 5 道斜向排气狭缝 + 1.15 m 深喷腔
+  ENG_aft_collar_01     台阶厚尾箍（顶部 +0.80 m / 底部 -0.30 m）+ 独立暗颈 + 5 道斜向排气狭缝 + 1.15 m 深喷腔
   ENG_aft_nozzle_01     尾箍矩形 2D 矢量喷口总成（TVC 导流板 / 竖向散热鳍 / 深部 EM 格栅）
   ENG_lower_thruster_01 下斜置推进器（深凹圆柱喉腔 + 亮钢环唇 + 2 道抱箍 + 承力支臂 + 0.90 m 钟形尾腔）
   ENG_lower_nozzle_01   下推进器钟形喷口总成（BK 深喉 / 2 道隔热肋环 / EM 喷射锥芯 / 4 道撑杆）
   ENG_pylon_01          中轴脊柱 -> 上/下推进器与 A1.A 舱的刚性承力架
   ENG_pipes_01          主舱与上推进器沟槽间的双管束与卡箍
   ENG_aft_vents_01      尾箍外侧凹窗内 5 道斜向短排气狭缝（独立黑片嵌入件）
-  ENG_seam_collar_01    上舱主缝内衬 / 进气道深黑底 / A1.A 与尾箍接缝黑衬
+  ENG_seam_collar_01    上舱主缝内衬 / 进气道深黑底 / A1.A 与尾箍之间的缩窄深黑连接颈
   ENG_bolts_01          克制的结构螺栓（A1.A 分缝 / 腰槽拉紧柱 / 导流口罩 / 尾箍唇框 / 上外构 / 承力架 / 下环唇）
 
 规范：
@@ -623,6 +631,24 @@ POD_CH = 0.42                     # 上下装甲块 45° 大切角
 WAIST_Y0, WAIST_Y1 = 13.85, 20.45
 WAIST_X1 = 8.35                   # 相对上下块 8.85 深退 0.50 m
 
+# v9（R9b）：主箱外侧面二级外凸装甲块 —— 双层阶梯
+POD_STEP_X0 = 8.75                # 内嵌起面（咬进内基体 0.10）
+POD_STEP_X1 = 8.99                # 外凸面（内基体 8.85 + 0.14）
+POD_STEP_SEAM = 0.025             # 25 mm 暗缝边（缝宽 = 缝深）
+POD_STEP_Y0, POD_STEP_Y1 = 14.05, 20.20
+POD_STEP_ZIN = 0.35               # 上下缘相对内基体各内缩，露出内层大斜肩
+POD_STEP_CH = 0.22                # 二级块 YZ 轮廓 45° 切角
+
+
+def _pod_step_plate(sb, y0, y1, z0, z1):
+    """二级外凸装甲块：BK 暗缝底板（全轮廓）+ 四周内缩 25 mm 的 GU 面板，四角 45° 切角。"""
+    kit.prism_x(sb, kit.chamfer_rect(y0, y1, z0, z1, POD_STEP_CH),
+                POD_STEP_X0, POD_STEP_X1 - POD_STEP_SEAM, BK)
+    kit.prism_x(sb, kit.chamfer_rect(y0 + POD_STEP_SEAM, y1 - POD_STEP_SEAM,
+                                     z0 + POD_STEP_SEAM, z1 - POD_STEP_SEAM,
+                                     max(POD_STEP_CH - POD_STEP_SEAM, 0.02)),
+                POD_STEP_X0, POD_STEP_X1, GU)
+
 
 # ---------------------------------------------------------------- 6. A1.A 上厚装甲块
 def build_pod_upper(col):
@@ -632,6 +658,14 @@ def build_pod_upper(col):
     # 二级结构分缝 45 mm 宽、70 mm 深 | 位置避开前 1/4 的警示区 | 不切穿上下 45° 大切角
     cut = _cut_box("_CUT_pod_seam", col, 8.780, 8.960, 17.2275, 17.2725, 0.98, 2.42)
     kit.cut(ob, cut)
+    # v9 二级阶梯外甲：Y 14.05..20.20，上下各内缩 0.35 露出内层斜肩；对齐原分缝留 45 mm 断口
+    sb = kit.SB()
+    z0 = POD_U_Z0 + POD_STEP_ZIN
+    z1 = POD_U_Z1 - POD_STEP_ZIN
+    _pod_step_plate(sb, POD_STEP_Y0, 17.2275, z0, z1)
+    _pod_step_plate(sb, 17.2725, POD_STEP_Y1, z0, z1)
+    plates = kit.finish("_pod_upper_step", sb, col, bevel=0.0, seal=True)
+    ob = _join_objects([ob, plates], "ENG_pod_upper_01")
     _keep_bevel(ob, 0.018, segments=2, angle_deg=40.0)
     return ob
 
@@ -644,6 +678,9 @@ def build_pod_lower(col):
     # 细长防撞棱边：贴 45° 下外切角跨坐，外凸约 70 mm，全长连续
     rail = [(8.470, -3.170), (8.800, -2.840), (8.855, -2.895), (8.525, -3.225)]
     kit.prism_y(sb, rail, POD_Y0 + 0.15, POD_Y1 - 0.10, GU)
+    # v9 二级阶梯外甲：整块 Y 14.05..20.20，上下各内缩 0.35；下沿防撞棱边嵌进装甲底缘
+    _pod_step_plate(sb, POD_STEP_Y0, POD_STEP_Y1,
+                    POD_L_Z0 + POD_STEP_ZIN, POD_L_Z1 - POD_STEP_ZIN)
     ob = kit.finish("ENG_pod_lower_01", sb, col, bevel=0.0, seal=True)
     _keep_bevel(ob, 0.018, segments=2, angle_deg=40.0)
     return ob
@@ -713,12 +750,13 @@ def build_front_ducts(col):
 
 
 # ---------------------------------------------------------------- 10. 台阶厚尾箍
-COL = {"y0": 20.62, "y1": 22.90, "x0": 6.15, "x1": 8.88, "z0": -3.40, "z1": 3.40, "ch": 0.45}
+# v9：前端 20.62 -> 20.80（与主箱后壁 20.55 拉开 0.25 暗颈）；顶底 +-3.40 -> +-3.55 强化包箍阶梯
+COL = {"y0": 20.80, "y1": 22.90, "x0": 6.15, "x1": 8.88, "z0": -3.55, "z1": 3.55, "ch": 0.45}
 NOZ = {"x0": 6.65, "x1": 8.35, "z0": -2.55, "z1": 2.35, "ch": 0.30}
 
 
 def build_aft_collar(col):
-    # 高台阶厚尾箍 | Y 20.62..22.90 | 顶 3.40 高出上块 0.65 m、底 -3.40 | 尾端深凹喷口
+    # 高台阶厚尾箍 | Y 20.80..22.90 | 顶 3.55 高出上块 0.80 m、底 -3.55 | 尾端深凹喷口
     ob = kit.extrude_y("ENG_aft_collar_01", col,
                        _oct(COL["x0"], COL["x1"], COL["z0"], COL["z1"], COL["ch"]),
                        COL["y0"], COL["y1"], GU, bevel=0.0, seal=True)
@@ -747,9 +785,9 @@ def build_aft_collar(col):
                   _oct(NOZ["x0"] + 0.003, NOZ["x1"] - 0.003,
                        NOZ["z0"] + 0.003, NOZ["z1"] - 0.003, NOZ["ch"] - 0.003),
                   22.860, 22.920, LG)
-    # 尾航行红灯（收在台阶尾箍右后上角）
-    kit.box(sb, 8.420, 8.680, 22.860, 22.905, 2.830, 3.070, GU)
-    kit.cyl_y(sb, 8.550, 2.950, 22.880, 22.925, 0.050, 14, RL)
+    # 尾航行红灯（收在台阶尾箍右后上角，随顶面抬升 0.15）
+    kit.box(sb, 8.420, 8.680, 22.860, 22.905, 2.980, 3.220, GU)
+    kit.cyl_y(sb, 8.550, 3.100, 22.880, 22.925, 0.050, 14, RL)
     detail = kit.finish("_collar_detail", sb, col, bevel=0.0, seal=True)
     ob = _join_objects([ob, detail], "ENG_aft_collar_01")
     return _keep_bevel(ob, 0.014, segments=2, angle_deg=40.0)
@@ -957,7 +995,9 @@ def build_seam_collar(col):
                 UP_Y_SPLIT - HS - 0.005, UP_Y_SPLIT + HS + 0.005, BK)
     liner = [(4.02, 3.34), (5.94, 3.34), (5.94, 6.21), (4.02, 6.21)]
     kit.prism_y(sb, _up_pts(liner), 12.420, 12.520, BK)
-    kit.box(sb, 6.180, 8.820, POD_Y1 - 0.005, COL["y0"] + 0.040, -3.22, 2.72, BK)
+    # v9 独立暗颈：主箱后壁 20.55 与尾箍前端 20.80 之间 0.25 m 深槽内缩 0.30 m 的深黑连接颈
+    kit.box(sb, 6.300, 8.700, POD_Y1 - 0.010, COL["y0"] + 0.060,
+            POD_L_Z0 + 0.005, POD_U_Z1 - 0.005, BK)
     ob = kit.finish("ENG_seam_collar_01", sb, col, bevel=0.0, seal=True)
     # 上舱内衬随主体一起在 X = 3.55 裁平，避免伸进 SPD_keel 包线
     kit.chamfer_plane(ob, (CLIP_X, 15.0, 4.0), Vector((-1.0, 0.0, 0.0)))
@@ -981,10 +1021,11 @@ def build_bolts(col):
     # 上块 6 / 下块 4 / 腰槽拉紧柱 8 / 导流口罩 4 / 承力架 4 / 上外构 8 / 下环唇 6 / 尾箍唇框 8 = 48 颗，全部 LG，不挂倒角
     sb = kit.SB()
     af, rise = L3["bolt_af"], L3["bolt_rise"]
-    for y in (14.30, 15.50, 16.70, 18.10, 19.20, 20.20):
-        kit.hex_head(sb, _m_side(8.850, y, 2.15), af, rise, LG)
+    # v9：上下块外立面螺栓移到二级装甲外表面 8.99（20.20 -> 20.05 避开装甲端缘）
+    for y in (14.30, 15.50, 16.70, 18.10, 19.20, 20.05):
+        kit.hex_head(sb, _m_side(POD_STEP_X1, y, 2.15), af, rise, LG)
     for y in (14.60, 16.40, 18.20, 20.00):
-        kit.hex_head(sb, _m_side(8.850, y, -2.55), af, rise, LG)
+        kit.hex_head(sb, _m_side(POD_STEP_X1, y, -2.55), af, rise, LG)
     for yc in (14.05, 20.25):
         for sy in (-0.090, 0.090):
             for zc in (0.70, -0.80):
@@ -1060,6 +1101,80 @@ def _report(names):
         obe.to_mesh_clear()
         return round(max(zs), 4) if zs else None
 
+    def _obj_verts(nm):
+        """求值后全部世界坐标顶点。"""
+        ob = bpy.data.objects.get(nm)
+        if ob is None:
+            return []
+        obe = ob.evaluated_get(dg)
+        me = obe.to_mesh()
+        vs = [obe.matrix_world @ v.co for v in me.vertices]
+        obe.to_mesh_clear()
+        return vs
+
+    def _rng(vs, pred, axis):
+        vals = [v[axis] for v in vs if pred(v)]
+        return [round(min(vals), 4), round(max(vals), 4)] if vals else None
+
+    # v9（R9b）：冻结件基线（v8 无头实测）与双层阶梯 / 暗颈 / 包箍阶梯判据
+    v9_base = {
+        "ENG_upper_aft_01": [[3.55, 15.335, 2.3999], [6.711, 21.46, 6.7075]],
+        "ENG_upper_nozzle_01": [[3.7222, 21.0, 3.3141], [6.0592, 22.66, 5.6511]],
+        "ENG_lower_nozzle_01": [[3.6347, 19.32, -4.1153], [5.6653, 20.73, -2.0847]],
+        "ENG_aft_nozzle_01": [[6.64, 21.72, -2.56], [8.36, 23.34, 2.462]],
+    }
+    pu_v = _obj_verts("ENG_pod_upper_01")
+    pl_v = _obj_verts("ENG_pod_lower_01")
+    nk_v = _obj_verts("ENG_seam_collar_01")
+    v9 = {
+        "pod_upper_box": boxes.get("ENG_pod_upper_01"),
+        "pod_lower_box": boxes.get("ENG_pod_lower_01"),
+        "aft_collar_box": boxes.get("ENG_aft_collar_01"),
+        "pod_upper_step_x": round(max(v.x for v in pu_v), 4) if pu_v else None,
+        "pod_upper_outer_y": _rng(pu_v, lambda v: v.x >= 8.95, 1),
+        "pod_upper_inner_x": (round(max(v.x for v in pu_v if v.y < 14.0), 4)
+                              if any(v.y < 14.0 for v in pu_v) else None),
+        "pod_lower_step_x": round(max(v.x for v in pl_v), 4) if pl_v else None,
+        "pod_lower_outer_y": _rng(pl_v, lambda v: v.x >= 8.95, 1),
+        "pod_lower_inner_x": (round(max(v.x for v in pl_v if v.y < 14.0), 4)
+                              if any(v.y < 14.0 for v in pl_v) else None),
+        "neck_x_max": round(max(v.x for v in nk_v), 4) if nk_v else None,
+        "step_out": round(POD_STEP_X1 - POD_X1, 4),
+        "neck_gap": round(COL["y0"] - POD_Y1, 4),
+        "collar_rise": round(COL["z1"] - POD_U_Z1, 4),
+        "collar_drop": round(POD_L_Z0 - COL["z0"], 4),
+        "frozen_drift": {},
+    }
+    for nm, bb in v9_base.items():
+        nb = boxes.get(nm)
+        v9["frozen_drift"][nm] = (None if not nb else
+                                  round(max(abs(nb[i][j] - bb[i][j])
+                                            for i in (0, 1) for j in range(3)), 6))
+    pub, plb, ccb = v9["pod_upper_box"], v9["pod_lower_box"], v9["aft_collar_box"]
+    v9["ok"] = bool(
+        pub and abs(pub[1][0] - POD_STEP_X1) <= 1e-4
+        and abs(pub[1][2] - POD_U_Z1) <= 0.03 and abs(pub[0][2] - POD_U_Z0) <= 0.03
+        and plb and abs(plb[1][0] - POD_STEP_X1) <= 1e-4
+        and abs(plb[1][2] - POD_L_Z1) <= 0.03 and abs(plb[0][2] - POD_L_Z0) <= 0.03
+        and ccb and abs(ccb[0][1] - COL["y0"]) <= 0.03
+        and abs(ccb[0][2] - COL["z0"]) <= 0.03 and abs(ccb[1][2] - COL["z1"]) <= 0.05
+        and abs(v9["step_out"] - 0.14) <= 1e-6
+        and abs(v9["neck_gap"] - 0.25) <= 1e-6
+        and abs(v9["collar_rise"] - 0.80) <= 1e-6
+        and abs(v9["collar_drop"] - 0.30) <= 1e-6
+        and v9["pod_upper_step_x"] is not None and abs(v9["pod_upper_step_x"] - POD_STEP_X1) <= 1e-4
+        and v9["pod_lower_step_x"] is not None and abs(v9["pod_lower_step_x"] - POD_STEP_X1) <= 1e-4
+        and v9["pod_upper_outer_y"] is not None
+        and abs(v9["pod_upper_outer_y"][0] - POD_STEP_Y0) <= 0.03
+        and abs(v9["pod_upper_outer_y"][1] - POD_STEP_Y1) <= 0.03
+        and v9["pod_lower_outer_y"] is not None
+        and abs(v9["pod_lower_outer_y"][0] - POD_STEP_Y0) <= 0.03
+        and abs(v9["pod_lower_outer_y"][1] - POD_STEP_Y1) <= 0.03
+        and v9["pod_upper_inner_x"] is not None and abs(v9["pod_upper_inner_x"] - POD_X1) <= 0.03
+        and v9["pod_lower_inner_x"] is not None and abs(v9["pod_lower_inner_x"] - POD_X1) <= 0.03
+        and v9["neck_x_max"] is not None and abs(v9["neck_x_max"] - 8.70) <= 1e-4
+        and all(v is not None and v <= 1e-4 for v in v9["frozen_drift"].values())
+    )
     v8 = {
         # 平顶平台中间无顶点，直接读逐件 bbox 最高点（侧视最高点即内上棱）
         "collar_flat_top": boxes.get("ENG_upper_fwd_01", [None, [None] * 3])[1][2],
@@ -1115,10 +1230,11 @@ def _report(names):
         "mirror": [o.name for o in objs if any(m.type == "MIRROR" for m in o.modifiers)],
         "mods": {o.name: [m.type for m in o.modifiers] for o in objs},
         "x_ok": bool(a["bbox"] and a["bbox"][0][0] >= 3.55 - 1e-6 and a["bbox"][1][0] <= 9.10),
-        "tris_ok": bool(a["tris"] <= 36000),
+        "tris_ok": bool(a["tris"] <= 38000),
         "nozzles_ok": bool(len(em_faces) >= 3),
         "topology_ok": bool(a["nonmanifold"] == 0 and a["degenerate"] == 0 and not a["bad_slots"]),
         "v8": v8,
+        "v9": v9,
     })
     print("DSH_ENG_AUDIT " + json.dumps(out, ensure_ascii=False))
     return out
