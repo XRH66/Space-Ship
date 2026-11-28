@@ -228,9 +228,10 @@ def build_orange_mat(mat, damaged=False, decal_img=None, decal_bounds=None):
     """M_Orange（对标 08 m6_std 深度工业橙烤漆，含迎流走势分化、AO 缝脏、凸棱冷钢磨损、可选 A1.A 贴花与战损）。"""
     nt, bsdf, _ = _clear_tree(mat)
     geo = _new(nt, "ShaderNodeNewGeometry", (-1000, 0))
+    tc = _new(nt, "ShaderNodeTexCoord", (-1000, -180))
     obj_info = _new(nt, "ShaderNodeObjectInfo", (-1000, 260))
-    pos = geo.outputs["Position"]
-    nor = geo.outputs["Normal"]
+    pos = tc.outputs["Object"]
+    nor = tc.outputs["Normal"]
     nx, ny, nz = _sep_xyz(nt, nor)
 
     # 1. 基础工业橙 + 逐件微色差 + 上迎光微褪/下船腹深沉分化
@@ -326,9 +327,10 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
     """M_Gunmetal（重工深炭拉丝金属，支持尾舱 A1.A 标识、喷口高温钛金属热回火、以及战损油渍烟熏）。"""
     nt, bsdf, _ = _clear_tree(mat)
     geo = _new(nt, "ShaderNodeNewGeometry", (-1000, 0))
+    tc = _new(nt, "ShaderNodeTexCoord", (-1000, -180))
     obj_info = _new(nt, "ShaderNodeObjectInfo", (-1000, 260))
-    pos = geo.outputs["Position"]
-    nor = geo.outputs["Normal"]
+    pos = tc.outputs["Object"]
+    nor = tc.outputs["Normal"]
     nx, ny, nz = _sep_xyz(nt, nor)
     wx, wy, wz = _sep_xyz(nt, pos)
 
@@ -405,8 +407,8 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
 def build_steel_mat(mat, damaged=False):
     """M_LabelGrey（裸钢、螺栓、作动连杆、进气唇环）。"""
     nt, bsdf, _ = _clear_tree(mat)
-    geo = _new(nt, "ShaderNodeNewGeometry", (-800, 0))
-    pos = geo.outputs["Position"]
+    tc = _new(nt, "ShaderNodeTexCoord", (-800, 0))
+    pos = tc.outputs["Object"]
     n_b = _noise(nt, pos, scale=14.0, detail=6.0, rough=0.6)
     col = _mix_col(nt, _mr(nt, n_b, 0.34, 0.66, 0.0, 1.0), (0.36, 0.38, 0.42, 1.0), (0.48, 0.50, 0.54, 1.0))
     ao_ext = _ao(nt, 0.10, inside=False)
@@ -423,8 +425,8 @@ def build_steel_mat(mat, damaged=False):
 def build_black_mat(mat):
     """M_Black（深黑隔热腔体与缝底）。"""
     nt, bsdf, _ = _clear_tree(mat)
-    geo = _new(nt, "ShaderNodeNewGeometry", (-600, 0))
-    n = _noise(nt, geo.outputs["Position"], scale=18.0, detail=5.0, rough=0.65)
+    tc = _new(nt, "ShaderNodeTexCoord", (-600, 0))
+    n = _noise(nt, tc.outputs["Object"], scale=18.0, detail=5.0, rough=0.65)
     _in(nt, bsdf.inputs["Base Color"], (0.010, 0.010, 0.012, 1.0))
     _in(nt, bsdf.inputs["Metallic"], 0.0)
     _in(nt, bsdf.inputs["Roughness"], _mr(nt, n, 0.34, 0.66, 0.78, 0.94))
@@ -438,8 +440,8 @@ def build_black_mat(mat):
 def build_glass_mat(mat, damaged=False):
     """M_Glass_Canopy（多层熏黑防弹装甲玻璃，透视舱内双座椅与发光仪表台）。"""
     nt, bsdf, _ = _clear_tree(mat)
-    geo = _new(nt, "ShaderNodeNewGeometry", (-600, 0))
-    n = _noise(nt, geo.outputs["Position"], scale=3.5, detail=4.0, rough=0.55)
+    tc = _new(nt, "ShaderNodeTexCoord", (-600, 0))
+    n = _noise(nt, tc.outputs["Object"], scale=3.5, detail=4.0, rough=0.55)
     _in(nt, bsdf.inputs["Base Color"], (0.07, 0.11, 0.14, 1.0))
     _in(nt, bsdf.inputs["Metallic"], 0.02)
     _in(nt, bsdf.inputs["Roughness"], _mr(nt, n, 0.34, 0.66, 0.03, 0.09 if not damaged else 0.16))
@@ -459,8 +461,8 @@ def build_glass_mat(mat, damaged=False):
 def build_emissive_core_mat(mat):
     """M_Emissive_Core（高能等离子核、探照灯透镜与舱内 HUD 发光）。"""
     nt, bsdf, _ = _clear_tree(mat)
-    geo = _new(nt, "ShaderNodeNewGeometry", (-600, 0))
-    n = _noise(nt, geo.outputs["Position"], scale=6.0, detail=5.0, rough=0.6)
+    tc = _new(nt, "ShaderNodeTexCoord", (-600, 0))
+    n = _noise(nt, tc.outputs["Object"], scale=6.0, detail=5.0, rough=0.6)
     ec = _mix_col(nt, _mr(nt, n, 0.34, 0.66, 0.0, 1.0), (0.18, 0.76, 1.0, 1.0), (0.78, 0.96, 1.0, 1.0))
     _in(nt, bsdf.inputs["Base Color"], (0.30, 0.85, 1.0, 1.0))
     _in(nt, bsdf.inputs["Roughness"], 0.15)

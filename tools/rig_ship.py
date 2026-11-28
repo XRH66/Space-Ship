@@ -247,9 +247,45 @@ PIVOT_SPECS = {
 }
 
 
+def _lock_materials_to_object_space():
+    """将所有材质中世界坐标 NewGeometry.Position/Normal 改接为局部坐标 TexCoord.Object/Normal，
+    保证旋转 PIVOT_* 或移动 SHIP_ROOT 时 A1.A 贴花、拉丝、战损与热回火纹路严格跟随物体旋转。"""
+    patched = 0
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or not mat.node_tree:
+            continue
+        nt = mat.node_tree
+        geo_nodes = [n for n in nt.nodes if n.type == "NEW_GEOMETRY"]
+        if not geo_nodes:
+            continue
+        need_patch = any(
+            lk.from_node in geo_nodes and lk.from_socket.name in ("Position", "Normal")
+            for lk in nt.links
+        )
+        if not need_patch:
+            continue
+        tc = next((n for n in nt.nodes if n.type == "TEX_COORD"), None)
+        if tc is None:
+            tc = nt.nodes.new("ShaderNodeTexCoord")
+            tc.location = (geo_nodes[0].location.x, geo_nodes[0].location.y - 180)
+        for lk in list(nt.links):
+            if lk.from_node in geo_nodes and lk.from_socket.name == "Position":
+                to_sock = lk.to_socket
+                nt.links.remove(lk)
+                nt.links.new(tc.outputs["Object"], to_sock)
+                patched += 1
+            elif lk.from_node in geo_nodes and lk.from_socket.name == "Normal":
+                to_sock = lk.to_socket
+                nt.links.remove(lk)
+                nt.links.new(tc.outputs["Normal"], to_sock)
+                patched += 1
+    return patched
+
+
 def apply_ship_rig(scene, verify_symmetry=True):
     """将当前场景重构为完整绑定级分组 + 世界镜像枢轴体系。"""
     split_report = _split_shared_objects()
+    mat_links_patched = _lock_materials_to_object_space()
 
     # 1. 建顶层集合与全局根/镜像原点
     rig_col = _ensure_col(scene.collection, "00_SHIP_RIG")
@@ -343,6 +379,7 @@ def apply_ship_rig(scene, verify_symmetry=True):
         "splits": split_report,
         "pivots": assigned,
         "removed_l_plumes": removed_l_plumes,
+        "mat_links_patched": mat_links_patched,
         "unassigned": unassigned,
         "symmetry_test_max_err_m": sym_errors,
     }
