@@ -1,5 +1,6 @@
 {
   "top_fwd": {
+    "mode": "TOP_XY",
     "count": 10,
     "bbox": {
       "x": [
@@ -14,6 +15,15 @@
         -3.18,
         5.439
       ]
+    },
+    "proj": {
+      "axis": "TOP_XY",
+      "y_min": -23.0,
+      "y_max": 8.4,
+      "x_min": -6.8,
+      "x_max": 6.8,
+      "tex_w": 4096,
+      "tex_h": 2048
     },
     "objects": {
       "FWD_aux_pod_01": {
@@ -30,7 +40,7 @@
           0.31
         ],
         "mats": [
-          "M_Orange",
+          "M_Orange_FwdTop",
           "M_Dark_Armor_Matte",
           "M_Black"
         ]
@@ -49,7 +59,7 @@
           4.786
         ],
         "mats": [
-          "M_Orange",
+          "M_Orange_FwdTop",
           "M_Black"
         ]
       },
@@ -67,7 +77,7 @@
           4.373
         ],
         "mats": [
-          "M_Orange"
+          "M_Orange_FwdTop"
         ]
       },
       "FWD_chin_front_01": {
@@ -84,7 +94,7 @@
           1.15
         ],
         "mats": [
-          "M_Orange",
+          "M_Orange_FwdTop",
           "M_Dark_Armor_Matte",
           "M_Black",
           "M_LabelGrey"
@@ -104,7 +114,7 @@
           4.81
         ],
         "mats": [
-          "M_Orange"
+          "M_Orange_FwdTop"
         ]
       },
       "FWD_deck_aft_02": {
@@ -121,7 +131,7 @@
           4.858
         ],
         "mats": [
-          "M_Orange"
+          "M_Orange_FwdTop"
         ]
       },
       "FWD_deck_fwd_01": {
@@ -138,7 +148,7 @@
           5.439
         ],
         "mats": [
-          "M_Orange"
+          "M_Orange_FwdTop"
         ]
       },
       "FWD_deck_fwd_02": {
@@ -155,7 +165,7 @@
           5.439
         ],
         "mats": [
-          "M_Orange"
+          "M_Orange_FwdTop"
         ]
       },
       "FWD_jaw_01": {
@@ -172,7 +182,7 @@
           1.779
         ],
         "mats": [
-          "M_Orange",
+          "M_Orange_FwdTop",
           "M_Dark_Armor_Matte",
           "M_LabelGrey"
         ]
@@ -191,24 +201,16 @@
           5.347
         ],
         "mats": [
-          "M_Orange",
+          "M_Orange_FwdTop",
           "M_Dark_Armor_Matte",
           "M_Black",
           "M_LabelGrey"
         ]
       }
-    },
-    "proj": {
-      "axis": "TOP_XY",
-      "y_min": -23.0,
-      "y_max": 8.4,
-      "x_min": -6.8,
-      "x_max": 6.8,
-      "tex_w": 4096,
-      "tex_h": 2048
     }
   },
   "top_spd": {
+    "mode": "TOP_XY",
     "count": 23,
     "bbox": {
       "x": [
@@ -223,6 +225,15 @@
         2.49,
         6.77
       ]
+    },
+    "proj": {
+      "axis": "TOP_XY",
+      "y_min": -11.5,
+      "y_max": 22.0,
+      "x_min": -4.2,
+      "x_max": 4.2,
+      "tex_w": 4096,
+      "tex_h": 1024
     },
     "objects": {
       "SPD_aft_underframe": {
@@ -290,7 +301,7 @@
           5.65
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_body_z2": {
@@ -307,7 +318,7 @@
           5.509
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_body_z3": {
@@ -324,7 +335,7 @@
           6.467
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_body_z4": {
@@ -341,7 +352,7 @@
           6.46
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_body_z5": {
@@ -358,7 +369,7 @@
           6.1
         ],
         "mats": [
-          "M_Dark_Armor_Matte",
+          "M_Dark_Armor_SpdTop",
           "M_Black"
         ]
       },
@@ -376,7 +387,7 @@
           6.05
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_C0_C1_C2_01": {
@@ -428,7 +439,7 @@
           6.72
         ],
         "mats": [
-          "M_Dark_Armor_Matte",
+          "M_Dark_Armor_SpdTop",
           "M_Black",
           "M_LabelGrey"
         ]
@@ -465,7 +476,7 @@
           6.77
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_ring": {
@@ -482,7 +493,7 @@
           5.95
         ],
         "mats": [
-          "M_Dark_Armor_Matte",
+          "M_Dark_Armor_SpdTop",
           "M_LabelGrey"
         ]
       },
@@ -500,7 +511,7 @@
           6.2
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_ring_bridge_detail": {
@@ -517,7 +528,7 @@
           6.27
         ],
         "mats": [
-          "M_Dark_Armor_Matte",
+          "M_Dark_Armor_SpdTop",
           "M_LabelGrey"
         ]
       },
@@ -589,7 +600,7 @@
           6.218
         ],
         "mats": [
-          "M_Dark_Armor_Matte",
+          "M_Dark_Armor_SpdTop",
           "M_Black",
           "M_LabelGrey"
         ]
@@ -608,7 +619,7 @@
           6.642
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
+          "M_Dark_Armor_SpdTop"
         ]
       },
       "SPD_top_plate_tip": {
@@ -625,184 +636,123 @@
           5.68
         ],
         "mats": [
-          "M_Dark_Armor_Matte"
-        ]
-      }
-    },
-    "proj": {
-      "axis": "TOP_XY",
-      "y_min": -11.5,
-      "y_max": 22.0,
-      "x_min": -4.2,
-      "x_max": 4.2,
-      "tex_w": 4096,
-      "tex_h": 1024
-    }
-  },
-  "top_eng_upper": {
-    "count": 7,
-    "bbox": {
-      "x": [
-        -6.795,
-        6.795
-      ],
-      "y": [
-        10.555,
-        22.66
-      ],
-      "z": [
-        2.4,
-        6.766
-      ]
-    },
-    "objects": {
-      "ENG_top_grille_01": {
-        "x": [
-          -6.195,
-          6.195
-        ],
-        "y": [
-          16.4,
-          17.6
-        ],
-        "z": [
-          5.88,
-          6.543
-        ],
-        "mats": [
-          "M_Dark_Armor_Matte",
-          "M_Black",
-          "M_LabelGrey"
-        ]
-      },
-      "ENG_upper_aft_01": {
-        "x": [
-          -6.711,
-          6.711
-        ],
-        "y": [
-          15.335,
-          21.46
-        ],
-        "z": [
-          2.4,
-          6.708
-        ],
-        "mats": [
-          "M_Orange",
-          "M_Black"
-        ]
-      },
-      "ENG_upper_bolts_01": {
-        "x": [
-          -6.694,
-          6.694
-        ],
-        "y": [
-          11.926,
-          20.774
-        ],
-        "z": [
-          2.94,
-          4.921
-        ],
-        "mats": [
-          "M_LabelGrey"
-        ]
-      },
-      "ENG_upper_fwd_01": {
-        "x": [
-          -6.741,
-          6.741
-        ],
-        "y": [
-          10.555,
-          15.35
-        ],
-        "z": [
-          2.401,
-          6.766
-        ],
-        "mats": [
-          "M_Dark_Armor_Matte"
-        ]
-      },
-      "ENG_upper_mech_01": {
-        "x": [
-          -6.795,
-          6.795
-        ],
-        "y": [
-          11.053,
-          21.0
-        ],
-        "z": [
-          2.761,
-          6.612
-        ],
-        "mats": [
-          "M_Orange",
-          "M_Dark_Armor_Matte",
-          "M_Black",
-          "M_LabelGrey"
-        ]
-      },
-      "ENG_upper_nozzle_01": {
-        "x": [
-          -6.059,
-          6.059
-        ],
-        "y": [
-          21.0,
-          22.66
-        ],
-        "z": [
-          3.314,
-          5.651
-        ],
-        "mats": [
-          "M_Nozzle_Titanium",
-          "M_Black",
-          "M_LabelGrey",
-          "M_Emissive_Core"
-        ]
-      },
-      "ENG_upper_seam_01": {
-        "x": [
-          -6.63,
-          6.63
-        ],
-        "y": [
-          12.42,
-          16.045
-        ],
-        "z": [
-          2.544,
-          6.478
-        ],
-        "mats": [
-          "M_Black"
+          "M_Dark_Armor_SpdTop"
         ]
       }
     }
   },
-  "side_pod_a1a": {
-    "count": 8,
+  "side_fwd_pod": {
+    "mode": "SIDE_YZ",
+    "count": 13,
     "bbox": {
       "x": [
         -7.8,
         7.8
       ],
       "y": [
-        -16.554,
-        -9.86
+        -17.55,
+        7.9
       ],
       "z": [
         -3.05,
-        3.15
+        5.439
       ]
     },
+    "proj": {
+      "axis": "SIDE_YZ",
+      "y_min": -17.5,
+      "y_max": -5.0,
+      "z_min": -3.5,
+      "z_max": 5.2,
+      "tex_w": 4096,
+      "tex_h": 2816
+    },
     "objects": {
+      "FWD_cheek_01": {
+        "x": [
+          -5.814,
+          5.814
+        ],
+        "y": [
+          -17.2,
+          -6.2
+        ],
+        "z": [
+          3.243,
+          4.373
+        ],
+        "mats": [
+          "M_Orange_FwdTop"
+        ]
+      },
+      "FWD_deck_aft_01": {
+        "x": [
+          -6.395,
+          6.395
+        ],
+        "y": [
+          -6.2,
+          4.5
+        ],
+        "z": [
+          4.005,
+          4.81
+        ],
+        "mats": [
+          "M_Orange_FwdTop"
+        ]
+      },
+      "FWD_deck_aft_02": {
+        "x": [
+          -4.74,
+          4.74
+        ],
+        "y": [
+          4.5,
+          7.9
+        ],
+        "z": [
+          4.402,
+          4.858
+        ],
+        "mats": [
+          "M_Orange_FwdTop"
+        ]
+      },
+      "FWD_deck_fwd_01": {
+        "x": [
+          -5.147,
+          5.147
+        ],
+        "y": [
+          -17.55,
+          -10.2
+        ],
+        "z": [
+          4.287,
+          5.439
+        ],
+        "mats": [
+          "M_Orange_FwdTop"
+        ]
+      },
+      "FWD_deck_fwd_02": {
+        "x": [
+          -5.82,
+          5.82
+        ],
+        "y": [
+          -10.2,
+          -6.2
+        ],
+        "z": [
+          4.1,
+          5.439
+        ],
+        "mats": [
+          "M_Orange_FwdTop"
+        ]
+      },
       "POD_a1a_bolts_01": {
         "x": [
           -7.688,
@@ -944,8 +894,9 @@
       }
     }
   },
-  "side_pod_cargo": {
-    "count": 6,
+  "side_cargo": {
+    "mode": "SIDE_YZ",
+    "count": 4,
     "bbox": {
       "x": [
         -7.03,
@@ -957,8 +908,17 @@
       ],
       "z": [
         -4.252,
-        3.14
+        2.95
       ]
+    },
+    "proj": {
+      "axis": "SIDE_YZ",
+      "y_min": -10.0,
+      "y_max": 1.6,
+      "z_min": -4.5,
+      "z_max": 3.4,
+      "tex_w": 4096,
+      "tex_h": 2816
     },
     "objects": {
       "POD_cargo_01": {
@@ -1018,40 +978,6 @@
           "M_LabelGrey"
         ]
       },
-      "POD_waist_bolts_01": {
-        "x": [
-          -7.026,
-          7.026
-        ],
-        "y": [
-          -9.132,
-          0.334
-        ],
-        "z": [
-          -3.06,
-          3.068
-        ],
-        "mats": [
-          "M_LabelGrey"
-        ]
-      },
-      "POD_waist_mounts_01": {
-        "x": [
-          -5.5,
-          5.5
-        ],
-        "y": [
-          -9.24,
-          -4.96
-        ],
-        "z": [
-          2.92,
-          3.14
-        ],
-        "mats": [
-          "M_Truss_Cast_Steel"
-        ]
-      },
       "POD_waist_upper_01": {
         "x": [
           -6.902,
@@ -1073,21 +999,31 @@
       }
     }
   },
-  "side_eng_pod": {
-    "count": 5,
+  "side_eng": {
+    "mode": "SIDE_YZ",
+    "count": 11,
     "bbox": {
       "x": [
         -9.005,
         9.005
       ],
       "y": [
-        13.035,
+        10.555,
         22.915
       ],
       "z": [
         -3.25,
-        2.75
+        6.766
       ]
+    },
+    "proj": {
+      "axis": "SIDE_YZ",
+      "y_min": 10.2,
+      "y_max": 23.2,
+      "z_min": -3.5,
+      "z_max": 7.0,
+      "tex_w": 4096,
+      "tex_h": 3328
     },
     "objects": {
       "ENG_pod_bolts_01": {
@@ -1177,6 +1113,115 @@
           "M_Dark_Armor_Matte",
           "M_Black",
           "M_LabelGrey"
+        ]
+      },
+      "ENG_upper_aft_01": {
+        "x": [
+          -6.711,
+          6.711
+        ],
+        "y": [
+          15.335,
+          21.46
+        ],
+        "z": [
+          2.4,
+          6.708
+        ],
+        "mats": [
+          "M_Orange",
+          "M_Black"
+        ]
+      },
+      "ENG_upper_bolts_01": {
+        "x": [
+          -6.694,
+          6.694
+        ],
+        "y": [
+          11.926,
+          20.774
+        ],
+        "z": [
+          2.94,
+          4.921
+        ],
+        "mats": [
+          "M_LabelGrey"
+        ]
+      },
+      "ENG_upper_fwd_01": {
+        "x": [
+          -6.741,
+          6.741
+        ],
+        "y": [
+          10.555,
+          15.35
+        ],
+        "z": [
+          2.401,
+          6.766
+        ],
+        "mats": [
+          "M_Dark_Armor_Matte"
+        ]
+      },
+      "ENG_upper_mech_01": {
+        "x": [
+          -6.795,
+          6.795
+        ],
+        "y": [
+          11.053,
+          21.0
+        ],
+        "z": [
+          2.761,
+          6.612
+        ],
+        "mats": [
+          "M_Orange",
+          "M_Dark_Armor_Matte",
+          "M_Black",
+          "M_LabelGrey"
+        ]
+      },
+      "ENG_upper_nozzle_01": {
+        "x": [
+          -6.059,
+          6.059
+        ],
+        "y": [
+          21.0,
+          22.66
+        ],
+        "z": [
+          3.314,
+          5.651
+        ],
+        "mats": [
+          "M_Nozzle_Titanium",
+          "M_Black",
+          "M_LabelGrey",
+          "M_Emissive_Core"
+        ]
+      },
+      "ENG_upper_seam_01": {
+        "x": [
+          -6.63,
+          6.63
+        ],
+        "y": [
+          12.42,
+          16.045
+        ],
+        "z": [
+          2.544,
+          6.478
+        ],
+        "mats": [
+          "M_Black"
         ]
       }
     }

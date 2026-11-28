@@ -364,13 +364,13 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
         metallic = 0.85
         bump_str, bump_dist = 0.20, 0.0012
     elif variant == "cargo_composite":
-        # 工业复合炭黑货箱：大尺度 1.1 管旧化斑块，中高频 14.0 管复合磨砂微凹凸
-        n_macro = _noise(nt, pos, scale=1.1, detail=4.0, rough=0.55)
-        n_micro = _noise(nt, pos, scale=14.0, detail=5.0, rough=0.65)
-        col_a, col_b = (0.044, 0.050, 0.046, 1.0), (0.068, 0.072, 0.066, 1.0)
-        rough_range = (0.54, 0.74)
-        metallic = 0.08
-        bump_str, bump_dist = 0.12, 0.0007
+        # 重工烤漆合金货箱（去泥糊正弦波与粉感塑料味：深炭青钢缎面烤漆 + 轻微宏观光泽变化，冲压肋与箱门细节由 4K SDF 精确承担）
+        n_macro = _noise(nt, pos, scale=0.75, detail=3.0, rough=0.50)
+        n_micro = _noise(nt, pos, scale=18.0, detail=4.0, rough=0.55)
+        col_a, col_b = (0.048, 0.056, 0.062, 1.0), (0.072, 0.080, 0.086, 1.0)
+        rough_range = (0.34, 0.48)
+        metallic = 0.56
+        bump_str, bump_dist = 0.06, 0.0004
     elif variant == "pipe_anodized":
         # 冷钛/阳极氧化管线：大尺度 1.2 管受热/氧化明暗，沿管轴 3.2 细腻拉丝凹凸
         n_macro = _noise(nt, _vec_mul(nt, pos, (1.5, 0.25, 1.5)), scale=1.2, detail=4.0, rough=0.55)
@@ -396,26 +396,12 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
     norm_out = _bump(nt, n_micro, bump_str, bump_dist)
     rough = _mr(nt, n_macro, 0.32, 0.68, rough_range[0], rough_range[1])
 
-    # 货箱专属细节：侧面凹框区集装箱式浅波纹压筋（Blender TexWave 周期≈π/(10·Scale)，Scale=1.55 -> ~20cm 真实集装箱肋距）+ 底部装卸刮擦发白
+    # 货箱专属细节：底缘轻微装卸冷钢磨耗（冲压硬边肋条/角件/锁杆改由 4K SDF side_cargo 贴图精确呈现，告别发糊正弦波）
     if variant == "cargo_composite":
-        wv = _new(nt, "ShaderNodeTexWave")
-        wv.wave_type = "BANDS"
-        wv.bands_direction = "Y"
-        wv.wave_profile = "SIN"
-        _in(nt, wv.inputs["Vector"], pos)
-        _in(nt, wv.inputs["Scale"], 1.55)
-        _in(nt, wv.inputs["Distortion"], 0.0)
-        side_m = _mr(nt, _math(nt, "ABSOLUTE", nx), 0.72, 0.88, 0.0, 1.0)
-        z_lo = _math(nt, "MULTIPLY", _mr(nt, wz, -3.55, -3.35, 0.0, 1.0), _mr(nt, wz, -0.35, -0.15, 1.0, 0.0), clamp=True)
-        z_hi = _math(nt, "MULTIPLY", _mr(nt, wz, 0.70, 0.85, 0.0, 1.0), _mr(nt, wz, 2.65, 2.80, 1.0, 0.0), clamp=True)
-        z_band = _math(nt, "MAXIMUM", z_lo, z_hi, clamp=True)
-        rib_mask = _math(nt, "MULTIPLY", side_m, z_band, clamp=True)
-        rib_val = _math(nt, "MULTIPLY", wv.outputs["Fac"], rib_mask, clamp=True)
-        col = _mix_col(nt, _math(nt, "MULTIPLY", rib_val, 0.35, clamp=True), col, _cscale(nt, col, 0.62))
-        rough = _mix_f(nt, _math(nt, "MULTIPLY", rib_val, 0.4, clamp=True), rough, 0.78)
-        norm_out = _bump(nt, rib_val, 0.34, 0.004, norm_out)
-        bot_scuff = _math(nt, "MULTIPLY", _mr(nt, wz, -4.30, -3.65, 0.65, 0.0), _mr(nt, n_macro, 0.46, 0.70, 0.0, 1.0), clamp=True)
-        col = _mix_col(nt, bot_scuff, col, (0.14, 0.145, 0.14, 1.0))
+        bot_scuff = _math(nt, "MULTIPLY", _mr(nt, wz, -4.30, -3.75, 0.48, 0.0), _mr(nt, n_macro, 0.45, 0.70, 0.0, 1.0), clamp=True)
+        col = _mix_col(nt, bot_scuff, col, (0.24, 0.26, 0.28, 1.0))
+        metallic = _mix_f(nt, bot_scuff, metallic, 0.88)
+        rough = _mix_f(nt, bot_scuff, rough, 0.26)
 
     # 起落滑撬专属细节：底面沿 Y 航向落地擦痕 + 顶面细颗粒防滑踏面
     if variant == "skid_iron":
@@ -783,9 +769,12 @@ def apply_dark_grey_differentiation(damaged=False):
     return counts
 
 
-def _inject_ortho_detail_layer(nt, bsdf, relief_img, col_img, decal_img, bounds, axis="TOP_XY", bump_str=0.88, bump_dist=0.036):
-    """将 4K SDF 2.5D 表面工程细节三图（Relief R=Height/G=AO/B=Curv + Col RGBA + Decal RGBA）无损叠加到已有 Principled BSDF 上。
-    全 Object-Space 坐标，完美跟随 PIVOT_* 旋转，法线遮罩防侧面拉伸。
+def _inject_ortho_detail_layer(
+    nt, bsdf, relief_img, col_img, decal_img, bounds,
+    axis="TOP_XY", bump_str=0.88, bump_dist=0.036, logo_r_img=None,
+):
+    """将 4K SDF 2.5D 表面工程细节贴图（Relief R=Height/G=AO/B=Curv + Col RGBA + Decal RGBA + 可选单侧 Logo）
+    无损叠加到已有 Principled BSDF 上。全 Object-Space 坐标，完美跟随 PIVOT_* 旋转，且自动越界裁切归零。
     """
     tc = _new(nt, "ShaderNodeTexCoord", (-1200, -520))
     pos = tc.outputs["Object"]
@@ -796,14 +785,17 @@ def _inject_ortho_detail_layer(nt, bsdf, relief_img, col_img, decal_img, bounds,
     if axis == "TOP_XY":
         y0, y1, x0, x1 = bounds
         u = _mr(nt, wy, y0, y1, 0.0, 1.0, smooth=False)
-        # 右手系俯视（+Z 朝向观察者、船头 -Y 在左、船尾 +Y 在右）时，+X 朝下、-X 朝上
+        # 右手系俯视（+Z 朝向观察者、船头 -Y 在左、船尾 +Y 在右）：-X 在上 (V=1)、+X 在下 (V=0)
         v = _mr(nt, wx, x0, x1, 1.0, 0.0, smooth=False)
         face_mask = _mr(nt, nz, 0.25, 0.58, 0.0, 1.0)
+        right_only_mask = face_mask
     else:  # SIDE_YZ
         y0, y1, z0, z1 = bounds
         u = _mr(nt, wy, y0, y1, 0.0, 1.0, smooth=False)
         v = _mr(nt, wz, z0, z1, 0.0, 1.0, smooth=False)
         face_mask = _mr(nt, _math(nt, "ABSOLUTE", nx), 0.65, 0.85, 0.0, 1.0)
+        # 单侧右舷 (+X) 专属遮罩，确保不对称 Logo 仅显示在右舷一侧
+        right_only_mask = _mr(nt, nx, 0.65, 0.85, 0.0, 1.0)
 
     comb = _new(nt, "ShaderNodeCombineXYZ", (-920, -520))
     _in(nt, comb.inputs["X"], u)
@@ -823,26 +815,24 @@ def _inject_ortho_detail_layer(nt, bsdf, relief_img, col_img, decal_img, bounds,
     cur_rgh = _get_cur("Roughness", bsdf.inputs["Roughness"].default_value)
     cur_nor = _get_cur("Normal", None)
 
-    # 1. Relief 三通道（R=Height, G=AO, B=Curvature）
+    # 1. Relief 三通道（R=Height, G=AO, B=Curvature），用 Alpha 自动屏蔽越界 CLIP 区域
     if relief_img is not None:
         t_rel = _new(nt, "ShaderNodeTexImage", (-680, -420), image=relief_img, extension="CLIP")
         _in(nt, t_rel.inputs["Vector"], uv)
+        rel_mask = _math(nt, "MULTIPLY", face_mask, t_rel.outputs["Alpha"], clamp=True)
         sep = _new(nt, "ShaderNodeSeparateColor", (-400, -420))
         _in(nt, sep.inputs["Color"], t_rel.outputs["Color"])
         h_val, ao_val, curv_val = sep.outputs["Red"], sep.outputs["Green"], sep.outputs["Blue"]
 
-        # 高度图仅在朝向遮罩内生效（中性 0.5）
-        h_masked = _mix_f(nt, face_mask, 0.5, h_val)
+        h_masked = _mix_f(nt, rel_mask, 0.5, h_val)
         cur_nor = _bump(nt, h_masked, bump_str, bump_dist, cur_nor)
 
-        # G 通道沟槽 AO 压暗
-        ao_fac = _mix_f(nt, face_mask, 1.0, _mix_f(nt, 0.85, 1.0, ao_val))
+        ao_fac = _mix_f(nt, rel_mask, 1.0, _mix_f(nt, 0.85, 1.0, ao_val))
         cur_col = _cscale(nt, cur_col, ao_fac)
-        ao_dirty = _math(nt, "MULTIPLY", face_mask, _math(nt, "SUBTRACT", 1.0, ao_val, clamp=True), clamp=True)
+        ao_dirty = _math(nt, "MULTIPLY", rel_mask, _math(nt, "SUBTRACT", 1.0, ao_val, clamp=True), clamp=True)
         cur_rgh = _mix_f(nt, _math(nt, "MULTIPLY", ao_dirty, 0.65, clamp=True), cur_rgh, 0.78)
 
-        # B 通道倒角外棱冷钢磨损
-        curv_m = _math(nt, "MULTIPLY", face_mask, _math(nt, "MULTIPLY", curv_val, 0.68, clamp=True), clamp=True)
+        curv_m = _math(nt, "MULTIPLY", rel_mask, _math(nt, "MULTIPLY", curv_val, 0.68, clamp=True), clamp=True)
         cur_col = _mix_col(nt, curv_m, cur_col, (0.34, 0.36, 0.40, 1.0))
         cur_met = _mix_f(nt, curv_m, cur_met, 0.90)
         cur_rgh = _mix_f(nt, curv_m, cur_rgh, 0.24)
@@ -854,13 +844,21 @@ def _inject_ortho_detail_layer(nt, bsdf, relief_img, col_img, decal_img, bounds,
         col_a = _math(nt, "MULTIPLY", t_col.outputs["Alpha"], face_mask, clamp=True)
         cur_col = _mix_col(nt, col_a, cur_col, t_col.outputs["Color"])
 
-    # 3. TechDecal 工业丝印
+    # 3. TechDecal 双侧工业丝印
     if decal_img is not None:
         t_dec = _new(nt, "ShaderNodeTexImage", (-680, -940), image=decal_img, extension="CLIP")
         _in(nt, t_dec.inputs["Vector"], uv)
         dec_a = _math(nt, "MULTIPLY", t_dec.outputs["Alpha"], face_mask, clamp=True)
         cur_col = _mix_col(nt, dec_a, cur_col, t_dec.outputs["Color"])
         cur_rgh = _mix_f(nt, dec_a, cur_rgh, 0.46)
+
+    # 4. 可选单侧右舷专属不对称 Logo（仅 +X 侧显示，不镜像）
+    if logo_r_img is not None:
+        t_log = _new(nt, "ShaderNodeTexImage", (-680, -1200), image=logo_r_img, extension="CLIP")
+        _in(nt, t_log.inputs["Vector"], uv)
+        log_a = _math(nt, "MULTIPLY", t_log.outputs["Alpha"], right_only_mask, clamp=True)
+        cur_col = _mix_col(nt, log_a, cur_col, t_log.outputs["Color"])
+        cur_rgh = _mix_f(nt, log_a, cur_rgh, 0.42)
 
     _in(nt, bsdf.inputs["Base Color"], cur_col)
     _in(nt, bsdf.inputs["Metallic"], cur_met)
@@ -892,22 +890,49 @@ def _reload_packed_image(path, colorspace="sRGB"):
     return img
 
 
-def apply_top_detail_maps(damaged=False):
-    """将前船体顶甲板（top_fwd）与中轴背脊（top_spd）的 4K 2.5D 表面工程细节三图接入专属材质（支持原位热更）。"""
-    stats = {"fwd_top_slots": 0, "spd_top_slots": 0}
+def _load_detail_set(prefix):
+    return (
+        _reload_packed_image(os.path.join(TEX_DIR, f"{prefix}_relief.png"), "Non-Color"),
+        _reload_packed_image(os.path.join(TEX_DIR, f"{prefix}_col.png"), "sRGB"),
+        _reload_packed_image(os.path.join(TEX_DIR, f"{prefix}_decal.png"), "sRGB"),
+    )
 
-    # 1. FWD 顶甲板专属橙甲材质
-    fwd_rel = _reload_packed_image(os.path.join(TEX_DIR, "top_fwd_relief.png"), "Non-Color")
-    fwd_col = _reload_packed_image(os.path.join(TEX_DIR, "top_fwd_col.png"), "sRGB")
-    fwd_dec = _reload_packed_image(os.path.join(TEX_DIR, "top_fwd_decal.png"), "sRGB")
-    if fwd_rel or fwd_col or fwd_dec:
+
+def apply_top_detail_maps(damaged=False):
+    """全船 5 大区域 4K 2.5D 表面工程细节总接入器（顶视 top_fwd/top_spd + 侧视 side_fwd_pod/side_cargo/side_eng）。
+    支持在 GUI 中原地无损热更，100% 保留手 K 动画与 MID_08 标杆。
+    """
+    stats = {
+        "fwd_top_slots": 0, "spd_top_slots": 0,
+        "pod_a1a_slots": 0, "cargo_slots": 0,
+        "eng_upper_orange_slots": 0, "eng_dark_side_slots": 0,
+    }
+    decals = generate_a1a_decals()
+    img_fwd_a1a = _load_packed_image(decals["fwd_a1a"], "sRGB")
+    img_aft_a1a = _load_packed_image(decals["aft_a1a"], "sRGB")
+
+    fwd_top = _load_detail_set("top_fwd")
+    spd_top = _load_detail_set("top_spd")
+    side_fwd_pod = _load_detail_set("side_fwd_pod")
+    side_cargo = _load_detail_set("side_cargo")
+    side_eng = _load_detail_set("side_eng")
+    side_eng_logo_r = _reload_packed_image(os.path.join(TEX_DIR, "side_eng_logo_r.png"), "sRGB")
+
+    # 1. FWD 橙甲（顶面 top_fwd + 翼肩侧壁 side_fwd_pod 双正交无冲突叠加）
+    if any(fwd_top) or any(side_fwd_pod):
         m_fwd = bpy.data.materials.get("M_Orange_FwdTop") or bpy.data.materials.new("M_Orange_FwdTop")
         build_orange_mat(m_fwd, damaged=damaged)
         bsdf = next(n for n in m_fwd.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-        _inject_ortho_detail_layer(
-            m_fwd.node_tree, bsdf, fwd_rel, fwd_col, fwd_dec,
-            bounds=(-23.0, 8.4, -6.8, 6.8), axis="TOP_XY", bump_str=0.88, bump_dist=0.036,
-        )
+        if any(fwd_top):
+            _inject_ortho_detail_layer(
+                m_fwd.node_tree, bsdf, *fwd_top,
+                bounds=(-23.0, 8.4, -6.8, 6.8), axis="TOP_XY", bump_str=0.88, bump_dist=0.036,
+            )
+        if any(side_fwd_pod):
+            _inject_ortho_detail_layer(
+                m_fwd.node_tree, bsdf, *side_fwd_pod,
+                bounds=(-17.5, -5.0, -3.5, 5.2), axis="SIDE_YZ", bump_str=0.88, bump_dist=0.036,
+            )
         for ob in bpy.data.objects:
             if ob.type == "MESH" and ob.name.startswith("FWD_"):
                 for slot in ob.material_slots:
@@ -915,16 +940,13 @@ def apply_top_detail_maps(damaged=False):
                         slot.material = m_fwd
                         stats["fwd_top_slots"] += 1
 
-    # 2. SPD 中轴背脊专属深灰装甲材质
-    spd_rel = _reload_packed_image(os.path.join(TEX_DIR, "top_spd_relief.png"), "Non-Color")
-    spd_col = _reload_packed_image(os.path.join(TEX_DIR, "top_spd_col.png"), "sRGB")
-    spd_dec = _reload_packed_image(os.path.join(TEX_DIR, "top_spd_decal.png"), "sRGB")
-    if spd_rel or spd_col or spd_dec:
+    # 2. SPD 中轴背脊顶甲（top_spd）
+    if any(spd_top):
         m_spd = bpy.data.materials.get("M_Dark_Armor_SpdTop") or bpy.data.materials.new("M_Dark_Armor_SpdTop")
         build_gunmetal_mat(m_spd, damaged=damaged, variant="armor_matte")
         bsdf = next(n for n in m_spd.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         _inject_ortho_detail_layer(
-            m_spd.node_tree, bsdf, spd_rel, spd_col, spd_dec,
+            m_spd.node_tree, bsdf, *spd_top,
             bounds=(-11.5, 22.0, -4.2, 4.2), axis="TOP_XY", bump_str=0.90, bump_dist=0.038,
         )
         for ob in bpy.data.objects:
@@ -933,6 +955,91 @@ def apply_top_detail_maps(damaged=False):
                     if slot.material and slot.material.name in ("M_Dark_Armor_Matte", "M_Gunmetal", "M_Dark_Armor_SpdTop"):
                         slot.material = m_spd
                         stats["spd_top_slots"] += 1
+
+    # 3. POD_a1a 前橙舱（保留 A1.A 丝印 + 叠加 side_fwd_pod 45°硬折线细节）
+    if any(side_fwd_pod):
+        m_pod = bpy.data.materials.get("M_Orange_POD_A1A") or bpy.data.materials.new("M_Orange_POD_A1A")
+        build_orange_mat(m_pod, damaged=damaged, decal_img=img_fwd_a1a, decal_bounds=(-15.95, -9.90, -3.00, 2.65))
+        bsdf = next(n for n in m_pod.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _inject_ortho_detail_layer(
+            m_pod.node_tree, bsdf, *side_fwd_pod,
+            bounds=(-17.5, -5.0, -3.5, 5.2), axis="SIDE_YZ", bump_str=0.88, bump_dist=0.036,
+        )
+        for ob in bpy.data.objects:
+            if ob.type == "MESH" and ob.name.startswith("POD_a1a"):
+                for slot in ob.material_slots:
+                    if slot.material and slot.material.name in ("M_Orange", "M_Orange_POD_A1A"):
+                        slot.material = m_pod
+                        stats["pod_a1a_slots"] += 1
+
+    # 4. POD_cargo & POD_waist_upper 烤漆合金货箱（去糊波纹 + 4K SDF 硬边冲压集装箱细节）
+    if any(side_cargo):
+        m_cargo_pro = bpy.data.materials.get("M_Cargo_Container") or bpy.data.materials.new("M_Cargo_Container")
+        build_gunmetal_mat(m_cargo_pro, damaged=damaged, variant="cargo_composite")
+        bsdf = next(n for n in m_cargo_pro.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _inject_ortho_detail_layer(
+            m_cargo_pro.node_tree, bsdf, *side_cargo,
+            bounds=(-10.0, 1.6, -4.5, 3.4), axis="SIDE_YZ", bump_str=0.92, bump_dist=0.040,
+        )
+        cargo_targets = {"POD_cargo_01", "POD_cargo_02", "POD_cargo_03", "POD_waist_upper_01", "POD_waist_blocks_01"}
+        for ob in bpy.data.objects:
+            if ob.type == "MESH" and ob.name in cargo_targets:
+                for slot in ob.material_slots:
+                    if slot.material and slot.material.name in ("M_Cargo_Composite", "M_Cargo_Container", "M_Dark_Armor_Matte", "M_Gunmetal"):
+                        slot.material = m_cargo_pro
+                        stats["cargo_slots"] += 1
+
+    # 5. ENG_upper（橙舱 + 深灰领口）与 ENG_pod（上下暗甲 + 单侧右舷 Logo 4）
+    if any(side_eng):
+        m_eng_or = bpy.data.materials.get("M_Orange_EngUpper") or bpy.data.materials.new("M_Orange_EngUpper")
+        build_orange_mat(m_eng_or, damaged=damaged)
+        bsdf_eo = next(n for n in m_eng_or.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _inject_ortho_detail_layer(
+            m_eng_or.node_tree, bsdf_eo, *side_eng,
+            bounds=(10.2, 23.2, -3.5, 7.0), axis="SIDE_YZ", bump_str=0.88, bump_dist=0.036,
+            logo_r_img=side_eng_logo_r,
+        )
+
+        m_eng_dk = bpy.data.materials.get("M_Dark_Armor_EngSide") or bpy.data.materials.new("M_Dark_Armor_EngSide")
+        build_gunmetal_mat(m_eng_dk, damaged=damaged, variant="armor_matte")
+        bsdf_ed = next(n for n in m_eng_dk.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _inject_ortho_detail_layer(
+            m_eng_dk.node_tree, bsdf_ed, *side_eng,
+            bounds=(10.2, 23.2, -3.5, 7.0), axis="SIDE_YZ", bump_str=0.90, bump_dist=0.038,
+        )
+
+        # 尾暗下舱 ENG_pod_lower_01 保留 A1.A 丝印并叠加 side_eng 45°折线
+        m_gun_a1a = bpy.data.materials.get("M_Gunmetal_ENG_A1A") or bpy.data.materials.new("M_Gunmetal_ENG_A1A")
+        build_gunmetal_mat(m_gun_a1a, damaged=damaged, decal_img=img_aft_a1a, decal_bounds=(13.70, 20.55, -3.25, -0.75), variant="armor_matte")
+        bsdf_ga = next(n for n in m_gun_a1a.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _inject_ortho_detail_layer(
+            m_gun_a1a.node_tree, bsdf_ga, *side_eng,
+            bounds=(10.2, 23.2, -3.5, 7.0), axis="SIDE_YZ", bump_str=0.90, bump_dist=0.038,
+        )
+
+        for ob in bpy.data.objects:
+            if ob.type != "MESH":
+                continue
+            if ob.name.startswith("ENG_upper"):
+                for slot in ob.material_slots:
+                    if not slot.material:
+                        continue
+                    if slot.material.name in ("M_Orange", "M_Orange_EngUpper"):
+                        slot.material = m_eng_or
+                        stats["eng_upper_orange_slots"] += 1
+                    elif slot.material.name in ("M_Dark_Armor_Matte", "M_Gunmetal", "M_Dark_Armor_EngSide"):
+                        slot.material = m_eng_dk
+                        stats["eng_dark_side_slots"] += 1
+            elif ob.name == "ENG_pod_upper_01":
+                for slot in ob.material_slots:
+                    if slot.material and slot.material.name in ("M_Dark_Armor_Matte", "M_Gunmetal", "M_Dark_Armor_EngSide"):
+                        slot.material = m_eng_dk
+                        stats["eng_dark_side_slots"] += 1
+            elif ob.name == "ENG_pod_lower_01":
+                for slot in ob.material_slots:
+                    if slot.material and slot.material.name in ("M_Dark_Armor_Matte", "M_Gunmetal", "M_Gunmetal_ENG_A1A"):
+                        slot.material = m_gun_a1a
+                        stats["eng_dark_side_slots"] += 1
 
     return stats
 
