@@ -1,0 +1,576 @@
+{
+  "calibration": {
+    "m_per_px": 0.055156,
+    "top_axis_y": 211.0
+  },
+  "side_segments": [
+    {
+      "name": "S1_舰首主顶甲流线微拱斜坡",
+      "range_m": [
+        -18.5,
+        -10.2
+      ],
+      "n_samples": 151,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": 3.23,
+        "x0": -18.477,
+        "y0_fit": 5.07,
+        "x1": -10.204,
+        "y1_fit": 5.537,
+        "length_m": 8.287,
+        "rmse_m": 0.0477,
+        "rmse_px": 0.86,
+        "max_err_m": 0.1972
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 44.19,
+        "curvature_k_inv_m": 0.0226,
+        "camber_sagitta_mm": 194.4,
+        "chord_m": 8.28,
+        "shape": "concave_sweep(-)",
+        "center": [
+          -16.82,
+          49.36
+        ],
+        "rmse_m": 0.0344,
+        "rmse_px": 0.62
+      },
+      "verdict": "流线微拱面（Streamlined Camber, R=44.19m, 拱高 194.4mm）"
+    },
+    {
+      "name": "S2_圆环后背脊过渡平台",
+      "range_m": [
+        -4.5,
+        0.2
+      ],
+      "n_samples": 85,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": 0.78,
+        "x0": -4.468,
+        "y0_fit": 5.693,
+        "x1": 0.165,
+        "y1_fit": 5.756,
+        "length_m": 4.634,
+        "rmse_m": 0.0327,
+        "rmse_px": 0.59,
+        "max_err_m": 0.1261
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 9.47,
+        "curvature_k_inv_m": 0.1056,
+        "camber_sagitta_mm": 287.7,
+        "chord_m": 4.633,
+        "shape": "concave_sweep(-)",
+        "center": [
+          -2.28,
+          15.1
+        ],
+        "rmse_m": 0.08,
+        "rmse_px": 1.45
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "S3_中后脊柱流线凸拱爬坡",
+      "range_m": [
+        0.2,
+        5.4
+      ],
+      "n_samples": 94,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": 13.06,
+        "x0": 0.221,
+        "y0_fit": 5.867,
+        "x1": 5.35,
+        "y1_fit": 7.057,
+        "length_m": 5.266,
+        "rmse_m": 0.07,
+        "rmse_px": 1.27,
+        "max_err_m": 0.1897
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 14.0,
+        "curvature_k_inv_m": 0.0714,
+        "camber_sagitta_mm": 248.1,
+        "chord_m": 5.247,
+        "shape": "convex_crown(+)",
+        "center": [
+          5.92,
+          -7.09
+        ],
+        "rmse_m": 0.0322,
+        "rmse_px": 0.58
+      },
+      "verdict": "流线微拱面（Streamlined Camber, R=14.0m, 拱高 248.1mm）"
+    },
+    {
+      "name": "S4_尾脊高台水平硬甲",
+      "range_m": [
+        5.6,
+        18.8
+      ],
+      "n_samples": 239,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -0.63,
+        "x0": 5.626,
+        "y0_fit": 6.903,
+        "x1": 18.753,
+        "y1_fit": 6.758,
+        "length_m": 13.128,
+        "rmse_m": 0.0539,
+        "rmse_px": 0.98,
+        "max_err_m": 0.2058
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 15.42,
+        "curvature_k_inv_m": 0.0649,
+        "camber_sagitta_mm": 1466.9,
+        "chord_m": 13.128,
+        "shape": "convex_crown(+)",
+        "center": [
+          12.03,
+          -8.11
+        ],
+        "rmse_m": 0.413,
+        "rmse_px": 7.49
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "S5_尾端斜切收口",
+      "range_m": [
+        19.2,
+        21.5
+      ],
+      "n_samples": 41,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -9.07,
+        "x0": 19.249,
+        "y0_fit": 6.866,
+        "x1": 21.456,
+        "y1_fit": 6.514,
+        "length_m": 2.234,
+        "rmse_m": 0.0907,
+        "rmse_px": 1.64,
+        "max_err_m": 0.1576
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 2.03,
+        "curvature_k_inv_m": 0.4931,
+        "camber_sagitta_mm": 337.3,
+        "chord_m": 2.24,
+        "shape": "convex_crown(+)",
+        "center": [
+          20.06,
+          4.8
+        ],
+        "rmse_m": 0.0489,
+        "rmse_px": 0.89
+      },
+      "verdict": "流线微拱面（Streamlined Camber, R=2.03m, 拱高 337.3mm）"
+    }
+  ],
+  "front_segments": [
+    {
+      "name": "F1_中央顶脊平冠区",
+      "range_m": [
+        0.0,
+        2.3
+      ],
+      "n_samples": 42,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -0.0,
+        "x0": 0.0,
+        "y0_fit": 5.654,
+        "x1": 2.261,
+        "y1_fit": 5.654,
+        "length_m": 2.261,
+        "rmse_m": 0.0,
+        "rmse_px": 0.0,
+        "max_err_m": 0.0
+      },
+      "arc_fit": null,
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "F2_主顶甲流线斜肩（整体检验）",
+      "range_m": [
+        2.3,
+        6.2
+      ],
+      "n_samples": 71,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -15.64,
+        "x0": 2.317,
+        "y0_fit": 5.653,
+        "x1": 6.177,
+        "y1_fit": 4.572,
+        "length_m": 4.009,
+        "rmse_m": 0.0263,
+        "rmse_px": 0.48,
+        "max_err_m": 0.0851
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 1.28,
+        "curvature_k_inv_m": 0.782,
+        "camber_sagitta_mm": 2007.7,
+        "chord_m": 4.015,
+        "shape": "concave_sweep(-)",
+        "center": [
+          4.38,
+          5.6
+        ],
+        "rmse_m": 0.5047,
+        "rmse_px": 9.15
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "F2a_内斜肩折面",
+      "range_m": [
+        2.3,
+        4.2
+      ],
+      "n_samples": 35,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -16.35,
+        "x0": 2.317,
+        "y0_fit": 5.661,
+        "x1": 4.192,
+        "y1_fit": 5.111,
+        "length_m": 1.954,
+        "rmse_m": 0.0312,
+        "rmse_px": 0.57,
+        "max_err_m": 0.0763
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 1.76,
+        "curvature_k_inv_m": 0.5672,
+        "camber_sagitta_mm": 290.8,
+        "chord_m": 1.94,
+        "shape": "concave_sweep(-)",
+        "center": [
+          3.72,
+          6.98
+        ],
+        "rmse_m": 0.0781,
+        "rmse_px": 1.42
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "F2b_外斜肩折面",
+      "range_m": [
+        4.2,
+        6.2
+      ],
+      "n_samples": 36,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -16.32,
+        "x0": 4.247,
+        "y0_fit": 5.129,
+        "x1": 6.177,
+        "y1_fit": 4.564,
+        "length_m": 2.012,
+        "rmse_m": 0.0166,
+        "rmse_px": 0.3,
+        "max_err_m": 0.0299
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 3.35,
+        "curvature_k_inv_m": 0.2983,
+        "camber_sagitta_mm": 153.8,
+        "chord_m": 2.008,
+        "shape": "convex_crown(+)",
+        "center": [
+          4.29,
+          1.68
+        ],
+        "rmse_m": 0.0448,
+        "rmse_px": 0.81
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "F3_最外侧大倒角肩棱",
+      "range_m": [
+        6.2,
+        6.65
+      ],
+      "n_samples": 8,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -22.62,
+        "x0": 6.233,
+        "y0_fit": 4.541,
+        "x1": 6.619,
+        "y1_fit": 4.381,
+        "length_m": 0.418,
+        "rmse_m": 0.0149,
+        "rmse_px": 0.27,
+        "max_err_m": 0.023
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 0.15,
+        "curvature_k_inv_m": 6.7911,
+        "camber_sagitta_mm": 210.0,
+        "chord_m": 0.42,
+        "shape": "convex_crown(+)",
+        "center": [
+          6.41,
+          4.41
+        ],
+        "rmse_m": 0.0575,
+        "rmse_px": 1.04
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    }
+  ],
+  "top_segments": [
+    {
+      "name": "T1a_舰首驾驶舱顶檐直斜楔",
+      "range_m": [
+        -21.8,
+        -17.6
+      ],
+      "n_samples": 76,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": 8.66,
+        "x0": -21.785,
+        "y0_fit": 2.6,
+        "x1": -17.643,
+        "y1_fit": 3.232,
+        "length_m": 4.189,
+        "rmse_m": 0.105,
+        "rmse_px": 1.9,
+        "max_err_m": 0.5083
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 3.83,
+        "curvature_k_inv_m": 0.2613,
+        "camber_sagitta_mm": 628.6,
+        "chord_m": 4.203,
+        "shape": "convex_crown(+)",
+        "center": [
+          -19.18,
+          -0.67
+        ],
+        "rmse_m": 0.1433,
+        "rmse_px": 2.6
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "T1b_驾驶舱后外扩转折肩",
+      "range_m": [
+        -17.4,
+        -15.2
+      ],
+      "n_samples": 40,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": 19.79,
+        "x0": -17.367,
+        "y0_fit": 3.767,
+        "x1": -15.214,
+        "y1_fit": 4.542,
+        "length_m": 2.289,
+        "rmse_m": 0.1364,
+        "rmse_px": 2.47,
+        "max_err_m": 0.5129
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 1.69,
+        "curvature_k_inv_m": 0.5906,
+        "camber_sagitta_mm": 522.0,
+        "chord_m": 2.445,
+        "shape": "convex_crown(+)",
+        "center": [
+          -15.81,
+          2.69
+        ],
+        "rmse_m": 0.0641,
+        "rmse_px": 1.16
+      },
+      "verdict": "流线微拱面（Streamlined Camber, R=1.69m, 拱高 522.0mm）"
+    },
+    {
+      "name": "T2_中前宽肩硬直线外扩",
+      "range_m": [
+        -15.0,
+        -4.2
+      ],
+      "n_samples": 196,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": 8.92,
+        "x0": -14.993,
+        "y0_fit": 4.36,
+        "x1": -4.224,
+        "y1_fit": 6.051,
+        "length_m": 10.9,
+        "rmse_m": 0.0363,
+        "rmse_px": 0.66,
+        "max_err_m": 0.1528
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 80.27,
+        "curvature_k_inv_m": 0.0125,
+        "camber_sagitta_mm": 185.6,
+        "chord_m": 10.912,
+        "shape": "concave_sweep(-)",
+        "center": [
+          -22.05,
+          84.44
+        ],
+        "rmse_m": 0.0427,
+        "rmse_px": 0.77
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "T3_08前段流线微拱内收腰",
+      "range_m": [
+        -4.0,
+        1.5
+      ],
+      "n_samples": 99,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -16.67,
+        "x0": -3.948,
+        "y0_fit": 6.389,
+        "x1": 1.463,
+        "y1_fit": 4.769,
+        "length_m": 5.649,
+        "rmse_m": 0.0644,
+        "rmse_px": 1.17,
+        "max_err_m": 0.267
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 14.47,
+        "curvature_k_inv_m": 0.0691,
+        "camber_sagitta_mm": 272.1,
+        "chord_m": 5.585,
+        "shape": "convex_crown(+)",
+        "center": [
+          -5.35,
+          -8.19
+        ],
+        "rmse_m": 0.0561,
+        "rmse_px": 1.02
+      },
+      "verdict": "轻度流线微拱（Mild Camber, R=14.47m, 拱高 272.1mm；也可用2段折面逼近）"
+    },
+    {
+      "name": "T4_08中段收窄平行甲带",
+      "range_m": [
+        1.5,
+        6.4
+      ],
+      "n_samples": 89,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -0.21,
+        "x0": 1.519,
+        "y0_fit": 4.706,
+        "x1": 6.378,
+        "y1_fit": 4.688,
+        "length_m": 4.86,
+        "rmse_m": 0.0384,
+        "rmse_px": 0.7,
+        "max_err_m": 0.0725
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 9.06,
+        "curvature_k_inv_m": 0.1103,
+        "camber_sagitta_mm": 331.9,
+        "chord_m": 4.861,
+        "shape": "concave_sweep(-)",
+        "center": [
+          3.98,
+          13.65
+        ],
+        "rmse_m": 0.0914,
+        "rmse_px": 1.66
+      },
+      "verdict": "硬表面平折面（Flat Facet）"
+    },
+    {
+      "name": "T5_08后颈45°硬切收口",
+      "range_m": [
+        6.6,
+        7.9
+      ],
+      "n_samples": 23,
+      "line_fit": {
+        "type": "hard_planar_facet",
+        "slope_deg": -48.12,
+        "x0": 6.654,
+        "y0_fit": 5.052,
+        "x1": 7.869,
+        "y1_fit": 3.697,
+        "length_m": 1.82,
+        "rmse_m": 0.1928,
+        "rmse_px": 3.5,
+        "max_err_m": 0.3321
+      },
+      "arc_fit": {
+        "type": "streamlined_arc",
+        "radius_R_m": 1.07,
+        "curvature_k_inv_m": 0.9329,
+        "camber_sagitta_mm": 520.0,
+        "chord_m": 1.838,
+        "shape": "convex_crown(+)",
+        "center": [
+          6.68,
+          3.69
+        ],
+        "rmse_m": 0.0667,
+        "rmse_px": 1.21
+      },
+      "verdict": "流线微拱面（Streamlined Camber, R=1.07m, 拱高 520.0mm）"
+    }
+  ],
+  "knuckle_angles_deg": {
+    "FRONT_ridge_to_inner_slope_deg": -16.4,
+    "FRONT_inner_to_outer_slope_deg": 0.0,
+    "FRONT_outer_slope_to_bevel_deg": -6.3,
+    "TOP_brow_to_flare_deg": 11.1,
+    "TOP_flare_to_shoulder_deg": -10.9,
+    "TOP_shoulder_to_mid_taper_deg": -25.6,
+    "TOP_mid_taper_to_narrow_deg": 16.5,
+    "TOP_narrow_to_aft_cut_deg": -47.9,
+    "SIDE_platform_to_ramp_deg": 12.3,
+    "SIDE_ramp_to_crest_deg": -13.7
+  },
+  "curvature_peaks": {
+    "side_max_abs_k": 7.3399,
+    "front_max_abs_k": 0.938,
+    "top_max_abs_k": 6.5398
+  }
+}
