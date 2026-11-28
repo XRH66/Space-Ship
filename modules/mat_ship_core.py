@@ -323,8 +323,14 @@ def build_orange_mat(mat, damaged=False, decal_img=None, decal_bounds=None):
     mat.diffuse_color = (0.45, 0.12, 0.035, 1.0)
 
 
-def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, nozzle_heat=False):
-    """M_Gunmetal（重工深炭拉丝金属，支持尾舱 A1.A 标识、喷口高温钛金属热回火、以及战损油渍烟熏）。"""
+def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, nozzle_heat=False, variant="armor_matte"):
+    """深灰 5 级功能分化物理材质（全 Object 局部坐标，完美跟随 PIVOT_* 旋转）：
+      - armor_matte     : 哑光深炭战术烤漆（背脊/上引擎领口/尾 A1.A 外甲，70% 留素）
+      - truss_cast      : 铸钢/锻钢深结构骨架（TRS 桁架/FWD_core/挂架，沉稳负空间背景）
+      - cargo_composite : 工业复合炭黑货箱（POD_cargo 1-3/腰箱，侧面凹框集装箱波纹压筋 + 非金属反差）
+      - pipe_anodized   : 冷钛/阳极氧化管线（背脊 S 弯管/散热管/桁架管，提亮一档 + 轴向细腻拉丝）
+      - skid_iron       : 底部重磨耗防滑黑铁（起落滑撬/U 护杠，底面航向擦痕 + 顶面防滑颗粒 + 强棱磨）
+    """
     nt, bsdf, _ = _clear_tree(mat)
     geo = _new(nt, "ShaderNodeNewGeometry", (-1000, 0))
     tc = _new(nt, "ShaderNodeTexCoord", (-1000, -180))
@@ -334,12 +340,90 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
     nx, ny, nz = _sep_xyz(nt, nor)
     wx, wy, wz = _sep_xyz(nt, pos)
 
-    # 拉丝金属底色 + 逐件变化
-    n_brush = _noise(nt, _vec_mul(nt, pos, (6.0, 0.45, 6.0)), scale=4.5, detail=7.0, rough=0.65)
-    f_b = _mr(nt, n_brush, 0.34, 0.66, 0.0, 1.0)
-    col = _mix_col(nt, f_b, (0.072, 0.076, 0.086, 1.0), (0.104, 0.102, 0.098, 1.0))
-    piece_s = _mr(nt, obj_info.outputs["Random"], 0.0, 1.0, 0.91, 1.09)
+    if nozzle_heat:
+        n_base = _noise(nt, _vec_mul(nt, pos, (6.0, 0.45, 6.0)), scale=4.5, detail=7.0, rough=0.65)
+        col_a, col_b = (0.072, 0.076, 0.086, 1.0), (0.104, 0.102, 0.098, 1.0)
+        rough_range = (0.28, 0.50)
+        metallic = 0.92
+        bump_str, bump_dist = 0.16, 0.0008
+    elif variant == "armor_matte":
+        # 哑光深炭战术烤漆（冷蓝炭，细橘皮微粒，低金属度，与橙色烤漆呼应）
+        n_base = _noise(nt, pos, scale=22.0, detail=6.0, rough=0.62)
+        col_a, col_b = (0.092, 0.102, 0.118, 1.0), (0.128, 0.136, 0.150, 1.0)
+        rough_range = (0.42, 0.58)
+        metallic = 0.26
+        bump_str, bump_dist = 0.10, 0.0005
+    elif variant == "truss_cast":
+        # 铸钢/锻钢深结构骨架（暖重铁灰，粗铸造颗粒，沉稳背景）
+        n_base = _noise(nt, pos, scale=28.0, detail=7.0, rough=0.72)
+        col_a, col_b = (0.050, 0.048, 0.046, 1.0), (0.076, 0.072, 0.068, 1.0)
+        rough_range = (0.46, 0.66)
+        metallic = 0.85
+        bump_str, bump_dist = 0.24, 0.0012
+    elif variant == "cargo_composite":
+        # 工业复合炭黑货箱（偏微橄榄深炭，极低金属度，非金属磨砂反差）
+        n_base = _noise(nt, pos, scale=32.0, detail=6.0, rough=0.68)
+        col_a, col_b = (0.044, 0.050, 0.046, 1.0), (0.066, 0.070, 0.064, 1.0)
+        rough_range = (0.56, 0.74)
+        metallic = 0.08
+        bump_str, bump_dist = 0.16, 0.0008
+    elif variant == "pipe_anodized":
+        # 冷钛/阳极氧化管线（明显提亮一档，沿管轴细腻拉丝，在深色装甲上瞬间跳出）
+        n_base = _noise(nt, _vec_mul(nt, pos, (8.0, 0.35, 8.0)), scale=5.0, detail=6.0, rough=0.58)
+        col_a, col_b = (0.155, 0.168, 0.188, 1.0), (0.228, 0.240, 0.258, 1.0)
+        rough_range = (0.22, 0.36)
+        metallic = 0.92
+        bump_str, bump_dist = 0.12, 0.0006
+    else:  # skid_iron
+        # 底部重磨耗防滑黑铁（深焦铁黑，底面航向擦痕 + 顶面防滑踏面）
+        n_base = _noise(nt, _vec_mul(nt, pos, (6.0, 0.40, 6.0)), scale=8.0, detail=7.0, rough=0.70)
+        col_a, col_b = (0.036, 0.038, 0.042, 1.0), (0.058, 0.060, 0.064, 1.0)
+        rough_range = (0.34, 0.70)
+        metallic = 0.78
+        bump_str, bump_dist = 0.22, 0.0012
+
+    f_b = _mr(nt, n_base, 0.34, 0.66, 0.0, 1.0)
+    col = _mix_col(nt, f_b, col_a, col_b)
+    piece_s = _mr(nt, obj_info.outputs["Random"], 0.0, 1.0, 0.92, 1.08)
     col = _cscale(nt, col, piece_s)
+
+    norm_out = _bump(nt, n_base, bump_str, bump_dist)
+    rough = _mr(nt, n_base, 0.34, 0.66, rough_range[0], rough_range[1])
+
+    # 货箱专属细节：侧面凹框区集装箱式浅波纹压筋 + 底部装卸刮擦发白
+    if variant == "cargo_composite":
+        wv = _new(nt, "ShaderNodeTexWave")
+        wv.wave_type = "BANDS"
+        wv.bands_direction = "Y"
+        wv.wave_profile = "SIN"
+        _in(nt, wv.inputs["Vector"], pos)
+        _in(nt, wv.inputs["Scale"], 2.8)
+        _in(nt, wv.inputs["Distortion"], 0.0)
+        side_m = _mr(nt, _math(nt, "ABSOLUTE", nx), 0.72, 0.88, 0.0, 1.0)
+        # 避开上下边框与底脚，只在中段面板区压出波纹
+        z_lo = _math(nt, "MULTIPLY", _mr(nt, wz, -3.55, -3.35, 0.0, 1.0), _mr(nt, wz, -0.35, -0.15, 1.0, 0.0), clamp=True)
+        z_hi = _math(nt, "MULTIPLY", _mr(nt, wz, 0.70, 0.85, 0.0, 1.0), _mr(nt, wz, 2.65, 2.80, 1.0, 0.0), clamp=True)
+        z_band = _math(nt, "MAXIMUM", z_lo, z_hi, clamp=True)
+        rib_mask = _math(nt, "MULTIPLY", side_m, z_band, clamp=True)
+        rib_val = _math(nt, "MULTIPLY", wv.outputs["Fac"], rib_mask, clamp=True)
+        col = _mix_col(nt, _math(nt, "MULTIPLY", rib_val, 0.35, clamp=True), col, _cscale(nt, col, 0.62))
+        rough = _mix_f(nt, _math(nt, "MULTIPLY", rib_val, 0.4, clamp=True), rough, 0.78)
+        norm_out = _bump(nt, rib_val, 0.36, 0.0045, norm_out)
+        # 底部装卸刮擦发白
+        bot_scuff = _math(nt, "MULTIPLY", _mr(nt, wz, -4.30, -3.65, 0.65, 0.0), _mr(nt, n_base, 0.48, 0.72, 0.0, 1.0), clamp=True)
+        col = _mix_col(nt, bot_scuff, col, (0.14, 0.145, 0.14, 1.0))
+
+    # 起落滑撬专属细节：底面沿 Y 航向落地擦痕 + 顶面细颗粒防滑踏面
+    if variant == "skid_iron":
+        bot_m = _mr(nt, nz, -0.95, -0.55, 1.0, 0.0)
+        n_scr = _noise(nt, _vec_mul(nt, pos, (14.0, 0.5, 4.0)), scale=6.0, detail=6.0, rough=0.7)
+        scrape = _math(nt, "MULTIPLY", bot_m, _mr(nt, n_scr, 0.48, 0.72, 0.0, 0.9), clamp=True)
+        col = _mix_col(nt, scrape, col, (0.34, 0.36, 0.40, 1.0))
+        rough = _mix_f(nt, scrape, rough, 0.22)
+        norm_out = _bump(nt, scrape, 0.32, 0.003, norm_out)
+        top_m = _mr(nt, nz, 0.70, 0.95, 0.0, 1.0)
+        n_grit = _noise(nt, pos, scale=65.0, detail=8.0, rough=0.75)
+        norm_out = _bump(nt, _math(nt, "MULTIPLY", top_m, n_grit, clamp=True), 0.30, 0.002, norm_out)
 
     # 喷口专用：高温钛金属热回火蓝紫焦铜渐变 + 尾口碳黑烟熏
     if nozzle_heat:
@@ -347,13 +431,13 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
         ramp = _new(nt, "ShaderNodeValToRGB")
         cr = ramp.color_ramp
         cr.elements[0].position = 0.0
-        cr.elements[0].color = (0.08, 0.08, 0.09, 1.0)   # 暗钛基色
+        cr.elements[0].color = (0.08, 0.08, 0.09, 1.0)
         cr.elements[1].position = 0.48
-        cr.elements[1].color = (0.28, 0.16, 0.07, 1.0)   # 焦铜回火
+        cr.elements[1].color = (0.28, 0.16, 0.07, 1.0)
         e2 = cr.elements.new(0.76)
-        e2.color = (0.12, 0.15, 0.34, 1.0)               # 高温蓝紫钛
+        e2.color = (0.12, 0.15, 0.34, 1.0)
         e3 = cr.elements.new(0.95)
-        e3.color = (0.025, 0.025, 0.030, 1.0)            # 喷口极缘碳黑烟熏
+        e3.color = (0.025, 0.025, 0.030, 1.0)
         _in(nt, ramp.inputs["Fac"], heat_t)
         col = _mix_col(nt, 0.78, col, ramp.outputs["Color"])
 
@@ -371,37 +455,38 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
         decal_a = _math(nt, "MULTIPLY", tex.outputs["Alpha"], side_m, clamp=True)
         col = _mix_col(nt, decal_a, col, tex.outputs["Color"])
 
-    # AO 缝脏 & 凸棱亮钢磨损
-    ao_ext = _ao(nt, 0.20, inside=False)
-    grime_f = _mr(nt, ao_ext, 0.20, 0.85, 0.72, 0.0)
-    col = _mix_col(nt, grime_f, col, _cscale(nt, col, 0.26))
+    # AO 缝脏 & 凸棱冷钢磨损
+    ao_ext = _ao(nt, 0.22 if variant == "truss_cast" else 0.18, inside=False)
+    grime_str = 0.82 if variant in ("truss_cast", "skid_iron") else 0.65
+    grime_f = _mr(nt, ao_ext, 0.20, 0.85, grime_str, 0.0)
+    col = _mix_col(nt, grime_f, col, _cscale(nt, col, 0.25))
 
     ao_in = _ao(nt, 0.026, inside=True)
-    edge_m = _mr(nt, ao_in, 0.97, 0.56, 0.0, 0.65)
-    col = _mix_col(nt, edge_m, col, _cscale(nt, col, 2.0))
+    edge_str = 0.85 if variant == "skid_iron" else (0.55 if variant == "armor_matte" else 0.45)
+    edge_m = _mr(nt, ao_in, 0.97, 0.56, 0.0, edge_str)
+    edge_col = (0.34, 0.36, 0.40, 1.0) if variant in ("armor_matte", "skid_iron") else _cscale(nt, col, 1.9)
+    col = _mix_col(nt, edge_m, col, edge_col)
+    if variant == "armor_matte":
+        metallic = _mix_f(nt, edge_m, metallic, 0.85)
 
-    rough = _mr(nt, n_brush, 0.34, 0.66, 0.32, 0.56)
-    rough = _mix_f(nt, edge_m, rough, 0.22)
-    rough = _mix_f(nt, grime_f, rough, 0.70)
-    metallic = 0.92 if nozzle_heat else 0.88
-    norm_out = _bump(nt, n_brush, 0.18, 0.0009)
+    rough = _mix_f(nt, edge_m, rough, 0.24)
+    rough = _mix_f(nt, grime_f, rough, 0.74)
 
     if damaged:
         dmg = _world_damage_mask(nt, pos, nor, is_leading=False, intensity=0.95)
-        # 液压接头/缝隙湿亮黑油渗漏（Roughness 0.09）+ 烟熏
         oil = _math(nt, "MULTIPLY", grime_f, _mr(nt, dmg, 0.12, 0.55, 0.0, 1.0), clamp=True)
         col = _mix_col(nt, oil, col, (0.014, 0.014, 0.016, 1.0))
         rough = _mix_f(nt, oil, rough, 0.09)
-        scuff = _mr(nt, dmg, 0.45, 0.72, 0.0, 0.85)
-        col = _mix_col(nt, scuff, col, (0.32, 0.34, 0.38, 1.0))
+        scuff = _mr(nt, dmg, 0.45, 0.72, 0.0, 0.80)
+        col = _mix_col(nt, scuff, col, (0.30, 0.32, 0.36, 1.0))
         rough = _mix_f(nt, scuff, rough, 0.24)
-        norm_out = _bump(nt, scuff, 0.38, 0.006, norm_out)
+        norm_out = _bump(nt, scuff, 0.36, 0.005, norm_out)
 
     _in(nt, bsdf.inputs["Base Color"], col)
     _in(nt, bsdf.inputs["Metallic"], metallic)
     _in(nt, bsdf.inputs["Roughness"], rough)
     _in(nt, bsdf.inputs["Normal"], norm_out)
-    mat.diffuse_color = (0.08, 0.085, 0.095, 1.0)
+    mat.diffuse_color = col_b
 
 
 def build_steel_mat(mat, damaged=False):
@@ -630,6 +715,70 @@ def setup_compositor_glow(scene):
     nt.links.new(glare.outputs["Image"], comp.inputs["Image"])
 
 
+def apply_dark_grey_differentiation(damaged=False):
+    """按构件功能将全船深灰（M_Gunmetal 及同类槽）分化为 5 级独立工业材质（可原地热更，不触碰动画关键帧）。"""
+    m_armor = bpy.data.materials.get("M_Dark_Armor_Matte") or bpy.data.materials.new("M_Dark_Armor_Matte")
+    build_gunmetal_mat(m_armor, damaged=damaged, variant="armor_matte")
+
+    m_truss = bpy.data.materials.get("M_Truss_Cast_Steel") or bpy.data.materials.new("M_Truss_Cast_Steel")
+    build_gunmetal_mat(m_truss, damaged=damaged, variant="truss_cast")
+
+    m_cargo = bpy.data.materials.get("M_Cargo_Composite") or bpy.data.materials.new("M_Cargo_Composite")
+    build_gunmetal_mat(m_cargo, damaged=damaged, variant="cargo_composite")
+
+    m_pipe = bpy.data.materials.get("M_Pipe_Anodized") or bpy.data.materials.new("M_Pipe_Anodized")
+    build_gunmetal_mat(m_pipe, damaged=damaged, variant="pipe_anodized")
+
+    m_skid = bpy.data.materials.get("M_Skid_Weathered_Iron") or bpy.data.materials.new("M_Skid_Weathered_Iron")
+    build_gunmetal_mat(m_skid, damaged=damaged, variant="skid_iron")
+
+    # 同步刷新 M_Gunmetal 与 M_Gunmetal_ENG_A1A 底材为哑光深炭战术装甲烤漆
+    m_gun = bpy.data.materials.get("M_Gunmetal")
+    if m_gun:
+        build_gunmetal_mat(m_gun, damaged=damaged, variant="armor_matte")
+    m_gun_a1a = bpy.data.materials.get("M_Gunmetal_ENG_A1A")
+    if m_gun_a1a:
+        decals = generate_a1a_decals()
+        img_aft = _load_packed_image(decals["aft_a1a"], "sRGB")
+        build_gunmetal_mat(m_gun_a1a, damaged=damaged, decal_img=img_aft, decal_bounds=(13.70, 20.55, -3.25, -0.75), variant="armor_matte")
+
+    pipe_names = {
+        "SPD_S1_01", "SPD_S2_01", "SPD_S3_01", "SPD_C0_C1_C2_01", "SPD_rad_tubes_01",
+        "TRS_pipes_01", "ENG_pipes_01", "LDG_struts_01",
+    }
+    cargo_names = {
+        "POD_cargo_01", "POD_cargo_02", "POD_cargo_03", "POD_waist_upper_01",
+        "POD_waist_blocks_01", "DUC_intake_01", "ENG_front_ducts_01",
+    }
+    skid_names = {
+        "LDG_skid_01", "LDG_guard_bar_01", "LDG_core_01", "LDG_upper_shelf_01", "LDG_belly_rails_01",
+    }
+    truss_prefixes = ("TRS_", "FWD_core_", "FWD_ring_frames", "FWD_waist_truss", "ENG_pylon", "POD_mounts", "POD_a1a_mounts", "POD_waist_mounts", "SPD_ledge", "SPD_aft_underframe")
+    dark_slots = {"M_Gunmetal", "M_Dark_Armor_Matte", "M_Truss_Cast_Steel", "M_Cargo_Composite", "M_Pipe_Anodized", "M_Skid_Weathered_Iron"}
+
+    counts = {"armor_matte": 0, "truss_cast": 0, "cargo_composite": 0, "pipe_anodized": 0, "skid_iron": 0}
+    for ob in bpy.data.objects:
+        if ob.type != "MESH" or ob.name.startswith(("MID_", "FX_", "REF_")):
+            continue
+        if ob.name in {"ENG_upper_nozzle_01", "ENG_lower_nozzle_01", "ENG_aft_nozzle_01", "ENG_aft_collar_01", "ENG_pod_lower_01"}:
+            continue
+        if ob.name in pipe_names:
+            target, key = m_pipe, "pipe_anodized"
+        elif ob.name in cargo_names:
+            target, key = m_cargo, "cargo_composite"
+        elif ob.name in skid_names:
+            target, key = m_skid, "skid_iron"
+        elif ob.name.startswith(truss_prefixes):
+            target, key = m_truss, "truss_cast"
+        else:
+            target, key = m_armor, "armor_matte"
+        for slot in ob.material_slots:
+            if slot.material and slot.material.name in dark_slots:
+                slot.material = target
+                counts[key] += 1
+    return counts
+
+
 # ------------------------------------------------------------------ 总入口
 def apply_ship_materials(scene, damaged=False, with_plumes=True):
     """对当前全船合龙场景执行材质升级（MID_08 保持已封版标杆材质不动）。"""
@@ -701,6 +850,9 @@ def apply_ship_materials(scene, damaged=False, with_plumes=True):
                 slot.material = m_nozzle
             elif mn == "M_Glass":
                 slot.material = m_glass
+
+    # 3b. 深灰 5 级功能分化（哑光装甲 / 铸钢骨架 / 复合货箱 / 钛银管线 / 磨耗黑铁）
+    dark_diff = apply_dark_grey_differentiation(damaged=damaged)
 
     # 4. 科幻引擎双层体积等离子喷焰 + 合成器 Fog Glow
     plumes = build_thruster_plumes(scene) if with_plumes else []
