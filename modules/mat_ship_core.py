@@ -868,25 +868,22 @@ def _inject_ortho_detail_layer(
 
 
 def _reload_packed_image(path, colorspace="sRGB"):
-    """强制重载磁盘上的最新贴图并 pack()，支持热更迭代。"""
+    """彻底移除旧同名缓存图后从磁盘全新载入并 pack()，100% 杜绝旧 packed 缓存残留或 [0, 0] 空图。"""
     if not os.path.isfile(path):
         return None
     name = os.path.basename(path)
-    img = bpy.data.images.get(name)
-    if img is None:
-        img = bpy.data.images.load(path, check_existing=True)
-    else:
+    for old in list(bpy.data.images):
+        if old.name == name or old.name.startswith(name + "."):
+            bpy.data.images.remove(old, do_unlink=True)
+    img = bpy.data.images.load(path, check_existing=False)
+    img.name = name
+    _ = img.size[0]
+    img.colorspace_settings.name = colorspace
+    if img.size[0] > 0 and img.size[1] > 0:
         try:
-            img.unpack(method="REMOVE")
+            img.pack()
         except Exception:
             pass
-        img.filepath = path
-        img.reload()
-    img.colorspace_settings.name = colorspace
-    try:
-        img.pack()
-    except Exception:
-        pass
     return img
 
 

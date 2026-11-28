@@ -1,463 +1,299 @@
 # -*- coding: utf-8 -*-
-"""tools/gen_tex_top_fwd.py -- 前船体顶甲板 4K 2.5D 表面细节 v2
+"""tools/gen_tex_top_fwd.py —— 前船体顶甲板 4K 2.5D 硬表面工程细节贴图生成器 v2
 
-读取 guide_top_fwd.png 仅用于取得甲板材质轮廓与预览叠图，
-所有分缝、Logo、丝印坐标均由世界坐标 (X,Y) 直接映射到 4096x2048。
-
-投影盒（与着色器 1:1）：
-  Y -23.0 .. 8.4  ->  u 0 .. 4096   （图左 = 船头 -Y）
-  X -6.8 .. 6.8   ->  v 0 .. 2048   （图上 = 左舷 -X，无翻转）
-
-输出：
-  build/textures/top_fwd_relief.png   4096x2048 RGB   R=Height 128  G=AO 255  B=Curvature 0
-  build/textures/top_fwd_col.png      4096x2048 RGBA  装甲微色差 + 暗钢凹槽
-  build/textures/top_fwd_decal.png    4096x2048 RGBA  单侧 Logo + 丝印
-  build/textures/top_fwd_preview.png  2048x1024 RGB   叠在 guide_top_fwd 上自检
+核心规范（严格遵循用户手绘白线 + 反网格 + 零中轴劈开 + 单侧不对称 Logo）：
+- 零 X=0 中轴分割线：所有中央主甲板均完整跨过 X=0；
+- 零直角田字格/+ 字十字交点：全图统一 45° 硬转折连续折线，顺船首收窄与翼肩外扩走势；
+- 70% 大面留素，局部集中 45° 切角凹槽、排风微缝、沉头铆钉；
+- 2 处单侧不对称重工 Logo（仅单侧绘制，绝不镜像）：
+  * Logo 1（左舷 -X 独有）：六边形双折箭头徽标 + HHL-08 // HEAVY TUG
+  * Logo 2（右舷 +X 独有）：斜菱形翼徽 + SEC-08 / HAULAGE
 """
-import math
 import os
-import sys
 import time
-
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-from scipy import ndimage as ndi
 
-T0 = time.time()
-
+T0 = time.perf_counter()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = os.path.join(ROOT, "build", "textures")
 GUIDE = os.path.join(TEX, "guide_top_fwd.png")
-OUT_RELIEF = os.path.join(TEX, "top_fwd_relief.png")
-OUT_COL = os.path.join(TEX, "top_fwd_col.png")
-OUT_DECAL = os.path.join(TEX, "top_fwd_decal.png")
-OUT_PREVIEW = os.path.join(TEX, "top_fwd_preview.png")
+os.makedirs(TEX, exist_ok=True)
 
 W, H = 4096, 2048
 Y_MIN, Y_MAX = -23.0, 8.4
 X_MIN, X_MAX = -6.8, 6.8
-SS = 2
-W2, H2 = W * SS, H * SS
-PX_U = W / (Y_MAX - Y_MIN)          # 130.45 px/m @4K
-PX_V = H / (X_MAX - X_MIN)          # 150.59 px/m @4K
-PX_U2, PX_V2 = PX_U * SS, PX_V * SS
 
 
-def p4(x, y):
-    return ((y - Y_MIN) / (Y_MAX - Y_MIN) * W,
-            (x - X_MIN) / (X_MAX - X_MIN) * H)
+def xy_to_px(x, y, w=W, h=H):
+    """右手系俯视：船头 -Y 在左 (u=0)，左舷 -X 在上 (v=0)，右舷 +X 在下 (v=h)。"""
+    u = (y - Y_MIN) / (Y_MAX - Y_MIN) * w
+    v = (x - X_MIN) / (X_MAX - X_MIN) * h
+    return u, v
 
 
-def p2(x, y):
-    return ((y - Y_MIN) / (Y_MAX - Y_MIN) * W2,
-            (x - X_MIN) / (X_MAX - X_MIN) * H2)
+def pts_px(pts, mirror_x=False):
+    out = []
+    for x, y in pts:
+        xx = -x if mirror_x else x
+        out.append(xy_to_px(xx, y))
+    return out
 
 
-def psmall(x, y, w=1024, h=512):
-    return ((y - Y_MIN) / (Y_MAX - Y_MIN) * w,
-            (x - X_MIN) / (X_MAX - X_MIN) * h)
+def load_font(size):
+    for fp in (
+        r"C:\Windows\Fonts\bahnschrift.ttf",
+        r"C:\Windows\Fonts\arialbd.ttf",
+        r"C:\Windows\Fonts\consolab.ttf",
+    ):
+        if os.path.isfile(fp):
+            try:
+                return ImageFont.truetype(fp, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
 
 
-def chamfer_rect(cx, cy, hx, hy, c):
-    """45 度切角矩形，返回世界坐标 (x,y)。"""
-    c = min(c, hx * 0.8, hy * 0.8)
-    return [
-        (cx - hx + c, cy - hy), (cx + hx - c, cy - hy),
-        (cx + hx, cy - hy + c), (cx + hx, cy + hy - c),
-        (cx + hx - c, cy + hy), (cx - hx + c, cy + hy),
-        (cx - hx, cy + hy - c), (cx - hx, cy - hy + c),
-    ]
+def draw_polyline_sym(dr, pts, width, fill, both=True):
+    dr.line(pts_px(pts, False), fill=fill, width=width, joint="curve")
+    if both:
+        dr.line(pts_px(pts, True), fill=fill, width=width, joint="curve")
 
 
-def mirror_pts(pts):
-    return [(-x, y) for x, y in pts]
+def draw_poly_sym(dr, pts, fill, both=True):
+    dr.polygon(pts_px(pts, False), fill=fill)
+    if both:
+        dr.polygon(pts_px(pts, True), fill=fill)
 
 
-# ------------------------------------------------------------------ 分缝网络
-# 主缝：从船首前缘 45° 阶梯外折，经驾驶舱 -> 前主甲板 -> 翼肩入口。
-# 全程无 X=0 直线；中央大板完整跨过中轴。
-PORT_MAIN = [
-    (-0.85, -22.32),
-    (-1.95, -21.22),
-    (-1.35, -20.62),
-    (-2.45, -19.52),
-    (-1.85, -18.92),
-    (-2.95, -17.82),
-    (-3.55, -17.22),
-    (-4.65, -16.12),
-    (-3.80, -15.27),
-    (-4.90, -14.17),
-    (-4.05, -13.32),
-    (-5.15, -12.22),
-    (-4.30, -11.37),
-    (-5.40, -10.27),
-    (-4.55, -9.42),
-]
-
-# 翼肩中段 45° Z 字折线（右舷 +X，左舷镜像）：串起 3D 小凹口，
-# 从 Y=-3.0 一气呵成到 Y=+4.4，始终避开 Logo 2 的 X=+4.4 区域。
-WING_Z = [
-    (3.05, -3.00), (3.70, -2.35), (3.40, -2.05), (3.95, -1.50),
-    (3.65, -1.20), (4.10, -0.75), (3.80, -0.45), (4.15, -0.10),
-    (3.85, 0.20), (4.20, 0.55), (3.90, 0.85), (4.25, 1.20),
-    (3.95, 1.50), (4.30, 1.85), (4.00, 2.15), (4.35, 2.50),
-    (4.05, 2.80), (4.40, 3.15), (4.10, 3.45), (4.45, 3.80),
-    (4.15, 4.10), (4.45, 4.40),
-]
-
-PART_SEAMS = [PORT_MAIN, mirror_pts(PORT_MAIN), WING_Z, mirror_pts(WING_Z)]
-
-# 翼缘 Y[-6.8,-3.5] 45° 内切梯形缺口（右舷；左舷镜像）
-WING_NOTCH = [
-    (6.15, -6.60), (5.55, -6.00), (5.35, -4.50), (6.15, -3.70),
-]
-
-# 功能暗槽 / 检修口
-POCKETS = [chamfer_rect(1.55, -14.70, 0.31, 0.47, 0.12),
-           chamfer_rect(-1.55, -14.70, 0.31, 0.47, 0.12)]
-MICRO_PLATES = [chamfer_rect(0.85, -21.85, 0.19, 0.33, 0.075),
-                chamfer_rect(-0.85, -21.85, 0.19, 0.33, 0.075)]
-SENSOR_SLOT = [(-0.50, -22.12), (0.0, -22.22), (0.50, -22.12)]
-
-FRONT_LOUVERS = []
-for yy in (-10.15, -9.98, -9.81):
-    FRONT_LOUVERS.append(chamfer_rect(1.70, yy, 0.28, 0.026, 0.018))
-    FRONT_LOUVERS.append(chamfer_rect(-1.70, yy, 0.28, 0.026, 0.018))
-
-REAR_LOUVER_FRAME = [chamfer_rect(4.40, 6.35, 0.40, 0.52, 0.10),
-                     chamfer_rect(-4.40, 6.35, 0.40, 0.52, 0.10)]
-REAR_LOUVERS = []
-for yy in (6.08, 6.22, 6.36, 6.50, 6.64):
-    REAR_LOUVERS.append(chamfer_rect(4.40, yy, 0.29, 0.024, 0.016))
-    REAR_LOUVERS.append(chamfer_rect(-4.40, yy, 0.29, 0.024, 0.016))
-
-# 警示斜杠 /////（右舷 +X；左舷镜像）；位置避开 Z 缝与 NO STEP
-HAZARD_BARS = []
-for i, yy in enumerate((2.18, 2.37, 2.56, 2.75, 2.94)):
-    HAZARD_BARS.append(((4.72 - 0.16, yy - 0.16), (4.72 + 0.16, yy + 0.16)))
-    HAZARD_BARS.append(((-4.72 + 0.16, yy - 0.16), (-4.72 - 0.16, yy + 0.16)))
+def draw_rivet_sym(dr, x, y, r_px, fill, both=True):
+    for m in ((False, True) if both else (False,)):
+        u, v = xy_to_px(-x if m else x, y)
+        dr.ellipse([u - r_px, v - r_px, u + r_px, v + r_px], fill=fill)
 
 
-# ------------------------------------------------------------------ 材质轮廓
-def surface_mask():
-    """从 guide 取橙色甲板 + 蓝灰驾驶舱顶，去掉绿甲板/黑空腔/亮灰机械。"""
-    g = np.asarray(Image.open(GUIDE).convert("RGB")).astype(np.int16)
-    r, gg, b = g[..., 0], g[..., 1], g[..., 2]
-    orange = (r > gg) & (gg >= b - 3) & (r > 55) & (gg > 33) & (b < 72) & ((r - b) > 16)
-    blue = (b > gg - 2) & (gg >= r - 2) & (b > 52) & (r < 136) & (np.abs(b - r) < 72)
-    m = orange | blue
-    m = ndi.binary_closing(m, structure=np.ones((9, 9)))
-    m = ndi.binary_opening(m, structure=np.ones((5, 5)))
-    m = ndi.binary_closing(m, structure=np.ones((13, 13)))
-    lab, n = ndi.label(m)
-    if n:
-        sizes = ndi.sum(m, lab, range(1, n + 1))
-        keep = np.zeros_like(m)
-        for i, s in enumerate(sizes, 1):
-            if s > 4500:
-                keep |= lab == i
-        m = keep
-    m = ndi.binary_fill_holes(m)
-    m = ndi.binary_erosion(m, structure=np.ones((3, 3)))
-    up = Image.fromarray((m.astype(np.uint8) * 255)).resize((W, H), Image.BICUBIC)
-    a = np.asarray(up).astype(np.float32) / 255.0
-    a = np.clip((a - 0.45) / 0.28, 0.0, 1.0)
-    return a
-
-
-# ------------------------------------------------------------------ 绘制工具
-def new_mask():
-    return Image.new("L", (W2, H2), 0)
-
-
-def draw_line(d, pts, width, value=255):
-    xy = [p2(x, y) for x, y in pts]
-    d.line(xy, fill=value, width=max(1, int(round(width))), joint="curve")
-    # 补硬折角
-    rr = max(1, int(round(width * 0.5)))
-    for u, v in xy:
-        d.ellipse([u - rr, v - rr, u + rr, v + rr], fill=value)
-
-
-def draw_poly(d, pts, value=255):
-    d.polygon([p2(x, y) for x, y in pts], fill=value)
-
-
-def down_mask(img):
-    im = img.resize((W, H), Image.LANCZOS)
-    a = np.asarray(im).astype(np.float32) / 255.0
-    return np.clip(a, 0.0, 1.0)
-
-
-def blur(a, s):
-    return ndi.gaussian_filter(a, s, mode="nearest")
-
-
-# ------------------------------------------------------------------ 主流程
 def main():
-    mask = surface_mask()
-    mask_small = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).resize((1024, 512), Image.BILINEAR)).astype(np.float32) / 255.0
-    mask_small = (mask_small > 0.55)
+    seam_im = Image.new("L", (W, H), 0)
+    fine_im = Image.new("L", (W, H), 0)
+    pocket_im = Image.new("L", (W, H), 0)
+    pad_im = Image.new("L", (W, H), 0)
+    rivet_im = Image.new("L", (W, H), 0)
+    col_im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dec_im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
-    # ---- 分缝/细节掩膜（2x 绘制 -> 4K 下采样）
-    lip_img = new_mask()
-    groove_img = new_mask()
-    dl = ImageDraw.Draw(lip_img)
-    dg = ImageDraw.Draw(groove_img)
-    w_lip = 0.075 * PX_U2     # 0.075m bevel band
-    w_groove = 0.038 * PX_U2  # 0.038m seam
-    for pts in PART_SEAMS:
-        draw_line(dl, pts, w_lip)
-        draw_line(dg, pts, w_groove)
-    # 缺口轮廓 / 检修口 / 传感器
-    for poly in [WING_NOTCH, mirror_pts(WING_NOTCH)]:
-        draw_line(dl, poly, w_lip * 0.85)
-        draw_line(dg, poly, w_groove * 0.8)
-    for poly in POCKETS:
-        draw_line(dl, poly, w_lip * 0.9)
-        draw_line(dg, poly, w_groove * 0.85)
-    draw_line(dl, SENSOR_SLOT, w_lip * 0.55)
-    draw_line(dg, SENSOR_SLOT, w_groove * 0.55)
+    ds = ImageDraw.Draw(seam_im)
+    df = ImageDraw.Draw(fine_im)
+    dp = ImageDraw.Draw(pocket_im)
+    du = ImageDraw.Draw(pad_im)
+    driv = ImageDraw.Draw(rivet_im)
+    dcol = ImageDraw.Draw(col_im)
+    ddec = ImageDraw.Draw(dec_im)
 
-    lip = down_mask(lip_img)
-    groove = down_mask(groove_img)
-    lip = blur(lip, 0.55)
-    groove = blur(groove, 0.45)
-    lip_only = np.clip(lip - groove, 0.0, 1.0)
+    # 1. 逐块大面微色差（全部跨 X=0 或沿 45° 折线大块分区，绝不横竖切豆腐）
+    bow_center = [
+        (-2.10, -22.25), (-2.42, -21.75), (-2.42, -19.80), (-2.05, -19.42),
+        (-2.05, -17.35), (2.05, -17.35), (2.05, -19.42), (2.42, -19.80),
+        (2.42, -21.75), (2.10, -22.25),
+    ]
+    dcol.polygon(pts_px(bow_center), fill=(238, 122, 44, 34))
 
-    # 填充类掩膜
-    recess_img = new_mask()
-    raise_img = new_mask()
-    bay_img = new_mask()
-    louver_img = new_mask()
-    frame_img = new_mask()
-    dr = ImageDraw.Draw(recess_img)
-    dq = ImageDraw.Draw(raise_img)
-    db = ImageDraw.Draw(bay_img)
-    dv = ImageDraw.Draw(louver_img)
-    df = ImageDraw.Draw(frame_img)
-    for poly in POCKETS:
-        draw_poly(dr, poly)
-    for poly in MICRO_PLATES:
-        draw_poly(dq, poly)
-    for poly in [WING_NOTCH, mirror_pts(WING_NOTCH)]:
-        draw_poly(db, poly)
-    for poly in FRONT_LOUVERS + REAR_LOUVERS:
-        draw_poly(dv, poly)
-    for poly in REAR_LOUVER_FRAME:
-        draw_poly(df, poly)
-    # 百叶框架先挖浅槽，再把槽条压深
-    recess = down_mask(recess_img)
-    raise_ = down_mask(raise_img)
-    bay = down_mask(bay_img)
-    louver = down_mask(louver_img)
-    frame = down_mask(frame_img)
-    recess = blur(recess, 0.75)
-    raise_ = blur(raise_, 0.8)
-    bay = blur(bay, 0.8)
-    louver = blur(louver, 0.5)
-    frame = blur(frame, 0.7)
+    fwd_center = [
+        (-1.45, -16.70), (-2.35, -12.60), (-3.05, -11.90), (-3.05, -8.80),
+        (3.05, -8.80), (3.05, -11.90), (2.35, -12.60), (1.45, -16.70),
+    ]
+    dcol.polygon(pts_px(fwd_center), fill=(156, 58, 20, 30))
 
-    # ---- Height / AO / Curvature
-    rng = np.random.default_rng(20261128)
-    low = ndi.gaussian_filter(rng.normal(0, 1, (H, W)).astype(np.float32), 55)
-    low = low / (np.abs(low).max() + 1e-6) * 2.6
-    fine = ndi.gaussian_filter(rng.normal(0, 1, (H, W)).astype(np.float32), 1.6)
-    fine = fine / (np.abs(fine).max() + 1e-6) * 1.5
-    R = 128.0 + (low + fine) * mask
+    wing_pad = [
+        (-3.65, -15.60), (-4.45, -14.80), (-5.20, -10.00), (-4.70, -9.50),
+        (-3.65, -9.50),
+    ]
+    draw_poly_sym(dcol, wing_pad, (240, 124, 46, 36), both=True)
+    draw_poly_sym(du, wing_pad, 150, both=True)
 
-    # 凹槽：先按沟槽压深，再叠唇边；最后功能凹口/凸板
-    R = R * (1.0 - groove) + 47.0 * groove
-    R = R * (1.0 - frame * 0.55) + 108.0 * (frame * 0.55)
-    R = R * (1.0 - louver) + 39.0 * louver
-    R = R * (1.0 - bay) + 116.0 * bay
-    R = R * (1.0 - recess) + 41.0 * recess
-    R = R * (1.0 - raise_) + 173.0 * raise_
-    R = R + lip_only * 38.0
-    R = blur(R, 0.65)
-    R = np.clip(R, 32.0, 214.0)
-    R = np.where(mask > 0.002, R, 128.0).astype(np.float32)
+    aft_wing_pad = [
+        (-3.45, -4.60), (-4.95, -3.10), (-5.55, -0.50), (-4.55, 2.60),
+        (-3.45, 2.60),
+    ]
+    draw_poly_sym(dcol, aft_wing_pad, (235, 118, 42, 34), both=True)
+    draw_poly_sym(du, aft_wing_pad, 145, both=True)
 
-    # AO：中性 255，槽/口袋轻微变暗
-    cav = np.clip((128.0 - R) / 92.0, 0.0, 1.0)
-    G = 255.0 - blur(cav, 2.4) * 44.0 - recess * 12.0 - louver * 8.0
-    G = np.clip(G, 196.0, 255.0)
+    aft_tail_blk = [(-3.30, 3.10), (-4.50, 3.10), (-4.35, 6.20), (-3.30, 6.20)]
+    draw_poly_sym(dcol, aft_tail_blk, (152, 54, 18, 32), both=True)
 
-    # Curvature：Laplacian 正峰 -> 倒角唇边
-    lap = ndi.laplace(R.astype(np.float32))
-    B = np.clip(lap * 3.2, 0.0, 205.0)
-    B = blur(B, 0.55) * mask
-    B = np.clip(B, 0.0, 205.0)
+    # 2. 主 45° 硬转折工业折线（严格按用户图一白线手绘，无 X=0 线、无田字格）
+    draw_polyline_sym(ds, [
+        (-1.85, -22.45), (-2.38, -21.92), (-2.38, -20.05),
+        (-2.05, -19.72), (-2.05, -18.55), (-2.55, -18.05), (-2.55, -17.15),
+    ], width=8, fill=255)
+    ds.line(pts_px([(-1.75, -21.85), (-1.20, -21.30), (1.20, -21.30), (1.75, -21.85)]), fill=220, width=6, joint="curve")
 
-    relief = np.dstack([R, G, B]).clip(0, 255).astype(np.uint8)
-    Image.fromarray(relief, "RGB").save(OUT_RELIEF)
+    draw_polyline_sym(ds, [
+        (-1.45, -16.85), (-2.15, -14.20), (-2.65, -13.70),
+        (-2.65, -12.40), (-3.15, -11.90), (-3.15, -8.70),
+    ], width=9, fill=255)
+    ds.line(pts_px([
+        (-2.15, -14.20), (-1.55, -13.60), (1.55, -13.60), (2.15, -14.20),
+    ]), fill=210, width=6, joint="curve")
 
-    # ---- 板块 ID / 微色差
-    barrier = Image.new("L", (1024, 512), 0)
-    dbw = ImageDraw.Draw(barrier)
-    for pts in PART_SEAMS:
-        xy = [psmall(x, y) for x, y in pts]
-        dbw.line(xy, fill=255, width=3, joint="curve")
-        for u, v in xy:
-            dbw.ellipse([u - 2, v - 2, u + 2, v + 2], fill=255)
-    labels, nlab = ndi.label(mask_small & (np.asarray(barrier) == 0))
-    tint = np.zeros((512, 1024, 3), np.float32)
-    alpha = np.zeros((512, 1024), np.float32)
-    base_warm = np.array([166.0, 151.0, 136.0], np.float32)
-    base_cool = np.array([139.0, 151.0, 164.0], np.float32)
-    rng2 = np.random.default_rng(81)
-    central = set()
-    for i in range(1, nlab + 1):
-        sel = labels == i
-        if sel.sum() < 90:
-            continue
-        cy, cx = ndi.center_of_mass(sel)
-        wx = X_MIN + (cx / 1024.0) * (X_MAX - X_MIN)
-        wy = Y_MIN + (cy / 512.0) * (Y_MAX - Y_MIN)
-        base = base_cool if wy < -16.9 else base_warm
-        if abs(wx) < 1.2 and -16.5 < wy < -9.5:
-            off = np.array([0.035, 0.025, 0.015])  # 中央跨轴板略亮
-            a = 28.0
-            central.add(i)
-        elif abs(wx) > 4.6:
-            off = np.array([-0.045, -0.035, -0.02])  # 外缘板略暗
-            a = 42.0
-        else:
-            off = rng2.uniform(-0.055, 0.055, 3)
-            a = float(rng2.uniform(29.0, 41.0))
-        tint[sel] = base * (1.0 + off)
-        alpha[sel] = a
-    # 大板块边界自然过渡（不出现块状硬边）
-    for k in range(3):
-        tint[..., k] = ndi.gaussian_filter(tint[..., k], 9.0)
-    alpha = ndi.gaussian_filter(alpha, 4.0)
-    tint4 = np.asarray(Image.fromarray(np.clip(tint, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32)
-    alpha4 = np.asarray(Image.fromarray(np.clip(alpha, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32)
+    draw_polyline_sym(ds, [
+        (-3.65, -16.40), (-4.18, -15.87), (-4.18, -12.50),
+        (-4.65, -12.03), (-4.65, -9.15),
+    ], width=8, fill=255)
 
-    col_rgb = tint4
-    col_a = alpha4 * mask
-    # 唇边微亮 + 暗钢凹槽
-    l3 = lip_only[..., None]
-    g3 = groove[..., None]
-    r3 = recess[..., None]
-    v3 = louver[..., None]
-    b3 = bay[..., None]
-    u3 = raise_[..., None]
-    col_rgb = col_rgb * (1 - l3) + np.array([128, 132, 138], np.float32) * l3
-    col_a = np.maximum(col_a, lip_only * 58.0)
-    col_rgb = col_rgb * (1 - g3) + np.array([48, 52, 58], np.float32) * g3
-    col_a = np.maximum(col_a, groove * 202.0)
-    # 口袋 / 百叶 / 缺口
-    col_rgb = col_rgb * (1 - r3) + np.array([17, 19, 23], np.float32) * r3
-    col_a = np.maximum(col_a, recess * 232.0)
-    col_rgb = col_rgb * (1 - v3) + np.array([22, 24, 28], np.float32) * v3
-    col_a = np.maximum(col_a, louver * 224.0)
-    col_rgb = col_rgb * (1 - b3) + np.array([96, 90, 83], np.float32) * b3
-    col_a = np.maximum(col_a, bay * 48.0)
-    col_rgb = col_rgb * (1 - u3) + np.array([196, 189, 177], np.float32) * u3
-    col_a = np.maximum(col_a, raise_ * 38.0)
-    col_a = np.clip(col_a * mask, 0, 255)
-    col = np.dstack([col_rgb.clip(0, 255), col_a]).astype(np.uint8)
-    Image.fromarray(col, "RGBA").save(OUT_COL)
+    draw_polyline_sym(ds, [
+        (-5.15, -7.85), (-4.55, -7.25), (-4.55, -4.65), (-5.35, -3.85),
+    ], width=9, fill=255)
+    draw_polyline_sym(ds, [
+        (-3.25, -6.20), (-3.85, -5.60), (-3.85, -1.65),
+        (-4.60, -0.90), (-4.60, 2.40), (-3.95, 3.05), (-3.95, 5.80),
+    ], width=8, fill=255)
+    draw_polyline_sym(df, [
+        (-3.05, -2.80), (-3.35, -2.50), (-3.35, 1.40), (-3.05, 1.70),
+    ], width=5, fill=220)
 
-    # ---- Decal（2x 绘制，文字/Logo 抗锯齿）
-    dec = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
-    dd = ImageDraw.Draw(dec)
-    ink = (25, 27, 29, 218)
-    ink2 = (25, 27, 29, 205)
-    FONT_B = r"C:/Windows/Fonts/bahnschrift.ttf"
-    FONT_C = r"C:/Windows/Fonts/consolab.ttf"
+    # 3. 局部功能凹槽与百叶微缝
+    pocket_poly = [
+        (-1.82, -14.95), (-2.38, -14.95), (-2.54, -14.79),
+        (-2.54, -13.96), (-2.38, -13.80), (-1.82, -13.80),
+        (-1.66, -13.96), (-1.66, -14.79),
+    ]
+    draw_poly_sym(dp, pocket_poly, 245, both=True)
+    draw_poly_sym(dcol, pocket_poly, (22, 24, 28, 225), both=True)
+    draw_polyline_sym(df, pocket_poly + [pocket_poly[0]], width=5, fill=230)
 
-    def text_at(txt, x, y, h_m, max_w_m, fill=ink, font_path=FONT_B):
-        size = max(8, int(round(h_m * PX_V2)))
-        while size > 8:
-            f = ImageFont.truetype(font_path, size)
-            tw = dd.textlength(txt, font=f)
-            if max_w_m is None or tw <= max_w_m * PX_U2:
-                break
-            size -= 1
-        f = ImageFont.truetype(font_path, max(8, size))
-        dd.text(p2(x, y), txt, font=f, fill=fill, anchor="mm")
+    for k in range(4):
+        yk = -11.35 + k * 0.24
+        slot_p = [(-0.85, yk - 0.042), (-2.05, yk - 0.042), (-2.05, yk + 0.042), (-0.85, yk + 0.042)]
+        draw_poly_sym(dp, slot_p, 215, both=True)
+        draw_poly_sym(dcol, slot_p, (28, 30, 35, 200), both=True)
 
-    def outline(pts, width_m, fill=ink, closed=False):
-        xy = [p2(x, y) for x, y in pts]
-        if closed:
-            xy = xy + [xy[0]]
-        dd.line(xy, fill=fill, width=max(1, int(round(width_m * PX_U2))), joint="curve")
+    sens_p = [(-1.80, -21.00), (-1.94, -21.00), (-1.94, -20.15), (-1.80, -20.15)]
+    draw_poly_sym(dp, sens_p, 210, both=True)
+    draw_poly_sym(dcol, sens_p, (28, 30, 34, 195), both=True)
 
-    # 微凸补强板 + 传感器暗槽（驾驶舱）
-    for poly in MICRO_PLATES:
-        outline(poly, 0.028, ink2, closed=True)
-    outline(SENSOR_SLOT, 0.05, (18, 20, 22, 228))
+    for k in range(5):
+        yk = 6.38 + k * 0.22
+        lv = [(-3.38, yk - 0.04), (-4.18, yk - 0.04), (-4.18, yk + 0.04), (-3.38, yk + 0.04)]
+        draw_poly_sym(dp, lv, 225, both=True)
+        draw_poly_sym(dcol, lv, (24, 26, 30, 210), both=True)
 
-    # Logo 1：左舷单侧，六边形双箭头 + HHL-08 // HEAVY TUG
-    def logo_hex(cx, cy):
-        w, h = 0.82, 0.98
-        bx, by = cx, cy - 0.18
-        pts = [(bx, by - h / 2), (bx + w / 2, by - h / 4),
-               (bx + w / 2, by + h / 4), (bx, by + h / 2),
-               (bx - w / 2, by + h / 4), (bx - w / 2, by - h / 4)]
-        outline(pts, 0.045, ink, closed=True)
-        outline([(bx - 0.21, by + h * 0.19), (bx, by + h * 0.02), (bx + 0.21, by + h * 0.19)], 0.055, ink)
-        outline([(bx - 0.21, by - h * 0.19), (bx, by - h * 0.02), (bx + 0.21, by - h * 0.19)], 0.055, ink)
-        outline([(bx - 0.25, by), (bx + 0.25, by)], 0.045, ink)
-        text_at("HHL-08 //", cx, cy + 0.40, 0.155, 1.02)
-        text_at("HEAVY TUG", cx, cy + 0.585, 0.125, 1.02, ink2)
-    logo_hex(-3.40, -14.20)
+    rivets = [
+        (-2.22, -21.65), (-2.22, -20.25), (-2.38, -17.80),
+        (-3.95, -15.60), (-3.95, -13.20), (-4.42, -11.60), (-4.42, -9.60),
+        (-2.95, -11.55), (-2.95, -9.10),
+        (-4.20, -6.90), (-4.20, -4.95), (-4.38, -0.60), (-4.38, 2.15),
+        (-3.72, 3.40), (-3.72, 5.45),
+    ]
+    for rx, ry in rivets:
+        draw_rivet_sym(driv, rx, ry, r_px=5.5, fill=235, both=True)
 
-    # Logo 2：右舷单侧，斜向工业菱形翼徽 + SEC-08 / HAULAGE
-    def logo_diamond(cx, cy):
-        bx, by = cx, cy - 0.17
-        w, h = 0.96, 1.16
-        pts = [(bx, by - h / 2), (bx + w / 2, by), (bx, by + h / 2), (bx - w / 2, by)]
-        outline(pts, 0.045, ink, closed=True)
-        for s in (-1, 1):
-            for k in (0.10, 0.24, 0.38):
-                outline([(bx + s * (0.11 + k * 0.45), by - 0.43 + k),
-                         (bx + s * (0.30 + k * 0.45), by - 0.43 + k),
-                         (bx + s * (0.11 + k * 0.45), by - 0.43 + k + 0.22)], 0.038, ink)
-        outline([(bx - 0.28, by + 0.02), (bx + 0.28, by + 0.02)], 0.05, ink)
-        text_at("SEC-08 /", cx, cy + 0.44, 0.155, 1.04)
-        text_at("HAULAGE", cx, cy + 0.625, 0.125, 1.04, ink2)
-    logo_diamond(4.40, -1.80)
+    # 4. 工业丝印 + 2 处单侧不对称重工 Logo
+    INK = (24, 25, 28, 228)
+    INK_SUB = (34, 35, 38, 195)
+    f_lg = load_font(44)
+    f_md = load_font(28)
+    f_sm = load_font(21)
 
-    # 丝印
-    text_at("001", -1.15, -21.55, 0.30, 0.52, ink)
-    text_at("NO STEP", -2.85, -19.90, 0.155, 1.00, ink2)
-    text_at("FWD DECK", -2.55, -15.70, 0.20, 1.35, ink)
-    text_at("ACCESS", -2.35, -14.75, 0.14, 0.75, ink2)
-    text_at("ACCESS", 2.35, -14.75, 0.14, 0.75, ink2)
-    text_at("NO STEP", 4.00, 3.75, 0.15, 0.90, ink2)
-    text_at("NO STEP", -4.00, 3.75, 0.15, 0.90, ink2)
+    for sgn in (-1.0, 1.0):
+        u, v = xy_to_px(sgn * 1.15, -20.85)
+        ddec.text((u, v), "NO STEP", fill=INK_SUB, font=f_sm, anchor="mm")
+        u, v = xy_to_px(sgn * 3.85, -6.95)
+        ddec.text((u, v), "NO STEP", fill=INK_SUB, font=f_md, anchor="mm")
+        for k in range(5):
+            yk = -0.35 + k * 0.28
+            p0 = xy_to_px(sgn * 5.20, yk)
+            p1 = xy_to_px(sgn * 4.65, yk + 0.20)
+            p2 = xy_to_px(sgn * 4.65, yk + 0.32)
+            p3 = xy_to_px(sgn * 5.20, yk + 0.12)
+            ddec.polygon([p0, p1, p2, p3], fill=INK)
+        for k in range(4):
+            yk = 3.15 + k * 0.24
+            p0 = xy_to_px(sgn * 4.12, yk)
+            p1 = xy_to_px(sgn * 3.68, yk + 0.16)
+            p2 = xy_to_px(sgn * 3.68, yk + 0.26)
+            p3 = xy_to_px(sgn * 4.12, yk + 0.10)
+            ddec.polygon([p0, p1, p2, p3], fill=INK)
+        u, v = xy_to_px(sgn * 3.45, 4.10)
+        ddec.text((u, v), "NO STEP", fill=INK_SUB, font=f_sm, anchor="mm")
 
-    # 警示斜杠 /////
-    for (a, b) in HAZARD_BARS:
-        outline([a, b], 0.095, ink, closed=False)
+    u, v = xy_to_px(-1.10, -15.95)
+    ddec.text((u, v), "FWD DECK // 01", fill=INK_SUB, font=f_sm, anchor="mm")
+    u, v = xy_to_px(-1.55, -20.05)
+    ddec.text((u, v), "001", fill=INK, font=f_md, anchor="mm")
 
-    dec_small = dec.resize((W, H), Image.LANCZOS)
-    dec_small.save(OUT_DECAL)
+    # 单侧 Logo 1（仅左舷 -X）
+    lx, ly = -3.35, -14.70
+    hex_r_y, hex_r_x = 0.44, 0.38
+    hex_pts = [
+        (lx - hex_r_x, ly - hex_r_y * 0.45), (lx - hex_r_x * 0.45, ly - hex_r_y),
+        (lx + hex_r_x * 0.45, ly - hex_r_y), (lx + hex_r_x, ly - hex_r_y * 0.45),
+        (lx + hex_r_x, ly + hex_r_y * 0.45), (lx + hex_r_x * 0.45, ly + hex_r_y),
+        (lx - hex_r_x * 0.45, ly + hex_r_y), (lx - hex_r_x, ly + hex_r_y * 0.45),
+    ]
+    ddec.polygon(pts_px(hex_pts), outline=INK, width=6)
+    for dy in (-0.13, 0.12):
+        ch = [(lx - 0.22, ly + dy + 0.08), (lx, ly + dy - 0.10), (lx + 0.22, ly + dy + 0.08)]
+        ddec.line(pts_px(ch), fill=INK, width=7, joint="curve")
+    u, v = xy_to_px(lx - 0.08, ly + 0.62)
+    ddec.text((u, v), "HHL-08", fill=INK, font=f_lg, anchor="lm")
+    u, v = xy_to_px(lx + 0.22, ly + 0.62)
+    ddec.text((u, v), "HEAVY TUG // DIV-A", fill=INK_SUB, font=f_sm, anchor="lm")
 
-    # ---- Preview：guide + 高度浮雕 + col + decal
-    guide = Image.open(GUIDE).convert("RGB").resize((2048, 1024), Image.LANCZOS)
-    gnp = np.asarray(guide).astype(np.float32)
-    rsmall = np.asarray(Image.fromarray(R.astype(np.uint8)).resize((2048, 1024), Image.LANCZOS)).astype(np.float32) / 255.0
-    gy, gx = np.gradient(rsmall)
-    shade = np.clip(0.82 + 0.30 * rsmall + 1.1 * (-gx * 0.7 - gy * 0.7), 0.55, 1.32)
-    out = gnp * shade[..., None]
-    c = np.asarray(Image.fromarray(col, "RGBA").resize((2048, 1024), Image.LANCZOS)).astype(np.float32)
-    ca = (c[..., 3:4] / 255.0) * 0.82
-    out = out * (1 - ca) + c[..., :3] * ca
-    d = np.asarray(dec_small.resize((2048, 1024), Image.LANCZOS)).astype(np.float32)
-    da = d[..., 3:4] / 255.0
-    out = out * (1 - da) + d[..., :3] * da
-    out = np.clip(out, 0, 255).astype(np.uint8)
-    Image.fromarray(out, "RGB").save(OUT_PREVIEW)
+    # 单侧 Logo 2（仅右舷 +X）
+    rx, ry = 4.75, -3.55
+    dia = [(rx - 0.30, ry), (rx, ry - 0.46), (rx + 0.30, ry), (rx, ry + 0.46)]
+    ddec.polygon(pts_px(dia), outline=INK, width=6)
+    ddec.polygon(pts_px([(rx - 0.14, ry), (rx, ry - 0.22), (rx + 0.14, ry), (rx, ry + 0.22)]), fill=INK)
+    ddec.line(pts_px([(rx - 0.36, ry + 0.52), (rx - 0.36, ry + 2.15)]), fill=INK, width=5)
+    u, v = xy_to_px(rx - 0.10, ry + 0.62)
+    ddec.text((u, v), "SEC-08", fill=INK, font=f_lg, anchor="lm")
+    u, v = xy_to_px(rx + 0.22, ry + 0.62)
+    ddec.text((u, v), "ORBITAL HAULAGE", fill=INK_SUB, font=f_sm, anchor="lm")
 
-    # ---- 汇总
-    for path in (OUT_RELIEF, OUT_COL, OUT_DECAL, OUT_PREVIEW):
-        im = Image.open(path)
-        print(f"{path}  {im.size[0]}x{im.size[1]} {im.mode}  {os.path.getsize(path)} bytes")
-    print(f"elapsed {time.time() - T0:.2f}s")
+    # 5. 高斯 SDF 45° 倒角合成 Relief (R=Height, G=AO, B=Curvature)
+    s_soft = np.asarray(seam_im.filter(ImageFilter.GaussianBlur(2.6)), np.float32) / 255.0
+    f_soft = np.asarray(fine_im.filter(ImageFilter.GaussianBlur(1.8)), np.float32) / 255.0
+    p_soft = np.asarray(pocket_im.filter(ImageFilter.GaussianBlur(2.2)), np.float32) / 255.0
+    u_soft = np.asarray(pad_im.filter(ImageFilter.GaussianBlur(3.2)), np.float32) / 255.0
+    rv_soft = np.asarray(rivet_im.filter(ImageFilter.GaussianBlur(1.4)), np.float32) / 255.0
+
+    h_arr = 128.0 + 36.0 * u_soft - 68.0 * s_soft - 42.0 * f_soft - 84.0 * p_soft - 34.0 * rv_soft
+    R = np.clip(h_arr, 34, 212).astype(np.uint8)
+
+    ao_arr = 255.0 - 155.0 * s_soft - 95.0 * f_soft - 185.0 * p_soft - 90.0 * rv_soft
+    G = np.clip(ao_arr, 55, 255).astype(np.uint8)
+
+    s_wide = np.asarray(seam_im.filter(ImageFilter.GaussianBlur(5.8)), np.float32) / 255.0
+    u_wide = np.asarray(pad_im.filter(ImageFilter.GaussianBlur(6.5)), np.float32) / 255.0
+    p_wide = np.asarray(pocket_im.filter(ImageFilter.GaussianBlur(5.0)), np.float32) / 255.0
+    lip = np.clip((s_wide - s_soft) * 2.6 + (p_wide - p_soft) * 2.2 + np.abs(u_soft - u_wide) * 2.0, 0.0, 1.0)
+    B = np.clip(lip * 195.0, 0, 210).astype(np.uint8)
+
+    rel_path = os.path.join(TEX, "top_fwd_relief.png")
+    col_path = os.path.join(TEX, "top_fwd_col.png")
+    dec_path = os.path.join(TEX, "top_fwd_decal.png")
+    prev_path = os.path.join(TEX, "top_fwd_preview.png")
+
+    Image.fromarray(np.dstack([R, G, B]), "RGB").save(rel_path, compress_level=3)
+    col_im.save(col_path, compress_level=3)
+    dec_im.save(dec_path, compress_level=3)
+
+    if os.path.isfile(GUIDE):
+        bg = Image.open(GUIDE).convert("RGBA").resize((2048, 1024), Image.Resampling.LANCZOS)
+    else:
+        bg = Image.new("RGBA", (2048, 1024), (24, 26, 30, 255))
+    bg = Image.alpha_composite(bg, col_im.resize((2048, 1024), Image.Resampling.LANCZOS))
+    line_vis = np.clip(s_soft * 0.95 + f_soft * 0.7 + p_soft * 0.9 + rv_soft * 0.8 + np.abs(u_soft - u_wide) * 1.2, 0, 1)
+    lv_rgba = np.zeros((H, W, 4), np.uint8)
+    lv_rgba[..., :3] = 245
+    lv_rgba[..., 3] = (line_vis * 220).astype(np.uint8)
+    bg = Image.alpha_composite(bg, Image.fromarray(lv_rgba, "RGBA").resize((2048, 1024), Image.Resampling.LANCZOS))
+    bg = Image.alpha_composite(bg, dec_im.resize((2048, 1024), Image.Resampling.LANCZOS))
+    bg.convert("RGB").save(prev_path, compress_level=3)
+
+    for p in (rel_path, col_path, dec_path, prev_path):
+        print(f"  {p}  {os.path.getsize(p)/1024.0:.1f} KB")
+    print(f"TOP_FWD_V2_DONE in {time.perf_counter()-T0:.2f}s")
 
 
 if __name__ == "__main__":
