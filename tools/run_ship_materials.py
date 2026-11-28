@@ -130,6 +130,10 @@ def run_edition(mode="textured", samples=64, res=(1600, 900), tag="ship_core6"):
                 bpy.data.collections.remove(c)
         build_ship.setup_showcase_lighting(scene)
 
+        # 统一套用绑定级分组 + 世界镜像枢轴（含喷焰同步镜像）
+        from tools import rig_ship
+        rig_info = rig_ship.apply_ship_rig(scene, verify_symmetry=True)
+
         # 保存封版 .blend
         out_name = f"{tag}_epoch2_{mode}"
         out_blend = os.path.join(ROOT, "build", "epochs", f"{out_name}.blend")

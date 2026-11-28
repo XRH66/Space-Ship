@@ -547,6 +547,11 @@ def main():
         # 5b. 挂载持久化展示级三点布光（RIG_SHOWCASE），后续每次合龙默认自带
         setup_showcase_lighting(scene)
 
+        # 5c. 重构为全船绑定级分组 + 世界镜像枢轴（SHIP_ROOT / MIRROR_ORIGIN_X0 / PIVOT_*）
+        if do_mirror:
+            from tools import rig_ship
+            rig_ship.apply_ship_rig(scene, verify_symmetry=False)
+
         # 6. 落盘 build/samples/<out>.blend
         out_dir = os.path.join(ROOT, "build", "samples")
         os.makedirs(out_dir, exist_ok=True)
