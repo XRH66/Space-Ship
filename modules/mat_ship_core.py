@@ -783,6 +783,160 @@ def apply_dark_grey_differentiation(damaged=False):
     return counts
 
 
+def _inject_ortho_detail_layer(nt, bsdf, relief_img, col_img, decal_img, bounds, axis="TOP_XY", bump_str=0.88, bump_dist=0.036):
+    """将 4K SDF 2.5D 表面工程细节三图（Relief R=Height/G=AO/B=Curv + Col RGBA + Decal RGBA）无损叠加到已有 Principled BSDF 上。
+    全 Object-Space 坐标，完美跟随 PIVOT_* 旋转，法线遮罩防侧面拉伸。
+    """
+    tc = _new(nt, "ShaderNodeTexCoord", (-1200, -520))
+    pos = tc.outputs["Object"]
+    nor = tc.outputs["Normal"]
+    wx, wy, wz = _sep_xyz(nt, pos)
+    nx, ny, nz = _sep_xyz(nt, nor)
+
+    if axis == "TOP_XY":
+        y0, y1, x0, x1 = bounds
+        u = _mr(nt, wy, y0, y1, 0.0, 1.0, smooth=False)
+        # 右手系俯视（+Z 朝向观察者、船头 -Y 在左、船尾 +Y 在右）时，+X 朝下、-X 朝上
+        v = _mr(nt, wx, x0, x1, 1.0, 0.0, smooth=False)
+        face_mask = _mr(nt, nz, 0.25, 0.58, 0.0, 1.0)
+    else:  # SIDE_YZ
+        y0, y1, z0, z1 = bounds
+        u = _mr(nt, wy, y0, y1, 0.0, 1.0, smooth=False)
+        v = _mr(nt, wz, z0, z1, 0.0, 1.0, smooth=False)
+        face_mask = _mr(nt, _math(nt, "ABSOLUTE", nx), 0.65, 0.85, 0.0, 1.0)
+
+    comb = _new(nt, "ShaderNodeCombineXYZ", (-920, -520))
+    _in(nt, comb.inputs["X"], u)
+    _in(nt, comb.inputs["Y"], v)
+    uv = comb.outputs["Vector"]
+
+    def _get_cur(sock_name, default_val):
+        sock = bsdf.inputs[sock_name]
+        if sock.is_linked:
+            src = sock.links[0].from_socket
+            nt.links.remove(sock.links[0])
+            return src
+        return default_val
+
+    cur_col = _get_cur("Base Color", tuple(bsdf.inputs["Base Color"].default_value))
+    cur_met = _get_cur("Metallic", bsdf.inputs["Metallic"].default_value)
+    cur_rgh = _get_cur("Roughness", bsdf.inputs["Roughness"].default_value)
+    cur_nor = _get_cur("Normal", None)
+
+    # 1. Relief 三通道（R=Height, G=AO, B=Curvature）
+    if relief_img is not None:
+        t_rel = _new(nt, "ShaderNodeTexImage", (-680, -420), image=relief_img, extension="CLIP")
+        _in(nt, t_rel.inputs["Vector"], uv)
+        sep = _new(nt, "ShaderNodeSeparateColor", (-400, -420))
+        _in(nt, sep.inputs["Color"], t_rel.outputs["Color"])
+        h_val, ao_val, curv_val = sep.outputs["Red"], sep.outputs["Green"], sep.outputs["Blue"]
+
+        # 高度图仅在朝向遮罩内生效（中性 0.5）
+        h_masked = _mix_f(nt, face_mask, 0.5, h_val)
+        cur_nor = _bump(nt, h_masked, bump_str, bump_dist, cur_nor)
+
+        # G 通道沟槽 AO 压暗
+        ao_fac = _mix_f(nt, face_mask, 1.0, _mix_f(nt, 0.85, 1.0, ao_val))
+        cur_col = _cscale(nt, cur_col, ao_fac)
+        ao_dirty = _math(nt, "MULTIPLY", face_mask, _math(nt, "SUBTRACT", 1.0, ao_val, clamp=True), clamp=True)
+        cur_rgh = _mix_f(nt, _math(nt, "MULTIPLY", ao_dirty, 0.65, clamp=True), cur_rgh, 0.78)
+
+        # B 通道倒角外棱冷钢磨损
+        curv_m = _math(nt, "MULTIPLY", face_mask, _math(nt, "MULTIPLY", curv_val, 0.68, clamp=True), clamp=True)
+        cur_col = _mix_col(nt, curv_m, cur_col, (0.34, 0.36, 0.40, 1.0))
+        cur_met = _mix_f(nt, curv_m, cur_met, 0.90)
+        cur_rgh = _mix_f(nt, curv_m, cur_rgh, 0.24)
+
+    # 2. PanelColor 逐块微色差与深凹金属槽底
+    if col_img is not None:
+        t_col = _new(nt, "ShaderNodeTexImage", (-680, -680), image=col_img, extension="CLIP")
+        _in(nt, t_col.inputs["Vector"], uv)
+        col_a = _math(nt, "MULTIPLY", t_col.outputs["Alpha"], face_mask, clamp=True)
+        cur_col = _mix_col(nt, col_a, cur_col, t_col.outputs["Color"])
+
+    # 3. TechDecal 工业丝印
+    if decal_img is not None:
+        t_dec = _new(nt, "ShaderNodeTexImage", (-680, -940), image=decal_img, extension="CLIP")
+        _in(nt, t_dec.inputs["Vector"], uv)
+        dec_a = _math(nt, "MULTIPLY", t_dec.outputs["Alpha"], face_mask, clamp=True)
+        cur_col = _mix_col(nt, dec_a, cur_col, t_dec.outputs["Color"])
+        cur_rgh = _mix_f(nt, dec_a, cur_rgh, 0.46)
+
+    _in(nt, bsdf.inputs["Base Color"], cur_col)
+    _in(nt, bsdf.inputs["Metallic"], cur_met)
+    _in(nt, bsdf.inputs["Roughness"], cur_rgh)
+    if cur_nor is not None:
+        _in(nt, bsdf.inputs["Normal"], cur_nor)
+
+
+def _reload_packed_image(path, colorspace="sRGB"):
+    """强制重载磁盘上的最新贴图并 pack()，支持热更迭代。"""
+    if not os.path.isfile(path):
+        return None
+    name = os.path.basename(path)
+    img = bpy.data.images.get(name)
+    if img is None:
+        img = bpy.data.images.load(path, check_existing=True)
+    else:
+        try:
+            img.unpack(method="REMOVE")
+        except Exception:
+            pass
+        img.filepath = path
+        img.reload()
+    img.colorspace_settings.name = colorspace
+    try:
+        img.pack()
+    except Exception:
+        pass
+    return img
+
+
+def apply_top_detail_maps(damaged=False):
+    """将前船体顶甲板（top_fwd）与中轴背脊（top_spd）的 4K 2.5D 表面工程细节三图接入专属材质（支持原位热更）。"""
+    stats = {"fwd_top_slots": 0, "spd_top_slots": 0}
+
+    # 1. FWD 顶甲板专属橙甲材质
+    fwd_rel = _reload_packed_image(os.path.join(TEX_DIR, "top_fwd_relief.png"), "Non-Color")
+    fwd_col = _reload_packed_image(os.path.join(TEX_DIR, "top_fwd_col.png"), "sRGB")
+    fwd_dec = _reload_packed_image(os.path.join(TEX_DIR, "top_fwd_decal.png"), "sRGB")
+    if fwd_rel or fwd_col or fwd_dec:
+        m_fwd = bpy.data.materials.get("M_Orange_FwdTop") or bpy.data.materials.new("M_Orange_FwdTop")
+        build_orange_mat(m_fwd, damaged=damaged)
+        bsdf = next(n for n in m_fwd.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _inject_ortho_detail_layer(
+            m_fwd.node_tree, bsdf, fwd_rel, fwd_col, fwd_dec,
+            bounds=(-23.0, 8.4, -6.8, 6.8), axis="TOP_XY", bump_str=0.88, bump_dist=0.036,
+        )
+        for ob in bpy.data.objects:
+            if ob.type == "MESH" and ob.name.startswith("FWD_"):
+                for slot in ob.material_slots:
+                    if slot.material and slot.material.name in ("M_Orange", "M_Orange_FwdTop"):
+                        slot.material = m_fwd
+                        stats["fwd_top_slots"] += 1
+
+    # 2. SPD 中轴背脊专属深灰装甲材质
+    spd_rel = _reload_packed_image(os.path.join(TEX_DIR, "top_spd_relief.png"), "Non-Color")
+    spd_col = _reload_packed_image(os.path.join(TEX_DIR, "top_spd_col.png"), "sRGB")
+    spd_dec = _reload_packed_image(os.path.join(TEX_DIR, "top_spd_decal.png"), "sRGB")
+    if spd_rel or spd_col or spd_dec:
+        m_spd = bpy.data.materials.get("M_Dark_Armor_SpdTop") or bpy.data.materials.new("M_Dark_Armor_SpdTop")
+        build_gunmetal_mat(m_spd, damaged=damaged, variant="armor_matte")
+        bsdf = next(n for n in m_spd.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _inject_ortho_detail_layer(
+            m_spd.node_tree, bsdf, spd_rel, spd_col, spd_dec,
+            bounds=(-11.5, 22.0, -4.2, 4.2), axis="TOP_XY", bump_str=0.90, bump_dist=0.038,
+        )
+        for ob in bpy.data.objects:
+            if ob.type == "MESH" and ob.name.startswith("SPD_"):
+                for slot in ob.material_slots:
+                    if slot.material and slot.material.name in ("M_Dark_Armor_Matte", "M_Gunmetal", "M_Dark_Armor_SpdTop"):
+                        slot.material = m_spd
+                        stats["spd_top_slots"] += 1
+
+    return stats
+
+
 # ------------------------------------------------------------------ 总入口
 def apply_ship_materials(scene, damaged=False, with_plumes=True):
     """对当前全船合龙场景执行材质升级（MID_08 保持已封版标杆材质不动）。"""
@@ -857,6 +1011,9 @@ def apply_ship_materials(scene, damaged=False, with_plumes=True):
 
     # 3b. 深灰 5 级功能分化（哑光装甲 / 铸钢骨架 / 复合货箱 / 钛银管线 / 磨耗黑铁）
     dark_diff = apply_dark_grey_differentiation(damaged=damaged)
+
+    # 3c. 顶视 4K 2.5D 表面工程细节层（前船体顶甲板 + 中轴背脊）
+    top_detail = apply_top_detail_maps(damaged=damaged)
 
     # 4. 科幻引擎双层体积等离子喷焰 + 合成器 Fog Glow
     plumes = build_thruster_plumes(scene) if with_plumes else []
