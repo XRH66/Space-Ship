@@ -1,5 +1,14 @@
 # -*- coding: utf-8 -*-
-"""B1 ENG_housing —— 尾部主引擎舱总成 v7（D035 结构 + B4 全套科幻喷口）
+"""B1 ENG_housing —— 尾部主引擎舱总成 v8（D040 暗领口 / V 口 / 橙罩 6.71 / 35° 尾切）
+
+v8（R6a，D040-2/3，2026-11-27）：
+  - ENG_upper_fwd_01：暗领口世界顶 6.77（Y 10.55..13.95 平顶），后斜面落到 Y 15.35 / V 口底 6.49；
+  - ENG_upper_aft_01：橙罩世界顶 6.71（Y 16.05..20.85 平台），前倒角 15.45..16.05，
+    尾端单一约 35° 切面到 Y 21.46 / 6.27，侧面同步内收 0.15；外侧 2 条错开纵向护条；
+  - 上舱八角截面改不等倒角（外上 0.50 / 内上 0.20 / 下 0.30），世界顶高按 28° 外倾反算；
+  - ENG_top_grille_01：唯一 1.20×1.20 方形格栅，Y 16.40..17.60，内凹 0.12；
+  - ENG_upper_mech_01：三角护耳 + 销轴、顶面作动盒；前段机械框随领口收短到 15.30；
+  - 冻结：28° X 型倾角、三喷口轴心、A1.A 尾舱、ENG_lower 下腿、X >= 3.55。
 
 v7 尾部三喷口升级（参考《星际公民》Argo/Drake 重工推进器架构）：
   1 上斜置推进器：ENG_upper_aft_01 尾端深挖 1.10 m 喷腔，新增 ENG_upper_nozzle_01
@@ -15,12 +24,12 @@ D035 三项根本结构修正：
   3 高出主体的台阶尾箍 + 前端上下双叠深进气导流口 + 外侧 5 道斜向排气狭缝。
 
 对象清单（+X 右舷独立引擎组）：
-  ENG_upper_fwd_01      上斜置推进器前段（深炭前倾进气领口 + 深喉导流叶）
-  ENG_upper_aft_01      上斜置推进器后段（台阶橙色整流罩 + 顶部内凹格栅 + 1.10 m 深喷腔）
+  ENG_upper_fwd_01      上斜置推进器前段（v8 暗领口 6.77 + V 口后斜面 + 前倾进气）
+  ENG_upper_aft_01      上斜置推进器后段（v8 橙罩 6.71 + 1.20 方栅 + 35° 单切尾 + 侧护条）
   ENG_upper_nozzle_01   上推进器矢量喷口总成（8 瓣 / 液压作动杆 / 磁约束环 / EM 等离子核）
-  ENG_upper_mech_01     上推进器非对称机械外构（外框 / 斜撑 / 蓄能罐 / 橙罩护檐 / 顶盖）
+  ENG_upper_mech_01     上推进器非对称机械外构（外框 / 斜撑 / 蓄能罐 / 护檐 / 三角护耳 + 销轴 / 作动盒）
   ENG_intake_vanes_01   上推进器深喉导流叶
-  ENG_top_grille_01     橙罩顶部内凹格栅
+  ENG_top_grille_01     橙罩顶部 1.20×1.20 方形格栅（v8 唯一方栅）
   ENG_pod_upper_01      A1.A 上厚装甲块（干净绷紧，1 条二级分缝）
   ENG_pod_lower_01      A1.A 下厚装甲块（A1.A 标识留白区 + 下沿防撞棱边）
   ENG_pod_waist_core_01 中间向内深凹 0.50 m 的黑底细肋腰槽 + 2 根竖向拉紧柱
@@ -36,7 +45,7 @@ D035 三项根本结构修正：
   ENG_bolts_01          克制的结构螺栓（A1.A 分缝 / 腰槽拉紧柱 / 导流口罩 / 尾箍唇框 / 上外构 / 承力架 / 下环唇）
 
 规范：
-  - 只建 +X 右舷，所有顶点 x >= 3.45（硬守 SPD_keel 外侧颊），max_x <= 9.10；镜像由 build_ship.py 统一完成。
+  - 只建 +X 右舷，所有顶点 x >= 3.55（硬守 SPD_keel 外侧颊），max_x <= 9.10；镜像由 build_ship.py 统一完成。
   - 斜置推进器：局部（未倾）截面先在 XZ 平面生成，再整体绕 Y 轴旋转通过 pivot（上 4.70/4.55、下 4.65/-3.10）外倾 28°；
     旋转矩阵与 tilt_up_xz / tilt_lo_xz 完全等价（build 时打印逐点校验）。
   - 上下推进器旋转后靠 X = 3.55 竖向平面裁掉侵入脊柱的内下角，留下贴 keel 的竖向安装面。
@@ -306,14 +315,11 @@ UP_SEC = [(3.60, 3.25), (4.05, 2.75), (5.75, 2.75), (6.20, 3.25),
           (6.20, 6.00), (5.70, 6.50), (4.10, 6.50), (3.60, 6.00)]
 UP_Z0, UP_Z1 = 2.75, 6.50
 UP_Y0 = 10.55                    # 进气面前端（顶部前倾后）
-UP_Y_SPLIT = 16.02               # 深炭前领口 / 橙罩分界
-UP_Y1 = 22.10                    # 橙罩后缘
+UP_Y_SPLIT = 16.02               # 深炭前领口 / 橙罩分界（冻结缝内衬用）
 UP_FRONT_DY = 0.95               # 前脸上下前倾量
 UP_INTAKE = {"x0": 4.08, "x1": 5.88, "z0": 3.40, "z1": 6.15, "depth": 0.95}
-UP_GRILLE = {"x0": 4.20, "x1": 5.60, "y0": 17.15, "y1": 19.90, "floor": 6.10}
-UP_NOZ_C = (4.90, 4.58)          # v7 上喷口轴心（局部 XZ，随 28° 上外倾）
-UP_NOZ_R = 0.94                  # v7 深腔半径
-UP_NOZ_DEPTH = 1.10              # v7 深腔深度（22.10 -> 21.00）
+UP_NOZ_C = (4.90, 4.58)          # 上喷口轴心（局部 XZ，随 28° 上外倾；冻结）
+UP_NOZ_R = 0.94                  # 喷腔半径（冻结）
 
 
 def _up_face_y(z):
@@ -325,16 +331,45 @@ def _up_pts(pts):
     """局部 XZ 点 -> 世界 XZ（直接调用 tilt_up_xz，用于跨帧装配件）。"""
     return [tilt_up_xz(x - PIV_UP[0], z - PIV_UP[1]) for (x, z) in pts]
 
+# ---------------------------------------------------------------- v8 上舱（D040 / R6a）
+# 世界顶高由 spec.ENG_UPPER_V8 给出；截面顶按 28° 外倾反算，保证侧视最高点命中。
+V8 = spec.ENG_UPPER_V8
+UP_V8_X0, UP_V8_X1 = 3.60, 6.20
+UP_V8_Z0 = 2.75
+UP_V8_C_IN, UP_V8_C_OUT, UP_V8_C_BOT = 0.20, 0.50, 0.30
+UP_V8_IN_EDGE = UP_V8_X0 + UP_V8_C_IN
 
-# ---------------------------------------------------------------- 1. 上推进器前段
+
+def _v8_local_z_at_world(x, z_world):
+    """给定局部 X 与世界 Z，反求局部 Z。"""
+    return (PIV_UP[1]
+            + (z_world - (PIV_UP[1] - (x - PIV_UP[0]) * math.sin(TILT)))
+            / math.cos(TILT))
+
+
+UP_V8_COLLAR_TOP = _v8_local_z_at_world(UP_V8_IN_EDGE, V8["z_collar"])
+UP_V8_COWL_TOP = _v8_local_z_at_world(UP_V8_IN_EDGE, V8["z_cowl"])
+
+
+def _v8_sec(top_z):
+    """v8 不等倒角八角截面：外上 0.50 / 内上 0.20 / 下 0.30。"""
+    x0, x1, z0 = UP_V8_X0, UP_V8_X1, UP_V8_Z0
+    cin, cout, cbot = UP_V8_C_IN, UP_V8_C_OUT, UP_V8_C_BOT
+    return [(x0, z0 + cbot), (x0 + cbot, z0), (x1 - cbot, z0), (x1, z0 + cbot),
+            (x1, top_z - cout), (x1 - cout, top_z), (x0 + cin, top_z), (x0, top_z - cin)]
+
+
+# ---------------------------------------------------------------- 1. 上推进器前段（v8 暗领口）
 def build_upper_fwd(col):
-    # 深炭前倾进气领口 | 占局部 Y 10.40..16.00 | 截面绕 Y 外倾 28°
+    # 暗领口 | 局部 Y 10.40..15.35 | 世界顶 6.77（Y 10.55..13.95 平顶）
+    # 后端单一斜面：Y 13.95 (6.77) -> Y 15.35 (V 口底 6.49)，落差 0.28 m
     y0 = UP_Y0 - 0.15
-    y1 = UP_Y_SPLIT - HS
-    ob = kit.extrude_y("ENG_upper_fwd_01", col, UP_SEC, y0, y1, GU, bevel=0.0, seal=True)
-    # 前倾进气面：过 (4.90, 11.50, 2.75) 的单一斜平面，顶部前探 0.95 m
-    dz = UP_Z1 - UP_Z0
-    kit.chamfer_plane(ob, (4.90, UP_Y0 + UP_FRONT_DY, UP_Z0),
+    y1 = V8["y_collar_drop"][1]
+    ob = kit.extrude_y("ENG_upper_fwd_01", col, _v8_sec(UP_V8_COLLAR_TOP),
+                       y0, y1, GU, bevel=0.0, seal=True)
+    # 前倾进气面：顶缘仍守 Y=10.55，底缘 Y=11.50；斜率随新顶高微调
+    dz = UP_V8_COLLAR_TOP - UP_V8_Z0
+    kit.chamfer_plane(ob, (4.90, UP_Y0 + UP_FRONT_DY, UP_V8_Z0),
                       Vector((0.0, -dz, -UP_FRONT_DY)))
     # 深凹进气口 0.95 m：槽底由 ENG_seam_collar_01 深黑内衬封住
     ic = UP_INTAKE
@@ -344,29 +379,73 @@ def build_upper_fwd(col):
     _tilt(ob, M_UP)
     # 裁掉侵入中轴脊柱的内下角，留下 X = 3.55 竖向安装面
     kit.chamfer_plane(ob, (CLIP_X, 12.0, 4.0), Vector((-1.0, 0.0, 0.0)))
+    # V 口后斜面：世界平面独立于 X，侧视最高点严格落在 6.77 -> 6.49
+    ya, yb = V8["y_collar_drop"]
+    za, zb = V8["z_collar"], V8["z_vnotch"]
+    kit.chamfer_plane(ob, (0.0, ya, za), Vector((0.0, -(zb - za), yb - ya)))
     _keep_bevel(ob, BT["small"])
     return ob
 
 
-# ---------------------------------------------------------------- 2. 上推进器后段
-def build_upper_aft(col):
-    # 台阶橙色后整流罩 | 局部 Y 16.04..22.10 | 顶部内凹格栅 + 后上 45° 收口
-    y0 = UP_Y_SPLIT + HS
-    y1 = UP_Y1
-    ob = kit.extrude_y("ENG_upper_aft_01", col, UP_SEC, y0, y1, OR, bevel=0.0, seal=True)
-    gb = UP_GRILLE
-    cut = _cut_box("_CUT_eng_grille", col, gb["x0"], gb["x1"],
-                   gb["y0"], gb["y1"], gb["floor"], UP_Z1 + 0.30)
-    kit.cut(ob, cut)
-    # v7 尾口：深挖 1.10 m 内凹喷腔，彻底消除橙色实心尾板
-    # （内壁由 ENG_upper_nozzle_01 的 BK 衬套覆盖，布尔面不直接外露）
-    cut = _cut_cyl_y("_CUT_upper_nozzle", col, UP_NOZ_C[0], UP_NOZ_C[1],
-                     UP_NOZ_R, UP_Y1 - UP_NOZ_DEPTH, UP_Y1 + 0.03, 20)
-    kit.cut(ob, cut)
-    # 后上 45° 收口 0.65 m，与尾箍前上斜面顺接
-    kit.chamfer_plane(ob, (4.90, y1 - 0.65, UP_Z1), Vector((0.0, D45, D45)))
+# ---------------------------------------------------------------- 2. 上推进器后段（v8 橙罩）
+RAIL_X0, RAIL_X1 = 6.28, 6.53
+
+
+def _cowl_rail(col, y0, y1, z0, z1):
+    """橙罩外侧纵向台阶护条：0.25 宽 × 0.08 高，外上/外下 45° 小倒棱。"""
+    sb = kit.SB()
+    kit.box(sb, RAIL_X0, RAIL_X1, y0, y1, z0, z1, OR)
+    ob = kit.finish("_ENG_cowl_rail", sb, col, bevel=0.0, seal=True)
+    kit.chamfer_plane(ob, (RAIL_X1, 0.0, z1 - 0.02), Vector((1.0, 0.0, 1.0)))
+    kit.chamfer_plane(ob, (RAIL_X1, 0.0, z0 + 0.02), Vector((1.0, 0.0, -1.0)))
     _tilt(ob, M_UP)
-    kit.chamfer_plane(ob, (CLIP_X, 12.0, 4.0), Vector((-1.0, 0.0, 0.0)))
+    return ob
+
+
+def build_upper_aft(col):
+    # 橙罩 | 局部 Y 15.45..21.46 | 世界顶 6.71（Y 16.05..20.85 平台）
+    y0 = V8["y_cowl_front_chamfer"][0]
+    y1 = V8["y_cowl_rear_cut"][1]
+    sec = _v8_sec(UP_V8_COWL_TOP)
+    ob = kit.extrude_y("ENG_upper_aft_01", col, sec, y0, y1, OR, bevel=0.0, seal=True)
+    # 唯一方形格栅凹坑：1.20×1.20，深 0.12（开口留 4 mm 暗缝给格栅框）
+    gb = V8["top_grille"]
+    gx0, gx1 = 4.15, 5.35
+    gy0, gy1 = gb["y0"], gb["y1"]
+    gz = UP_V8_COWL_TOP - gb["depth"]
+    cut = _cut_box("_CUT_eng_grille", col, gx0 - 0.004, gx1 + 0.004,
+                   gy0 - 0.004, gy1 + 0.004, gz, UP_V8_COWL_TOP + 0.30)
+    kit.cut(ob, cut)
+    # 喷腔与冻结的 ENG_upper_nozzle_01 同心：半径/深度保持 v7 口径不动
+    cut = _cut_cyl_y("_CUT_upper_nozzle", col, UP_NOZ_C[0], UP_NOZ_C[1],
+                     UP_NOZ_R, 21.00, 22.13, 20)
+    kit.cut(ob, cut)
+    _tilt(ob, M_UP)
+    kit.chamfer_plane(ob, (CLIP_X, 18.0, 5.0), Vector((-1.0, 0.0, 0.0)))
+    # 前上倒角：Y 15.45 (6.49) -> Y 16.05 (6.71)，与暗领口后斜面夹出真实 V 口
+    fy0 = V8["y_cowl_front_chamfer"][0]
+    fy1 = V8["y_cowl_flat"][0]
+    fz0, fz1 = V8["z_vnotch"], V8["z_cowl"]
+    kit.chamfer_plane(ob, (0.0, fy0, fz0), Vector((0.0, -(fz1 - fz0), fy1 - fy0)))
+    # 尾端单一约 35° 切面：Y 20.85 (6.71) -> Y 21.46 (6.27)
+    ty0, ty1 = V8["y_cowl_rear_cut"]
+    tz0, tz1 = V8["z_cowl"], V8["z_cowl_rear_end"]
+    kit.chamfer_plane(ob, (0.0, ty0, tz0), Vector((0.0, -(tz1 - tz0), ty1 - ty0)))
+    # 侧面同步内收 0.15 m：只收尾段（Y 20.85 -> 21.46），前段平台不动
+    inset = 0.15 / (ty1 - ty0)
+    x_out = max(tilt_up_xz(x - PIV_UP[0], z - PIV_UP[1])[0] for (x, z) in sec)
+    kit.chamfer_plane(ob, (x_out + 0.002, ty0, 0.0), Vector((1.0, inset, 0.0)))
+    kit.chamfer_plane(ob, (CLIP_X, ty0, 0.0), Vector((-1.0, inset, 0.0)))
+    # V 口底黑色衬板：填住暗领口 15.35 与橙罩 15.45 之间的 0.10 m 竖缝，顶面 6.49 形成 V 底
+    vsec = _v8_sec(_v8_local_z_at_world(UP_V8_IN_EDGE, V8["z_vnotch"]))
+    filler = kit.extrude_y("_ENG_vnotch_fill", col, vsec, 15.335, 15.455, BK,
+                           bevel=0.0, seal=True)
+    _tilt(filler, M_UP)
+    kit.chamfer_plane(filler, (CLIP_X, 15.0, 3.0), Vector((-1.0, 0.0, 0.0)))
+    # 2 条纵向台阶护条：前后起止各错开 0.60 m
+    rails = [_cowl_rail(col, 17.00, 20.30, 4.60, 4.68),
+             _cowl_rail(col, 17.60, 20.90, 5.28, 5.36)]
+    ob = _join_objects([ob, filler] + rails, "ENG_upper_aft_01")
     _keep_bevel(ob, BT["small"])
     return ob
 
@@ -454,22 +533,35 @@ def build_intake_vanes(col):
     return _keep_bevel(ob, BT["tiny"], segments=2, angle_deg=50.0)
 
 
-# ---------------------------------------------------------------- 4. 橙罩顶部格栅
+# ---------------------------------------------------------------- 4. 橙罩顶部方形格栅
 def build_top_grille(col):
-    # 橙罩顶部 0.40 m 深凹槽内 9 道横向散热叶 + 2 道纵向亮钢压条 + 深黑底
-    gb = UP_GRILLE
-    x0, x1 = gb["x0"] - 0.010, gb["x1"] + 0.010
-    y0, y1 = gb["y0"] - 0.010, gb["y1"] + 0.010
-    zf = gb["floor"]
+    # v8 唯一方形格栅：1.20×1.20，Y 16.40..17.60，内凹 0.12；凹框 + 7 叶 + 中央亮钢压条
+    gb = V8["top_grille"]
+    x0, x1 = 4.15, 5.35
+    y0, y1 = gb["y0"], gb["y1"]
+    zt = UP_V8_COWL_TOP
+    zf = zt - gb["depth"]
+    fw = 0.080
     sb = kit.SB()
-    kit.box(sb, x0, x1, y0, y1, zf - 0.020, zf + 0.030, BK)
-    n = 9
-    t = 0.052
+    # 四周凹框：外沿 1.20 见方，顶面与罩顶齐平；四角微搭接，避免焊接后共边非流形
+    kit.box(sb, x0, x1, y0, y0 + fw + 0.002, zf, zt, GU)
+    kit.box(sb, x0, x1, y1 - fw - 0.002, y1, zf, zt, GU)
+    kit.box(sb, x0, x0 + fw + 0.002, y0 + fw - 0.002, y1 - fw + 0.002, zf, zt, GU)
+    kit.box(sb, x1 - fw - 0.002, x1, y0 + fw - 0.002, y1 - fw + 0.002, zf, zt, GU)
+    # 深黑底衬（加厚到 0.024，避开 8 mm 倒角压塌）
+    kit.box(sb, x0 + 0.004, x1 - 0.004, y0 + 0.004, y1 - 0.004,
+            zf, zf + 0.024, BK)
+    # 7 片横向散热叶（低于框顶 20 mm；根部埋进底板 8 mm 防共面）
+    n = 7
+    t = 0.030
+    bx0, bx1 = x0 + fw + 0.010, x1 - fw - 0.010
+    by0, by1 = y0 + fw + 0.010, y1 - fw - 0.010
     for i in range(n):
-        yc = gb["y0"] + (i + 0.5) * (gb["y1"] - gb["y0"]) / n
-        kit.box(sb, x0, x1, yc - t * 0.5, yc + t * 0.5, zf + 0.020, zf + 0.330, GU)
-    for xc in (4.55, 5.24):
-        kit.box(sb, xc - 0.035, xc + 0.035, y0, y1, zf + 0.320, zf + 0.370, LG)
+        yc = by0 + (i + 0.5) * (by1 - by0) / n
+        kit.box(sb, bx0, bx1, yc - t * 0.5, yc + t * 0.5,
+                zf + 0.004, zt - 0.020, GU)
+    # 中央纵向亮钢压条
+    kit.box(sb, 4.72, 4.78, by0, by1, zt - 0.040, zt - 0.015, LG)
     ob = kit.finish("ENG_top_grille_01", sb, col, bevel=0.0, seal=True)
     _tilt(ob, M_UP)
     return _keep_bevel(ob, BT["tiny"], segments=2, angle_deg=50.0)
@@ -479,19 +571,19 @@ def build_top_grille(col):
 def build_upper_mech(col):
     # 前段：深黑内凹结构框 + 上下 GU 护梁 + 2 斜撑 + LG 蓄能圆筒
     sb = kit.SB()
-    kit.box(sb, 6.170, 6.205, 11.90, 15.35, 3.55, 5.85, BK)
-    kit.box(sb, 6.200, 6.270, 11.85, 15.40, 5.70, 5.88, GU)
-    kit.box(sb, 6.200, 6.270, 11.85, 15.40, 3.50, 3.68, GU)
+    kit.box(sb, 6.170, 6.205, 11.90, 15.30, 3.55, 5.85, BK)
+    kit.box(sb, 6.200, 6.270, 11.85, 15.30, 5.70, 5.88, GU)
+    kit.box(sb, 6.200, 6.270, 11.85, 15.30, 3.50, 3.68, GU)
     _bar_yz(sb, 11.98, 3.60, 13.55, 5.75, 0.10, 6.205, 6.265, GU)
-    _bar_yz(sb, 15.12, 3.60, 13.62, 5.75, 0.10, 6.205, 6.265, GU)
+    _bar_yz(sb, 15.00, 3.60, 13.62, 5.75, 0.10, 6.205, 6.265, GU)
     kit.cyl_y(sb, 6.260, 4.62, 12.15, 14.85, 0.170, 20, LG)
     for yc in (12.240, 14.760):
         kit.cyl_y(sb, 6.260, 4.62, yc - 0.040, yc + 0.040, 0.195, 20, LG)
         kit.box(sb, 6.205, 6.295, yc - 0.070, yc + 0.070, 4.39, 4.50, GU)
     kit.cyl_y(sb, 6.260, 4.62, 12.08, 12.15, 0.090, 12, BK)
-    # 后段：台阶橙罩错落外护檐 + 檐下深黑维护槽 + 2 根液压硬管 + 3 组双管卡箍
-    kit.prism_x(sb, kit.chamfer_rect(16.95, 21.30, 4.55, 5.95, 0.30), 6.200, 6.330, OR)
-    kit.box(sb, 6.260, 6.350, 16.80, 21.35, 4.42, 4.56, GU)
+    # 后段：台阶橙罩错落外护檐（止于 21.00）+ 檐下深黑维护槽 + 2 根液压硬管 + 3 组双管卡箍
+    kit.prism_x(sb, kit.chamfer_rect(16.95, 21.00, 4.55, 5.95, 0.30), 6.200, 6.330, OR)
+    kit.box(sb, 6.260, 6.350, 16.80, 20.95, 4.42, 4.56, GU)
     kit.box(sb, 6.170, 6.210, 17.10, 20.55, 3.45, 4.45, BK)
     kit.box(sb, 6.200, 6.280, 17.05, 20.60, 4.33, 4.47, GU)
     kit.box(sb, 6.200, 6.280, 17.05, 20.60, 3.36, 3.50, GU)
@@ -502,10 +594,21 @@ def build_upper_mech(col):
             kit.cyl_y(sb, 6.255, zc, yc - 0.030, yc + 0.030, 0.075, 14, LG)
             kit.box(sb, 6.200, 6.300, yc - 0.045, yc + 0.045,
                     zc - 0.070, zc + 0.070, GU)
+    # v8 暗领口外侧三角护耳 0.50×0.60 + 销轴（避开后段机械框）
+    guard = [(11.05, 4.20), (11.55, 4.20), (11.55, 4.80)]
+    kit.prism_x(sb, guard, 6.200, 6.300, GU)
+    kit.prism_x(sb, [(11.10, 4.26), (11.50, 4.26), (11.50, 4.74)], 6.300, 6.330, BK)
+    kit.cyl_x(sb, 11.30, 4.50, 6.285, 6.425, 0.032, 14, LG)
+    # v8 暗领口顶面作动盒 0.80×0.50×0.30（底座 + 主体 + BK 顶盖 + LG 铰轴）
+    az = UP_V8_COLLAR_TOP
+    kit.box(sb, 4.66, 5.54, 12.01, 12.59, az - 0.030, az + 0.010, GU)
+    kit.box(sb, 4.70, 5.50, 12.05, 12.55, az + 0.010, az + 0.300, GU)
+    kit.box(sb, 4.74, 5.46, 12.09, 12.51, az + 0.300, az + 0.324, BK)
+    kit.cyl_y(sb, 5.505, az + 0.270, 12.08, 12.52, 0.025, 10, LG)
     # 前舱顶面嵌入式检修盖（随外倾面一起倾斜）
-    kit.prism_z(sb, kit.chamfer_rect(4.30, 5.50, 12.70, 14.70, 0.12), 6.495, 6.550, GU)
-    kit.prism_z(sb, kit.chamfer_rect(4.42, 5.38, 12.82, 14.58, 0.09), 6.548, 6.585, GU)
-    kit.box(sb, 4.62, 5.18, 13.30, 13.42, 6.567, 6.591, BK)
+    kit.prism_z(sb, kit.chamfer_rect(4.30, 5.50, 12.70, 13.85, 0.12), 6.590, 6.635, GU)
+    kit.prism_z(sb, kit.chamfer_rect(4.42, 5.38, 12.82, 13.73, 0.09), 6.633, 6.677, GU)
+    kit.box(sb, 4.62, 5.18, 13.30, 13.42, 6.673, 6.697, BK)
     ob = kit.finish("ENG_upper_mech_01", sb, col, bevel=0.0, seal=True)
     _tilt(ob, M_UP)
     return _keep_bevel(ob, BT["tiny"], segments=2, angle_deg=50.0)
@@ -942,6 +1045,47 @@ def _report(names):
                               [round(max(v[i] for v in vs), 4) for i in range(3)]]
         obe.to_mesh_clear()
 
+    def _slice_top(nm, y0, y1):
+        """取对象在 Y 窗口内的最高点（用于读侧视顶线）。"""
+        ob = bpy.data.objects.get(nm)
+        if ob is None:
+            return None
+        obe = ob.evaluated_get(dg)
+        me = obe.to_mesh()
+        zs = []
+        for v in me.vertices:
+            p = obe.matrix_world @ v.co
+            if y0 <= p.y <= y1:
+                zs.append(p.z)
+        obe.to_mesh_clear()
+        return round(max(zs), 4) if zs else None
+
+    v8 = {
+        # 平顶平台中间无顶点，直接读逐件 bbox 最高点（侧视最高点即内上棱）
+        "collar_flat_top": boxes.get("ENG_upper_fwd_01", [None, [None] * 3])[1][2],
+        "vnotch_rear": _slice_top("ENG_upper_fwd_01", 15.33, 15.37),
+        "cowl_front_vnotch": _slice_top("ENG_upper_aft_01", 15.43, 15.47),
+        "cowl_platform_top": boxes.get("ENG_upper_aft_01", [None, [None] * 3])[1][2],
+        "cowl_tail_top": _slice_top("ENG_upper_aft_01", 21.44, 21.48),
+        "cowl_tail_y": boxes.get("ENG_upper_aft_01", [None, [None] * 3])[1][1],
+        "nozzle_bbox": boxes.get("ENG_upper_nozzle_01"),
+    }
+    nb = v8["nozzle_bbox"]
+    base_nb = [[3.7222, 21.0, 3.3141], [6.0592, 22.66, 5.6511]]
+    v8["nozzle_drift"] = (None if not nb else
+                          round(max(abs(nb[i][j] - base_nb[i][j])
+                                    for i in (0, 1) for j in range(3)), 6))
+    v8["ok"] = bool(
+        v8["collar_flat_top"] is not None and abs(v8["collar_flat_top"] - V8["z_collar"]) <= 0.02
+        and v8["vnotch_rear"] is not None and abs(v8["vnotch_rear"] - V8["z_vnotch"]) <= 0.03
+        and v8["cowl_front_vnotch"] is not None and abs(v8["cowl_front_vnotch"] - V8["z_vnotch"]) <= 0.03
+        and v8["cowl_platform_top"] is not None and abs(v8["cowl_platform_top"] - V8["z_cowl"]) <= 0.02
+        and v8["cowl_tail_top"] is not None and abs(v8["cowl_tail_top"] - V8["z_cowl_rear_end"]) <= 0.03
+        and v8["cowl_tail_y"] is not None and abs(v8["cowl_tail_y"] - V8["y_cowl_rear_cut"][1]) <= 0.03
+        and v8["nozzle_drift"] is not None and v8["nozzle_drift"] <= 1e-4
+        and a["bbox"][0][0] >= 3.55 - 1e-6
+    )
+
     def _w(m, x, z):
         v = m @ Vector((x, 0.0, z))
         return (v.x, v.z)
@@ -970,10 +1114,11 @@ def _report(names):
         "em_nozzles": sorted(em_faces),
         "mirror": [o.name for o in objs if any(m.type == "MIRROR" for m in o.modifiers)],
         "mods": {o.name: [m.type for m in o.modifiers] for o in objs},
-        "x_ok": bool(a["bbox"] and a["bbox"][0][0] >= 3.45 and a["bbox"][1][0] <= 9.10),
-        "tris_ok": bool(a["tris"] <= 34000),
+        "x_ok": bool(a["bbox"] and a["bbox"][0][0] >= 3.55 - 1e-6 and a["bbox"][1][0] <= 9.10),
+        "tris_ok": bool(a["tris"] <= 36000),
         "nozzles_ok": bool(len(em_faces) >= 3),
         "topology_ok": bool(a["nonmanifold"] == 0 and a["degenerate"] == 0 and not a["bad_slots"]),
+        "v8": v8,
     })
     print("DSH_ENG_AUDIT " + json.dumps(out, ensure_ascii=False))
     return out

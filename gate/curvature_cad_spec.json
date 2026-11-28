@@ -1,4 +1,5 @@
 {
+  "_DEPRECATED": "已被 WorkLogs/WorkLog202611271940三维结构深化评审与重构方案.md (v2.1) 与 DECISIONS.md D040 修正作废。主壳全部改为保角折面 + 三级折脊，本文件中的拟合半径 R 值不得写入 spec.py。",
   "calibration": {
     "m_per_px": 0.055156,
     "top_axis_y": 211.0

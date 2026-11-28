@@ -80,7 +80,7 @@ def _render_cam(scene, name, loc, target, lens, out_path):
     bpy.data.objects.remove(cam, do_unlink=True)
 
 
-def run_edition(mode="textured", samples=64, res=(1600, 900)):
+def run_edition(mode="textured", samples=64, res=(1600, 900), tag="ship_core6"):
     """mode = 'textured' (Milestone #2) 或 'damaged' (Milestone #3)"""
     t0 = time.time()
     damaged = (mode == "damaged")
@@ -89,7 +89,7 @@ def run_edition(mode="textured", samples=64, res=(1600, 900)):
     bpy.context.preferences.edit.use_global_undo = False
     try:
         # 严格从已封版冻结白模快照打开（保证 100% 几何冻结，零漂移）
-        clay_src = os.path.join(ROOT, "build", "epochs", "ship_core6_epoch1_clay_done.blend")
+        clay_src = os.path.join(ROOT, "build", "epochs", f"{tag}_epoch1_clay_done.blend")
         bpy.ops.wm.open_mainfile(filepath=clay_src)
         scene = bpy.context.scene
 
@@ -120,12 +120,18 @@ def run_edition(mode="textured", samples=64, res=(1600, 900)):
         # 应用全船重工材质 + 喷口钛金属热回火 + 双层体积等离子喷焰 + 合成器辉光
         mat_info = mat_ship_core.apply_ship_materials(scene, damaged=damaged, with_plumes=True)
 
-        # 灯光与 Cycles OPTIX 设置
+        # 灯光与 Cycles OPTIX 设置（保留/刷新 RIG_SHOWCASE 展示三点布光）
         _setup_cycles_gpu(scene, samples=samples, res=res)
-        _setup_studio_lights(scene, dark_backdrop=True)
+        for ob in list(bpy.data.objects):
+            if ob.type in ("LIGHT", "CAMERA"):
+                bpy.data.objects.remove(ob, do_unlink=True)
+        for c in list(bpy.data.collections):
+            if c.name == "RIG_SHOWCASE":
+                bpy.data.collections.remove(c)
+        build_ship.setup_showcase_lighting(scene)
 
         # 保存封版 .blend
-        out_name = f"ship_core6_epoch2_{mode}"
+        out_name = f"{tag}_epoch2_{mode}"
         out_blend = os.path.join(ROOT, "build", "epochs", f"{out_name}.blend")
         bpy.ops.wm.save_as_mainfile(filepath=out_blend)
 
@@ -162,4 +168,5 @@ if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     mode = argv[0] if argv else "textured"
     samples = int(argv[1]) if len(argv) > 1 else 64
-    run_edition(mode=mode, samples=samples, res=(1600, 900))
+    tag = argv[2] if len(argv) > 2 else "ship_core6"
+    run_edition(mode=mode, samples=samples, res=(1600, 900), tag=tag)

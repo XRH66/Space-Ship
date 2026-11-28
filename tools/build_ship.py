@@ -47,6 +47,8 @@ REGISTERED_MODULES = [
     {"id": "ENG_housing", "path": "modules/mod_B1_eng_housing.py", "batch": "B1", "centerline": False, "enabled": True},
     {"id": "POD_duc", "path": "modules/mod_B5_pod_duc.py", "batch": "B5", "centerline": False, "enabled": True},
     {"id": "CPK_cockpit", "path": "modules/mod_B2_cockpit.py", "batch": "B2", "centerline": True, "enabled": True},
+    {"id": "TRS_mid", "path": "modules/mod_B3_trs_mid.py", "batch": "B3", "centerline": False,
+     "enabled": os.path.isfile(os.path.join(ROOT, "modules", "mod_B3_trs_mid.py"))},
 ]
 
 # 若某总成已有正式模块，从 REF_BLOCKOUT 中剔除对应旧白模代理块（避免视觉遮挡）
@@ -57,6 +59,7 @@ REPLACED_BLOCKOUT_OBJS = {
     "ENG_housing": {"ENG_blk_01", "POD_blk_02", "AUX_blk_01", "AUX_blk_02"},
     "POD_duc": {"POD_blk_01", "DUC_blk_01", "DUC_blk_02"},
     "CPK_cockpit": {"CPK_blk_01", "CPK_blk_02"},
+    "TRS_mid": {"TRS_blk_01"},
 }
 
 
@@ -290,6 +293,98 @@ def release_render_lock(lock_path):
         pass
 
 
+def setup_showcase_lighting(scene):
+    """在合龙 .blend 中持久化一套工业展示级三点布光 + 深灰渐变环境（RIG_SHOWCASE，不计入正式船体审计）。"""
+    # 1. 色彩管理与 Cycles GPU 预设（GUI 切到 Rendered / Material Preview 即出展示质感）
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = "OPTIX"
+        prefs.get_devices()
+        for d in prefs.devices:
+            d.use = (d.type == "OPTIX")
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "GPU"
+        scene.cycles.use_denoising = True
+    except Exception:
+        pass
+    try:
+        scene.view_settings.view_transform = "AgX"
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    except Exception:
+        scene.view_settings.view_transform = "Standard"
+        scene.view_settings.look = "None"
+    scene.view_settings.exposure = 0.0
+
+    # 2. 低反射深灰蓝展厅环境（突出橙甲与深炭金属高光层次，不发灰）
+    world = bpy.data.worlds.get("W_SHOWCASE") or bpy.data.worlds.new("W_SHOWCASE")
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    n_out = nt.nodes.new("ShaderNodeOutputWorld")
+    n_bg = nt.nodes.new("ShaderNodeBackground")
+    n_ramp = nt.nodes.new("ShaderNodeValToRGB")
+    n_sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    n_tc = nt.nodes.new("ShaderNodeTexCoord")
+    n_ramp.color_ramp.elements[0].position = 0.0
+    n_ramp.color_ramp.elements[0].color = (0.045, 0.052, 0.068, 1.0)
+    n_ramp.color_ramp.elements[1].position = 0.65
+    n_ramp.color_ramp.elements[1].color = (0.14, 0.16, 0.20, 1.0)
+    n_bg.inputs["Strength"].default_value = 0.85
+    nt.links.new(n_tc.outputs["Generated"], n_sep.inputs["Vector"])
+    nt.links.new(n_sep.outputs["Z"], n_ramp.inputs["Fac"])
+    nt.links.new(n_ramp.outputs["Color"], n_bg.inputs["Color"])
+    nt.links.new(n_bg.outputs["Background"], n_out.inputs["Surface"])
+    scene.world = world
+
+    rig = bpy.data.collections.new("RIG_SHOWCASE")
+    scene.collection.children.link(rig)
+
+    def aim(ob, loc, target):
+        ob.location = loc
+        ob.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+
+    # 3. 主光（前上右舷暖白太阳，锐利勾勒三级折脊、27°/20° 折面与管线阴影）
+    d_key = bpy.data.lights.new("LIGHT_SHOWCASE_KEY", "SUN")
+    d_key.energy = 3.8
+    d_key.color = (1.0, 0.96, 0.90)
+    d_key.angle = math.radians(2.5)
+    l_key = bpy.data.objects.new("LIGHT_SHOWCASE_KEY", d_key)
+    aim(l_key, (28.0, -32.0, 34.0), (0.0, 0.0, 1.5))
+    rig.objects.link(l_key)
+
+    # 4. 轮廓光（后上左舷冷青大面光，拉出脊柱高台、引擎罩与 08 装甲金属亮边）
+    d_rim = bpy.data.lights.new("LIGHT_SHOWCASE_RIM", "AREA")
+    d_rim.energy = 16000.0
+    d_rim.color = (0.72, 0.86, 1.0)
+    d_rim.shape = "RECTANGLE"
+    d_rim.size = 20.0
+    d_rim.size_y = 12.0
+    l_rim = bpy.data.objects.new("LIGHT_SHOWCASE_RIM", d_rim)
+    aim(l_rim, (-28.0, 26.0, 18.0), (0.0, 2.0, 2.0))
+    rig.objects.link(l_rim)
+
+    # 5. 补光（前下左舷柔和大面光，托起下颌 FWD_aux_pod 百叶、露空桁架与腹部细节不死黑）
+    d_fill = bpy.data.lights.new("LIGHT_SHOWCASE_FILL", "AREA")
+    d_fill.energy = 5500.0
+    d_fill.color = (0.86, 0.91, 1.0)
+    d_fill.shape = "RECTANGLE"
+    d_fill.size = 24.0
+    d_fill.size_y = 14.0
+    l_fill = bpy.data.objects.new("LIGHT_SHOWCASE_FILL", d_fill)
+    aim(l_fill, (-26.0, -24.0, -6.0), (0.0, -2.0, 0.5))
+    rig.objects.link(l_fill)
+
+    # 6. 英雄 3/4 展示相机
+    cd = bpy.data.cameras.new("CAM_SHOWCASE")
+    cd.lens = 45.0
+    cd.clip_end = 500.0
+    cam = bpy.data.objects.new("CAM_SHOWCASE", cd)
+    aim(cam, (30.0, -32.0, 15.5), (0.0, -1.0, 1.5))
+    rig.objects.link(cam)
+    scene.camera = cam
+    return rig
+
+
 def render_assembly_views(scene, out_name, samples, res_str):
     out_dir = os.path.join(ROOT, "renders", "assembly")
     os.makedirs(out_dir, exist_ok=True)
@@ -395,11 +490,13 @@ def main():
 
         real_objs = []
         loaded_ids = []
+        mod_objs = {}
 
         # 1. 挂载冻结基准 08 模块
         mid_objs = load_mid08(scene, opt["mid08"], do_mirror)
         real_objs.extend(mid_objs)
         loaded_ids.append("MID_08")
+        mod_objs["MID_08"] = mid_objs
 
         # 2. 挂载其余已注册正式模块
         for entry in REGISTERED_MODULES:
@@ -408,6 +505,7 @@ def main():
             objs = load_registered_module(scene, entry, do_mirror)
             real_objs.extend(objs)
             loaded_ids.append(entry["id"])
+            mod_objs[entry["id"]] = objs
 
         # 3. 可选挂载 B1 白模参照与 assemblies.json 包围框
         ref_blockout_cnt = 0
@@ -421,13 +519,31 @@ def main():
         if opt["with_bboxes"]:
             ref_bbox_cnt = len(load_ref_bboxes(scene, do_mirror))
 
-        # 4. 仅审计正式船体对象（Mirror 后求值态）
+        # 4. 仅审计正式船体对象（Mirror 后求值态）+ D040 跨模块网格级 BVH 干涉检查（含白名单）
         audit = kit.audit_objects(real_objs)
+        wl = {tuple(sorted(p)) for p in getattr(spec, "MASKS", {}).get("bvh_whitelist", [])}
+        bvh_unexpected = []
+        bvh_whitelisted = []
+        mids = list(mod_objs.keys())
+        for i in range(len(mids)):
+            for j in range(i + 1, len(mids)):
+                a, b = mids[i], mids[j]
+                hits = kit.bvh_overlap_pairs(mod_objs[a], mod_objs[b])
+                if not hits:
+                    continue
+                rec = {"pair": [a, b], "hit_count": len(hits), "sample": hits[:3]}
+                if tuple(sorted((a, b))) in wl:
+                    bvh_whitelisted.append(rec)
+                else:
+                    bvh_unexpected.append(rec)
 
         # 5. 可选渲染全船 4 视
         renders = {}
         if opt["render"]:
             renders = render_assembly_views(scene, opt["out"], opt["samples"], opt["res"])
+
+        # 5b. 挂载持久化展示级三点布光（RIG_SHOWCASE），后续每次合龙默认自带
+        setup_showcase_lighting(scene)
 
         # 6. 落盘 build/samples/<out>.blend
         out_dir = os.path.join(ROOT, "build", "samples")
@@ -444,6 +560,8 @@ def main():
             "ref_blockout_objects": ref_blockout_cnt,
             "ref_bbox_objects": ref_bbox_cnt,
             "audit_real_ship": audit,
+            "bvh_unexpected": bvh_unexpected,
+            "bvh_whitelisted": bvh_whitelisted,
             "renders": renders,
             "elapsed_s": round(time.time() - t0, 2),
         }

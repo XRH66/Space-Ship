@@ -860,6 +860,19 @@ def chamfer_plane(ob, co, no):
     bm.free()
 
 
+def polytope_from_planes(ob, planes):
+    """D040 薄封装：对种子网格连续施加半空间平面切 chamfer_plane(co, no)，末尾清退化并重算法线。"""
+    for co, no in planes:
+        chamfer_plane(ob, co, no)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.dissolve_degenerate(bm, dist=2e-4, edges=list(bm.edges))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+    return ob
+
+
 def clip_to_poly_x(ob, poly_yz, x0, x1, col):
     """用侧视 (y, z) 剪影沿 X 拉伸的棱柱裁切对象。"""
     pr = extrude_x("_TMP_CLIP_X", col, poly_yz, x0, x1, GU, bevel=0.0, seal=True)
@@ -882,6 +895,21 @@ def build_bvh(ob):
     bvh = BVHTree.FromBMesh(bm)
     bm.free()
     return bvh
+
+
+def bvh_overlap_pairs(objs_a, objs_b):
+    """D040 网格级 BVH 相交检查：返回 [(name_a, name_b, n_tri_pairs), ...]，仅保留相交数 > 0 的对。"""
+    bvhs_a = [(ob.name, build_bvh(ob)) for ob in objs_a if ob.type == "MESH" and len(ob.data.polygons) > 0]
+    bvhs_b = [(ob.name, build_bvh(ob)) for ob in objs_b if ob.type == "MESH" and len(ob.data.polygons) > 0]
+    hits = []
+    for na, ba in bvhs_a:
+        for nb, bb in bvhs_b:
+            if na == nb:
+                continue
+            ov = ba.overlap(bb)
+            if ov:
+                hits.append((na, nb, len(ov)))
+    return hits
 
 
 def raycast_frame(bvh, origin, direction, x_hint=Vector((0.0, 1.0, 0.0)), max_dist=10.0, sink=0.0):

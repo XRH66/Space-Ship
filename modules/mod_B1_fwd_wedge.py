@@ -1,19 +1,38 @@
 # -*- coding: utf-8 -*-
-"""B1 FWD_wedge —— 舰首主楔形 + 连续悬挑橙肩梁 v6（B3 阶段 L3 细节收口）
+"""B1 FWD_wedge —— 舰首主楔形 v7b（FWD_core 空心化 + FWD_aux_pod + 27° 边切补板）
 
-对象清单（12 件，全部只建 +X 右舷，无 MIRROR；合龙时由主控镜像）：
-  1  FWD_core_fwd_01     前段承力深灰舰体芯（顶高微降至 4.49，与肩梁底 4.52 留 30 mm 暗缝）
-  2  FWD_core_mid_01     中段承力深灰舰体芯（收窄至 X<=4.45，顶面顺 08 肩梁底斜率，留 25-40 mm 暗缝）
-  3  FWD_bow_wedge_01    舰首主楔：全景开放驾驶舱（薄顶檐 + 薄下窗台 + 后隔墙，无布尔隧道）
-  4  FWD_shoulder_front_01 中前段全宽纤长悬挑橙肩梁（Y -15.47..-10.219）
-  5  FWD_shoulder_aft_01 中后段外侧橙肩梁（Y -10.189..-4.285，后端 45° 斜切收分贴 08 前上斜切）
-  6  FWD_deck_mid_01     08 上方细长橙色背肩带（Y -4.255..+11.40，末段斜切收尖）
-  7  FWD_seam_baffle_01  三道横向主缝深黑内衬挡板（不挂倒角）
-  8  FWD_armor_plates_01 顶甲铰链检修盖 + 传感盒 + 4 处三级快拆盖板 + 2 组排气狭缝 + 长条维护盖 + 舰首压筋/天线
-  9  FWD_waist_truss_01  腰舱 X=4.35 外壁 7 道工字肋 + 2 道主桁梁 + 3 组 45° 斜撑 + 冷却主管
- 10  FWD_bow_hardware_01 系留耳座 / 嵌装航行红灯 / 1 条系留槽口 / 1 组 5 道极窄排气狭缝
- 11  FWD_shoulder_trim_01 肩梁外棱 3 系留挂点 + 3 防撞护块 + 3 悬挑底承力肋
- 12  FWD_bolts_01        盖板 / 传感盒 / B 柱 / 肩梁 / 腰肋端头 / 分缝两侧规整六角螺栓
+对象清单（v7b 共 15 件，全部只建 +X 右舷，无 MIRROR；合龙时由主控镜像）：
+  1  FWD_core_wall_01    L1 空心芯壁（外面 X=4.35 严格保持；0.25 m 薄壁分 7 段 + 前段随舰首侧切）
+  2  FWD_core_deck_01    L1 顶部承台（Z 3.95..4.50，3 段 Y × 4 条 X 分块，每块实心 < 8 m³）
+  3  FWD_core_floor_01   L1 腹底板（3 块底板 + 2 道纵筋 + 横框 + 外下角 45° 斜切 0.70）
+  4  FWD_ring_frames_01  L0 内部八角环框（1.5 m 间距 15 道，内孔八角走廊）
+  5  FWD_chin_front_01   L1 下颌前壁（|X|<=2.20 保持 Y=-17.495 承 FWD_sensor；外侧后退 -14.65）
+  6  FWD_aux_pod_01      L2 前辅助推进舱「001」（11 片横向百叶 + 深炭机械舱）
+  7  FWD_bow_wedge_01    舰首主楔：全景开放驾驶舱（冻结）
+  8  FWD_deck_fwd_01     前高甲板（补齐 27° 边切斜板 X 2.90..3.60）
+  9  FWD_deck_fwd_02     前高甲板后段（同上补板）
+ 10  FWD_deck_aft_01/02  后低肩带（冻结）
+ 11  FWD_cheek_01        侧颊（冻结）
+ 12  FWD_shell_details_01 表层细节（冻结）
+ 13  FWD_waist_truss_01  腰舱主桁梁 / 45° 斜撑 / 冷却主管（竖肋并入芯壁）
+ 14  FWD_bow_hardware_01 系留耳座 / 航行红灯 / 系留槽口
+ 15  FWD_bolts_01        预留（v7b 不派发，保留函数）
+
+v7b 相对 v7a 的结构改动（D040 R4 / spec.FWD_CORE_V2 / spec.AUX_POD）：
+  - 删除旧实心 FWD_core_fwd_01 / FWD_core_mid_01（约 250 m3 大黑砖），改空心骨架：
+    芯壁（X 4.10..4.35 薄壁分 7 段，前段随舰首侧切）+ 顶部承台（3x4 分块）+ 腹底板
+    （3 底板 + 2 纵筋 + 横框 + 舭部 45° 斜切 0.70）+ L0 八角环框 15 道 + 下颌 L 形前壁；
+    逐个闭合壳体积均 < 8 m3，最大 5.85 m3。
+  - 芯壁外面严格保持 X=4.35：POD_a1a 前端 Y=-15.95 侵入颌部让位区，补 2 块生根垫板
+    （Z -2.92..0.27 / 0.25..2.66），304 点网格自检全部落在实体内。
+  - 下颌前壁 |X|<=2.20 保持 Y=-17.495（FWD_sensor 耳板埋入 95 mm）；|X|>2.20 后退 -14.65。
+  - 新增 FWD_aux_pod_01「001」：C 形壳 + 前脸 11 片横向斜百叶（槽深 0.30）+ 外侧机械舱 + 2 吊座。
+  - FWD_deck_fwd_01/02 补齐 27° 边切斜板（X 2.9125..3.5875，两侧各留 25 mm 二级缝），
+    消除顶视 X 2.90..3.60 的宽黑空槽。
+  - 冻结件仅做“消灭 >8 m3 实心块”的结构分带：舰首顶檐 Y=-20.10 一分为二、过渡隔墙按 4 条
+    结构带拆块，均加 20 mm 二级缝 + BK 深衬；外廓、驾驶舱开口、25° 前脸、窗台/顶檐高度全部不变。
+  - 腰舱竖肋并入芯壁（1.5 m 肋距，只留露空带），腰舱桁架只保留主桁梁 / 斜撑 / 冷却主管；
+    冷却主管与端座收至 POD_a1a 后端 Y=-9.86 之后，避免与冻结 POD 干涉。
 
 v5 相对 v3 的结构改动（D035 / D036 / D034）：
   - D035：上橙甲由三块厚阶梯方块改为连续纤长悬挑肩梁。肩梁外侧下沿 3.35 -> 3.05，
@@ -41,7 +60,7 @@ v6 相对 v5 的 L3 细节（D033 反同质化 / D034 三级缝隙，几何深�
   - 螺栓沿线：两道横向主分缝两侧各 2 排、盖板四周、长条盖两侧+两端、狭缝端头、压筋垫、
     天线四角、系留挂点/护块/肋端；单侧总面数 14.8k，70%+ 橙甲仍为干净大折面。
 
-规范：坐标/尺寸取 spec.FWD_WEDGE 与 spec.FWD_WEDGE_L25；沿 Y 变化的外形用
+规范：坐标/尺寸取 spec.FWD_WEDGE、spec.FWD_WEDGE_L25、spec.FWD_CORE_V2、spec.AUX_POD；沿 Y 变化的外形用
 「分段截面放样 + kit.chamfer_plane 平面切」（D023）；几何原语复用 modules/ship_kit.py。
 """
 import json
@@ -70,24 +89,57 @@ FRONT_N = Vector((0.0, -math.cos(math.radians(FRONT_LEAN_DEG)),
                   -math.sin(math.radians(FRONT_LEAN_DEG))))
 FRONT_P0 = Vector((0.0, F["y_nose"], F["bow_z_top0"]))
 
-# ---- 肩梁/背肩带站位（D035 给定值）
-SH_FRONT_Y0 = -15.470
-SH_FRONT_Y1 = F["y_spd_front"] - HS          # -10.219
-SH_AFT_Y0 = F["y_spd_front"] + HS            # -10.189
-SH_AFT_Y1 = -4.285
+# ---- D040 FWD_shell v7a 外蒙皮站位（spec.FWD_SHELL_V2）
+S7 = spec.FWD_SHELL_V2
+DECK_T = S7["deck_thick"]                    # 0.32
+Y_SHELL0 = S7["y_start"]                     # -17.55
+Y_SPD_F = spec.SPD_KEEL_V4["y_front"]        # -10.20
+Y_SHELL_STEP = S7["y_step"]                  # -6.20
+Y_SHELL1 = S7["y_end"]                       # 7.90
+TH27 = math.tan(math.radians(27.0))
+TH20 = math.tan(math.radians(20.0))
+TH15 = math.tan(math.radians(15.0))
+TH11 = math.tan(math.radians(11.0))
+ROOF_X, EDGE_X, LEDGE_X = 2.90, 3.60, 3.95
+LEDGE_DZ = (EDGE_X - ROOF_X) * TH27          # 0.3567
+SLOPE_X0 = S7["deck_aft"]["outer_slope_x_start"]   # 5.10
+GX_EDGE = 0.025                              # 冠/27°边切 二级缝
+GX_LEDGE = 0.020                             # 边切/平台 二级缝
+GY_SPD = S7["seam_gap_spd"]                  # Y=-10.20 二级缝 30 mm
+GY_AFT = 0.025                               # 后低肩带凹角块缝 25 mm
+CHEEK_T = 0.060
+CHEEK_LIP = 3.25
+
+# ---- R4 FWD_core 空心化（spec.FWD_CORE_V2 / spec.AUX_POD）
+CORE = spec.FWD_CORE_V2
+AUX = spec.AUX_POD
+WALL_X = CORE["wall_x"]                  # 4.35 — POD_a1a / 货舱块 / POD_mounts 生根面，严格保持
+WALL_XI = WALL_X - CORE["wall_t"]        # 4.10
+CORE_Y0 = CORE["y_front"]                # -17.495
+CORE_Y1 = CORE["y_rear"]                 # +10.20
+WALL_Z0, WALL_Z1 = -2.60, 3.95
+CAP_Z0, CAP_Z1 = CORE["deck_z"]          # 3.95 / 4.50
+FLR_Z0, FLR_Z1 = CORE["floor_z"]         # -3.30 / -2.60
+CHIN_X = CORE["chin_keep_x_max"]         # 2.20（FWD_sensor 耳板埋入 95 mm）
+CHIN_STEP_Y = -14.65                     # |X| > 2.20 颌前壁后退面
+EXT_Z0 = 0.25                            # 前段薄壁下沿（FWD_aux_pod 顶 0.10 + 0.15 暗缝）
+RIB_YS = (-8.50, -7.00, -5.50)           # 1.50 m 肋距，只落在露空腰舱带（与腰舱工字肋合一）
+RING_YS = [round(-16.0 + 1.50 * k, 3) for k in range(17)]   # -16.0 .. +8.0
+CAP_YS = ((-17.55, -8.31), (-8.29, 1.02), (1.04, CORE_Y1))
+FLR_YS = ((-17.49, -8.31), (-8.29, 1.02), (1.04, CORE_Y1))
+CAP_XS = (0.0, 1.0775, 1.0975, 2.165, 2.185, 3.2525, 3.2725, 4.348)
+LOUVER_Z0 = [round(-2.55 + 0.235 * k, 3) for k in range(AUX["louver_n"])]
+
+# ---- 旧肩梁 / 甲板站位（螺栓与细节件沿用）
 DECK_Y0 = -4.255
 DECK_Y1 = 11.400
-SHIN_TOP0, SHIN_TOP1 = 5.050, 4.820          # 肩梁顶面 -Y -> +Y
-SHIN_BOT0, SHIN_BOT1 = 3.350, 3.050          # 肩梁外侧底沿 -Y -> +Y
+SHIN_TOP0, SHIN_TOP1 = 5.050, 4.820
 DECK_TOP0, DECK_TOP1 = 4.860, 4.980
 DECK_BOT0, DECK_BOT1 = 4.220, 4.500
-UNDER_Z = 4.520                              # 肩梁内侧悬挑底面
-CORE_FWD_TOP = 4.490                         # 与 UNDER_Z 留 30 mm
-CORE_MID_X = 4.450
+UNDER_Z = 4.520
 
 BEVELS = []                      # (ob, width, segments, angle) 收尾统一挂
 BOLTS = []
-MAX_CORE_FWD_X = 4.35
 
 
 # ---------------------------------------------------------------- 公共小工具
@@ -116,6 +168,78 @@ def _plane(ob, co, no):
 def _keep_bevel(ob, w, segments=2, angle_deg=45.0):
     """登记收尾统一挂倒角：所有平面切完成后再挂。"""
     BEVELS.append((ob, w, segments, angle_deg))
+    return ob
+
+
+def _baked_bevel(ob, w, segments=1, angle_deg=50.0, dist=2e-4):
+    """立即应用倒角并清 <0.2 mm 退化面（芯体薄壁/多壳对象用，避免求值网格残留零面积面）。"""
+    kit.add_bevel(ob, w, segments=segments, angle_deg=angle_deg)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    for m in [m for m in list(ob.modifiers) if m.type == "BEVEL"]:
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    ob.select_set(False)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.dissolve_degenerate(bm, dist=dist, edges=list(bm.edges))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+    return ob
+
+
+def _weighted_bevel(ob, seam_ys=(), hard_w=0.060, soft_w=0.035, seam_w=0.020, flat_ys=()):
+    """D040 三级折脊倒角：WEIGHT 模式，软 35 / 硬 60 / 缝边 20 mm + WEIGHTED_NORMAL。"""
+    me = ob.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.normal_update()
+    lay = bm.edges.layers.float.get("bevel_weight_edge")
+    if lay is None:
+        lay = bm.edges.layers.float.new("bevel_weight_edge")
+    for e in bm.edges:
+        if len(e.link_faces) != 2:
+            e[lay] = 0.0
+            continue
+        y0, y1 = e.verts[0].co.y, e.verts[1].co.y
+        is_seam = False
+        is_flat = False
+        if abs(y0 - y1) < 1e-4:
+            for s in seam_ys:
+                if abs(y0 - s) < 0.02:
+                    is_seam = True
+                    break
+            for s in flat_ys:
+                if abs(y0 - s) < 0.02:
+                    is_flat = True
+                    break
+        if is_seam:
+            e[lay] = seam_w / hard_w
+        elif is_flat:
+            e[lay] = 0.0
+        else:
+            ang = math.degrees(e.calc_face_angle(0.0))
+            e[lay] = (soft_w / hard_w) if ang <= 8.0 else 1.0
+    bm.to_mesh(me)
+    bm.free()
+    b = ob.modifiers.new("BEVEL", "BEVEL")
+    b.width = hard_w
+    b.segments = 1
+    b.limit_method = "WEIGHT"
+    b.use_clamp_overlap = True
+    wn = ob.modifiers.new("WN", "WEIGHTED_NORMAL")
+    wn.keep_sharp = True
+    # 立即应用倒角并清退化，避免求值网格残留零面积面
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.modifier_apply(modifier=b.name)
+    ob.select_set(False)
+    bm2 = bmesh.new()
+    bm2.from_mesh(ob.data)
+    bmesh.ops.dissolve_degenerate(bm2, dist=2e-4, edges=list(bm2.edges))
+    bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces)
+    bm2.to_mesh(ob.data)
+    bm2.free()
     return ob
 
 
@@ -323,48 +447,213 @@ def _build_beam(name, col, secs):
     return _keep_bevel(ob, 0.004, segments=1, angle_deg=50.0)
 
 
-# ---------------------------------------------------------------- 1/2. 承力芯
-def build_core_fwd(col):
-    y0 = F["y_cpk_back"] + 0.10
-    y1 = F["y_mid_front"] - 0.10
-    xz = [(0.0, CORE_FWD_TOP), (MAX_CORE_FWD_X, CORE_FWD_TOP),
-          (MAX_CORE_FWD_X, -1.90), (3.10, -3.15), (0.0, -3.15)]
-    ob = kit.extrude_y("FWD_core_fwd_01", col, xz, y0, y1, GU, bevel=0.0, seal=True)
-    # 前段外角随舰首后段侧斜切收进（藏于 bow 后段壳体内）
-    _plane(ob, (3.45, -17.60, 0.0), _vplane((3.45, -17.60), (MAX_CORE_FWD_X - 0.10, -15.50)))
+# ---------------------------------------------------------------- R4. FWD_core 空心骨架
+def _box_cut(name, col, x0, x1, y0, y1, z0, z1, cuts, mat=GU):
+    """box 种子 + 局部平面切（颌前壁倒棱）。"""
+    ob = kit.extrude_z(name, col, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0, z1, mat,
+                       bevel=0.0, seal=True)
+    for (co, no) in cuts:
+        kit.chamfer_plane(ob, co, no)
+    return _clean(ob, 1e-3, 5e-4)
+
+
+def build_core_wall(col):
+    """L1 空心芯壁：X 4.10..4.35 薄壁分 7 段；前段随舰首侧切；露空带 3 道工字竖肋。"""
+    sb = kit.SB()
+    # 前段薄壁（Z 0.25..3.95，外缘随舰首侧切内缩，避开冻结块壳）
+    poly = [(3.555, CORE_Y0), (4.348, -15.413), (4.348, CHIN_STEP_Y + 0.02),
+            (4.098, CHIN_STEP_Y + 0.02), (4.098, -15.413), (3.305, CORE_Y0)]
+    kit.prism_z(sb, poly, EXT_Z0, WALL_Z1 + 0.02, GU)
+    # 主墙 7 段（20 mm 缝；首段与薄壁重叠 20 mm）
+    ys = [CHIN_STEP_Y + 3.55 * k for k in range(8)]
+    for i in range(7):
+        y0 = ys[i] + (0.0 if i == 0 else 0.01)
+        y1 = ys[i + 1] - (0.0 if i == 6 else 0.01)
+        kit.box(sb, WALL_XI, WALL_X, y0, y1, WALL_Z0 - 0.02, WALL_Z1 + 0.02, GU)
+    # POD_a1a 生根面补板：颌部让位区，保证 X=4.30 埋入面连续（POD 前端 Y=-15.95）
+    kit.box(sb, 4.29, WALL_X, -15.97, CHIN_STEP_Y + 0.02, -2.92, EXT_Z0 + 0.02, GU)
+    kit.box(sb, WALL_XI, WALL_X, -15.97, -15.40, EXT_Z0, 2.66, GU)
+    # 竖缝内 BK 深衬
+    for i in range(1, 7):
+        kit.box(sb, WALL_XI - 0.045, WALL_XI + 0.005, ys[i] - 0.03, ys[i] + 0.03,
+                WALL_Z0 - 0.02, WALL_Z1 + 0.02, BK)
+    # 露空腰舱带工字竖肋（0.18 宽，X 4.33..4.57，与腰舱主桁梁/斜撑合一）
+    z0, z1 = L25["waist_z"]
+    fl, wb = 0.030, 0.022
+    xi, xo = WALL_X - 0.020, WALL_X + L25["waist_rib_d"]
+    for yc in RIB_YS:
+        sec = [(xi, yc - 0.09), (xi + fl, yc - 0.09), (xi + fl, yc - wb),
+               (xo - fl, yc - wb), (xo - fl, yc - 0.09), (xo, yc - 0.09),
+               (xo, yc + 0.09), (xo - fl, yc + 0.09), (xo - fl, yc + wb),
+               (xi + fl, yc + wb), (xi + fl, yc + 0.09), (xi, yc + 0.09)]
+        kit.prism_z(sb, sec, z0, z1, GU)
+        kit.box(sb, xo - 0.006, xo + 0.020, yc - 0.052, yc + 0.052, z0 + 0.10, z1 - 0.10, LG)
+    ob = kit.finish("FWD_core_wall_01", sb, col, bevel=0.0, seal=False)
+    return _baked_bevel(ob, 0.004, segments=1, angle_deg=50.0)
+
+
+def build_core_deck(col):
+    """L1 顶部承台：Z 3.95..4.50，3 段 Y x 4 条 X 分块（每块 < 8 m3），缝内 BK 深衬。"""
+    sb = kit.SB()
+    for (y0, y1) in CAP_YS:
+        for k in range(4):
+            kit.box(sb, CAP_XS[2 * k], CAP_XS[2 * k + 1], y0, y1, CAP_Z0, CAP_Z1, GU)
+    for yc in (-8.30, 1.03):
+        kit.box(sb, 0.0, CAP_XS[-1], yc - 0.030, yc + 0.030, 4.20, 4.47, BK)
+    for xc in (1.0875, 2.175, 3.2625):
+        kit.box(sb, xc - 0.030, xc + 0.030, CAP_YS[0][0], CAP_YS[-1][1], 4.20, 4.47, BK)
+    ob = kit.finish("FWD_core_deck_01", sb, col, bevel=0.0, seal=False)
+    return _baked_bevel(ob, 0.004, segments=1, angle_deg=50.0)
+
+
+def build_core_floor(col):
+    """L1 腹底板：3 块底板 + 2 道纵筋 + 横框 + 舭部 45° 斜切 0.70；吊舱区前缘 -14.78 让位。"""
+    sb = kit.SB()
+    for (y0, y1) in FLR_YS:
+        kit.box(sb, 0.0, 3.42, y0, y1, FLR_Z0, -3.16, GU)
+    cham = [(3.40, FLR_Z0), (4.35, FLR_Z0), (4.35, FLR_Z1), (WALL_XI, FLR_Z1)]
+    for (y0, y1) in ((-14.78, -8.31), (-8.29, 1.02), (1.04, CORE_Y1)):
+        kit.prism_y(sb, cham, y0, y1, GU)
+    for gx in (1.45, 2.90):
+        for (y0, y1) in FLR_YS:
+            if gx > 2.0 and y0 < -14.78:
+                y0 = -14.78
+            if y1 - y0 < 0.05:
+                continue
+            kit.box(sb, gx - 0.09, gx + 0.09, y0, y1, -3.17, FLR_Z1, GU)
+    for yc in RING_YS:
+        if yc < -13.9:
+            continue
+        kit.box(sb, 0.0, WALL_XI + 0.01, yc - 0.09, yc + 0.09, -3.17, FLR_Z1, GU)
+    ob = kit.finish("FWD_core_floor_01", sb, col, bevel=0.0, seal=False)
+    return _baked_bevel(ob, 0.003, segments=1, angle_deg=50.0)
+
+
+def build_ring_frames(col):
+    """L0 内部八角环框：C 形舱壁，外缘嵌芯壁/承台/底板 5 mm，内孔 X<=3.50 / Z -1.60..2.20。"""
+    sb = kit.SB()
+    cpoly = [(0.0, -3.17), (3.54, -3.17), (4.105, -2.605), (4.105, 3.955), (0.0, 3.955),
+             (0.0, 2.20), (2.90, 2.20), (3.50, 1.60), (3.50, -1.00), (2.90, -1.60), (0.0, -1.60)]
+    for yc in RING_YS:
+        if yc < -13.9:
+            continue
+        kit.prism_y(sb, cpoly, yc - 0.10, yc + 0.10, GU)
+    ob = kit.finish("FWD_ring_frames_01", sb, col, bevel=0.0, seal=False)
     return ob
 
 
-def build_core_mid(col):
-    y0 = F["y_mid_front"] - 0.10
-    y1 = F["y_mid_rear"] - 0.10
-    xz = [(0.0, 4.500), (CORE_MID_X, 4.500),
-          (CORE_MID_X, -2.10), (3.60, -3.30), (0.0, -3.30)]
-    ob = kit.extrude_y("FWD_core_mid_01", col, xz, y0, y1, GU, bevel=0.0, seal=True)
-    # 顶面顺背肩带底斜率：-4.346 (4.18) -> +10.104 (4.436)，留 25-40 mm 暗缝
-    p0 = Vector((0.0, y0, DECK_BOT0 - 0.040))
-    p1 = Vector((0.0, y1, DECK_BOT0 + (DECK_BOT1 - DECK_BOT0) * (y1 - DECK_Y0) / (DECK_Y1 - DECK_Y0) - 0.040))
-    dz, dy = p1.z - p0.z, p1.y - p0.y
-    _plane(ob, p0, Vector((0.0, -dz, dy)).normalized())
-    return ob
+def build_chin_front(col):
+    """L1 下颌前壁：|X|<=2.20 保持 Y=-17.495（FWD_sensor 耳板埋入 95 mm）；外侧后退 -14.65。"""
+    f = _box_cut("_chin_f", col, 0.0, CHIN_X, CORE_Y0, CORE_Y0 + 0.25, -3.18, 1.15,
+                 [((0.0, CORE_Y0, 1.09), Vector((0.0, -1.0, 1.0)).normalized())])
+    s = _box_cut("_chin_s", col, 1.95, CHIN_X, CORE_Y0 + 0.24, CHIN_STEP_Y + 0.02, -3.18, 1.15,
+                 [((CHIN_X - 0.06, 0.0, 1.09), Vector((1.0, 0.0, 1.0)).normalized())])
+    o = _box_cut("_chin_o", col, 2.19, WALL_XI + 0.01, CHIN_STEP_Y, CHIN_STEP_Y + 0.25, -3.18, 1.15,
+                 [((0.0, CHIN_STEP_Y, 1.09), Vector((0.0, -1.0, 1.0)).normalized())])
+    ob = _join_objects([f, s, o], "FWD_chin_front_01")
+    sb = kit.SB()
+    kit.box(sb, 1.88, 1.90, CORE_Y0 - 0.002, CORE_Y0 + 0.02, -3.14, 1.08, BK)
+    kit.box(sb, 0.02, 2.16, CORE_Y0 - 0.002, CORE_Y0 + 0.02, -1.60, -1.578, BK)
+    det = kit.finish("_TMP_chin_det", sb, col, bevel=0.0, seal=False)
+    ob = _join_objects([ob, det], "FWD_chin_front_01")
+    return _baked_bevel(ob, 0.006, segments=2, angle_deg=45.0)
+
+
+def build_aux_pod(col):
+    """L2 前辅助推进舱「001」：C 形壳 + 前脸 11 片横向斜百叶（槽 0.30 深）+ 外侧机械舱 + 2 吊座。"""
+    x0, x1 = AUX["x0"] + 0.16, AUX["x1"]     # 2.36..4.25（与颌侧 2.20 留 0.16 暗缝）
+    y0, y1 = AUX["y0"], AUX["y1"]            # -18.10..-14.80
+    z0, z1 = AUX["z0"], AUX["z1"]            # -2.80..0.10
+    lx0, lx1 = AUX["louver_x"]               # 3.35..4.15
+    lz0, lz1 = AUX["louver_z"]               # -2.60..0.00
+    yb = y0 + AUX["louver_depth"]            # -17.80 槽底
+    sb = kit.SB()
+    # C 形壳体（前脸中部开百叶口，壁厚 0.10）
+    cpoly = [(lx0, y0), (x0, y0), (x0, y1), (x1 - 0.12, y1), (x1, y1 - 0.12),
+             (x1, y0 + 0.12), (lx1, y0), (lx1, y0 + 0.10), (4.15, y1 - 0.10),
+             (x0 + 0.10, y1 - 0.10), (x0 + 0.10, y0 + 0.10), (lx0, y0 + 0.10)]
+    kit.prism_z(sb, cpoly, z0, z1, OR)
+    # 顶/底盖（内缩 2 cm，顶面低 1 mm，形成凹边板缝）
+    kit.box(sb, x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.02, z1 - 0.10, z1 - 0.001, OR)
+    kit.box(sb, x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.02, z0 + 0.001, z0 + 0.10, OR)
+    # 百叶口上下框（0.30 m 深）
+    kit.box(sb, lx0 - 0.01, lx1 + 0.01, y0 - 0.005, yb + 0.01, lz1, z1 + 0.001, OR)
+    kit.box(sb, lx0 - 0.01, lx1 + 0.01, y0 - 0.005, yb + 0.01, z0 - 0.001, lz0, OR)
+    # 槽内壁：内侧竖墙 + BK 槽底
+    kit.box(sb, lx0 - 0.10, lx0, y0 + 0.09, yb + 0.01, lz0, lz1, OR)
+    kit.box(sb, lx0 - 0.02, lx1 + 0.02, yb - 0.01, yb + 0.10, lz0 - 0.01, lz1 + 0.01, BK)
+    # 11 片横向斜叶（YZ 平行四边形，X 3.37..4.13）
+    for zc in LOUVER_Z0:
+        pts = [(y0 + 0.08, zc), (y0 + 0.20, zc + 0.04),
+               (y0 + 0.20, zc + 0.19), (y0 + 0.08, zc + 0.15)]
+        kit.prism_x(sb, pts, lx0 + 0.02, lx1 - 0.02, GU)
+    # GU 百叶口外框（整体环框，凸出 0.04）
+    m_rim = Matrix(((1.0, 0.0, 0.0, 0.0), (0.0, 0.0, -1.0, y0 + 0.01),
+                    (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 0.0, 1.0)))
+    _ring_prism_z(sb, m_rim, _rect((lx0 - 0.05, lx1 + 0.05, lz0 - 0.06, lz1 + 0.06)),
+                  _rect((lx0, lx1, lz0, lz1)), 0.0, 0.055, GU)
+    # 外侧深炭机械舱（BK 暗板 + GU 竖框/横肋 + 冷却管）
+    kit.box(sb, x1 - 0.005, x1 + 0.025, -17.45, -16.05, -2.10, -0.70, BK)
+    kit.box(sb, x1 - 0.005, x1 + 0.045, -17.50, -17.45, -2.15, -0.65, GU)
+    kit.box(sb, x1 - 0.005, x1 + 0.045, -16.10, -16.05, -2.15, -0.65, GU)
+    for zc in (-1.72, -1.10):
+        kit.box(sb, x1 + 0.02, x1 + 0.05, -17.42, -16.08, zc - 0.035, zc + 0.035, GU)
+    kit.cyl_y(sb, x1 + 0.055, -0.86, -17.40, -16.10, 0.042, 10, GU)
+    # 顶盖检修板
+    kit.box(sb, 2.82, 3.58, -16.86, -15.98, z1 - 0.010, z1 + 0.032, GU)
+    kit.box(sb, 2.88, 3.52, -16.80, -16.04, z1 + 0.030, z1 + 0.050, BK)
+    kit.box(sb, 3.02, 3.38, -16.70, -16.14, z1 + 0.048, z1 + 0.062, OR)
+    # 2 吊座：A 接入前段芯壁底，B 接入腹底板
+    kit.box(sb, 4.05, 4.30, -15.58, -15.52, z1 - 0.02, 0.31, GU)
+    kit.box(sb, 4.03, 4.31, -15.66, -15.44, z1 - 0.02, z1 + 0.03, GU)
+    kit.box(sb, 3.28, 3.42, -16.63, -16.57, -3.18, -2.71, GU)
+    kit.box(sb, 3.20, 3.50, -16.72, -16.48, -2.79, -2.71, GU)
+    ob = kit.finish("FWD_aux_pod_01", sb, col, bevel=0.0, seal=False)
+    return _baked_bevel(ob, 0.004, segments=1, angle_deg=50.0)
 
 
 # ---------------------------------------------------------------- 3. 舰首主楔（D036 全景开放）
-def _brow_shell(col):
-    """薄悬挑顶檐：Y -22.62..-17.55，Z 4.18..4.78，X 随舰首收窄 2.72..3.55。"""
-    sb = kit.SB()
-    _wedge_shell(sb, -22.62, -17.55, 2.95, 3.75, 4.18, 4.78, OR)
-    ob = kit.finish("_TMP_brow", sb, col, bevel=0.0, seal=False)
-    # 外侧 15.7° 收分
-    _plane(ob, (2.75, -22.45, 0.0), _vplane((2.75, -22.45), (3.55, -17.55)))
-    # 25° 前倾前脸（前檐前探、下沿 4.18 在 y=-22.28）
-    _plane(ob, FRONT_P0, FRONT_N)
-    # 顶外沿 45° 斜肩（12 mm 级倒角之外的大折面）
+BROW_X0, BROW_X1 = 2.95, 3.75
+BROW_SPLIT = -20.10
+
+
+def _brow_x(y):
+    return BROW_X0 + (BROW_X1 - BROW_X0) * (y + 22.62) / 5.07
+
+
+def _brow_cuts():
     ns = _vplane((2.75, -22.45), (3.55, -17.55))
     nch = (ns + Vector((0.0, 0.0, 1.0))).normalized()
     q = Vector((2.75 + 0.8 * ((-20.00 + 22.45) / 4.90), -20.00, 4.78))
-    _plane(ob, q - nch * (0.12 * D45), nch)
+    return [((2.75, -22.45, 0.0), ns), (FRONT_P0, FRONT_N),
+            (q - nch * (0.12 * D45), nch)]
+
+
+def _wedge_piece(name, col, y0, y1, xa, xb, z0, z1, mat, cuts, bevel=0.0):
+    sb = kit.SB()
+    _wedge_shell(sb, y0, y1, xa, xb, z0, z1, mat)
+    ob = kit.finish(name, sb, col, bevel=0.0, seal=False)
+    for (co, no) in cuts:
+        kit.chamfer_plane(ob, co, no)
+    ob = _clean(ob, 1e-3, 5e-4)
+    if bevel:
+        _baked_bevel(ob, bevel, segments=2, angle_deg=45.0)
     return ob
+
+
+def _brow_shell(col):
+    """薄悬挑顶檐：Y -22.62..-17.55，Z 4.18..4.78；Y=-20.10 处 20 mm 二级缝 + BK 深衬（单体 < 8 m3）。"""
+    y_s = BROW_SPLIT
+    cuts = _brow_cuts()
+    parts = [
+        _wedge_piece("_TMP_brow", col, -22.62, y_s - 0.011, _brow_x(-22.62), _brow_x(y_s - 0.011),
+                     4.18, 4.78, OR, cuts, 0.012),
+        _wedge_piece("_TMP_brow", col, y_s - 0.010, y_s + 0.010, _brow_x(y_s - 0.010),
+                     _brow_x(y_s + 0.010), 4.18, 4.78, BK, cuts),
+        _wedge_piece("_TMP_brow", col, y_s + 0.011, -17.55, _brow_x(y_s + 0.011), _brow_x(-17.55),
+                     4.18, 4.78, OR, cuts, 0.012),
+    ]
+    return _join_objects(parts, "_TMP_brow")
 
 
 def _sill_shell(col):
@@ -373,111 +662,322 @@ def _sill_shell(col):
     _wedge_shell(sb, -21.15, -17.55, 2.70, 3.40, 1.15, 1.72, OR)
     ob = kit.finish("_TMP_sill", sb, col, bevel=0.0, seal=False)
     _plane(ob, (2.45, -21.15, 0.0), _vplane((2.45, -21.15), (3.25, -17.55)))
-    return ob
+    return _baked_bevel(ob, 0.012, segments=2, angle_deg=45.0)
+
+
+BLOCK_BANDS = ((-17.60, -17.36), (-17.34, -16.94), (-16.92, -16.52), (-16.50, -16.14), (-16.12, -15.50))
+
+
+def _block_cuts():
+    ns = _vplane((3.55, -17.60), (4.55, -15.50))
+    nch = (ns + Vector((0.0, -(5.05 - 4.78), 2.10)).normalized()).normalized()
+    q = Vector((_bow_block_x(-16.50), -16.50, _bow_top_z(-16.50)))
+    return [((3.55, -17.60, 0.0), ns),
+            ((0.0, -17.60, 4.78), Vector((0.0, -(5.05 - 4.78), 2.10)).normalized()),
+            (q - nch * (0.18 * D45), nch),
+            ((0.0, -17.00, 1.00), Vector((0.0, 2.35, -1.50)).normalized()),
+            ((0.0, -17.55, 4.7864), Vector((0.0, 0.04215, 1.0)).normalized())]
 
 
 def _block_shell(col):
-    """后部实心过渡隔墙：Y -17.60..-15.50，顶 4.78->5.05，侧 3.55->4.55，下沿收利到 3.35。"""
-    sb = kit.SB()
-    _wedge_shell(sb, -17.60, -15.50, 3.75, 4.75, 1.00, 5.05, OR)
-    ob = kit.finish("_TMP_block", sb, col, bevel=0.0, seal=False)
-    ns = _vplane((3.55, -17.60), (4.55, -15.50))
-    _plane(ob, (3.55, -17.60, 0.0), ns)
-    # 顶面 4.78 -> 5.05
-    _plane(ob, (0.0, -17.60, 4.78), Vector((0.0, -(5.05 - 4.78), 2.10)).normalized())
-    # 顶外沿 45° 斜肩
-    nch = (ns + Vector((0.0, -(5.05 - 4.78), 2.10)).normalized()).normalized()
-    q = Vector((_bow_block_x(-16.50), -16.50, _bow_top_z(-16.50)))
-    _plane(ob, q - nch * (0.18 * D45), nch)
-    # 底沿收利：-17.00 以下 1.0，之后 45° 抬到 -15.50 的 3.35
-    _plane(ob, (0.0, -17.00, 1.00), Vector((0.0, 2.35, -1.50)).normalized())
-    return ob
+    """后部过渡隔墙：Y -17.60..-15.50，顶 4.78->5.05，侧 3.55->4.55；按 4 条结构带拆块 + BK 深衬（单体 < 8 m3）。"""
+    cuts = _block_cuts()
+    parts = []
+    for i, (ya, yb) in enumerate(BLOCK_BANDS):
+        if i:
+            pa, pb = BLOCK_BANDS[i - 1][1], ya
+            parts.append(_wedge_piece("_TMP_block", col, pa + 0.001, pb - 0.001,
+                                      _bow_block_x(pa + 0.001) + 0.25, _bow_block_x(pb - 0.001) + 0.25,
+                                      1.00, 5.05, BK, cuts))
+        parts.append(_wedge_piece("_TMP_block", col, ya, yb, _bow_block_x(ya) + 0.25,
+                                  _bow_block_x(yb) + 0.25, 1.00, 5.05, OR, cuts, 0.012))
+    return _join_objects(parts, "_TMP_block")
 
 
 def build_bow_wedge(col):
     parts = [_brow_shell(col), _sill_shell(col), _block_shell(col)]
-    ob = _join_objects(parts, "FWD_bow_wedge_01")
-    return _keep_bevel(ob, 0.012, segments=2, angle_deg=45.0)
+    return _join_objects(parts, "FWD_bow_wedge_01")
 
 
-# ---------------------------------------------------------------- 4/5. 连续悬挑肩梁
-def build_shoulder_front(col):
-    secs = []
-    y0, y1 = SH_FRONT_Y0, SH_FRONT_Y1
-    xg_map = [(-15.470, 2.950), (-13.500, 2.950), (-12.900, 3.550), (-10.219, 4.150)]
-    for y in (-15.470, -14.300, -13.500, -12.900, -11.700, -10.219):
-        t = (y - y0) / (y1 - y0)
-        x_out = 4.55 + (6.65 - 4.55) * t
-        z_top = SHIN_TOP0 + (SHIN_TOP1 - SHIN_TOP0) * (y + 15.470) / 11.185
-        z_bot = SHIN_BOT0 + (SHIN_BOT1 - SHIN_BOT0) * (y + 15.470) / 11.185
-        xg = _piecewise(y, xg_map)
-        pts, bk = _shoulder_pts(0.0, x_out, z_top, z_bot, xg)
-        secs.append({"y": y, "pts": pts, "bk": bk})
-    return _build_beam("FWD_shoulder_front_01", col, secs)
+# ---------------------------------------------------------------- D040 保角折面板工具
+def _hplane(co, no):
+    return (Vector(co), Vector(no).normalized())
 
 
-def _piecewise(y, pairs):
-    if y <= pairs[0][0]:
-        return pairs[0][1]
-    for (ya, va), (yb, vb) in zip(pairs, pairs[1:]):
+def _cut_top(A, b, c=0.0):
+    """z <= A + b*y + c*x 的上界半空间（切除 +Z 侧）。"""
+    return _hplane((0.0, 0.0, A), (-c, -b, 1.0))
+
+
+def _cut_bot(A, b, c=0.0, t=None):
+    """z >= A + b*y + c*x - t 的下界半空间（切除 -Z 侧）。"""
+    if t is None:
+        t = DECK_T
+    return _hplane((0.0, 0.0, A - t), (c, b, -1.0))
+
+
+def _rect_plan(y0, y1, x0, x1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def _pw(pts, y):
+    """(y, x) 折线插值。"""
+    if y <= pts[0][0]:
+        return pts[0][1]
+    for (ya, xa), (yb, xb) in zip(pts, pts[1:]):
         if ya <= y <= yb:
-            if abs(yb - ya) < 1e-9:
-                return vb
-            return va + (vb - va) * (y - ya) / (yb - ya)
-    return pairs[-1][1]
+            if abs(yb - ya) < 1e-12:
+                return xb
+            return xa + (xb - xa) * (y - ya) / (yb - ya)
+    return pts[-1][1]
 
 
-def build_shoulder_aft(col):
-    secs = []
-    y0, y1 = SH_AFT_Y0, SH_AFT_Y1
-    xg_map = [(-10.189, 4.150), (-7.000, 4.150), (-6.400, 4.750), (-4.285, 5.350)]
-    for y in (-10.189, -8.400, -7.000, -6.400, -5.800, -5.200, -4.900, -4.600, -4.285):
-        t = (y - y0) / (y1 - y0)
-        x_out = 6.65 + (7.05 - 6.65) * t
-        z_top = 4.9419 + (4.820 - 4.9419) * (y + 10.189) / 5.904
-        if y >= -5.200:
-            z_bot = 3.050 + (4.180 - 3.050) * (y + 5.200) / 0.915
-        else:
-            z_bot = 3.2089 + (3.050 - 3.2089) * (y + 10.189) / 4.989
-        xg = _piecewise(y, xg_map)
-        pts, bk = _shoulder_pts(3.480, x_out, z_top, z_bot, xg)
-        secs.append({"y": y, "pts": pts, "bk": bk})
-    return _build_beam("FWD_shoulder_aft_01", col, secs)
+def _poly_plan(y0, y1, xin_pts, xout_pts):
+    """俯视多边形：内沿折线（允许同 Y 台阶两点）+ 外廓折线。"""
+    xo = [(y, x) for y, x in xout_pts if y0 - 1e-9 <= y <= y1 + 1e-9]
+    if not xo or xo[0][0] > y0 + 1e-9:
+        xo.insert(0, (y0, _pw(xout_pts, y0)))
+    if xo[-1][0] < y1 - 1e-9:
+        xo.append((y1, _pw(xout_pts, y1)))
+    xi = [(y, x) for y, x in xin_pts if y0 - 1e-9 <= y <= y1 + 1e-9]
+    if not xi or xi[0][0] > y0 + 1e-9:
+        xi.insert(0, (y0, _pw(xin_pts, y0)))
+    if xi[-1][0] < y1 - 1e-9:
+        xi.append((y1, _pw(xin_pts, y1)))
+    pts = [(xi[0][1], xi[0][0])]
+    pts += [(x, y) for y, x in xo]
+    pts += [(x, y) for y, x in reversed(xi)]
+    out = []
+    for p in pts:
+        if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > 1e-7:
+            out.append(p)
+    if len(out) > 2 and math.hypot(out[0][0] - out[-1][0], out[0][1] - out[-1][1]) < 1e-7:
+        out.pop()
+    if kit.area2(out) < 0.0:
+        out = out[::-1]
+    return out
 
 
-def build_deck_mid(col):
-    secs = []
-    y0, y1 = DECK_Y0, DECK_Y1
-    xg_map = [(-4.255, 5.350), (0.200, 5.350), (0.800, 5.850), (10.400, 5.850), (11.400, 5.300)]
-    for y in (-4.255, -2.000, 0.200, 0.800, 3.000, 6.000, 9.000, 10.400, 11.400):
-        t = (y - y0) / (y1 - y0)
-        if y <= 10.400:
-            x_in = 3.480
-            x_out = 7.05
-        else:
-            x_in = 3.480 + (5.000 - 3.480) * (y - 10.400) / 1.000
-            x_out = 7.05 + (5.70 - 7.05) * (y - 10.400) / 1.000
-        z_top = DECK_TOP0 + (DECK_TOP1 - DECK_TOP0) * t
-        z_bot = DECK_BOT0 + (DECK_BOT1 - DECK_BOT0) * t
-        xg = _piecewise(y, xg_map)
-        pts, bk = _deck_pts(x_in, x_out, z_top, z_bot, xg)
-        secs.append({"y": y, "pts": pts, "bk": bk})
-    return _build_beam("FWD_deck_mid_01", col, secs)
+def _slab(name, col, poly, z0, z1, cuts):
+    """俯视多边形种子 extrude_z + polytope_from_planes（D040 全平面切）。"""
+    ob = kit.extrude_z(name, col, poly, z0, z1, OR, bevel=0.0, seal=True)
+    kit.polytope_from_planes(ob, cuts)
+    return _clean(ob, 1e-3, 5e-4)
 
 
-# ---------------------------------------------------------------- 7. 主缝深黑内衬
-def build_seam_baffles(col):
+# ---- 顶面纵向折线（D1/D2 软折脊）
+B_D1 = (5.17 - 5.00) / 4.0
+A_D1 = 5.00 + B_D1 * 18.0
+B_D2 = (5.44 - 5.17) / 3.8
+A_D2 = 5.17 + B_D2 * 14.0
+B_F2 = (5.28 - 5.44) / 4.0
+A_F2 = 5.44 + B_F2 * 10.20
+B_A1 = (4.72 - 4.81) / 10.70
+A_A1 = 4.81 + B_A1 * 6.20
+B_A2 = (4.86 - 4.72) / 3.40
+A_A2 = 4.72 - B_A2 * 4.50
+
+
+def _z_fwd01(y):
+    return A_D1 + B_D1 * y if y <= -14.0 else A_D2 + B_D2 * y
+
+
+def _z_fwd02(y):
+    return A_F2 + B_F2 * y
+
+
+def _z_aft01(y):
+    return A_A1 + B_A1 * y
+
+
+def _z_aft02(y):
+    return A_A2 + B_A2 * y
+
+
+# ---- 保角外廓 (Y, X)
+OUT_FWD1 = [(-17.55, 3.50), (-17.10, 3.80), (-17.00, 4.08), (-16.70, 4.17), (-10.20, 5.15)]
+OUT_FWD2 = [(-10.20, 5.15), (-6.20, 5.82)]
+OUT_AFT1 = [(-6.20, 5.82), (-3.73, 6.40), (-2.40, 6.12), (-1.02, 5.57),
+            (1.46, 4.80), (3.00, 4.74), (4.50, 4.74)]
+OUT_AFT2 = [(4.50, 4.74), (7.26, 4.74), (7.90, 3.34)]
+# 带截断（外廓 < 边切线）
+X_EDGE_STOP = EDGE_X - GX_EDGE * 0.5            # 3.5875
+X_LEDGE_START = EDGE_X + GX_LEDGE * 0.5         # 3.6125
+Y_EDGE_CROSS = -17.55 + (X_EDGE_STOP - 3.50) / ((3.80 - 3.50) / (-17.10 + 17.55))
+Y_LEDGE_CROSS = -17.55 + (X_LEDGE_START - 3.50) / ((3.80 - 3.50) / (-17.10 + 17.55))
+Y_PLAT_CROSS = -17.10 + (LEDGE_X - 3.80) / 2.80
+OUT_EDGE_STOP = [(-17.55, 3.50), (Y_EDGE_CROSS, X_EDGE_STOP), (-10.20, X_EDGE_STOP)]
+
+# ---- 前端底面斜切（避让 B2 檐顶 4.78）
+CUT_BOW_A = 4.78 - 0.16 * 17.55
+CUT_BOW_B = -0.16
+
+
+def _fwd01_bands():
+    """fwd_01 四带：冠 / 边切 / 平台 / 外坡（D1/D2 两段软折脊贴合）。"""
+    bands = []
+    xc = ROOF_X - GX_EDGE * 0.5
+    xr = ROOF_X + GX_EDGE * 0.5          # R4 补板内缘（与冠部外缘留 25 mm 二级缝）
+    xe1 = EDGE_X - GX_EDGE * 0.5         # 补板外缘（与平台内缘留 25 mm 二级缝）
+    bow = _cut_bot(CUT_BOW_A, CUT_BOW_B, 0.0, 0.0)
+    # 冠板
+    bands.append(("_f1c1", -17.55, -14.0, [(-17.55, 0.0)], [(-17.55, xc), (-14.0, xc)],
+                  [_cut_top(A_D1, B_D1), _cut_bot(A_D1, B_D1), bow]))
+    bands.append(("_f1c2", -14.0, -10.20, [(-14.0, 0.0)], [(-14.0, xc), (-10.20, xc)],
+                  [_cut_top(A_D2, B_D2), _cut_bot(A_D2, B_D2), bow]))
+    # 边切板（前段外廓 < 3.5875 用截断折线）
+    e1 = [_cut_top(A_D1 + ROOF_X * TH27, B_D1, -TH27),
+          _cut_bot(A_D1 + ROOF_X * TH27, B_D1, -TH27)]
+    bands.append(("_f1e1", -17.55, -14.0, [(-17.55, xr)], OUT_EDGE_STOP, e1))
+    e2 = [_cut_top(A_D2 + ROOF_X * TH27, B_D2, -TH27),
+          _cut_bot(A_D2 + ROOF_X * TH27, B_D2, -TH27)]
+    bands.append(("_f1e2", -14.0, -10.20, [(-14.0, xr)],
+                  [(-14.0, xe1), (-10.20, xe1)], e2))
+    # 平台板（外边界 min(3.95, 外廓)）
+    p1 = [_cut_top(A_D1 - LEDGE_DZ, B_D1, 0.0), _cut_bot(A_D1 - LEDGE_DZ, B_D1, 0.0)]
+    bands.append(("_f1p1", Y_LEDGE_CROSS, -14.0, [(Y_LEDGE_CROSS, X_LEDGE_START), (-14.0, X_LEDGE_START)],
+                  [(Y_LEDGE_CROSS, X_LEDGE_START), (-17.10, 3.80), (Y_PLAT_CROSS, LEDGE_X), (-14.0, LEDGE_X)], p1))
+    p2 = [_cut_top(A_D2 - LEDGE_DZ, B_D2, 0.0), _cut_bot(A_D2 - LEDGE_DZ, B_D2, 0.0)]
+    bands.append(("_f1p2", -14.0, -10.20, [(-14.0, X_LEDGE_START), (-10.20, X_LEDGE_START)],
+                  [(-14.0, LEDGE_X), (-10.20, LEDGE_X)], p2))
+    # 外坡板（内 3.95，外保角折线）
+    s1 = [_cut_top(A_D1 - LEDGE_DZ + LEDGE_X * TH20, B_D1, -TH20),
+          _cut_bot(A_D1 - LEDGE_DZ + LEDGE_X * TH20, B_D1, -TH20)]
+    bands.append(("_f1s1", Y_PLAT_CROSS, -14.0, [(Y_PLAT_CROSS, LEDGE_X), (-14.0, LEDGE_X)],
+                  OUT_FWD1, s1))
+    s2 = [_cut_top(A_D2 - LEDGE_DZ + LEDGE_X * TH20, B_D2, -TH20),
+          _cut_bot(A_D2 - LEDGE_DZ + LEDGE_X * TH20, B_D2, -TH20)]
+    bands.append(("_f1s2", -14.0, -10.20, [(-14.0, LEDGE_X), (-10.20, LEDGE_X)],
+                  [(-14.0, 4.5769), (-10.20, 5.15)], s2))
+    return bands
+
+
+def build_deck_fwd_01(col):
+    parts = []
+    for (nm, y0, y1, xin, xout, cuts) in _fwd01_bands():
+        parts.append(_slab(nm, col, _poly_plan(y0, y1, xin, xout), 3.90, 5.60, cuts))
+    ob = _join_objects(parts, "FWD_deck_fwd_01")
+    return _weighted_bevel(ob, seam_ys=(-10.20,))
+
+
+def build_deck_fwd_02(col):
+    xc = ROOF_X - GX_EDGE * 0.5
+    xe0 = EDGE_X + GX_EDGE * 0.5
+    xe1 = EDGE_X - GX_EDGE * 0.5
+    cut15 = _hplane((0.0, -6.20, 5.28),
+                    (0.0, math.cos(math.radians(15.0)), math.sin(math.radians(15.0))))
+    parts = []
+    parts.append(_slab("_f2c", col, _rect_plan(-10.20, -6.20, 2.68, xc), 4.60, 5.60,
+                       [_cut_top(A_F2, B_F2), _cut_bot(A_F2, B_F2), cut15]))
+    parts.append(_slab("_f2e", col, _rect_plan(-10.20, -6.20, ROOF_X + GX_EDGE * 0.5, xe1), 4.60, 5.60,
+                       [_cut_top(A_F2 + ROOF_X * TH27, B_F2, -TH27),
+                        _cut_bot(A_F2 + ROOF_X * TH27, B_F2, -TH27), cut15]))
+    parts.append(_slab("_f2p", col, _rect_plan(-10.20, -6.20, X_LEDGE_START, LEDGE_X), 4.60, 5.60,
+                       [_cut_top(A_F2 - LEDGE_DZ, B_F2, 0.0),
+                        _cut_bot(A_F2 - LEDGE_DZ, B_F2, 0.0), cut15]))
+    parts.append(_slab("_f2s", col, _poly_plan(-10.20, -6.20, [(-10.20, LEDGE_X)], OUT_FWD2),
+                       4.10, 5.60,
+                       [_cut_top(A_F2 - LEDGE_DZ + LEDGE_X * TH20, B_F2, -TH20),
+                        _cut_bot(A_F2 - LEDGE_DZ + LEDGE_X * TH20, B_F2, -TH20), cut15]))
+    ob = _join_objects(parts, "FWD_deck_fwd_02")
+    return _weighted_bevel(ob, seam_ys=(-10.20,), flat_ys=(-6.20,))
+
+
+def build_deck_aft_01(col):
+    parts = []
+    half = GY_AFT * 0.5
+    yA1 = -1.02 - half
+    yB0, yB1 = -1.02 + half, 1.46 - half
+    yC0, yC1 = 1.46 + half, 4.50
+    # 块 A：平顶带 + 外坡带（外廓 5.82..6.40..5.57）
+    xin_a = [(-6.20, 2.68), (-4.69, 2.68), (-4.69, 2.33), (yA1, 2.33)]
+    parts.append(_slab("_a1a_t", col,
+                       _poly_plan(-6.20, yA1, xin_a,
+                                  [(-6.20, SLOPE_X0), (yA1, SLOPE_X0)]),
+                       4.30, 5.10, [_cut_top(A_A1, B_A1), _cut_bot(A_A1, B_A1)]))
+    parts.append(_slab("_a1a_s", col,
+                       _poly_plan(-6.20, yA1,
+                                  [(-6.20, SLOPE_X0), (yA1, SLOPE_X0)], OUT_AFT1),
+                       3.90, 5.10,
+                       [_cut_top(A_A1 + SLOPE_X0 * TH20, B_A1, -TH20),
+                        _cut_bot(A_A1 + SLOPE_X0 * TH20, B_A1, -TH20)]))
+    # 块 B：平顶带（外廓 5.57..4.80，无外坡）
+    xin_b = [(yB0, 2.33), (0.83, 2.33), (0.83, 2.28), (yB1, 2.28)]
+    parts.append(_slab("_a1b", col, _poly_plan(yB0, yB1, xin_b, OUT_AFT1),
+                       4.30, 5.10, [_cut_top(A_A1, B_A1), _cut_bot(A_A1, B_A1)]))
+    # 块 C：平顶带（外廓 4.80..4.74）
+    xin_c = [(yC0, 2.28), (yC1, 2.28)]
+    parts.append(_slab("_a1c", col, _poly_plan(yC0, yC1, xin_c, OUT_AFT1),
+                       4.30, 5.10, [_cut_top(A_A1, B_A1), _cut_bot(A_A1, B_A1)]))
+    ob = _join_objects(parts, "FWD_deck_aft_01")
+    return _weighted_bevel(ob, seam_ys=(-1.02, 1.46))
+
+
+def build_deck_aft_02(col):
+    poly = _poly_plan(4.50, 7.90, [(4.50, 2.28), (7.90, 2.28)], OUT_AFT2)
+    ob = _slab("FWD_deck_aft_02", col, poly, 3.90, 5.10,
+               [_cut_top(A_A2, B_A2), _cut_bot(A_A2, B_A2)])
+    return _weighted_bevel(ob)
+
+
+# ---- 侧颊：外折脊下方内倾 11° 落唇口 3.25
+CHEEK_YS = [-17.20, -17.15, -16.30, -16.25, -13.78, -13.62, -13.48, -13.32, -10.20, -6.20]
+CHEEK_LIP_HI = 3.95
+
+
+def _cheek_lip(y):
+    # lip: -17.20..-16.40 raised to 3.95 to clear ROD_A / clamp A
+    if y <= -17.20:
+        return CHEEK_LIP
+    if y < -17.15:
+        return CHEEK_LIP + (CHEEK_LIP_HI - CHEEK_LIP) * (y + 17.20) / 0.05
+    if y <= -16.30:
+        return CHEEK_LIP_HI
+    if y < -16.25:
+        return CHEEK_LIP_HI + (CHEEK_LIP - CHEEK_LIP_HI) * (-16.30 - y) / 0.05
+    return CHEEK_LIP
+
+
+def _cheek_ridge_z(y):
+    if y <= Y_SPD_F:
+        xo = _pw(OUT_FWD1, y)
+        zr = _z_fwd01(y)
+        if xo <= EDGE_X:
+            return zr - (xo - ROOF_X) * TH27
+        return zr - LEDGE_DZ - max(0.0, xo - LEDGE_X) * TH20
+    xo = _pw(OUT_FWD2, y)
+    return _z_fwd02(y) - LEDGE_DZ - max(0.0, xo - LEDGE_X) * TH20
+
+
+def _cheek_xo(y):
+    # 卡箍 C (Y -13.62..-13.48) 让位：局部内收 0.10 m
+    xo = _pw(OUT_FWD1, y) if y <= Y_SPD_F else _pw(OUT_FWD2, y)
+    if -13.78 < y < -13.32:
+        d = min(y + 13.78, -13.32 - y)
+        xo -= 0.10 * min(1.0, d / 0.10)
+    return xo
+
+
+def _cheek_sec(y):
+    xo = _cheek_xo(y)
+    z_top = _cheek_ridge_z(y) - DECK_T + 0.020
+    lip = _cheek_lip(y)
+    xin = xo - (z_top - lip) * TH11
+    c11 = math.cos(math.radians(11.0))
+    s11 = math.sin(math.radians(11.0))
+    A = (xo, z_top)
+    B = (xo - c11 * CHEEK_T, z_top - s11 * CHEEK_T)
+    C = (xin - c11 * CHEEK_T, lip - s11 * CHEEK_T)
+    D = (xin, lip)
+    return [A, B, C, D]
+
+
+def build_cheek(col):
+    secs = [{"y": y, "pts": _cheek_sec(y), "bk": set()} for y in CHEEK_YS]
     sb = kit.SB()
-    # 舰首后段 -> 全宽肩梁：Y=-15.50 / -15.47
-    kit.prism_y(sb, [(0.0, 3.45), (4.35, 3.45), (4.35, 4.95), (0.0, 4.95)],
-                -15.525, -15.445, BK)
-    # 全宽肩梁 -> 外侧肩梁：Y=-10.219 / -10.189（只填 X>=3.48 的肩梁断面，中央让给 SPD_keel 前端面）
-    kit.prism_y(sb, [(3.48, 3.30), (6.50, 3.30), (6.50, 4.88), (3.48, 4.88)],
-                -10.244, -10.164, BK)
-    # 外侧肩梁 -> 背肩带：Y=-4.285 / -4.255
-    kit.prism_y(sb, [(3.48, 4.25), (6.90, 4.25), (6.90, 4.82), (3.48, 4.82)],
-                -4.310, -4.230, BK)
-    return kit.finish("FWD_seam_baffle_01", sb, col, bevel=0.0, seal=False)
+    _loft_y(sb, secs)
+    ob = kit.finish("FWD_cheek_01", sb, col, bevel=0.0, seal=False)
+    return _weighted_bevel(ob, seam_ys=(-6.20,))
 
 
 # ---------------------------------------------------------------- 8. 舰首顶甲细节
@@ -663,83 +1163,58 @@ def _under_rib(sb, x0, x1, y):
                 x1 - 0.018, x1 + 0.002, LG)
 
 
-def build_armor_plates(col):
-    """D034 三级纹：1 处铰链检修盖 + 1 处齐平多边形传感盒（守 70% 干净大面）。"""
+def build_shell_details(col):
+    """v7a 表层细节：1 铰链检修盖 + 1 传感盒 + 2 齐平快拆盖 + 2 组短排气狭缝 + 1 长条维护盖。"""
     sb = kit.SB()
-    # --- 1 铰链检修盖（后段顶甲，Y -16.85..-15.85）
-    m4 = _top_block_m4(1.45, -16.35)
-    base = kit.chamfer_rect(-0.980, 0.980, -0.530, 0.530, 0.100)
-    _lprism_z(sb, m4, base, -0.022, 0.006, GU)
-    leaf = kit.chamfer_rect(-0.950, 0.950, -0.500, -0.400, 0.050)
-    _lprism_z(sb, m4, leaf, 0.006, 0.036, OR)
-    lid = kit.chamfer_rect(-0.950, 0.950, -0.360, 0.500, 0.100)
-    _lprism_z(sb, m4, lid, 0.006, 0.036, OR)
-    # 铰链槽深黑底（可见 4 mm 缝宽）
-    kit.lbox(sb, -0.930, 0.930, -0.400, -0.360, 0.006, 0.014, BK, m4)
-    for xc in (-0.700, 0.000, 0.700):
-        kit.lbox(sb, xc - 0.060, xc + 0.060, -0.470, -0.290, 0.036, 0.064, LG, m4)
-    for xc in (-0.560, 0.560):
-        kit.lbox(sb, xc - 0.080, xc + 0.080, 0.440, 0.530, 0.012, 0.050, LG, m4)
 
-    # --- 2 齐平多边形传感盒（外侧顶甲）
-    m5 = _top_block_m4(3.18, -16.30)
+    def aft1_m4(x, y):
+        return _slope_top_m4(x, y, _z_aft01(y), B_A1)
+
+    def aft2_m4(x, y):
+        return _slope_top_m4(x, y, _z_aft02(y), B_A2)
+
+    # 1 铰链检修盖（fwd01 冠部 D2，避开 X=2.90 纵向缝与 D1/D2 折脊）
+    m = _slope_top_m4(1.080, -12.550, _z_fwd01(-12.550), B_D2)
+    _lprism_z(sb, m, kit.chamfer_rect(-0.860, 0.860, -0.470, 0.470, 0.085), -0.020, 0.006, GU)
+    _lprism_z(sb, m, kit.chamfer_rect(-0.830, 0.830, -0.440, -0.360, 0.045), 0.006, 0.034, OR)
+    _lprism_z(sb, m, kit.chamfer_rect(-0.830, 0.830, -0.320, 0.440, 0.085), 0.006, 0.034, OR)
+    kit.lbox(sb, -0.812, 0.812, -0.360, -0.320, 0.006, 0.012, BK, m)
+    for xc in (-0.610, 0.0, 0.610):
+        kit.lbox(sb, xc - 0.055, xc + 0.055, -0.425, -0.255, 0.034, 0.058, LG, m)
+    for (xc, vv) in ((-0.740, 0.380), (0.740, 0.380), (-0.740, -0.380), (0.740, -0.380)):
+        kit.hex_frustum(sb, m @ Matrix.Translation((xc, vv, 0.034)), 0.042, -0.002, 0.012, 0.004, LG)
+
+    # 2 齐平多边形传感盒（fwd01 冠部 D1）
+    m5 = _slope_top_m4(1.720, -16.100, _z_fwd01(-16.100), B_D1)
     _lprism_z(sb, m5, kit.chamfer_rect(-0.170, 0.170, -0.120, 0.120, 0.060), -0.008, 0.004, GU)
     _ring_prism_z(sb, m5, kit.chamfer_rect(-0.200, 0.200, -0.145, 0.145, 0.070),
                   kit.chamfer_rect(-0.155, 0.155, -0.105, 0.105, 0.050), 0.004, 0.013, LG)
     _lprism_z(sb, m5, kit.chamfer_rect(-0.090, 0.090, -0.060, 0.060, 0.030), 0.004, 0.014, BK)
 
-    # --- 3 v6 二级 45° 折段主分缝两侧：三级细工艺齐平快拆盖板（26 mm 厚，LG 沉头锁扣）
-    # 功能：主分缝旁的可拆检修口 | 位置：45° 折段两侧、避开 30 mm 主缝本体 | 装配：GU 沉台埋入橙甲
-    _flush_hatch(sb, _sh_aft_m4(5.900, -7.050), 0.350, 0.500, ((-0.200, -0.360), (0.200, 0.360)))
-    _flush_hatch(sb, _sh_aft_m4(6.250, -4.730), 0.300, 0.220, ((0.000, -0.140),))
-    _flush_hatch(sb, _deck_m4(6.250, -3.800), 0.300, 0.220, ((0.000, 0.140),))
-    _flush_hatch(sb, _deck_m4(4.625, 1.250), 0.325, 0.300, ((-0.180, -0.200), (0.180, 0.200)))
+    # 3 齐平快拆盖 x2（aft01 平顶内段，避开折脊与块缝）
+    _flush_hatch(sb, aft1_m4(3.550, -3.600), 0.360, 0.240, ((-0.200, -0.140), (0.200, 0.140)))
+    _flush_hatch(sb, aft1_m4(4.250, 1.900), 0.340, 0.220, ((0.000, -0.120),))
 
-    # --- 4 v6 中段外肩 2 组 5 道极窄短排气狭缝（缝宽 11 mm，非百叶）
-    for yc in (3.300, 6.400):
-        _vent_group(sb, _deck_m4(6.330, yc), 0.230, 0.220)
+    # 4 短排气狭缝 x2（aft01 内段平顶，缝 11 mm）
+    _vent_group(sb, aft1_m4(2.980, -2.200), 0.220, 0.180)
+    _vent_group(sb, aft1_m4(2.980, 1.000), 0.220, 0.180)
 
-    # --- 5 v6 齐平嵌入式长条维护盖板（Y 4.55..7.15，背肩带中段）
-    _long_hatch(sb, _deck_m4(4.675, 5.850), 0.375, 1.300)
+    # 5 齐平长条维护盖（aft02 中段）
+    _long_hatch(sb, aft2_m4(3.560, 6.050), 0.360, 1.150)
 
-    # --- 6 v6 舰首顶檐前中段 2 条细长低矮工艺压筋（避开 X 1.05..2.05 / Y -20.0..-18.7 探照灯）
-    for xc in (0.325, 0.725):
-        _brow_rib(sb, _brow_m4(xc, -20.100), 1.400)
-
-    # --- 7 v6 顶檐齐平天线贴片（探照灯后外侧、护栏内）
-    _antenna_tile(sb, _brow_m4(2.460, -18.400))
-
-    return kit.finish("FWD_armor_plates_01", sb, col, bevel=0.0, seal=False)
+    return kit.finish("FWD_shell_details_01", sb, col, bevel=0.0, seal=False)
 
 
 # ---------------------------------------------------------------- 9. 腰舱桁架
 def build_waist_truss(col):
-    """暴露腰舱 X=4.35 外壁：7 道工字肋 + 2 道主桁梁 + 3 组 45° 斜撑 + 纵向冷却主管。"""
+    """暴露腰舱 X=4.35 外壁：2 道主桁梁 + 3 组 45° 斜撑 + 纵向冷却主管（竖肋并入芯壁，无冗余实心块）。"""
     xw = 4.35
     z0, z1 = L25["waist_z"]
-    d = L25["waist_rib_d"]
-    rw = L25["waist_rib_w"]
-    fl, wb = 0.030, 0.022
-    x_in = xw - 0.020
-    x_out = xw + d
-    ribs = sorted(L25["waist_rib_ys"])
     sb = kit.SB()
-
-    for yc in ribs:
-        sec = [
-            (x_in, yc - rw * 0.5), (x_in + fl, yc - rw * 0.5),
-            (x_in + fl, yc - wb), (x_out - fl, yc - wb),
-            (x_out - fl, yc - rw * 0.5), (x_out, yc - rw * 0.5),
-            (x_out, yc + rw * 0.5), (x_out - fl, yc + rw * 0.5),
-            (x_out - fl, yc + wb), (x_in + fl, yc + wb),
-            (x_in + fl, yc + rw * 0.5), (x_in, yc + rw * 0.5),
-        ]
-        kit.prism_z(sb, sec, z0, z1, GU)
-        kit.box(sb, x_out - 0.006, x_out + 0.020, yc - 0.052, yc + 0.052,
-                z0 + 0.10, z1 - 0.10, LG)
+    y_a, y_b = RIB_YS[0] - 0.30, RIB_YS[-1] + 0.30
 
     for zc in (-1.25, 2.15):
-        kit.box(sb, xw - 0.020, 4.700, ribs[0], ribs[-1], zc - 0.080, zc + 0.080, GU)
+        kit.box(sb, xw - 0.020, 4.700, y_a, y_b, zc - 0.080, zc + 0.080, GU)
 
     def strut(ya, za, zb):
         yb = ya + (zb - za)
@@ -751,18 +1226,16 @@ def build_waist_truss(col):
                (yb - py * h, zb - pz * h), (ya - py * h, za - pz * h)]
         kit.prism_x(sb, pts, 4.580, 4.700, GU)
 
-    strut(ribs[0], -1.25, 0.20)
-    strut(ribs[3], 2.15, 0.70)
-    strut(ribs[4], -1.25, 0.20)
-    kit.box(sb, x_in, 4.700, -12.80, -12.64, 0.06, 0.26, GU)
-    kit.box(sb, x_in, 4.700, -10.94, -10.78, 0.56, 0.84, GU)
-    kit.box(sb, x_in, 4.700, -6.40, -6.24, 0.06, 0.26, GU)
+    strut(RIB_YS[0], -1.25, 0.20)
+    strut(RIB_YS[1], 2.15, 0.70)
+    strut(RIB_YS[2], 2.15, 0.70)
 
-    kit.cyl_y(sb, 4.48, 0.40, -14.00, -4.90, 0.14, 24, GU)
-    for yf in (-13.20, -11.10, -8.90, -6.60):
+    # 冷却主管只留在露空带（POD_a1a 后端 Y=-9.86 之后）
+    kit.cyl_y(sb, 4.48, 0.40, -9.70, -4.95, 0.14, 24, GU)
+    for yf in (-8.90, -6.60):
         kit.cyl_y(sb, 4.48, 0.40, yf - 0.035, yf + 0.035, 0.178, 24, LG)
-    kit.box(sb, x_in, 4.64, -14.18, -13.96, 0.20, 0.60, GU)
-    kit.box(sb, x_in, 4.64, -4.96, -4.74, 0.20, 0.60, GU)
+    kit.box(sb, xw - 0.020, 4.64, -9.84, -9.62, 0.20, 0.60, GU)
+    kit.box(sb, xw - 0.020, 4.64, -5.06, -4.84, 0.20, 0.60, GU)
 
     ob = kit.finish("FWD_waist_truss_01", sb, col, bevel=0.0, seal=False)
     return _keep_bevel(ob, BT["tiny"], segments=2, angle_deg=50.0)
@@ -816,36 +1289,9 @@ def build_bow_hardware(col):
     _ring_prism_z(sb, ms, kit.chamfer_rect(-0.290, 0.290, -0.078, 0.078, 0.040),
                   kit.chamfer_rect(-0.252, 0.252, -0.050, 0.050, 0.030), -0.002, 0.010, LG)
 
-    # 1 组 5 道极窄短排气狭缝（缝宽 12 mm，非百叶；嵌入顶甲 1 mm 齐平）
-    m5 = _top_block_m4(3.18, -16.72)
-    for dv in (-0.140, -0.070, 0.000, 0.070, 0.140):
-        kit.lbox(sb, -0.210, 0.210, dv - 0.006, dv + 0.006, -0.020, 0.001, BK, m5)
+    # 原舰首顶甲 5 道狭缝已由 FWD_deck_fwd_01 覆盖，R2 起不再重复
 
     return kit.finish("FWD_bow_hardware_01", sb, col, bevel=0.0, seal=False)
-
-
-# ---------------------------------------------------------------- 10b. 肩梁外棱与下沿暗腔结构件
-def build_shoulder_trim(col):
-    """v6：沿连续橙肩梁外侧斜颊的齐平系留挂点 / 微突防撞护块 / 悬挑底承力肋。"""
-    sb = kit.SB()
-
-    # 1 齐平系留挂点耳座 ×3 | 外颊集中受力位（Z 4.41，高于 08 顶 4.23 不被遮） | GU 沉台 + 通销
-    for (y, xf, nx, ny) in ((-8.350, _sh_aft_out_x(-8.350), SH_AFT_N.x, SH_AFT_N.y),
-                            (-0.550, 7.050, 1.0, 0.0),
-                            (5.550, 7.050, 1.0, 0.0)):
-        _moor_pad(sb, _side_m4(xf, y, 4.410, nx, ny, sink=0.002))
-
-    # 2 微突角标防撞护块 ×3 | 肩梁外棱角部 | GU 45° 锥台，微突 ≤ 46 mm
-    for (y, xf, nx, ny, zc) in ((-9.550, _sh_aft_out_x(-9.550), SH_AFT_N.x, SH_AFT_N.y, 4.500),
-                                (-4.550, _sh_aft_out_x(-4.550), SH_AFT_N.x, SH_AFT_N.y, 4.500),
-                                (9.550, 7.050, 1.0, 0.0, 4.580)):
-        _bumper(sb, _side_m4(xf, y, zc, nx, ny, sink=0.002))
-
-    # 3 重工承力加强肋条 ×3 | 08 前端斜切上方悬挑底面 | 顶部嵌入梁底、下缘法兰
-    for y in (-5.100, -4.750, -4.440):
-        _under_rib(sb, 4.550, 6.600, y)
-
-    return kit.finish("FWD_shoulder_trim_01", sb, col, bevel=0.0, seal=False)
 
 
 # ---------------------------------------------------------------- 11. 六角螺栓
@@ -884,7 +1330,7 @@ def build_bolts(col):
 
     # 腰舱主肋端头
     mx = Matrix(((0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0))).transposed().to_4x4()
-    for yc in sorted(L25["waist_rib_ys"]):
+    for yc in RIB_YS:
         m = mx.copy()
         m.translation = Vector((4.590, yc, L25["waist_z"][1] - 0.20))
         _bolt(sb, m, "rib")
@@ -961,6 +1407,127 @@ def _ray(ob, origin, direction):
     return None if not hit else (loc, nor, idx)
 
 
+def _islands(ob, dg):
+    """逐连通壳统计闭合体积（世界坐标）与 AABB。"""
+    obe = ob.evaluated_get(dg)
+    me = obe.to_mesh()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    mw = obe.matrix_world
+    seen = set()
+    out = []
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        stack = [f0]
+        seen.add(f0.index)
+        faces = []
+        while stack:
+            f = stack.pop()
+            faces.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in seen:
+                        seen.add(g.index)
+                        stack.append(g)
+        vol = 0.0
+        lo = [1e9, 1e9, 1e9]
+        hi = [-1e9, -1e9, -1e9]
+        for f in faces:
+            vs = [mw @ v.co for v in f.verts]
+            for p in vs:
+                for i in range(3):
+                    lo[i] = min(lo[i], p[i])
+                    hi[i] = max(hi[i], p[i])
+            for i in range(1, len(vs) - 1):
+                vol += vs[0].dot(vs[i].cross(vs[i + 1])) / 6.0
+        out.append({"vol": abs(vol), "bb": [lo, hi]})
+    bm.free()
+    obe.to_mesh_clear()
+    return out
+
+
+def _core_probe(dg):
+    """R4 硬指标：逐网格体积 / 生根面 / 百叶 / 27° 补板。"""
+    res = {}
+    vols = []
+    for ob in bpy.data.objects:
+        if ob.type != "MESH":
+            continue
+        for it in _islands(ob, dg):
+            vols.append((ob.name, it["vol"], it["bb"]))
+    big = [r for r in vols if r[1] > 8.0]
+    res["n_islands_over_8"] = len(big)
+    res["max_island_vol"] = round(max(v for _, v, _ in vols), 3) if vols else None
+    res["top5_vol"] = sorted([[n, round(v, 3)] for n, v, _ in vols], key=lambda r: -r[1])[:5]
+    res["over_8"] = [[n, round(v, 3), [[round(q, 3) for q in bb[0]], [round(q, 3) for q in bb[1]]]]
+                     for n, v, bb in big]
+    if "FWD_core_wall_01" in bpy.data.objects:
+        wall = bpy.data.objects["FWD_core_wall_01"]
+        h5 = _ray(wall, (8.0, 5.0, 1.0), (-1.0, 0.0, 0.0))
+        h12 = _ray(wall, (8.0, -12.0, 1.0), (-1.0, 0.0, 0.0))
+        res["wall_x_y5"] = None if h5 is None else round(h5[0].x, 4)
+        res["wall_x_y12"] = None if h12 is None else round(h12[0].x, 4)
+    if "FWD_chin_front_01" in bpy.data.objects:
+        chin = bpy.data.objects["FWD_chin_front_01"]
+        c1 = _ray(chin, (1.00, -25.0, 0.20), (0.0, 1.0, 0.0))
+        c2 = _ray(chin, (1.90, -25.0, 0.60), (0.0, 1.0, 0.0))
+        c3 = _ray(chin, (1.00, -25.0, -2.00), (0.0, 1.0, 0.0))
+        res["chin_y_x1"] = None if c1 is None else round(c1[0].y, 4)
+        res["chin_y_x1_9"] = None if c2 is None else round(c2[0].y, 4)
+        res["chin_y_x1_z-2"] = None if c3 is None else round(c3[0].y, 4)
+    if "FWD_aux_pod_01" in bpy.data.objects:
+        pod = bpy.data.objects["FWD_aux_pod_01"]
+        pf = _ray(pod, (3.00, -20.0, -1.20), (0.0, 1.0, 0.0))
+        pi = _ray(pod, (2.00, -16.0, -0.60), (1.0, 0.0, 0.0))
+        res["pod_front_y"] = None if pf is None else round(pf[0].y, 4)
+        res["pod_inboard_x"] = None if pi is None else round(pi[0].x, 4)
+        hits = []
+        for zc in LOUVER_Z0:
+            h = _ray(pod, (3.75, -20.0, zc + 0.075), (0.0, 1.0, 0.0))
+            hits.append(None if h is None else round(h[0].y, 3))
+        res["louver_ys"] = hits
+        res["louver_n"] = sum(1 for y in hits if y is not None and -18.06 < y < -17.96)
+    # POD_a1a 生根面在 X=4.32 的实体覆盖（POD 内面 4.30 埋入 50 mm）
+    if "FWD_core_wall_01" in bpy.data.objects:
+        wall = bpy.data.objects["FWD_core_wall_01"]
+        floor = bpy.data.objects.get("FWD_core_floor_01")
+        dirs6 = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+
+        def _solid(ob, p):
+            return ob is not None and all(_ray(ob, p, d) is not None for d in dirs6)
+
+        miss = []
+        for yi in range(16):
+            yy = -15.85 + 0.40 * yi
+            for zi in range(18):
+                zz = -2.70 + 0.30 * zi
+                p = (4.32, yy, zz)
+                if not (_solid(wall, p) or _solid(floor, p)):
+                    miss.append([round(yy, 2), round(zz, 2)])
+        res["pod_seat_samples"] = 16 * 19
+        res["pod_seat_miss"] = len(miss)
+        res["pod_seat_miss_first"] = miss[:8]
+    if "FWD_chin_front_01" in bpy.data.objects:
+        chin = bpy.data.objects["FWD_chin_front_01"]
+        seat = []
+        for (xx, yy, zz) in ((0.50, -17.46, 0.50), (1.50, -17.46, 0.50),
+                             (0.50, -17.46, 0.90), (1.50, -17.46, 0.90)):
+            if not all(_ray(chin, (xx, yy, zz), d) is not None for d in
+                       ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))):
+                seat.append([xx, yy, zz])
+        res["sensor_seat_miss"] = seat
+    if "FWD_deck_fwd_01" in bpy.data.objects:
+        deck = bpy.data.objects["FWD_deck_fwd_01"]
+        dz = {}
+        for x in (2.95, 3.20, 3.45, 3.55):
+            h = _ray(deck, (x, -12.0, 9.0), (0.0, 0.0, -1.0))
+            dz[str(x)] = None if h is None else round(h[0].z, 4)
+        res["deck_edge_top_z"] = dz
+    return res
+
+
 def _report(names):
     objs = [bpy.data.objects[n] for n in names]
     a = kit.audit_objects(objs)
@@ -1026,18 +1593,36 @@ def _report(names):
             h = _ray(ob, (x, y, 1.00), (0.0, 0.0, 1.0))
         return None if h is None else round(h[0].z, 4)
 
+    # D040 R2 外廓 / 台阶 / 后端实测（保角顶点最近点距离）
+    outer_dev = []
+    decks = [bpy.data.objects[n] for n in ("FWD_deck_fwd_01", "FWD_deck_fwd_02",
+                                           "FWD_deck_aft_01", "FWD_deck_aft_02")
+             if n in bpy.data.objects]
+    pts = []
+    for o in decks:
+        oe = o.evaluated_get(dg)
+        me = oe.to_mesh()
+        for v in me.vertices:
+            pts.append((v.co.y, v.co.x))
+        oe.to_mesh_clear()
+    for (yp, xp) in S7["plan_outer_yx"]:
+        d = min(math.hypot(y - yp, x - xp) for (y, x) in pts) if pts else None
+        outer_dev.append([yp, xp, None if d is None else round(d, 4)])
+    zf = z_surface("FWD_deck_fwd_02", 2.75, -6.220, top=True)
+    za = z_surface("FWD_deck_aft_01", 2.75, -6.180, top=True)
+    rear_y = max(boxes[nm][1][1] for nm in ("FWD_deck_fwd_01", "FWD_deck_fwd_02",
+                                            "FWD_deck_aft_01", "FWD_deck_aft_02") if nm in boxes)
+    devs = [abs(d[2]) for d in outer_dev if d[2] is not None]
     gaps = {
-        "fwd_under_mm": None,
-        "mid_under_mm": None,
-        "core_fwd_top": z_surface("FWD_core_fwd_01", 3.90, -12.0, top=True),
-        "beam_under_y-12": z_surface("FWD_shoulder_front_01", 3.90, -12.0, top=False),
-        "core_mid_top": z_surface("FWD_core_mid_01", 3.90, 2.0, top=True),
-        "deck_bot_y2": z_surface("FWD_deck_mid_01", 3.90, 2.0, top=False),
+        "step_z_fwd": zf,
+        "step_z_aft": za,
+        "step_dz": None if (zf is None or za is None) else round(zf - za, 4),
+        "step_dz_ok": None if (zf is None or za is None) else (abs((zf - za) - 0.47) <= 0.03),
+        "rear_y": round(rear_y, 4),
+        "outer_dev": outer_dev,
+        "outer_dev_max": round(max(devs), 4) if devs else None,
+        "outer_dev_ok": bool(devs) and max(devs) <= 0.10,
     }
-    if gaps["core_fwd_top"] is not None and gaps["beam_under_y-12"] is not None:
-        gaps["fwd_under_mm"] = round((gaps["beam_under_y-12"] - gaps["core_fwd_top"]) * 1000.0, 1)
-    if gaps["core_mid_top"] is not None and gaps["deck_bot_y2"] is not None:
-        gaps["mid_under_mm"] = round((gaps["deck_bot_y2"] - gaps["core_mid_top"]) * 1000.0, 1)
 
     out = dict(a)
     out.update({
@@ -1054,7 +1639,8 @@ def _report(names):
             "brow_bottom_z": None if brow_bot is None else round(brow_bot[0].z, 4),
         },
         "front_face_25deg": front,
-        "core_gaps": gaps,
+        "shell_checks": gaps,
+        "core_v7b": _core_probe(dg),
         "boxes": boxes,
     })
     print("DSH_FWD_AUDIT " + json.dumps(out, ensure_ascii=False))
@@ -1066,18 +1652,21 @@ def build(ctx):
     col = ctx["collection"]
     BOLTS.clear()
     made = [
-        build_core_fwd(col),
-        build_core_mid(col),
+        build_core_wall(col),
+        build_core_deck(col),
+        build_core_floor(col),
+        build_ring_frames(col),
+        build_chin_front(col),
+        build_aux_pod(col),
         build_bow_wedge(col),
-        build_shoulder_front(col),
-        build_shoulder_aft(col),
-        build_deck_mid(col),
-        build_seam_baffles(col),
-        build_armor_plates(col),
+        build_deck_fwd_01(col),
+        build_deck_fwd_02(col),
+        build_deck_aft_01(col),
+        build_deck_aft_02(col),
+        build_cheek(col),
+        build_shell_details(col),
         build_waist_truss(col),
         build_bow_hardware(col),
-        build_shoulder_trim(col),
-        build_bolts(col),
     ]
     for ob, w, seg, ang in BEVELS:
         kit.add_bevel(ob, w, segments=seg, angle_deg=ang)
