@@ -1,20 +1,20 @@
 # 项目状态
 
-> 核实时间：2026-11-28 09:35（America/Los_Angeles）　当前主控：Antigravity（D028 / D038 / D040–D046）
+> 核实时间：2026-11-28 10:48（America/Los_Angeles）　当前主控：Antigravity（D028 / D038 / D040–D046）
 > **这是唯一权威进度快照。任何时刻以本文件为准，不以对话记忆为准。**
 
 ## 当前阶段
 
-**待命 · `v11` 全船 8 总成建模、15 枢轴动画级装配、5 级深灰分化、5 大区 4K SDF 硬表面细节与集装箱重构已全部封版归档；老大已在 GUI 中手 K 了 20s 动画并留档只读快照**（2026-11-28 09:35）。
+**待命 · `v11` 全船 8 总成建模、15 枢轴装配、5 级深灰、5 大区 4K 硬表面、`08_HULL_LIGHTS` 暖金船体灯体系与方案 B 视口性能优化均已落地，GUI Blender 已安全重启释放内存**（2026-11-28 10:48）。
 
 - **现行 `v11` 三版封存 + 动画快照（`build/epochs/` 顶层唯一现行，历史均归入 `_archive/`）**：
   - 白模标准版：`build/epochs/ship_v11_epoch1_clay_done.blend`（8 大总成 / 141 镜像正式网格 / **292,380 tris** / **非流形 0 / 退化 0 / BVH 意外穿插 0**）
-  - 标准服役材质版：`build/epochs/ship_v11_epoch2_textured.blend`（15 `PIVOT_*` 装配 + 5 级深灰 + 5 大区 4K SDF 细节全 packed）
-  - 战损标杆版：`build/epochs/ship_v11_epoch2_damaged.blend`（无损叠加三层剥漆/烟熏 + 4 处单侧不对称 Logo + 烤漆钢集装箱）
-  - **20s 手 K 动画只读快照**：`build/epochs/ship_v11_anim20s.blend`（44.99 MB / 172 条 Action，由活 GUI `copy=True` 无损导出）
+  - 标准服役材质版：`build/epochs/ship_v11_epoch2_textured.blend`（15 `PIVOT_*` 装配 + 5 级深灰 + 5 大区 4K SDF 细节全 packed + 船体灯）
+  - 战损标杆版：`build/epochs/ship_v11_epoch2_damaged.blend`（无损叠加三层剥漆/烟熏 + 4 处单侧不对称 Logo + 烤漆钢集装箱 + 船体灯）
+  - **20s 手 K 动画只读快照**：`build/epochs/ship_v11_anim20s.blend`（44.95 MB / 226 对象 / 49 船体灯件 / 10 条有效运动 Action，已清理 162 条静止冗余 Action 并经方案 B 视口优化）
 - **现行核验图（`renders/final/` 顶层）**：`ship_v11_epoch2_damaged_{top_full,side_full,hero_front34,hero_rear34,cargo_closeup,close_cockpit,close_nozzles}.png`
 - **收官记录与现行交接**：`WorkLogs/WorkLog202611280935_v11装配材质与4K硬表面全船收官.md` / `Handoffs/Handoff202611280935.md`
-- **GUI 动画保护红线（D046）**：当前常开 GUI（PID `52932/57904`，端口 `9876`）正在运行 `build/gui/view_ship_v11_epoch2_damaged.blend`，含老大最新手 K 的 20s 动画与隐藏部件状态；**严禁运行 `tools/gui_open.py` 重载覆盖！**
+- **GUI 动画保护红线（D046）**：当前常开 GUI（新 PID `51268/59896`，端口 `9876`，RSS `1286.7 MB`）正在运行 `build/gui/view_ship_v11_epoch2_damaged.blend`，含老大最新手 K 的 20s 动画、自定义蓝色 `点光` 与 `08_HULL_LIGHTS`；**严禁运行 `tools/gui_open.py` 重载覆盖！**
 
 ## 下一步
 
@@ -36,6 +36,8 @@
 
 | 时间 | 批次 | 完成 | 异常 |
 |---|---|---|---|
+| 2026-11-28 10:48 | GUI 优化与重启 | **方案 B 视口优化 + GUI 安全重启**：先留档 `build/gui/_archive/before_perf_opt_202611281045.blend`（45.6 MB）；`preview_samples 4096→64` + OPTIX 降噪 + `preview_pixel_size='2'` + `use_compositor='CAMERA'` + 37 个 AO `8→2` + `bounces 6/3/3/6/0` + `texture_limit='2048'`（渲染仍 4K）+ 清理 162 条恒定冗余 Action（保留 10 个运动对象，6 抽样帧 `max_mat_diff=0.0`）；无头重开复验全过（226 对象 / 49 船体灯件 / 10 Action / 0 空图）。优雅退出旧 GUI（PID `52932/57904`，RSS `3680.2 MB`）并经 9877 桌面重拉 `view_ship_v11_epoch2_damaged.blend`（11.78s，新 PID `51268/59896`，RSS 降至 `1286.7 MB` / **-65.0%**，9876 往返 `69.8 ms`，RTX 5070 Ti OPTIX 在线） | 同步刷新 `ship_v11_anim20s.blend`；待命 |
+| 2026-11-28 10:40 | 船体灯光 v2 | **`08_HULL_LIGHTS` 暖金重工船体灯体系热更入 GUI（`613c679`/`4765c16`）**：15 雕塑灯具 + 34 实光（含 6 对多角度探照/聚光灯、4 组对接环槽灯、9 笼罩红信标、尾双芯青格栅灯、5 暗槽内照 + 驾驶舱适中暖白内照）+ 3 张 4K 嵌缝自发光贴图；修复 Blender 4.5 `CompositorNodeGlare` 端口与 `AgX` 过曝，补 `undo_push` 防 `Ctrl+Z` 回滚 | 备份 `before_lights_202611281038.blend` |
 | 2026-11-28 09:35 | 归档收官 | **`v11` 全仓归档 + 20s 动画快照 + 六类库同步**：另存 `build/epochs/ship_v11_anim20s.blend`（44.99 MB / 172 Actions）；归档 239 个历史文件（~440 MB）入 `_archive/`；同步 `WorkLogs`/`DECISIONS` D041–D046/`Handoffs`/`Index`/`TASK_LEDGER` | 无；GUI 现场零扰动，待命 |
 | 2026-11-28 05:26 | 质检修复 | **修复滞后 DeepSeek 覆写与 GUI `[0,0]` 空图（`da59f4a`）**：确认 5 路 DeepSeek 全部 `idle`，恢复干净 `top_fwd`/`side_cargo`/`side_fwd_pod`，升级 `_reload_packed_image` 销毁旧缓存图并刷新视口，实屏验证与渲染 100% 一致 | 已沉淀为 D045/D046 硬规 |
 | 2026-11-28 04:29 | 4K 硬表面 | **全船 5 大区 4K SDF 细节 + 单侧 Logo + 集装箱重构（`e01a94b`）**：按老大 3 张手绘白线重做 `top_fwd`/`top_spd`（零中轴切线、零网格）+ 补齐侧视 5 红框 + 4 处单侧 Logo + 烤漆钢集装箱 `M_Cargo_Container` | 4 机位 1600×900 验收通过 |
