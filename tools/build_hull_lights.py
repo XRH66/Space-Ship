@@ -515,6 +515,12 @@ def build_hull_lights(apply_emissive_maps=True):
         return {"collection": coll.name, "meshes": meshes, "lights": lights, "restored_frame": orig_frame}
     finally:
         bpy.context.preferences.edit.use_global_undo = u
+        # 强制落入一条正式 Undo 节点，防止用户在 GUI 按 Ctrl+Z 时把刚注入的灯光整个回滚抹掉！
+        if not bpy.app.background and u:
+            try:
+                bpy.ops.ed.undo_push(message="Build 08_HULL_LIGHTS")
+            except Exception:
+                pass
 
 
 if __name__ == "__main__":
