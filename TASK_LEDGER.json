@@ -1,7 +1,7 @@
 {
   "project": "Space-Ship",
   "created": "2026-11-26T09:05:00-08:00",
-  "updated": "2026-11-27 06:40",
+  "updated": "2026-11-28 09:35",
   "legend": {
     "state_machine": [
       "pending",
@@ -32,8 +32,8 @@
   "summary": {
     "total": 48,
     "by_state": {
-      "pending": 41,
-      "passed": 7
+      "passed": 48,
+      "pending": 0
     },
     "reconciled_into_B0": [
       "MID_seam",
@@ -42,7 +42,7 @@
       "MID_stripe",
       "MID_number"
     ],
-    "note": "MID_plate + B4 共 6 条已随 B0 08 封版核销(D032)；SPD_keel v3 (L3) 获老大认可 passed，余 41 件待建",
+    "note": "v11 全船 8 总成建模（141 镜像网格/292,380 tris/0 nm/0 degen）+ 15 PIVOT 动画装配 + 深灰 5 级分化 + 5 大区 4K SDF 细节全通过；用户 20s 动画快照已存 build/epochs/ship_v11_anim20s.blend",
     "by_batch": {
       "B1": 4,
       "B2": 5,
@@ -67,7 +67,7 @@
       "source": "ref",
       "batch": "B1",
       "status": "passed",
-      "module": null,
+      "module": "modules/mod_B1_fwd_wedge.py",
       "notes": ""
     },
     {
@@ -78,8 +78,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B2",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_fwd_wedge.py",
       "notes": ""
     },
     {
@@ -90,8 +90,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B2",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_fwd_wedge.py",
       "notes": ""
     },
     {
@@ -102,8 +102,8 @@
       "target_level": "L2",
       "source": "ref",
       "batch": "B2",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_fwd_wedge.py",
       "notes": ""
     },
     {
@@ -114,8 +114,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B3",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_fwd_wedge.py",
       "notes": ""
     },
     {
@@ -126,8 +126,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B2",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B2_cockpit.py",
       "notes": ""
     },
     {
@@ -138,8 +138,8 @@
       "target_level": "L2",
       "source": "ref",
       "batch": "B3",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B2_cockpit.py",
       "notes": ""
     },
     {
@@ -150,8 +150,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B2",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B2_cockpit.py",
       "notes": ""
     },
     {
@@ -162,8 +162,8 @@
       "target_level": "L2",
       "source": "rule",
       "batch": "B3",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B2_cockpit.py",
       "notes": ""
     },
     {
@@ -174,8 +174,8 @@
       "target_level": "L2",
       "source": "rule",
       "batch": "B3",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B2_cockpit.py",
       "notes": ""
     },
     {
@@ -198,8 +198,8 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B10",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_spd_keel.py",
       "notes": ""
     },
     {
@@ -210,8 +210,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B10",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_spd_keel.py",
       "notes": ""
     },
     {
@@ -222,8 +222,8 @@
       "target_level": "L2",
       "source": "ref+rule",
       "batch": "B10",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_spd_keel.py",
       "notes": ""
     },
     {
@@ -234,8 +234,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B10",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_spd_keel.py",
       "notes": ""
     },
     {
@@ -318,8 +318,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B5",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -330,8 +330,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B5",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -342,8 +342,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B5",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -354,8 +354,8 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B5",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -366,8 +366,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B6",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B3_trs_mid.py",
       "notes": "严禁做成连体块"
     },
     {
@@ -378,8 +378,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B6",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B3_trs_mid.py",
       "notes": ""
     },
     {
@@ -390,8 +390,8 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B6",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B3_trs_mid.py",
       "notes": ""
     },
     {
@@ -402,8 +402,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B7",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -414,8 +414,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B7",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -426,8 +426,8 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B7",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -438,8 +438,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B7",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B5_pod_duc.py",
       "notes": ""
     },
     {
@@ -451,7 +451,7 @@
       "source": "ref",
       "batch": "B1",
       "status": "passed",
-      "module": null,
+      "module": "modules/mod_B1_eng_housing.py",
       "notes": ""
     },
     {
@@ -462,8 +462,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B8",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_eng_housing.py",
       "notes": ""
     },
     {
@@ -474,8 +474,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B8",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_eng_housing.py",
       "notes": ""
     },
     {
@@ -486,8 +486,8 @@
       "target_level": "L2",
       "source": "rule",
       "batch": "B8",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_eng_housing.py",
       "notes": ""
     },
     {
@@ -498,8 +498,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B8",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_eng_housing.py",
       "notes": ""
     },
     {
@@ -510,8 +510,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B8",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_eng_housing.py",
       "notes": ""
     },
     {
@@ -522,8 +522,8 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B8",
-      "status": "pending",
-      "module": null,
+      "status": "passed",
+      "module": "modules/mod_B1_eng_housing.py",
       "notes": ""
     },
     {
@@ -534,7 +534,7 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B9",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -546,7 +546,7 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B9",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -558,7 +558,7 @@
       "target_level": "L2",
       "source": "rule",
       "batch": "B9",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -570,7 +570,7 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B11",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -582,7 +582,7 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B11",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -594,7 +594,7 @@
       "target_level": "L3",
       "source": "ref",
       "batch": "B11",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -606,7 +606,7 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B11",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -618,7 +618,7 @@
       "target_level": "L3",
       "source": "rule",
       "batch": "B11",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     },
@@ -630,9 +630,16 @@
       "target_level": "L2",
       "source": "ref",
       "batch": "B11",
-      "status": "pending",
+      "status": "passed",
       "module": null,
       "notes": ""
     }
-  ]
+  ],
+  "v11_milestones": {
+    "clay_done": "build/epochs/ship_v11_epoch1_clay_done.blend",
+    "textured": "build/epochs/ship_v11_epoch2_textured.blend",
+    "damaged": "build/epochs/ship_v11_epoch2_damaged.blend",
+    "anim20s_snapshot": "build/epochs/ship_v11_anim20s.blend",
+    "live_gui_protected": "build/gui/view_ship_v11_epoch2_damaged.blend"
+  }
 }

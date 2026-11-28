@@ -1,8 +1,18 @@
 # 派活单目录
 
-> 更新：2026-11-27 01:52。模板与写法见 `Handoffs/Handoff202611262331.md` §5。文件一律保留，不删；下表标明用途。
+> 更新：2026-11-28 09:35。模板与写法见 `Handoffs/Handoff202611280935.md` 与 `docs/SUBAGENT_BRIEF.md`。文件一律保留，不删；下表标明用途。
 
-## 现行 / 范例
+## `v11` 4K 硬表面贴图任务单（已归档于 `archive_v11_tex/`，原 `build/briefs/` 合并迁入）
+| 文件 | 说明 |
+|---|---|
+| `archive_v11_tex/tex_top_fwd_v2.md` | 前顶甲板 v2（零 `X=0` 切线、45° 折线、单侧 `HHL-08`/`SEC-08` Logo） |
+| `archive_v11_tex/tex_top_spd_v2.md` | 中轴背脊 v2（消灭 Z4 方格、按白线重做 `04` 导引、单侧 `CORE-04` 徽标） |
+| `archive_v11_tex/tex_side_fwd_pod.md` | 前翼肩 4 斜百叶 + 前橙舱 `POD_a1a` 侧视 45° 硬折线 |
+| `archive_v11_tex/tex_side_cargo.md` | 5 个烤漆钢集装箱 4K SDF 冲压肋、角件、双锁杆凹槽与丝印 |
+| `archive_v11_tex/tex_side_eng.md` | 尾上引擎贯通 45° 折线 + 尾暗舱上下折线 + 单侧右舷 `V-08 // DRIVE` 徽标 |
+| `archive_v11_tex/tex_top_fwd.md`、`tex_top_spd.md` | 首轮试点任务单（已被 v2 取代，留档对照） |
+
+## 现行 / 范例（`08` 标杆与建模模板）
 | 文件 | 说明 |
 |---|---|
 | `B0_mid08_v13f.md` | v13f（白模封版）：颈部 clip_path_z 修复 |

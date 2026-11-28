@@ -1,37 +1,48 @@
 # 项目状态
 
-> 核实时间：2026-11-27 09:55（America/Los_Angeles）　当前主控：Antigravity（D028 / D032 / D038）
+> 核实时间：2026-11-28 09:35（America/Los_Angeles）　当前主控：Antigravity（D028 / D038 / D040–D046）
 > **这是唯一权威进度快照。任何时刻以本文件为准，不以对话记忆为准。**
 
 ## 当前阶段
 
-**待命 · 通宵目标（`docs/OVERNIGHT_PLAN_20261127.md` 阶段 A–E）全部完成，现有 6 大核心总成三版里程碑全部封版复验通过并送显 GUI**（2026-11-27 09:55）。
-- **里程碑 #1（白模标准版）**：`build/epochs/ship_core6_epoch1_clay_done.blend`（116 正式网格 / 252,228 tris / **非流形 0 / 退化 0**）+ 6 件独立标准件 `.blend` 全封存。
-- **里程碑 #2（标准服役材质版）**：`build/epochs/ship_core6_epoch2_textured.blend`（几何 100% 冻结，8 张贴图全 packed + 喷口高温钛金属热回火 + 独立可开关 `FX_THRUSTER_PLUMES` 6 组双层体积等离子喷焰 + 合成器 Fog Glow，5 机位 1600×900 成品图已出，**当前实时 GUI 展示中**）。
-- **里程碑 #3（战损标杆版）**：`build/epochs/ship_core6_epoch2_damaged.blend`（几何 100% 冻结，10 张贴图全 packed，75% 干净面 + 25% 迎流三层剥漆/烟熏/热变色/湿亮黑油，5 机位 1600×900 成品图已出）。
-- **收工总报告**：`WorkLogs/WorkLog202611270955通宵收工总报告.md`；本地 `git commit` 已留档（未 push）。
-- **GUI 状态**：运行健康（PID `52932/57904`，`view_ship_core6_epoch2_textured.blend` 已全显）。
+**待命 · `v11` 全船 8 总成建模、15 枢轴动画级装配、5 级深灰分化、5 大区 4K SDF 硬表面细节与集装箱重构已全部封版归档；老大已在 GUI 中手 K 了 20s 动画并留档只读快照**（2026-11-28 09:35）。
+
+- **现行 `v11` 三版封存 + 动画快照（`build/epochs/` 顶层唯一现行，历史均归入 `_archive/`）**：
+  - 白模标准版：`build/epochs/ship_v11_epoch1_clay_done.blend`（8 大总成 / 141 镜像正式网格 / **292,380 tris** / **非流形 0 / 退化 0 / BVH 意外穿插 0**）
+  - 标准服役材质版：`build/epochs/ship_v11_epoch2_textured.blend`（15 `PIVOT_*` 装配 + 5 级深灰 + 5 大区 4K SDF 细节全 packed）
+  - 战损标杆版：`build/epochs/ship_v11_epoch2_damaged.blend`（无损叠加三层剥漆/烟熏 + 4 处单侧不对称 Logo + 烤漆钢集装箱）
+  - **20s 手 K 动画只读快照**：`build/epochs/ship_v11_anim20s.blend`（44.99 MB / 172 条 Action，由活 GUI `copy=True` 无损导出）
+- **现行核验图（`renders/final/` 顶层）**：`ship_v11_epoch2_damaged_{top_full,side_full,hero_front34,hero_rear34,cargo_closeup,close_cockpit,close_nozzles}.png`
+- **收官记录与现行交接**：`WorkLogs/WorkLog202611280935_v11装配材质与4K硬表面全船收官.md` / `Handoffs/Handoff202611280935.md`
+- **GUI 动画保护红线（D046）**：当前常开 GUI（PID `52932/57904`，端口 `9876`）正在运行 `build/gui/view_ship_v11_epoch2_damaged.blend`，含老大最新手 K 的 20s 动画与隐藏部件状态；**严禁运行 `tools/gui_open.py` 重载覆盖！**
 
 ## 下一步
 
-0. **（20:55 起现行）三维结构深化**：按 `WorkLog202611271940…重构方案.md` v2.1 + `DECISIONS.md` D040 执行；主控先做 R0（写 `SHIP_LAYERS`/`SPD_KEEL_V4`/`FWD_SHELL_V2`/`FWD_CORE_V2`/`TRS_MID`/`ENG_UPPER_V8`/`INTERFACES`/`MASKS`，无头实测 08 `frame_int` 内面 X），再按 §6 逐轮派 R1–R7。已叫停的 `briefs/B1_spd_keel_v4_layered.md`、`B1_fwd_trs_v7_layered.md` 作废。下面 1–2 条为早间旧项。
-1. 待老大醒来审阅 3 版封存资产与 `renders/final/ship_core6_epoch2_{textured,damaged}_*.png`；
-2. 验收通过后开启尚未动工的 `TRS`（侧翼护盾桁架）与底部镂空着陆雪橇框架（`POD_blk_03`）。
+1. **待命听候老大指令**：当前不修改任何模型/材质/GUI 场景。
+2. 老大确认 20s 动画定稿后，可承接无头 OPTIX GPU 序列帧批量渲染与 MP4 合成，或按需补充镜头、太空背景与局部细节微调。
 
 ## 口径（要点，全文见 DECISIONS）
 
 - 截面沿 Y 恒定的 C 形薄壳 + Section / place_on / surface_patch / clip_to_silhouette（D017/D020）
-- 只改点名的：冻结清单 + side 像素差 < 3/255（D018）
-- 细节、颈部结构全走 spec 数据表（D021/D024）；面上件 raycast 贴实、螺栓 keepout（D022）
-- 沿 Y 变化的外形 = 等截面 + 平面切（D023）；`path_of` 用 `clip_path_z`（D025）
-- 派前三路只读审核；每版先送显再派下一轮
+- 只改点名的：冻结清单 + side 像素差 < 3/255（D018）；主壳全折面、不拟合伪圆弧（D040）
+- 全船动画级装配（`SHIP_ROOT` + `MIRROR_ORIGIN_X0` + 15 `PIVOT_*`）+ 全材质 Object-Space 锁死（D042）
+- 深灰 5 级功能分化 + 46 m 尺度宏观/微观双尺度噪波分离（D043）
+- 4K SDF 2.5D 硬表面规范：45° 硬折线、严禁 `X=0` 中轴切线与直角网格、4 处单侧不对称 Logo、烤漆钢集装箱去 `TexWave`（D044）
+- 外包贴图必过 numpy 通道中位数审计 + 确认会话 `idle` 防迟到覆写（D045）；GUI 动画红线保护 + 热更销毁旧缓存图（D046）
 
-> 说明：心跳表下方 09:00–12:00 段的「准备工作」小节为当天早间快照，已过时，保留作历史。心跳表中「本会话角色 = DeepSeek 执行者」等行来自并发心跳会话，不代表主控。
+> 说明：心跳表下方旧段「准备工作」小节为立项初期快照，已归史保留。
 
 ## 心跳记录
 
 | 时间 | 批次 | 完成 | 异常 |
 |---|---|---|---|
+| 2026-11-28 09:35 | 归档收官 | **`v11` 全仓归档 + 20s 动画快照 + 六类库同步**：另存 `build/epochs/ship_v11_anim20s.blend`（44.99 MB / 172 Actions）；归档 239 个历史文件（~440 MB）入 `_archive/`；同步 `WorkLogs`/`DECISIONS` D041–D046/`Handoffs`/`Index`/`TASK_LEDGER` | 无；GUI 现场零扰动，待命 |
+| 2026-11-28 05:26 | 质检修复 | **修复滞后 DeepSeek 覆写与 GUI `[0,0]` 空图（`da59f4a`）**：确认 5 路 DeepSeek 全部 `idle`，恢复干净 `top_fwd`/`side_cargo`/`side_fwd_pod`，升级 `_reload_packed_image` 销毁旧缓存图并刷新视口，实屏验证与渲染 100% 一致 | 已沉淀为 D045/D046 硬规 |
+| 2026-11-28 04:29 | 4K 硬表面 | **全船 5 大区 4K SDF 细节 + 单侧 Logo + 集装箱重构（`e01a94b`）**：按老大 3 张手绘白线重做 `top_fwd`/`top_spd`（零中轴切线、零网格）+ 补齐侧视 5 红框 + 4 处单侧 Logo + 烤漆钢集装箱 `M_Cargo_Container` | 4 机位 1600×900 验收通过 |
+| 2026-11-28 02:35 | 深灰分化 | **深灰 5 级分化 + 双尺度噪波校准（`5c21ebc`/`112bf6a`）**：拆分 5 档独立物理材质，分离 `n_macro`/`n_micro` 消除颗粒噪点 | GUI 原位热更无损 |
+| 2026-11-28 02:05 | 动画装配 | **全船动画级装配 + Object-Space 锁死（`d08ff2f`/`d57908f`）**：`tools/rig_ship.py` 无损拆 5 岛、`MIRROR_ORIGIN_X0`、7 集合 + 15 `PIVOT_*`、喷焰随动、全材质切 Object-Space 根治 `A1.A` 旋转漂移 | 对称误差 ≤ 2 μm |
+| 2026-11-28 01:55 | v11 扩模 | **R8–R9 `v11` 8 总成封版（`920abfe`）**：新增 `LDG_fwd` 着陆滑撬、雕塑橙色下巴、下探三货箱、阶梯尾暗舱（141 网格 / 292,380 tris / 0 nm / 0 degen） | `("POD_duc","TRS_mid")` 入 BVH 白名单 |
+| 2026-11-27 23:06 | v10 封版 | **D040 R0–R7 `v10` 7 总成结构深化封版（`383674c`）**：新增 `TRS_mid` 侧翼桁架、重做 `SPD_keel` v4b / `FWD_wedge` v7b / `ENG_upper` v8 / `POD_a1a` v3 + `RIG_SHOWCASE` 灯光 | 见 `WorkLog202611272306` |
 | 21:37 | R2 | **FWD_shell v7a 交付**：橙甲 5 件（fwd_01/02、aft_01/02、cheek）+ 细节件；tris **9,310** / 非流形 **0** / 退化 **0**；外廓偏差 **≤0.06**；台阶 **0.476**；后端 **7.90**；与 B2 样件新构件 BVH **0**；样件 + 六视图已出（WorkLogs/WorkLog202611272137R2_fwd_shell_v7a.md） | 只改 mod_B1_fwd_wedge.py；core/bow_wedge 冻结未动；core_fwd 55 / bow_hardware 26 处与 CPK 相交为 R0 白名单既有接口 |
 | 14:00 | B0 | 小样 v3 | 老大指出厚度面太方 → 实测截面八边形（D012）→ v3 交老大 |
 | 23:51 | — | **B0 passed=1** | 心跳：**台账首次出现 passed=1**（B0 08 侧模块通过）；23:40 出 `Handoff202611262331.md` 新交接 + `MID08_v13f.md` 派活单；23:42 起用 Git 管理（`.gitignore`/`.gitattributes`）。通道正常、Blender 324MB。本会话无活，待命 |
@@ -195,3 +206,4 @@
 | 23:06 | **R6 + R7 全部收官 · v10 三版全船封版** | R6 双路（`ENG_upper` v8 ‖ `POD_a1a` v3）过关；R7 整船合龙 `ship_assembly_v10`（**7 总成 / 135 镜像网格 / 265,502 tris / 非流形 0 / 退化 0 / `bvh_unexpected=[]`**，内置 `RIG_SHOWCASE` 展示三点布光）封存 `build/epochs/ship_v10_epoch1_clay_done.blend`；复跑 `run_ship_materials.py` 刷新封存 `ship_v10_epoch2_textured.blend`（8 贴图 packed + 12 体积喷焰）与 `ship_v10_epoch2_damaged.blend`（10 贴图 packed + 12 体积喷焰），三版无头重开复验全过，10 张 1600×900 成品图已出，已送显 GUI（`view_ship_v10_epoch2_textured.blend` 1.4s），写 `WorkLog202611272306` 并本地 `git commit` | **D040 R0–R7 全部完成，待命** |
 | 01:07 | **R8 + R8b + R9 收官 · 8 总成 v11 全船封版** | 按老大反馈完成 4 项重磅升级：① 新建 `mod_B6_ldg_fwd.py` 补齐底部双起落滑撬（触底 `Z=-6.10`）+ 前端 U 形防撞管架 + 中央 5 肋公用机匣 + 后置 45° 亮钢液压减震连杆 + 腹轨；② 精修 `FWD_chin_front_01` 彻底砍掉丑灰黑大板改橙色 45° 底切角围裙 + 深凹检修门/竖管 + `FWD_aux_pod` 底角切斜；③ 重构 `POD_waist_blocks_01` 改上 2 横箱 + 下 3 错落下沉腹挂舱（探出 `08` 下沿至 `-4.25`）；④ 精修尾 `A1.A` 双层阶梯外凸装甲 + 尾箍 `0.25 m` 深暗颈槽。8 大总成合龙 `ship_v11_epoch1_clay_done.blend` / `ship_v11_epoch2_textured.blend` / `ship_v11_epoch2_damaged.blend`（**141 镜像网格 / 292,380 tris / 非流形 0 / 退化 0 / `bvh_unexpected=[]`**，含 12 体积喷焰 + `RIG_SHOWCASE` 展示布光），已送显战损版至实时 GUI（`view_ship_v11_epoch2_damaged.blend` 1.2s）并本地 `git commit` | **8 总成 v11 全部完成，待命** |
 | 01:55 | **全船绑定级分组 + 世界镜像枢轴升级（`tools/rig_ship.py`）** | 按老大指示新增 `tools/rig_ship.py` 并接入 `build_ship.py` / `run_ship_materials.py`：按连通面岛无损拆分 5 个跨组粘连件（含 3 个独立腹挂货舱 `POD_cargo_01/02/03`）；建 `SHIP_ROOT` + 世界对称面 `MIRROR_ORIGIN_X0` + 7 个清晰大集合 + 15 个挂点枢轴空物体 `PIVOT_*`；喷焰改右舷 6 件对称镜像挂入各引擎枢轴。三版 `ship_v11_epoch*.blend` 全部升级并通过 3 枢轴旋转对称自测（最大对称误差 `≤ 2 μm`，`unassigned = []`），已送显战损绑定版至 GUI（`view_ship_v11_epoch2_damaged.blend` 1.3s）并本地 `git commit` | **绑定级 v11 已送显 GUI，待命** |
+| 04:34 | **中段集装箱 4K 2.5D 纹理重制** | 新增 `tools/gen_tex_side_cargo.py`（SIDE_YZ 投影 4096×2816，与着色器 1:1）：腰箱 4 空档 45° 切角内凹板 + 双横筋 + 四角金属包角沉头铆钉 + `BAY-U1/U2` 丝印 + 黄条；3 只货箱 6 条梯形倒角竖肋 + 铭牌 `C-01/02/03`+`MAX GROSS 40T`+条码 + 双锁杆凹槽 + 吊点 `LIFT PT` + 腰带黄黑角标 + ±8% 逐箱色差；产出 `side_cargo_relief/col/decal/preview.png`（合计 17.8 MB，运行 8.1 s；采样 R：基材 128 / 肋顶 209 / 锁杆槽 86） | 待入 `mat_ship_core` 着色验证 |

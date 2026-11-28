@@ -4,6 +4,70 @@
 
 ---
 
+## D046 · GUI 手 K 动画绝对保护红线 & 热更贴图缓存清除规范
+
+- 时间：2026-11-28 05:25（修完 GUI 热更空图 `[0, 0]` 与旧 GPU 缓存问题后定规）
+- 问题：
+  1. 用户已在 GUI Blender 打开的 `build/gui/view_ship_v11_epoch2_damaged.blend` 中手 K 了 20s 动画（172 条 Action）并做了隐藏/姿态微调；若执行 `tools/gui_open.py` 重载文件会直接丢失其动画工作。
+  2. 原 `_reload_packed_image` 对已有 `packed_file` 贴图执行 `unpack + reload` 时，`side_cargo_col.png` 落为 `[0, 0]` 空图且 Cycles 视口沿用旧 GPU 缓冲，导致实时画面与无头渲染不一致。
+- 决定：
+  1. **GUI 动画保护红线**：只要用户在 GUI 里有未落盘动画，**严禁调用 `tools/gui_open.py` 重载场景**；所有着色器/贴图迭代一律通过 9876 `execute_code` 原位热更；留档备份一律走 `bpy.ops.wm.save_as_mainfile(..., copy=True)`（绝不改变 GUI 当前路径与脏状态）。
+  2. **热更强制毁旧建新**：`mat_ship_core._reload_packed_image` 必须先 `bpy.data.images.remove` 清除旧同名 Image datablock，再 `load(..., check_existing=False)` 并校验 `size[0] > 0` 后 `pack()`；热更完对 `RENDERED` 视口切一次 `SOLID -> RENDERED` 强制刷新 Cycles GPU 纹理缓冲。
+
+---
+
+## D045 · DeepSeek 4K 贴图外包硬质检纪律（通道数值审计 + 防迟到覆写）
+
+- 时间：2026-11-28 05:22（复盘 5 路并行出图踩坑）
+- 问题：DeepSeek 写 4K Pillow 贴图代码速度快、造型对齐好，但实测暴露两类致命问题：① 侧视图中多次把 `B` 通道中性值写成 `112/128`（非 `0`）或把 `col` 写成实心 `Alpha=255`，直接进着色器会漂白冷钢或盖掉底层材质/战损；② 并发派 5 路时，1 路滞后会话在主控接管重写后几分钟才落盘，悄无声息覆写了已修好的 PNG 与脚本。
+- 决定：
+  1. **数值通道硬门禁**：所有外包 `*_relief.png` / `*_col.png` 接入着色器前必须跑 numpy 中位数审计：`R_med ∈ [120, 145]`、`G_med ≥ 250`、`B_med == 0`、`col_A_med < 95`；不达标禁止入节点。
+  2. **会话收尾隔离**：主控决定接管某路脚本前，必须先检查 `dsh-cli status` 确认旧会话已 `idle`，或先等其彻底结束后再写回/覆写，杜绝后台迟到覆写。
+
+---
+
+## D044 · 全船 4K SDF 2.5D 硬表面细节规范（45° 折线、零中轴劈开、单侧 Logo、烤漆钢集装箱）
+
+- 时间：2026-11-28 04:10（老大给出 3 张手绘白线与红框定稿，并指出网格化、中轴劈两半与集装箱发糊问题）
+- 决定：
+  1. **零 `X=0` 中轴纯直线**：顶视 `FWD` / `SPD` 中轴严禁画贯穿长直线，中央主甲板必须跨过 `X=0` 做成完整六边形/梯形大板，分缝错开至 `|X| ≥ 0.75 m`。
+  2. **反网格 45° 工业折线语言**：彻底禁止 `+` 字十字交点与等分方格；全船统一 45° 硬转折连续折线（`——\_____/——`），顺船体收窄与斜面走势绕开真实 3D 附件，保持 70% 大面留素。
+  3. **单侧不对称 Logo（4 处，绝不左右镜像）**：左舷前顶甲 `HHL-08 // HEAVY TUG`、右舷外翼肩 `SEC-08 / ORBITAL HAULAGE`、右舷背脊 Z4 `CORE-04`、右舷尾上橙舱 `V-08 // DRIVE`（侧视通过 `nx > 0.65` 专属遮罩实现单侧投射）。
+  4. **集装箱彻底去 `TexWave`**：底材升级为深炭青钢缎面烤漆合金（`M_Cargo_Container`，`Metallic 0.56 / Roughness 0.34–0.48`），改由 `tools/gen_tex_side_cargo.py` 4K SDF 呈现清晰 45° 倒角冲压加强肋、角件铆钉、双竖向锁杆凹槽、黄黑角标与三箱微色差。
+  5. **右手系俯视 V 轴对齐**：`TOP_XY` 投影（船头 `-Y` 在左、`-X` 左舷在上、`+X` 右舷在下）须设 Pillow `v_px = (x - x_min)/(x_max - x_min) * H` 对应 Blender `V = mr(wx, x_min, x_max, 1.0, 0.0)`，确保双侧文字正向不翻转。
+
+---
+
+## D043 · 深灰材质 5 级功能分化 & 46 m 尺度双尺度噪波分离
+
+- 时间：2026-11-28 02:34（老大指出深灰同质化及噪波缩放颗粒问题）
+- 决定：
+  1. 全船深灰按功能拆分为 5 档独立物理材质：`M_Dark_Armor_Matte`（战术哑光烤漆，棱磨裸钢）、`M_Truss_Cast_Steel`（重工铸钢负空间骨架）、`M_Cargo_Container`（缎面烤漆合金货箱）、`M_Pipe_Anodized`（提亮冷钛阳极氧化管线）、`M_Skid_Weathered_Iron`（高磨耗防滑黑铁滑撬）。
+  2. 46 m 船体（`1 BU = 1 m`）严禁用 `scale ≥ 20` 单层噪波驱动 `Base Color / Roughness`；必须拆成 `n_macro (0.75–1.5)` 管大面色阶与反光起伏 + `n_micro (10–18)` 专管细微凹凸。
+
+---
+
+## D042 · 全船动画级装配（`tools/rig_ship.py`）与全材质 Object-Space 坐标锁死
+
+- 时间：2026-11-28 02:05（老大要求可倾转构件独立分组设枢轴做动画，并指出旋转时 `A1.A` 文字未随物体转）
+- 决定：
+  1. `tools/rig_ship.py` 无损按连通面岛拆分 5 处跨组并模对象，建立 `SHIP_ROOT` + `MIRROR_ORIGIN_X0`，将全船全部 `Mirror_X` 修改器 `mirror_object` 统一指向 `MIRROR_ORIGIN_X0`（实测右舷枢轴倾转时左舷严格对称误差 ≤ 2 μm）；
+  2. 整理 7 大功能集合（`01_HULL_CORE`..`07_LANDING_GEAR`）与 **15 个 `PIVOT_*` 铰链/质心空物体**；6 组喷焰去重为右舷 3 组 + `Mirror_X(MIRROR_ORIGIN_X0)` 并挂入对应尾推枢轴随动；
+  3. **Object-Space 硬规则**：全船所有程序化材质与贴花投影一律使用 `TexCoord.Object / Normal`，严禁使用 `NewGeometry.Position / Normal`，确保任意 `PIVOT_*` 或 `SHIP_ROOT` 运动时文字与旧化 100% 锁定跟随。
+
+---
+
+## D041 · `v11` 8 总成轮廓补强（R8 前底着陆滑撬、R8b 船首下巴、R9a 下探三货箱、R9b 阶梯尾暗舱）
+
+- 时间：2026-11-28 01:55（`v10` 封版后由老大按参考图点名补齐 4 处大形特征）
+- 决定：
+  1. **R8 (`LDG_fwd`)**：新增独立模块 `modules/mod_B6_ldg_fwd.py`（`Z = -6.10` 双滑撬、45° U 型前护杠、5 肋设备芯、液压斜撑、船腹导轨）；
+  2. **R8b (`FWD_wedge` v7c)**：以 45° 折面橙色装甲下巴围裙 + 嵌门 + 立管替换平灰块，并给 `FWD_aux_pod_01` 补底倒角；
+  3. **R9a (`POD_duc` v4)**：中段腰部拆为上 2 横箱 + 下 3 下探至 `Z = -4.25` 错落货箱（挂接 `TRS_mid`，登记 BVH 白名单 `("POD_duc", "TRS_mid")`）；
+  4. **R9b (`ENG_housing` v9)**：尾 `A1.A` 上下双瓣外甲升级双层阶梯板 + `0.25 m` 深凹颈槽 + 加高尾环。
+
+---
+
 ## D040 · 三维结构深化 4 项拍板：主壳全折面、尾段深色顶归 `ENG_upper` 领口、罩顶 6.71、爬坡 11 根细管
 
 - 时间：2026-11-27 20:55（老大对评审方案 `WorkLogs/WorkLog202611271940三维结构深化评审与重构方案.md` §7 回复「按推荐定」）

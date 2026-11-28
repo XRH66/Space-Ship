@@ -1,15 +1,16 @@
 # 交接索引
 
-> 更新：2026-11-27 00:11（America/Los_Angeles）
+> 更新：2026-11-28 09:35（America/Los_Angeles）
 
-当前接续现场：[`Handoff202611262331.md`](Handoff202611262331.md)（**已接续**，接手者 = Antigravity；08 模块材质阶段）。进度见 [`ProjectStatus.md`](../ProjectStatus.md)，现版本见 [`docs/MID08_v13f.md`](../docs/MID08_v13f.md)，接手决议见 [`DECISIONS.md`](../DECISIONS.md)（D027–D028）。
+当前接续现场：[`Handoff202611280935.md`](Handoff202611280935.md)（**现行生效**，`v11` 全船封版 + 15 枢轴装配 + 5 大区 4K 硬表面细节 + 20s 动画快照留档）。进度见 [`ProjectStatus.md`](../ProjectStatus.md)，本轮详录见 [`WorkLog202611280935`](../WorkLogs/WorkLog202611280935_v11装配材质与4K硬表面全船收官.md)，决议见 [`DECISIONS.md`](../DECISIONS.md)（D041–D046）。
 
 | 形成时间 | 交接快照 | 适用性 | 依据 |
 |---|---|---|---|
-| 2026-11-26 23:31 | [Handoff202611262331](Handoff202611262331.md) | **已接续**（2026-11-27 00:11，Antigravity）：核对 git/dsh 现场、停用旧看门狗（D027）、定分工与 6 材质 ID 映射（D028）；尚未开始材质首轮派单 | 老大逐项确认，接管记录落盘于 `ProjectStatus.md` 与 `DECISIONS.md` D027–D028 |
+| 2026-11-28 09:35 | [Handoff202611280935](Handoff202611280935.md) | **现行有效**：`v11` 全船 8 总成 + 动画级装配 + 4K 硬表面细节收官；含 GUI 20s 动画保护红线与 `ship_v11_anim20s.blend` 快照 | 2026-11-28 阶段归档与总结 |
+| 2026-11-26 23:31 | [Handoff202611262331](Handoff202611262331.md) | **已取代**（已被 `202611280935` 取代；当时停在 `MID_08` 材质起步阶段） | 已完成 `core6 → v10 → v11` 全部封版 |
 | 2026-11-26 18:05 | [Handoff202611261805](Handoff202611261805.md) | **已失效**（已被 `2331` 取代，停在 v5；通道修补表已迁至 `tools/dsh_patches/README.md`） | 老大要求留交接文档 |
 
 ## 说明
 
-- 正式交接仅在用户要求、更换 agent、或中断后有接续现场时创建，命名 `HandoffYYYYMMDDHHmm.md`
+- 正式交接仅在用户要求、更换 agent、阶段大收官或中断后有接续现场时创建，命名 `HandoffYYYYMMDDHHmm.md`
 - 普通收尾只更新 `WorkLogs/` 与 `ProjectStatus.md`，不建空快照

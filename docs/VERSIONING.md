@@ -9,6 +9,22 @@
 3. 快照名带编号和一句话描述，不要只写 v1/v2
 4. 快照只在关键节点存（形态确定、配色确定、结构确定），不是每改一个数字都存
 
+## 全船里程碑与 `v11` 封版快照（2026-11-28 09:35 更新）
+
+| 文件（`build/epochs/`） | 状态 | 说明 |
+|---|---|---|
+| `ship_v11_anim20s.blend` | **现行动画快照（只读留底）** | 44.99 MB / 172 条 Action，老大在 GUI 手 K 的 20s 矢量倾转动画 + 隐藏部件状态（经 `copy=True` 无损备份） |
+| `ship_v11_epoch2_damaged.blend` | **现行战损标杆封版** | 8 总成 / 141 镜像网格 / 292,380 tris / 15 `PIVOT_*` / 5 级深灰 / 5 大区 4K SDF 细节 + 4 处单侧 Logo + 烤漆钢集装箱全 packed |
+| `ship_v11_epoch2_textured.blend` | **现行标准服役封版** | 同上（`damaged=False`，干净服役状态） |
+| `ship_v11_epoch1_clay_done.blend` | **现行白模封版** | `v11` 8 总成白模标准版（0 非流形 / 0 退化 / 0 意外 BVH 穿插） |
+| `_archive/ship_v10_*.blend` | 历史可回退 | D040 7 总成结构深化版（不含 R8 着陆滑撬与 R9 下探三货箱） |
+| `_archive/ship_core6_*.blend` | 历史可回退 | 早期 6 总成通宵封版 |
+| `_archive/mid08_epoch*.blend` | 历史标杆 | `08` 侧甲单件封版 |
+
+> **历史归档路径（2026-11-28 整理，零硬删）**：旧 GUI 备份在 `build/gui/_archive/`（92 文件）、旧单件迭代在 `build/samples/_archive/`（109 文件）、旧里程碑在 `build/epochs/_archive/`（18 文件）、旧成品图在 `renders/final/_archive/`（20 文件）。
+
+---
+
 ## 当前快照（2026-11-26 23:31 更新；08 小样走 `mid08_vN.py` 命名，不带描述，描述见 DECISIONS / briefs）
 
 | 文件 | 状态 |

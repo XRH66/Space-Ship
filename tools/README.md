@@ -1,9 +1,22 @@
 # tools/ 索引
 
-> 更新：2026-11-27 03:13（America/Los_Angeles）　维护：主控
+> 更新：2026-11-28 09:35（America/Los_Angeles）　维护：主控
 > 项目已接入 Git（分支 `main`）；大资产与版本快照同时靠 `modules/versions/`、`build/samples/`、`build/epochs/` 与本索引留档。
 
-## 现行（v13f 几何复现、m6 材质标杆、全船合龙与日常流程必用）
+## `v11` 现行核心管线（全船 8 总成合龙、15 枢轴装配与 5 大区 4K 硬表面贴图）
+
+| 文件 | 干什么 | 怎么用 |
+|---|---|---|
+| `rig_ship.py` | 全船动画级装配：无损拆分 5 处跨组连通岛、`SHIP_ROOT` + `MIRROR_ORIGIN_X0`、7 集合 + 15 `PIVOT_*`、镜像喷焰随动 | `build_ship.py` / `run_ship_materials.py` 自动调用，也可无头单跑 |
+| `run_ship_materials.py` | 全船标准服役版与战损版材质、5 级深灰、5 大区 4K 细节、体积喷焰与多机位 OPTIX 渲染封版 | `blender.exe -b --factory-startup --python tools/run_ship_materials.py` |
+| `export_detail_anchors.py` | 从 `v11` 正式模型导出全船 5 大区精确 Object-Space 投影锚点（`ship_detail_anchors.json`）与顶/侧正交线框底图 | `blender.exe -b --factory-startup --python tools/export_detail_anchors.py` |
+| `gen_tex_top_fwd.py` | 前顶甲板 4K SDF 细节 v2（零 `X=0` 切线、45° 折线、单侧 `HHL-08`/`SEC-08` Logo） | `python tools/gen_tex_top_fwd.py` |
+| `gen_tex_top_spd.py` | 中轴背脊 4K SDF 细节 v2（对接环、Z2 `04`、Z4 跨中轴叠甲、单侧 `CORE-04`） | `python tools/gen_tex_top_spd.py` |
+| `gen_tex_side_fwd_pod.py` | 前翼肩 4 斜百叶 + 前橙舱 `POD_a1a` 侧视 4K SDF 细节 | `python tools/gen_tex_side_fwd_pod.py` |
+| `gen_tex_side_cargo.py` | 5 个烤漆合金钢集装箱 4K SDF 冲压肋、角件、锁杆凹槽与丝印 | `python tools/gen_tex_side_cargo.py` |
+| `gen_tex_side_eng.py` | 尾上引擎贯通折线 + 尾暗舱上下折线 + 单侧右舷 `V-08 // DRIVE` 徽标 | `python tools/gen_tex_side_eng.py` |
+
+## 现行基础工具（v13f 几何复现、m6 材质标杆、全船合龙与日常流程必用）
 
 | 文件 | 干什么 | 怎么用 |
 |---|---|---|
