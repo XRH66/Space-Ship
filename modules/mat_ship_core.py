@@ -341,66 +341,71 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
     wx, wy, wz = _sep_xyz(nt, pos)
 
     if nozzle_heat:
-        n_base = _noise(nt, _vec_mul(nt, pos, (6.0, 0.45, 6.0)), scale=4.5, detail=7.0, rough=0.65)
+        n_macro = _noise(nt, _vec_mul(nt, pos, (1.8, 0.35, 1.8)), scale=1.4, detail=5.0, rough=0.58)
+        n_micro = _noise(nt, _vec_mul(nt, pos, (4.0, 0.45, 4.0)), scale=4.5, detail=6.0, rough=0.62)
         col_a, col_b = (0.072, 0.076, 0.086, 1.0), (0.104, 0.102, 0.098, 1.0)
         rough_range = (0.28, 0.50)
         metallic = 0.92
-        bump_str, bump_dist = 0.16, 0.0008
+        bump_str, bump_dist = 0.14, 0.0008
     elif variant == "armor_matte":
-        # 哑光深炭战术烤漆（冷蓝炭，细橘皮微粒，低金属度，与橙色烤漆呼应）
-        n_base = _noise(nt, pos, scale=22.0, detail=6.0, rough=0.62)
+        # 哑光深炭战术烤漆：大尺度 0.85 管色差/反光起伏，高频 16.0 只给微橘皮凹凸（杜绝颗粒噪点感）
+        n_macro = _noise(nt, pos, scale=0.85, detail=4.0, rough=0.55)
+        n_micro = _noise(nt, pos, scale=16.0, detail=5.0, rough=0.60)
         col_a, col_b = (0.092, 0.102, 0.118, 1.0), (0.128, 0.136, 0.150, 1.0)
-        rough_range = (0.42, 0.58)
+        rough_range = (0.40, 0.58)
         metallic = 0.26
-        bump_str, bump_dist = 0.10, 0.0005
+        bump_str, bump_dist = 0.08, 0.0005
     elif variant == "truss_cast":
-        # 铸钢/锻钢深结构骨架（暖重铁灰，粗铸造颗粒，沉稳背景）
-        n_base = _noise(nt, pos, scale=28.0, detail=7.0, rough=0.72)
-        col_a, col_b = (0.050, 0.048, 0.046, 1.0), (0.076, 0.072, 0.068, 1.0)
-        rough_range = (0.46, 0.66)
+        # 铸钢/锻钢深结构骨架：大尺度 1.4 管受光色阶，中高频 12.0 管铸造颗粒凹凸
+        n_macro = _noise(nt, pos, scale=1.4, detail=5.0, rough=0.60)
+        n_micro = _noise(nt, pos, scale=12.0, detail=6.0, rough=0.68)
+        col_a, col_b = (0.050, 0.048, 0.046, 1.0), (0.078, 0.074, 0.070, 1.0)
+        rough_range = (0.44, 0.66)
         metallic = 0.85
-        bump_str, bump_dist = 0.24, 0.0012
+        bump_str, bump_dist = 0.20, 0.0012
     elif variant == "cargo_composite":
-        # 工业复合炭黑货箱（偏微橄榄深炭，极低金属度，非金属磨砂反差）
-        n_base = _noise(nt, pos, scale=32.0, detail=6.0, rough=0.68)
-        col_a, col_b = (0.044, 0.050, 0.046, 1.0), (0.066, 0.070, 0.064, 1.0)
-        rough_range = (0.56, 0.74)
+        # 工业复合炭黑货箱：大尺度 1.1 管旧化斑块，中高频 14.0 管复合磨砂微凹凸
+        n_macro = _noise(nt, pos, scale=1.1, detail=4.0, rough=0.55)
+        n_micro = _noise(nt, pos, scale=14.0, detail=5.0, rough=0.65)
+        col_a, col_b = (0.044, 0.050, 0.046, 1.0), (0.068, 0.072, 0.066, 1.0)
+        rough_range = (0.54, 0.74)
         metallic = 0.08
-        bump_str, bump_dist = 0.16, 0.0008
+        bump_str, bump_dist = 0.12, 0.0007
     elif variant == "pipe_anodized":
-        # 冷钛/阳极氧化管线（明显提亮一档，沿管轴细腻拉丝，在深色装甲上瞬间跳出）
-        n_base = _noise(nt, _vec_mul(nt, pos, (8.0, 0.35, 8.0)), scale=5.0, detail=6.0, rough=0.58)
+        # 冷钛/阳极氧化管线：大尺度 1.2 管受热/氧化明暗，沿管轴 3.2 细腻拉丝凹凸
+        n_macro = _noise(nt, _vec_mul(nt, pos, (1.5, 0.25, 1.5)), scale=1.2, detail=4.0, rough=0.55)
+        n_micro = _noise(nt, _vec_mul(nt, pos, (3.5, 0.28, 3.5)), scale=3.2, detail=5.0, rough=0.55)
         col_a, col_b = (0.155, 0.168, 0.188, 1.0), (0.228, 0.240, 0.258, 1.0)
-        rough_range = (0.22, 0.36)
+        rough_range = (0.20, 0.36)
         metallic = 0.92
-        bump_str, bump_dist = 0.12, 0.0006
+        bump_str, bump_dist = 0.10, 0.0006
     else:  # skid_iron
-        # 底部重磨耗防滑黑铁（深焦铁黑，底面航向擦痕 + 顶面防滑踏面）
-        n_base = _noise(nt, _vec_mul(nt, pos, (6.0, 0.40, 6.0)), scale=8.0, detail=7.0, rough=0.70)
+        # 底部重磨耗防滑黑铁：大尺度 1.5 管焦灰泥尘，中高频 10.0 管铁皮粗糙度
+        n_macro = _noise(nt, pos, scale=1.5, detail=5.0, rough=0.62)
+        n_micro = _noise(nt, pos, scale=10.0, detail=6.0, rough=0.68)
         col_a, col_b = (0.036, 0.038, 0.042, 1.0), (0.058, 0.060, 0.064, 1.0)
         rough_range = (0.34, 0.70)
         metallic = 0.78
-        bump_str, bump_dist = 0.22, 0.0012
+        bump_str, bump_dist = 0.18, 0.0012
 
-    f_b = _mr(nt, n_base, 0.34, 0.66, 0.0, 1.0)
+    f_b = _mr(nt, n_macro, 0.34, 0.66, 0.0, 1.0)
     col = _mix_col(nt, f_b, col_a, col_b)
     piece_s = _mr(nt, obj_info.outputs["Random"], 0.0, 1.0, 0.92, 1.08)
     col = _cscale(nt, col, piece_s)
 
-    norm_out = _bump(nt, n_base, bump_str, bump_dist)
-    rough = _mr(nt, n_base, 0.34, 0.66, rough_range[0], rough_range[1])
+    norm_out = _bump(nt, n_micro, bump_str, bump_dist)
+    rough = _mr(nt, n_macro, 0.32, 0.68, rough_range[0], rough_range[1])
 
-    # 货箱专属细节：侧面凹框区集装箱式浅波纹压筋 + 底部装卸刮擦发白
+    # 货箱专属细节：侧面凹框区集装箱式浅波纹压筋（Blender TexWave 周期≈π/(10·Scale)，Scale=1.55 -> ~20cm 真实集装箱肋距）+ 底部装卸刮擦发白
     if variant == "cargo_composite":
         wv = _new(nt, "ShaderNodeTexWave")
         wv.wave_type = "BANDS"
         wv.bands_direction = "Y"
         wv.wave_profile = "SIN"
         _in(nt, wv.inputs["Vector"], pos)
-        _in(nt, wv.inputs["Scale"], 2.8)
+        _in(nt, wv.inputs["Scale"], 1.55)
         _in(nt, wv.inputs["Distortion"], 0.0)
         side_m = _mr(nt, _math(nt, "ABSOLUTE", nx), 0.72, 0.88, 0.0, 1.0)
-        # 避开上下边框与底脚，只在中段面板区压出波纹
         z_lo = _math(nt, "MULTIPLY", _mr(nt, wz, -3.55, -3.35, 0.0, 1.0), _mr(nt, wz, -0.35, -0.15, 1.0, 0.0), clamp=True)
         z_hi = _math(nt, "MULTIPLY", _mr(nt, wz, 0.70, 0.85, 0.0, 1.0), _mr(nt, wz, 2.65, 2.80, 1.0, 0.0), clamp=True)
         z_band = _math(nt, "MAXIMUM", z_lo, z_hi, clamp=True)
@@ -408,22 +413,21 @@ def build_gunmetal_mat(mat, damaged=False, decal_img=None, decal_bounds=None, no
         rib_val = _math(nt, "MULTIPLY", wv.outputs["Fac"], rib_mask, clamp=True)
         col = _mix_col(nt, _math(nt, "MULTIPLY", rib_val, 0.35, clamp=True), col, _cscale(nt, col, 0.62))
         rough = _mix_f(nt, _math(nt, "MULTIPLY", rib_val, 0.4, clamp=True), rough, 0.78)
-        norm_out = _bump(nt, rib_val, 0.36, 0.0045, norm_out)
-        # 底部装卸刮擦发白
-        bot_scuff = _math(nt, "MULTIPLY", _mr(nt, wz, -4.30, -3.65, 0.65, 0.0), _mr(nt, n_base, 0.48, 0.72, 0.0, 1.0), clamp=True)
+        norm_out = _bump(nt, rib_val, 0.34, 0.004, norm_out)
+        bot_scuff = _math(nt, "MULTIPLY", _mr(nt, wz, -4.30, -3.65, 0.65, 0.0), _mr(nt, n_macro, 0.46, 0.70, 0.0, 1.0), clamp=True)
         col = _mix_col(nt, bot_scuff, col, (0.14, 0.145, 0.14, 1.0))
 
     # 起落滑撬专属细节：底面沿 Y 航向落地擦痕 + 顶面细颗粒防滑踏面
     if variant == "skid_iron":
         bot_m = _mr(nt, nz, -0.95, -0.55, 1.0, 0.0)
-        n_scr = _noise(nt, _vec_mul(nt, pos, (14.0, 0.5, 4.0)), scale=6.0, detail=6.0, rough=0.7)
+        n_scr = _noise(nt, _vec_mul(nt, pos, (4.0, 0.35, 2.0)), scale=3.2, detail=6.0, rough=0.65)
         scrape = _math(nt, "MULTIPLY", bot_m, _mr(nt, n_scr, 0.48, 0.72, 0.0, 0.9), clamp=True)
         col = _mix_col(nt, scrape, col, (0.34, 0.36, 0.40, 1.0))
         rough = _mix_f(nt, scrape, rough, 0.22)
-        norm_out = _bump(nt, scrape, 0.32, 0.003, norm_out)
+        norm_out = _bump(nt, scrape, 0.28, 0.003, norm_out)
         top_m = _mr(nt, nz, 0.70, 0.95, 0.0, 1.0)
-        n_grit = _noise(nt, pos, scale=65.0, detail=8.0, rough=0.75)
-        norm_out = _bump(nt, _math(nt, "MULTIPLY", top_m, n_grit, clamp=True), 0.30, 0.002, norm_out)
+        n_grit = _noise(nt, pos, scale=18.0, detail=6.0, rough=0.70)
+        norm_out = _bump(nt, _math(nt, "MULTIPLY", top_m, n_grit, clamp=True), 0.26, 0.002, norm_out)
 
     # 喷口专用：高温钛金属热回火蓝紫焦铜渐变 + 尾口碳黑烟熏
     if nozzle_heat:
