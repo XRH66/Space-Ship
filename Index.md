@@ -1,7 +1,7 @@
 # Space-Ship 星舰建模项目 · 总索引
 
 > 项目位置：`X:\General-Project\Space-Ship`　时区：America/Los_Angeles
-> 最后更新：2026-11-29 07:55（**Epoch 3 终版收官待命**）
+> 最后更新：2026-11-29 09:53（**Epoch 3 终版收官 + Skill 方法论沉淀完结**）
 
 ## 六类职责入口
 
@@ -29,6 +29,7 @@
 | 4K 贴图与环境贴图清单 | `build/textures/README.md`、`build/textures/ship_detail_anchors.json`、`build/textures/env/` | 5 大区 + `MID_08` + 3 张嵌缝自发光 + 4 张 360° 环境贴图全清单 |
 | 派活单索引 | `briefs/README.md` | 现行 / 历史 / `archive_v11_tex/`（4K 贴图任务单） / 作废分类 |
 | 构件树与规范 | `docs/COMPONENT_TREE.md`、`docs/BUILD_CONVENTIONS.md`、`docs/SUBAGENT_BRIEF.md`、`docs/FUNCTION_LIST.md`、`docs/PLATE_LESSONS.md` | 构件定级、建模规范与历史经验 |
+| **通用 Skill 沉淀素材（交接 Opus 5.5）** | `docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md`、`02_MULTI_AGENT_AND_HUMAN_COLLAB_PLAYBOOK.md`、`03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md` | 6 阶段全流程架构、人机/多代理协作交流复盘、Blender 4.5 20 条避坑手册与通用 Skill 抽象交接蓝图 |
 | 版本快照与归档地图 | `docs/VERSIONING.md` | `v11` Epoch 1–3 封版、单文件分享包及全部 `_archive/` 回退路径 |
 | 决策记录 | `DECISIONS.md` | D001–D051（完整覆盖立项至 Epoch 3 灯光/光束/土星环境/打包收官） |
 | 执行口径与需求原文 | `PROMPT_v2.md`、`PROMPT_DEEPSEEK_EXTREME.md` | 流程门禁与原始需求存档 |
@@ -36,6 +37,7 @@
 
 ## 阅读路线
 
+- **抽象通用 3D 建模 Skill（Opus 5.5 入口）**：`docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md` → `02_MULTI_AGENT_AND_HUMAN_COLLAB_PLAYBOOK.md` → `03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md`
 - **快速恢复上下文 / 查终版资产**：`Index.md` → `ProjectStatus.md` → `Handoffs/Handoff202611290755.md`
 - **直接外发或二次渲染**：`build/export/README.md` → `build/export/SpaceShip_v11_Saturn_Packed.blend`
 - **继续灯光 / 环境 / 材质迭代**：`Handoffs/Handoff202611290755.md` → `DECISIONS.md`（D042–D051）→ `tools/README.md` → `build/textures/README.md`

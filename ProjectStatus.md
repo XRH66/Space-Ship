@@ -1,6 +1,6 @@
 # 项目状态
 
-> 核实时间：2026-11-29 07:55（America/Los_Angeles）　当前主控：Antigravity（D028 / D038 / D040–D051）
+> 核实时间：2026-11-29 09:53（America/Los_Angeles）　当前主控：Antigravity（D028 / D038 / D040–D051）
 > **这是唯一权威进度快照。任何时刻以本文件为准，不以对话记忆为准。**
 
 ## 当前阶段
@@ -46,6 +46,7 @@
 
 | 时间 | 批次 | 完成 | 异常 |
 |---|---|---|---|
+| 2026-11-29 09:53 | **Skill 方法论沉淀** | **落地 3 份通用 Skill 沉淀核心文档（`docs/skill_distillation/01..03`）**：完整梳理 6 阶段建模至打包全流程架构、人机共创 7 大转折点与 DeepSeek 多代理防坑复盘、Blender 4.5 20 条避坑手册、视觉反模式表及给 Opus 5.5 的通用 Skill 抽象目录蓝图；同步 `Index.md` 并本地提交 | 无；交接 Opus 5.5 抽象通用 Skill |
 | 2026-11-29 07:55 | **项目收官归档** | **Epoch 3 终版封官 + 全仓无损归档 + 源码/文档全同步**：12 张迭代图迁入 `renders/final/_archive/`、9 份 `build/tmp/` 杂项迁入 `build/samples/_archive/tmp_r8_r9b/`、10 份根部调试日志迁入 `renders/_archive_logs/`、4 个 `.blend1` 迁入 `build/epochs/_archive/`；落地只读终版 `build/epochs/ship_v11_epoch3_final.blend`（与 `build/export/SpaceShip_v11_Saturn_Packed.blend` SHA-256 一致，`34.77 MB`）；补写 `build/export/README.md`；将 D049 左舷镜像法线修复同步回 `modules/mat_B0_mid08.py` 与 `modules/mat_ship_core.py`；补齐 D047–D051、`WorkLog202611290755`、`Handoff202611290755`，全面同步六类库、`VERSIONING.md`、`tools/README.md`、`build/textures/README.md` 与 `TASK_LEDGER.json` | 无；GUI 现场零扰动，**项目正式收官待命** |
 | 2026-11-29 07:43 | 独立打包导出 | **全素材单文件打包与隔离复验（D051）**：`pack_all()` 实测 `32/32` 贴图全内嵌（`0` 空图）、剥离 `Render Raw` 残留外部库 `render_raw_nodes_4-5.blend`、恢复 `AgX - Very High Contrast` 与原生 `Glare` 合成器、设相对输出 `//render_out/`，压缩导出 `build/export/SpaceShip_v11_Saturn_Packed.blend`（`34.77 MB` / `238` 对象 / `10` Action）；经隔离 `--factory-startup` 无头开档与 640×360 冒烟渲染 0 报错、0 粉图验收通过 | 原 `Render Raw` 残留外库已彻底剥离 |
 | 2026-11-29 03:38 | 4K 终版出片 | **修复 `摄像机` `clip_end=25000 m` + 恢复 `Render Raw` 误触 + 4K 512spp 主镜头出图**：补齐新建活动机位远裁剪面；误触 `Render Raw` 后还原 `AgX - Very High Contrast` 与 `渲染层→眩光→色彩平衡→合成`；帧 24 渲染 `renders/final/ship_v11_saturn_cam_4k_202611290331.png`（`3840×2160` / `8.34 MB`），老大随后在 PS 中精调定稿 | 无 |
