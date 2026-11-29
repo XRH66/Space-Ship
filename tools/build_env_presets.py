@@ -218,28 +218,26 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
         w.cycles_visibility.scatter = False
     sc.world = w
 
-    # 2. Authentic Cassini SATURN — SINGLE UNIFIED SUN lighting BOTH Ship & Saturn identically!
-    #    - Saturn's polar axis strictly aligned with its equatorial ring plane!
-    #    - Sun hits ring plane at ~38° -> bright iconic rings + crisp planet shadow cast across right rings!
-    #    - ~50% lit upper-left Saturnian cloud bands + ~50% dark night hemisphere -> rich bands + moody depth!
+    # 2. Authentic Cassini SATURN — HIGH-IMPACT SINGLE UNIFIED HARSH SOLAR KEY (Rogue One / Interstellar look!)
+    #    - One blazingly crisp 0.35° Solar Key from upper-left-front (~42° off axis) lighting Ship + Saturn + Rings + Moon!
+    #    - Razor-sharp sunlit golden Saturnian bands + dramatic diagonal terminator + crisp planet shadow across right rings!
     D_p = 2750.0
     R_p = 1440.0
-    R_atmo = R_p * 1.028  # Subtle thin photographic Saturnian upper-haze (2.8% thickness, ZERO neon bubble!)
+    R_atmo = R_p * 1.026
     planet_pos = cam_pos + cam_fwd * D_p + cam_right * (-0.36 * 1980.0) + cam_up * (-1.78 * 958.0)
 
-    # Ring plane normal (26° camera elevation above rings -> wide open classic Cassini Saturn view!)
     ring_n = (cam_up * 0.82 + cam_right * 0.36 - cam_fwd * 0.44).normalized()
     ring_rot = ring_n.to_track_quat("Z", "X")
 
-    # SINGLE UNIFIED PHYSICAL SUN DIRECTION (upper-left-front ~38° above ring plane -> matches ship & Saturn!)
-    sun_to_light = (-cam_right * 0.50 + cam_up * 0.72 - cam_fwd * 0.48).normalized()
+    # HIGH-DRAMA UNIFIED SOLAR DIRECTION: crisp side-raking upper-left-front!
+    sun_to_light = (-cam_right * 0.78 + cam_up * 0.50 - cam_fwd * 0.36).normalized()
     sun_ray_dir = -sun_to_light
 
-    # Saturn Core Sphere (strictly aligned with ring_rot equator + subtle oblateness 0.91 like real Saturn!)
+    # Saturn Core Sphere (256x128 razor-smooth horizon + strictly aligned equator + 0.92 polar oblateness!)
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=144, v_segments=72, radius=R_p)
+    bmesh.ops.create_uvsphere(bm, u_segments=256, v_segments=128, radius=R_p)
     for v in bm.verts:
-        v.co.z *= 0.92  # Real Saturn equatorial bulge / polar flattening!
+        v.co.z *= 0.92
     me_p = bpy.data.meshes.new("ENV1_Saturn_Core_Mesh")
     bm.to_mesh(me_p); bm.free()
     for poly in me_p.polygons:
@@ -247,8 +245,9 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     ob_p = bpy.data.objects.new("ENV1_Saturn_Core", me_p)
     col.objects.link(ob_p)
     ob_p.location = planet_pos
-    ob_p.rotation_euler = ring_rot.to_euler()  # Cloud bands strictly parallel to rings!
+    ob_p.rotation_euler = ring_rot.to_euler()
 
+    # HYBRID 4K MACRO + INFINITE-RESOLUTION 3D PROCEDURAL FLUID SATURNIAN CLOUD SHADER (razor-sharp at 8K zoom!)
     mat_p = bpy.data.materials.new("M_ENV1_Saturn_Core")
     mat_p.use_nodes = True
     pt = mat_p.node_tree
@@ -256,30 +255,92 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     p_out = pt.nodes.new("ShaderNodeOutputMaterial")
     p_bsdf = pt.nodes.new("ShaderNodeBsdfPrincipled")
     p_bsdf.inputs["Roughness"].default_value = 0.92
-    p_bsdf.inputs["Specular IOR Level"].default_value = 0.06
+    p_bsdf.inputs["Specular IOR Level"].default_value = 0.05
+
     p_tc = pt.nodes.new("ShaderNodeTexCoord")
+    p_norm = pt.nodes.new("ShaderNodeVectorMath"); p_norm.operation = "NORMALIZE"
+
+    # Anisotropic east-west zonal jet domain warp (stretched 6x along latitude Z!)
+    p_map_w1 = pt.nodes.new("ShaderNodeMapping"); p_map_w1.inputs["Scale"].default_value = (2.6, 2.6, 15.0)
+    p_w1 = pt.nodes.new("ShaderNodeTexNoise")
+    p_w1.inputs["Scale"].default_value = 1.8
+    p_w1.inputs["Detail"].default_value = 10.0
+    p_w1.inputs["Roughness"].default_value = 0.66
+    p_w1.inputs["Distortion"].default_value = 0.9
+
+    # Ultra-fine Kelvin-Helmholtz fluid eddies (infinite procedural resolution!)
+    p_map_w2 = pt.nodes.new("ShaderNodeMapping"); p_map_w2.inputs["Scale"].default_value = (6.0, 6.0, 38.0)
+    p_w2 = pt.nodes.new("ShaderNodeTexNoise")
+    p_w2.inputs["Scale"].default_value = 3.2
+    p_w2.inputs["Detail"].default_value = 15.0
+    p_w2.inputs["Roughness"].default_value = 0.72
+    p_w2.inputs["Distortion"].default_value = 1.6
+
+    # Perturb macro 4K texture lookup slightly with micro fluid swirl so macro band edges never look blurry!
+    p_w_sub = pt.nodes.new("ShaderNodeVectorMath"); p_w_sub.operation = "SUBTRACT"; p_w_sub.inputs[1].default_value = (0.5, 0.5, 0.5)
+    p_w_sc = pt.nodes.new("ShaderNodeVectorMath"); p_w_sc.operation = "SCALE"; p_w_sc.inputs["Scale"].default_value = 0.022
+    p_uv_warped = pt.nodes.new("ShaderNodeVectorMath"); p_uv_warped.operation = "ADD"
+
     p_tex = pt.nodes.new("ShaderNodeTexEnvironment")
     p_tex.image = _load_img("env_planet_gas_giant_4k.png", "sRGB")
-    # Tasteful dark-space albedo calibration so Saturnian bands stay richly legible & never wash out bright!
-    p_hsv = pt.nodes.new("ShaderNodeHueSaturation")
-    p_hsv.inputs["Saturation"].default_value = 0.88
-    p_hsv.inputs["Value"].default_value = 0.52
-    # Subtle cloud-top turbulence bump from texture luminance (brings out delicate jet-stream relief near terminator!)
-    p_bump = pt.nodes.new("ShaderNodeBump")
-    p_bump.inputs["Strength"].default_value = 0.16
-    p_bump.inputs["Distance"].default_value = 4.0
 
-    pt.links.new(p_tc.outputs["Object"], p_tex.inputs["Vector"])
-    pt.links.new(p_tex.outputs["Color"], p_hsv.inputs["Color"])
+    # High-frequency procedural fine atmospheric striations & swirling cloud wisps
+    p_map_fine = pt.nodes.new("ShaderNodeMapping"); p_map_fine.inputs["Scale"].default_value = (4.2, 4.2, 52.0)
+    p_fine_n = pt.nodes.new("ShaderNodeTexNoise")
+    p_fine_n.inputs["Scale"].default_value = 2.4
+    p_fine_n.inputs["Detail"].default_value = 15.0
+    p_fine_n.inputs["Roughness"].default_value = 0.74
+    p_fine_n.inputs["Distortion"].default_value = 1.8
+
+    # Contrast ramp for fine cloud wisps -> overlay onto 4K Saturn macro bands!
+    p_fine_cr = pt.nodes.new("ShaderNodeValToRGB")
+    p_fine_cr.color_ramp.elements[0].position = 0.24
+    p_fine_cr.color_ramp.elements[0].color = (0.28, 0.24, 0.20, 1.0)
+    p_fine_cr.color_ramp.elements[1].position = 0.76
+    p_fine_cr.color_ramp.elements[1].color = (0.78, 0.74, 0.66, 1.0)
+
+    p_overlay = pt.nodes.new("ShaderNodeMix"); p_overlay.data_type = "RGBA"; p_overlay.blend_type = "OVERLAY"
+    p_overlay.inputs["Factor"].default_value = 0.62
+
+    # Calibrated for blazing 6.8 Sun so sunlit Saturn bands glow rich golden-cream without clipping!
+    p_hsv = pt.nodes.new("ShaderNodeHueSaturation")
+    p_hsv.inputs["Saturation"].default_value = 0.96
+    p_hsv.inputs["Value"].default_value = 0.44
+
+    # Crisp infinite-resolution cloud-top micro-bump along terminator!
+    p_bump = pt.nodes.new("ShaderNodeBump")
+    p_bump.inputs["Strength"].default_value = 0.26
+    p_bump.inputs["Distance"].default_value = 2.0
+
+    pt.links.new(p_tc.outputs["Object"], p_norm.inputs[0])
+    pt.links.new(p_norm.outputs["Vector"], p_map_w1.inputs["Vector"])
+    pt.links.new(p_map_w1.outputs["Vector"], p_w1.inputs["Vector"])
+    pt.links.new(p_norm.outputs["Vector"], p_map_w2.inputs["Vector"])
+    pt.links.new(p_map_w2.outputs["Vector"], p_w2.inputs["Vector"])
+
+    pt.links.new(p_w1.outputs["Color"], p_w_sub.inputs[0])
+    pt.links.new(p_w_sub.outputs["Vector"], p_w_sc.inputs[0])
+    pt.links.new(p_norm.outputs["Vector"], p_uv_warped.inputs[0])
+    pt.links.new(p_w_sc.outputs["Vector"], p_uv_warped.inputs[1])
+
+    pt.links.new(p_uv_warped.outputs["Vector"], p_tex.inputs["Vector"])
+    pt.links.new(p_uv_warped.outputs["Vector"], p_map_fine.inputs["Vector"])
+    pt.links.new(p_map_fine.outputs["Vector"], p_fine_n.inputs["Vector"])
+    pt.links.new(p_fine_n.outputs["Fac"], p_fine_cr.inputs["Fac"])
+
+    pt.links.new(p_tex.outputs["Color"], p_overlay.inputs["A"])
+    pt.links.new(p_fine_cr.outputs["Color"], p_overlay.inputs["B"])
+    pt.links.new(p_overlay.outputs["Result"], p_hsv.inputs["Color"])
     pt.links.new(p_hsv.outputs["Color"], p_bsdf.inputs["Base Color"])
-    pt.links.new(p_tex.outputs["Color"], p_bump.inputs["Height"])
+
+    pt.links.new(p_fine_n.outputs["Fac"], p_bump.inputs["Height"])
     pt.links.new(p_bump.outputs["Normal"], p_bsdf.inputs["Normal"])
     pt.links.new(p_bsdf.outputs["BSDF"], p_out.inputs["Surface"])
     ob_p.data.materials.append(mat_p)
 
-    # Whisper-subtle physical Rayleigh Volumetric Upper Haze (muted dusty champagne-blue, low density -> 100% seamless!)
+    # Delicate thin physical Rayleigh Volumetric Haze (256x128 razor-smooth silhouette!)
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=144, v_segments=72, radius=R_atmo)
+    bmesh.ops.create_uvsphere(bm, u_segments=256, v_segments=128, radius=R_atmo)
     for v in bm.verts:
         v.co.z *= 0.92
     me_a = bpy.data.meshes.new("ENV1_Saturn_Atmo_Mesh")
@@ -300,11 +361,10 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     at.nodes.clear()
     a_out = at.nodes.new("ShaderNodeOutputMaterial")
     a_vol = at.nodes.new("ShaderNodeVolumeScatter")
-    a_vol.inputs["Color"].default_value = (0.62, 0.68, 0.78, 1.0)  # Authentic muted Saturnian pale atmospheric haze
-    a_vol.inputs["Anisotropy"].default_value = 0.50
+    a_vol.inputs["Color"].default_value = (0.58, 0.68, 0.84, 1.0)
+    a_vol.inputs["Anisotropy"].default_value = 0.52
 
     a_tc = at.nodes.new("ShaderNodeTexCoord")
-    # Account for 0.92 polar flattening when measuring radial altitude
     a_unflat = at.nodes.new("ShaderNodeVectorMath"); a_unflat.operation = "MULTIPLY"; a_unflat.inputs[1].default_value = (1.0, 1.0, 1.0 / 0.92)
     a_len = at.nodes.new("ShaderNodeVectorMath"); a_len.operation = "LENGTH"
     a_alt = at.nodes.new("ShaderNodeMapRange"); a_alt.clamp = True
@@ -312,8 +372,8 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     a_alt.inputs["From Max"].default_value = R_atmo
     a_alt.inputs["To Min"].default_value = 1.0
     a_alt.inputs["To Max"].default_value = 0.0
-    a_exp = at.nodes.new("ShaderNodeMath"); a_exp.operation = "POWER"; a_exp.inputs[1].default_value = 5.0
-    a_dens = at.nodes.new("ShaderNodeMath"); a_dens.operation = "MULTIPLY"; a_dens.inputs[1].default_value = 0.0016  # Whisper-thin real limb haze!
+    a_exp = at.nodes.new("ShaderNodeMath"); a_exp.operation = "POWER"; a_exp.inputs[1].default_value = 5.2
+    a_dens = at.nodes.new("ShaderNodeMath"); a_dens.operation = "MULTIPLY"; a_dens.inputs[1].default_value = 0.00065
 
     at.links.new(a_tc.outputs["Object"], a_unflat.inputs[0])
     at.links.new(a_unflat.outputs["Vector"], a_len.inputs[0])
@@ -324,7 +384,7 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     at.links.new(a_vol.outputs["Volume"], a_out.inputs["Volume"])
     ob_a.data.materials.append(mat_a)
 
-    # 3. ICONIC VISIBLE SATURN RINGS (Crisp Multi-Band C/B/A + Cassini Gap + Granular Ice Sparkle + 4,500 3D Ice Grains!)
+    # 3. LUMINOUS GRANULAR SATURN RINGS (Shimmering sunlit champagne-ice rings + crisp Cassini gap + 4,500 3D ice grains!)
     r_in, r_out = R_p * 1.24, R_p * 2.48
     segs = 180
     bm = bmesh.new()
@@ -363,7 +423,6 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     r_tex.image = _load_img("env_planet_rings_2k.png", "sRGB")
     r_tex.extension = "CLIP"
 
-    # Fine granular icy particle texture breaking up smooth grooves (while keeping ring bands crisp & clear!)
     r_tc = rt.nodes.new("ShaderNodeTexCoord")
     r_clump = rt.nodes.new("ShaderNodeTexNoise")
     r_clump.inputs["Scale"].default_value = 0.022
@@ -377,27 +436,27 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     r_grain.inputs["Scale"].default_value = 0.16
     r_grain_mr = rt.nodes.new("ShaderNodeMapRange"); r_grain_mr.clamp = True
     r_grain_mr.inputs["From Min"].default_value = 0.04; r_grain_mr.inputs["From Max"].default_value = 0.48
-    r_grain_mr.inputs["To Min"].default_value = 1.48; r_grain_mr.inputs["To Max"].default_value = 0.58
+    r_grain_mr.inputs["To Min"].default_value = 1.52; r_grain_mr.inputs["To Max"].default_value = 0.56
 
     r_gmul = rt.nodes.new("ShaderNodeMath"); r_gmul.operation = "MULTIPLY"
     r_amul1 = rt.nodes.new("ShaderNodeMath"); r_amul1.operation = "MULTIPLY"
-    r_amul2 = rt.nodes.new("ShaderNodeMath"); r_amul2.operation = "MULTIPLY"; r_amul2.inputs[1].default_value = 0.84
+    r_amul2 = rt.nodes.new("ShaderNodeMath"); r_amul2.operation = "MULTIPLY"; r_amul2.inputs[1].default_value = 0.86
 
     r_sparkle_col = rt.nodes.new("ShaderNodeMix"); r_sparkle_col.data_type = "RGBA"; r_sparkle_col.blend_type = "MULTIPLY"; r_sparkle_col.inputs["Factor"].default_value = 0.45
 
     r_rgh_mr = rt.nodes.new("ShaderNodeMapRange"); r_rgh_mr.clamp = True
     r_rgh_mr.inputs["From Min"].default_value = 0.0; r_rgh_mr.inputs["From Max"].default_value = 0.35
-    r_rgh_mr.inputs["To Min"].default_value = 0.18; r_rgh_mr.inputs["To Max"].default_value = 0.82
+    r_rgh_mr.inputs["To Min"].default_value = 0.16; r_rgh_mr.inputs["To Max"].default_value = 0.82
 
-    r_bump = rt.nodes.new("ShaderNodeBump"); r_bump.inputs["Strength"].default_value = 0.38; r_bump.inputs["Distance"].default_value = 2.0
+    r_bump = rt.nodes.new("ShaderNodeBump"); r_bump.inputs["Strength"].default_value = 0.42; r_bump.inputs["Distance"].default_value = 2.0
 
-    # Rich, clearly visible sunlit Saturnian champagne-silver ring albedo (obeys Saturn's real shadow!)
+    # Calibrated for blazing 6.8 Sun -> crisp sunlit sparkle without blowing out!
     r_hsv = rt.nodes.new("ShaderNodeHueSaturation")
-    r_hsv.inputs["Saturation"].default_value = 0.85
-    r_hsv.inputs["Value"].default_value = 0.68
+    r_hsv.inputs["Saturation"].default_value = 0.88
+    r_hsv.inputs["Value"].default_value = 0.56
     r_tlu_hsv = rt.nodes.new("ShaderNodeHueSaturation")
-    r_tlu_hsv.inputs["Saturation"].default_value = 0.80
-    r_tlu_hsv.inputs["Value"].default_value = 0.42
+    r_tlu_hsv.inputs["Saturation"].default_value = 0.82
+    r_tlu_hsv.inputs["Value"].default_value = 0.34
 
     rt.links.new(r_tc.outputs["Object"], r_clump.inputs["Vector"])
     rt.links.new(r_tc.outputs["Object"], r_grain.inputs["Vector"])
@@ -430,12 +489,11 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     rt.links.new(r_mix.outputs["Shader"], r_out_n.inputs["Surface"])
     ob_r.data.materials.append(mat_r)
 
-    # Layer 2: 4,500 Fine 3D Ice Ring Particles embedded strictly INSIDE Saturn's dense B & A rings (zero stray foreground dots!)
+    # Layer 2: 4,500 Fine 3D Ice Ring Particles embedded strictly INSIDE Saturn's dense B & A rings!
     rng = random.Random(202629)
     ring_mat4 = Matrix.Translation(planet_pos) @ ring_rot.to_matrix().to_4x4()
     bm = bmesh.new()
     for _ in range(4500):
-        # Strictly populate dense B-ring (0.24..0.60) and A-ring (0.68..0.93) — zero dots in Cassini Gap!
         rad_t = rng.uniform(0.24, 0.60) if rng.random() < 0.65 else rng.uniform(0.68, 0.93)
         rr = r_in + rad_t * (r_out - r_in)
         ang = rng.uniform(0.0, 2.0 * math.pi)
@@ -456,13 +514,12 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     mat_rp = bpy.data.materials.new("M_ENV1_Ring_IceParticles")
     mat_rp.use_nodes = True
     bs_rp = next(n for n in mat_rp.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    bs_rp.inputs["Base Color"].default_value = (0.76, 0.70, 0.58, 1.0)  # Matches Saturn's champagne ice rings!
-    bs_rp.inputs["Roughness"].default_value = 0.28
-    bs_rp.inputs["Metallic"].default_value = 0.12
-    # Zero self-emission so particles fall naturally into Saturn's real planetary shadow!
+    bs_rp.inputs["Base Color"].default_value = (0.62, 0.56, 0.46, 1.0)
+    bs_rp.inputs["Roughness"].default_value = 0.24
+    bs_rp.inputs["Metallic"].default_value = 0.16
     ob_rp.data.materials.append(mat_rp)
 
-    # 4. Distant Tiny Titan/Enceladus Shepherd Moon (lit by the exact same Sun!)
+    # 4. Distant Shepherd Moon (lit by the EXACT same 5.2 Sun -> matches Saturn's crescent!)
     moon_pos = cam_pos + cam_fwd * 4400.0 + cam_right * (0.62 * 3168.0) + cam_up * (0.54 * 1534.0)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=56.0)
@@ -476,24 +533,37 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     mat_m = bpy.data.materials.new("M_ENV1_Moon")
     mat_m.use_nodes = True
     bs_m = next(n for n in mat_m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    bs_m.inputs["Base Color"].default_value = (0.48, 0.44, 0.38, 1.0)
+    bs_m.inputs["Base Color"].default_value = (0.36, 0.33, 0.28, 1.0)
     bs_m.inputs["Roughness"].default_value = 0.92
     ob_m.data.materials.append(mat_m)
 
-    # 5. SINGLE UNIFIED PHYSICAL SUN LIGHTING BOTH SHIP AND SATURN IDENTICALLY!
-    #    (NO fake disconnected extra ship key light -> 100% physically coherent deep-space lighting!)
-    _add_sun_light(col, "ENV1_STAR_SUN", sun_ray_dir, energy=1.75, color=(1.0, 0.95, 0.88), angle_deg=0.45)
-    # Only a whisper-subtle warm-champagne Saturn-shine bounce from Saturn below-left so ship underside stays legible!
-    planet_bounce_pos = ship_center + cam_right * (-18.0) - cam_up * 26.0 - cam_fwd * 14.0
-    _add_area_light(col, "ENV1_SATURN_BOUNCE", planet_bounce_pos, ship_center, energy=5200.0, color=(0.76, 0.68, 0.56), size_x=48.0, size_y=40.0)
+    # 5. HIGH-IMPACT UNIFIED CINEMATIC LIGHTING RIG:
+    #    A) ONE BLAZING HARSH SOLAR KEY (6.8, 0.32° sharp space shadows!) lighting Ship, Saturn, Rings & Moon identically!
+    _add_sun_light(col, "ENV1_STAR_SUN", sun_ray_dir, energy=6.8, color=(1.0, 0.94, 0.84), angle_deg=0.32)
+    #    B) PHYSICALLY MOTIVATED SATURN-SHINE BOUNCE from Saturn's sunlit left-lower golden disk up onto ship belly & dark cargo!
+    planet_bounce_pos = ship_center + cam_right * (-16.0) - cam_up * 26.0 - cam_fwd * 14.0
+    _add_area_light(col, "ENV1_SATURN_BOUNCE", planet_bounce_pos, ship_center, energy=11000.0, color=(0.90, 0.76, 0.54), size_x=48.0, size_y=40.0)
+    #    C) PHYSICALLY MOTIVATED AFT CYAN THRUSTER SPILL RIM (matches blazing blue-white plasma exhaust, carves aft armor chamfers!)
+    thruster_rim_pos = ship_center + Vector((14.0, 29.0, 4.0))
+    _add_area_light(col, "ENV1_THRUSTER_SPILL_RIM", thruster_rim_pos, ship_center + Vector((6.0, 12.0, 2.0)), energy=11500.0, color=(0.24, 0.80, 1.0), size_x=14.0, size_y=12.0)
 
-    _set_beam_params(density=0.0052, anisotropy=0.76)
+    # Boost forward/skid searchlights slightly so golden beams punch boldly even under strong solar key!
+    for name, mult in [
+        ("HL_S1a_cpk_roof_SPOT", 1.45), ("HL_S1a_cpk_roof_SPOT_L", 1.45),
+        ("HL_S1b_cpk_chin_SPOT", 1.45), ("HL_S1b_cpk_chin_SPOT_L", 1.45),
+        ("HL_S2a_ldg_bottom_SPOT", 1.35), ("HL_S2a_ldg_bottom_SPOT_L", 1.35),
+    ]:
+        ob_l = bpy.data.objects.get(name)
+        if ob_l and ob_l.type == "LIGHT":
+            ob_l.data.energy = min(ob_l.data.energy * mult, 22000.0)
+
+    _set_beam_params(density=0.0056, anisotropy=0.76)
     sc.cycles.volume_bounces = 0
     sc.cycles.volume_step_rate = 1.5
     sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Medium High Contrast"
-    sc.view_settings.exposure = -0.18
-    _set_compositor(glare_thresh=2.4, glare_str=0.22, lift=(0.994, 0.996, 1.004), gamma=(1.00, 1.00, 1.00), gain=(1.016, 1.006, 0.992))
+    sc.view_settings.look = "AgX - Punchy"
+    sc.view_settings.exposure = -0.02
+    _set_compositor(glare_thresh=2.6, glare_str=0.28, lift=(0.992, 0.996, 1.006), gamma=(1.004, 1.002, 1.000), gain=(1.025, 1.010, 0.988))
     return col
 
 
