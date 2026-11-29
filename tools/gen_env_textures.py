@@ -1,0 +1,378 @@
+# -*- coding: utf-8 -*-
+"""
+tools/gen_env_textures.py
+生成三套电影级背景所需的定制高分辨率贴图（写入 build/textures/env/）：
+  1. env_space_starfield_4k.png   (4096x2048 真实倾斜银道面 + 暗尘埃带 + 幂律黑体星等星场)
+  2. env_planet_gas_giant_4k.png  (4096x2048 卡西尼风格气态巨行星纬向急流云带 + 反气旋风暴眼)
+  3. env_planet_rings_2k.png      (2048x64   140+ 细密冰晶环带 + 卡西尼缝隙与恩克缝隙 RGBA)
+  4. env_storm_sky_4k.png         (4096x2048 外星平流层冷青暮光天顶 + 高空卷云丝)
+全部基于三维单位球面坐标或非周期物理分布计算，杜绝极点畸变与平铺重复感。
+"""
+import math
+import os
+import time
+import numpy as np
+from PIL import Image, ImageFilter
+
+OUT_DIR = r"X:\General-Project\Space-Ship\build\textures\env"
+
+
+def _hash_noise_3d(x, y, z, seed=0):
+    """Fast smooth value noise on 3D coords (trilinear interpolation, zero polar seams)."""
+    xi = np.floor(x).astype(np.int32)
+    yi = np.floor(y).astype(np.int32)
+    zi = np.floor(z).astype(np.int32)
+    xf = x - xi
+    yf = y - yi
+    zf = z - zi
+    u = xf * xf * (3.0 - 2.0 * xf)
+    v = yf * yf * (3.0 - 2.0 * yf)
+    w = zf * zf * (3.0 - 2.0 * zf)
+
+    def h(ix, iy, iz):
+        with np.errstate(over="ignore"):
+            n = (
+                ix.astype(np.uint32) * np.uint32(374761393)
+                + iy.astype(np.uint32) * np.uint32(668265263)
+                + iz.astype(np.uint32) * np.uint32(2147483647)
+                + np.uint32((seed * 1597334677) & 0xFFFFFFFF)
+            )
+            n = (n ^ (n >> np.uint32(13))) * np.uint32(1274126177)
+            n = n ^ (n >> np.uint32(16))
+        return (n & np.uint32(0xFFFFFF)).astype(np.float32) / float(0x1000000)
+
+    c000 = h(xi, yi, zi)
+    c100 = h(xi + 1, yi, zi)
+    c010 = h(xi, yi + 1, zi)
+    c110 = h(xi + 1, yi + 1, zi)
+    c001 = h(xi, yi, zi + 1)
+    c101 = h(xi + 1, yi, zi + 1)
+    c011 = h(xi, yi + 1, zi + 1)
+    c111 = h(xi + 1, yi + 1, zi + 1)
+
+    c00 = c000 * (1.0 - u) + c100 * u
+    c10 = c010 * (1.0 - u) + c110 * u
+    c01 = c001 * (1.0 - u) + c101 * u
+    c11 = c011 * (1.0 - u) + c111 * u
+    c0 = c00 * (1.0 - v) + c10 * v
+    c1 = c01 * (1.0 - v) + c11 * v
+    return c0 * (1.0 - w) + c1 * w
+
+
+def fbm_3d(x, y, z, octaves=5, lacunarity=2.15, gain=0.52, seed=11):
+    val = np.zeros_like(x, dtype=np.float32)
+    amp = 0.5
+    freq = 1.0
+    norm = 0.0
+    for i in range(octaves):
+        val += amp * _hash_noise_3d(x * freq, y * freq, z * freq, seed=seed + i * 37)
+        norm += amp
+        freq *= lacunarity
+        amp *= gain
+    return val / max(norm, 1e-6)
+
+
+def sphere_dirs(w, h):
+    u = (np.arange(w, dtype=np.float32) + 0.5) / w
+    v = (np.arange(h, dtype=np.float32) + 0.5) / h
+    lon = (u - 0.5) * (2.0 * math.pi)
+    lat = (0.5 - v) * math.pi  # +pi/2 at top, -pi/2 at bottom
+    clat = np.cos(lat)[:, None]
+    slat = np.sin(lat)[:, None]
+    clon = np.cos(lon)[None, :]
+    slon = np.sin(lon)[None, :]
+    dx = clat * clon
+    dy = clat * slon
+    dz = np.broadcast_to(slat, (h, w)).copy()
+    return dx, dy, dz
+
+
+def gen_space_starfield():
+    """4096x2048 equirectangular realistic galactic sky dome."""
+    t0 = time.time()
+    W, H = 4096, 2048
+    # Compute smooth nebula & galactic dust at 1024x512 then bicubic upsample (smooth & fast!)
+    sw, sh = 1024, 512
+    dx, dy, dz = sphere_dirs(sw, sh)
+
+    # Tilted galactic plane normal (inclined ~34 deg for dramatic diagonal sweep)
+    gn = np.array([0.36, -0.44, 0.822], dtype=np.float32)
+    gn /= np.linalg.norm(gn)
+    g_lat = dx * gn[0] + dy * gn[1] + dz * gn[2]  # [-1, 1]
+    band = np.exp(-((g_lat / 0.24) ** 2)).astype(np.float32)
+    band_wide = np.exp(-((g_lat / 0.52) ** 2)).astype(np.float32)
+
+    # Domain-warped wispy nebula filaments (non-repetitive multi-scale warp)
+    wx = fbm_3d(dx * 2.4 + 3.1, dy * 2.4 - 1.7, dz * 2.4 + 0.9, octaves=4, seed=101)
+    wy = fbm_3d(dx * 2.4 - 2.3, dy * 2.4 + 4.2, dz * 2.4 - 1.4, octaves=4, seed=202)
+    wz = fbm_3d(dx * 2.4 + 1.5, dy * 2.4 + 0.6, dz * 2.4 + 3.8, octaves=4, seed=303)
+
+    wisps = fbm_3d(
+        dx * 3.8 + (wx - 0.5) * 2.4,
+        dy * 3.8 + (wy - 0.5) * 2.4,
+        dz * 3.8 + (wz - 0.5) * 2.4,
+        octaves=5, seed=404,
+    )
+    # Dark molecular dust rift slicing through the Milky Way core
+    dust_raw = fbm_3d(
+        dx * 5.2 + (wy - 0.5) * 1.9,
+        dy * 5.2 - (wz - 0.5) * 1.9,
+        dz * 5.2 + (wx - 0.5) * 1.9,
+        octaves=5, seed=505,
+    )
+    dust_rift = np.clip((dust_raw - 0.44) * 3.2, 0.0, 1.0) * np.exp(-((g_lat / 0.13) ** 2))
+    dust_att = 1.0 - 0.78 * dust_rift
+
+    # Subtle localized teal/indigo & warm-core glow pockets (no loud rainbow colors!)
+    glow_cool = np.clip((wisps - 0.42) * 2.2, 0.0, 1.0) ** 1.6 * band_wide * dust_att
+    glow_core = np.clip((wisps - 0.50) * 2.6, 0.0, 1.0) ** 2.0 * band * dust_att
+
+    # Deep astronomical indigo-black base (never muddy, never neon)
+    r = 0.004 + glow_cool * 0.032 + glow_core * 0.078
+    g = 0.007 + glow_cool * 0.058 + glow_core * 0.072
+    b = 0.014 + glow_cool * 0.095 + glow_core * 0.092
+
+    # Upsample smooth background to 4096x2048
+    bg_small = np.stack([r, g, b], axis=-1)
+    bg_small_u8 = np.clip(bg_small * 255.0, 0, 255).astype(np.uint8)
+    bg_img = Image.fromarray(bg_small_u8, mode="RGB").resize((W, H), Image.Resampling.BICUBIC)
+    canvas = np.asarray(bg_img, dtype=np.float32) / 255.0
+
+    # Add 14,000 physically distributed stars (power-law magnitude + galactic concentration + blackbody color)
+    rng = np.random.default_rng(20261129)
+    n_stars = 14000
+    # 60% concentrated near galactic plane, 40% uniform sphere
+    n_gal = int(n_stars * 0.62)
+    n_iso = n_stars - n_gal
+
+    # Build orthonormal basis for galactic plane
+    ref = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+    t1 = np.cross(gn, ref); t1 /= np.linalg.norm(t1)
+    t2 = np.cross(gn, t1)
+
+    ang_g = rng.uniform(0, 2 * math.pi, n_gal).astype(np.float32)
+    lat_g = rng.normal(0.0, 0.16, n_gal).clip(-1.45, 1.45).astype(np.float32)
+    cg = np.cos(lat_g)
+    dirs_g = (
+        (cg * np.cos(ang_g))[:, None] * t1[None, :]
+        + (cg * np.sin(ang_g))[:, None] * t2[None, :]
+        + np.sin(lat_g)[:, None] * gn[None, :]
+    )
+
+    z_i = rng.uniform(-1.0, 1.0, n_iso).astype(np.float32)
+    a_i = rng.uniform(0, 2 * math.pi, n_iso).astype(np.float32)
+    r_i = np.sqrt(np.maximum(0.0, 1.0 - z_i * z_i))
+    dirs_i = np.stack([r_i * np.cos(a_i), r_i * np.sin(a_i), z_i], axis=-1)
+
+    dirs = np.concatenate([dirs_g, dirs_i], axis=0)
+    lons = np.arctan2(dirs[:, 1], dirs[:, 0])
+    lats = np.arcsin(np.clip(dirs[:, 2], -1.0, 1.0))
+    px = ((lons / (2.0 * math.pi) + 0.5) * W).astype(np.int32) % W
+    py = ((0.5 - lats / math.pi) * H).astype(np.int32).clip(1, H - 2)
+
+    # Power-law brightness (most faint pinpoint, few luminous)
+    u_mag = rng.uniform(0.0, 1.0, n_stars).astype(np.float32)
+    bri = (0.08 + 0.92 * (u_mag ** 5.2))
+
+    # Realistic blackbody spectral classes
+    palette = np.array([
+        [0.68, 0.82, 1.00],  # O/B blue-white
+        [0.86, 0.92, 1.00],  # A cool white
+        [1.00, 0.98, 0.94],  # F pure white
+        [1.00, 0.92, 0.78],  # G pale gold
+        [1.00, 0.80, 0.60],  # K warm amber
+    ], dtype=np.float32)
+    cls_idx = rng.choice(len(palette), size=n_stars, p=[0.22, 0.30, 0.24, 0.16, 0.08])
+    cols = palette[cls_idx] * bri[:, None]
+
+    # Plot pinpoint stars
+    np.add.at(canvas, (py, px), cols)
+    # Soft 1-px halo for medium-bright stars
+    med = bri > 0.26
+    for dy_o, dx_o, wgt in [(-1, 0, 0.35), (1, 0, 0.35), (0, -1, 0.35), (0, 1, 0.35),
+                             (-1, -1, 0.14), (1, 1, 0.14), (-1, 1, 0.14), (1, -1, 0.14)]:
+        np.add.at(canvas, ((py[med] + dy_o).clip(0, H - 1), (px[med] + dx_o) % W), cols[med] * wgt)
+
+    # Delicate optical Airy bloom + tiny diffraction cross for ~24 hero stars
+    hero_idx = np.where(bri > 0.78)[0][:28]
+    for i in hero_idx:
+        cx, cy = int(px[i]), int(py[i])
+        c = cols[i]
+        for rad in range(1, 7):
+            att = math.exp(-rad * 0.62) * 0.45
+            canvas[max(0, cy - rad), cx] += c * att
+            canvas[min(H - 1, cy + rad), cx] += c * att
+            canvas[cy, (cx - rad) % W] += c * att
+            canvas[cy, (cx + rad) % W] += c * att
+
+    out_path = os.path.join(OUT_DIR, "env_space_starfield_4k.png")
+    Image.fromarray(np.clip(canvas * 255.0, 0, 255).astype(np.uint8), mode="RGB").save(out_path, optimize=False)
+    print(f"Saved {out_path} ({time.time()-t0:.2f}s)")
+
+
+def gen_gas_giant_planet():
+    """4096x2048 Cassini-style banded ice/steel-ochre gas giant planet texture."""
+    t0 = time.time()
+    W, H = 2048, 1024  # 2K crisp smooth fluid bands, upsampled cleanly to 4K
+    dx, dy, dz = sphere_dirs(W, H)
+
+    # Domain-warped zonal jet turbulence (shear stretched horizontally along longitude!)
+    shear1 = fbm_3d(dx * 3.5, dy * 3.5, dz * 11.0, octaves=5, seed=701)
+    shear2 = fbm_3d(dx * 7.5 + shear1 * 1.4, dy * 7.5 - shear1 * 1.4, dz * 22.0 + shear1 * 0.6, octaves=4, seed=702)
+    fine_eddy = fbm_3d(dx * 14.0 + shear2 * 1.2, dy * 14.0 + shear1 * 1.2, dz * 32.0, octaves=4, seed=703)
+
+    # Warped latitude coordinate for non-uniform atmospheric belts
+    lat_w = dz + (shear1 - 0.5) * 0.14 + (shear2 - 0.5) * 0.055 + (fine_eddy - 0.5) * 0.018
+
+    # Asymmetric multi-frequency zonal belts (cool steel-blue, pale ice-cream, muted slate-teal, subtle ochre band)
+    band_sig = (
+        0.50
+        + 0.22 * np.sin(lat_w * 15.5 + 0.4)
+        + 0.14 * np.sin(lat_w * 31.0 - 1.2)
+        + 0.09 * np.cos(lat_w * 54.0 + shear2 * 3.2)
+        + 0.06 * np.sin(lat_w * 92.0 + fine_eddy * 4.0)
+    )
+    band_sig = np.clip(band_sig, 0.0, 1.0)
+
+    # Polar darkening / deep slate vortex near poles
+    polar = np.clip((np.abs(dz) - 0.62) / 0.38, 0.0, 1.0) ** 1.5
+
+    # Palette stops (cinematic ice-giant / Saturnian muted realism)
+    p0 = np.array([0.11, 0.16, 0.23], dtype=np.float32)  # Deep slate-blue belt
+    p1 = np.array([0.24, 0.34, 0.44], dtype=np.float32)  # Steel cyan-grey zone
+    p2 = np.array([0.52, 0.58, 0.64], dtype=np.float32)  # Pale icy cloud deck
+    p3 = np.array([0.66, 0.62, 0.56], dtype=np.float32)  # Muted warm-cream ammonia band
+    p_pole = np.array([0.08, 0.13, 0.20], dtype=np.float32)
+
+    img = np.zeros((H, W, 3), dtype=np.float32)
+    for c in range(3):
+        t = band_sig
+        col = np.where(
+            t < 0.35,
+            p0[c] + (p1[c] - p0[c]) * (t / 0.35),
+            np.where(
+                t < 0.72,
+                p1[c] + (p2[c] - p1[c]) * ((t - 0.35) / 0.37),
+                p2[c] + (p3[c] - p2[c]) * ((t - 0.72) / 0.28),
+            ),
+        )
+        col = col * (1.0 - 0.65 * polar) + p_pole[c] * (0.65 * polar)
+        img[:, :, c] = col
+
+    # Add 3 asymmetric anticyclonic storm ovals (swirling eyes)
+    u_g = np.linspace(0, 1, W, dtype=np.float32)[None, :]
+    v_g = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+    for su, sv, rx, ry, scol in [
+        (0.36, 0.38, 0.042, 0.022, np.array([0.74, 0.64, 0.54])),
+        (0.62, 0.56, 0.028, 0.015, np.array([0.64, 0.72, 0.78])),
+        (0.48, 0.29, 0.019, 0.011, np.array([0.16, 0.24, 0.33])),
+    ]:
+        du = ((u_g - su + 0.5) % 1.0 - 0.5) / rx
+        dv = (v_g - sv) / ry
+        r2 = du * du + dv * dv
+        eye = np.exp(-r2 * 1.8) * (0.75 + 0.25 * np.sin(np.sqrt(r2 + 1e-4) * 9.0 + fine_eddy * 3.0))
+        for c in range(3):
+            img[:, :, c] = img[:, :, c] * (1.0 - 0.65 * eye) + scol[c] * (0.65 * eye)
+
+    # Subtle micro cloud crispness
+    img *= (0.93 + 0.14 * fine_eddy)[:, :, None]
+    out_img = Image.fromarray(np.clip(img * 255.0, 0, 255).astype(np.uint8), mode="RGB").resize(
+        (4096, 2048), Image.Resampling.BICUBIC
+    )
+    out_path = os.path.join(OUT_DIR, "env_planet_gas_giant_4k.png")
+    out_img.save(out_path, optimize=False)
+    print(f"Saved {out_path} ({time.time()-t0:.2f}s)")
+
+
+def gen_planet_rings():
+    """2048x64 radial icy planetary rings with Cassini & Encke gaps (RGBA)."""
+    t0 = time.time()
+    W, H = 2048, 64
+    r = np.linspace(0.0, 1.0, W, dtype=np.float32)  # 0 = inner edge, 1 = outer edge
+
+    # Multi-frequency fine concentric ringlets
+    rng = np.random.default_rng(4207)
+    alpha = np.zeros(W, dtype=np.float32)
+    # C-ring (faint inner dusty band 0.06..0.24)
+    c_mask = np.clip((r - 0.05) / 0.04, 0, 1) * np.clip((0.25 - r) / 0.03, 0, 1)
+    alpha += c_mask * (0.14 + 0.08 * np.sin(r * 210.0) + 0.05 * np.cos(r * 530.0))
+    # B-ring (dense bright icy main band 0.24..0.60)
+    b_mask = np.clip((r - 0.23) / 0.025, 0, 1) * np.clip((0.61 - r) / 0.018, 0, 1)
+    alpha += b_mask * (0.62 + 0.18 * np.sin(r * 145.0) + 0.12 * np.cos(r * 410.0) + 0.09 * np.sin(r * 980.0))
+    # Cassini Division gap (0.61..0.68 -> nearly transparent!)
+    # A-ring (medium icy outer band 0.68..0.93)
+    a_mask = np.clip((r - 0.67) / 0.015, 0, 1) * np.clip((0.94 - r) / 0.025, 0, 1)
+    alpha += a_mask * (0.42 + 0.14 * np.cos(r * 190.0) + 0.10 * np.sin(r * 620.0))
+    # Encke gap sharp slit around 0.87
+    encke = np.exp(-((r - 0.875) / 0.008) ** 2)
+    alpha *= (1.0 - 0.92 * encke)
+    # Thin outer F-ring filament at 0.965
+    alpha += 0.35 * np.exp(-((r - 0.965) / 0.005) ** 2)
+
+    # Add fine stochastic radial micro-ringlets
+    micro = np.convolve(rng.uniform(-0.12, 0.12, W + 4), np.ones(5) / 5.0, mode="valid")
+    alpha = np.clip(alpha + micro * (alpha > 0.05), 0.0, 0.88)
+
+    # Radial color variation (icy pearl-blue to pale dusty champagne)
+    warm = 0.5 + 0.5 * np.sin(r * 38.0 + 1.1)
+    cr = (0.58 + 0.22 * warm + 0.12 * b_mask).clip(0, 1)
+    cg = (0.66 + 0.16 * warm + 0.10 * b_mask).clip(0, 1)
+    cb = (0.76 + 0.08 * (1.0 - warm) + 0.08 * b_mask).clip(0, 1)
+
+    rgba = np.zeros((H, W, 4), dtype=np.uint8)
+    rgba[:, :, 0] = (cr * 255.0).astype(np.uint8)[None, :]
+    rgba[:, :, 1] = (cg * 255.0).astype(np.uint8)[None, :]
+    rgba[:, :, 2] = (cb * 255.0).astype(np.uint8)[None, :]
+    rgba[:, :, 3] = (alpha * 255.0).astype(np.uint8)[None, :]
+
+    out_path = os.path.join(OUT_DIR, "env_planet_rings_2k.png")
+    Image.fromarray(rgba, mode="RGBA").save(out_path, optimize=False)
+    print(f"Saved {out_path} ({time.time()-t0:.2f}s)")
+
+
+def gen_storm_sky():
+    """4096x2048 high-altitude alien gas-giant twilight stratosphere with wispy cirrus streaks."""
+    t0 = time.time()
+    sw, sh = 1024, 512
+    dx, dy, dz = sphere_dirs(sw, sh)
+
+    # Vertical atmospheric profile: abyss below (-1) -> glowing teal-slate horizon band (0..+0.08) -> deep indigo zenith (+1)
+    h_glow = np.exp(-(((dz - 0.02) / 0.16) ** 2))
+    upper_sky = np.clip(dz, 0.0, 1.0)
+    lower_abyss = np.clip(-dz, 0.0, 1.0)
+
+    # Directional distant sun-break glow in upper-left/far azimuth
+    sun_dir = np.array([-0.75, 0.55, 0.16], dtype=np.float32)
+    sun_dir /= np.linalg.norm(sun_dir)
+    s_dot = np.clip(dx * sun_dir[0] + dy * sun_dir[1] + dz * sun_dir[2], 0.0, 1.0)
+    sun_haze = (s_dot ** 5.0) * np.exp(-(((dz - 0.06) / 0.25) ** 2))
+
+    # High-altitude stretched cirrus streaks (stretched horizontally, non-repetitive)
+    w1 = fbm_3d(dx * 2.2, dy * 2.2, dz * 6.5, octaves=4, seed=901)
+    cirrus = fbm_3d(dx * 4.5 + w1 * 1.5, dy * 4.5 - w1 * 1.5, dz * 18.0, octaves=5, seed=902)
+    cirrus_mask = np.clip((cirrus - 0.46) * 2.6, 0.0, 1.0) * np.exp(-(((dz - 0.14) / 0.24) ** 2))
+
+    r = 0.010 + h_glow * 0.055 + sun_haze * 0.18 + cirrus_mask * 0.050 - lower_abyss * 0.008
+    g = 0.024 + h_glow * 0.115 + sun_haze * 0.22 + cirrus_mask * 0.085 - lower_abyss * 0.018
+    b = 0.045 + h_glow * 0.165 + sun_haze * 0.24 + cirrus_mask * 0.110 - lower_abyss * 0.032
+
+    img = np.stack([np.clip(r, 0.002, 1.0), np.clip(g, 0.005, 1.0), np.clip(b, 0.010, 1.0)], axis=-1)
+    out_img = Image.fromarray((img * 255.0).astype(np.uint8), mode="RGB").resize(
+        (4096, 2048), Image.Resampling.BICUBIC
+    )
+    out_path = os.path.join(OUT_DIR, "env_storm_sky_4k.png")
+    out_img.save(out_path, optimize=False)
+    print(f"Saved {out_path} ({time.time()-t0:.2f}s)")
+
+
+def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
+    gen_space_starfield()
+    gen_gas_giant_planet()
+    gen_planet_rings()
+    gen_storm_sky()
+    print("ALL ENV TEXTURES GENERATED OK")
+
+
+if __name__ == "__main__":
+    main()
