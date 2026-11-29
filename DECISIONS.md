@@ -4,6 +4,66 @@
 
 ---
 
+## D051 · 三套 360° 暗调 3D 环境预设、卡西尼土星终版（v7）与单文件分享打包规范
+
+- 时间：2026-11-29 07:43（完成 3 套 360° 环境迭代、土星 v7 终版定型、4K 512spp 主镜头出图与独立分享包冒烟验收后定规）
+- 问题：
+  1. 早期环境尝试过表面多面球堆云（`storm_cloud` 显假像灰蘑菇）、圆锥玄武岩与发光球热泉（`deep_abyss` 像纸杯蛋糕）、卡通小行星与空心 `Emission` 大气壳（`deep_space` 像发光弹珠），以及多套独立日光灯与行星受光方向冲突、低分辨率行星贴图在长焦镜头下显像素块等问题；
+  2. 中文版 Blender GUI 中默认节点名为 `"原理化 BSDF"`，按英文 `"Principled BSDF"` 字典键查找直接抛 `KeyError`；新摄像机默认 `clip_end = 1000 m` 会裁剪掉远景土星；第三方 `Render Raw` 插件误触后会改写色彩管理并残留外部库引用 `render_raw_nodes_4-5.blend`，直接发给外部群友会导致缺库或眩光异常。
+- 决定：
+  1. **全 3D 低照电影环境体系（`tools/gen_env_textures.py` + `tools/build_env_presets.py`）**：保留三套独立可切换 360° 暗调 3D 环境预设——`deep_space`（卡西尼土星）、`storm_cloud`（暗夜真 3D 体积域扭曲云海与雷暴闪电）、`deep_abyss`（连续阶梯玄武岩裂谷 + 无缝渐变锥体丁达尔光柱 + 海雪微粒），所有着色器节点查找统一采用语言无关的 `n.type == "BSDF_PRINCIPLED"`。
+  2. **卡西尼土星 v7 终版定型（`ENV_01_DEEP_SPACE`）**：`256×128` 扁球体严格对齐冰环赤道，采用 **4K 宏观带纹 + 无限分辨率 3D 程序化开尔文-亥姆霍兹流体云带与微凹凸** 彻底消除近景像素化；外包指数衰减真 `Volume Scatter` 高空大气薄雾；星环由程序化颗粒 Voronoi + 4,500 颗仅布于 B/A 环内的真实 3D 冰粒构成；全场景统一单太阳主光 `ENV1_STAR_SUN`（能量 `6.8`）配微弱土星反照 `ENV1_SATURN_BOUNCE` 与喷焰轮廓补光，所有相机与 3D 视口统一设 `clip_end = 25000 m`。
+  3. **单文件外发打包硬标准**：对外分享包（`build/export/SpaceShip_v11_Saturn_Packed.blend`，同步封存为只读里程碑 `build/epochs/ship_v11_epoch3_final.blend`）必须满足：`pack_all()` 全量内嵌（`32/32` 贴图、`0` 空图）、剥离 `Render Raw` 等一切外部 `.blend` 库引用（`0` external libraries）、恢复原生 `AgX - Very High Contrast` 与标准 `Glare` 合成器、输出路径设相对 `//render_out/`、启用压缩写出（`34.77 MB`），并经隔离 `--factory-startup` 无头重开与渲染冒烟测试 0 报错方算验收通过。
+
+---
+
+## D050 · 方案 A 局部体积探照光束域与 Blender 4.5 Light Linking 隔离
+
+- 时间：2026-11-29 00:13（落地 `tools/build_hull_light_beams.py` 并经预览渲染验收后定规）
+- 问题：全局 `World Volume Scatter` 会把远景星空/土星雾化发灰、显著拖慢 Cycles 渲染，还会让非探照灯（日光、喷焰点光、红信标）全部泛出脏雾。
+- 决定：
+  1. 改用 **方案 A 局部体积盒域**：在 `08_HULL_LIGHT_BEAMS` 独立集合（可一键在 Outliner 开关）中创建紧包船体与光柱射程的 `HL_VOL_BEAM_DOMAIN`（挂接 `SHIP_ROOT` 随船运动），着色器边缘做 20% 平滑衰减消除硬盒边界；
+  2. 启用 Blender 4.5 原生 **Light Linking**（集合 `LL_EXCLUDE_BEAM_DOMAIN`），把全部 27 盏非探照光源从体积域排除，同时置 `world.cycles_visibility.scatter = False` 与 `volume_bounces = 0`，确保仅 12 盏船体探照灯 `HL_S*` 投射锐利丁达尔光束，背景纯净且渲染耗时几乎零增量。
+
+---
+
+## D049 · `MID08_*` 左舷（`-X`）镜像法线符号修复与 `1:1` 像素比核验
+
+- 时间：2026-11-28 11:54（4K 暗调主渲染排查左舷 `08` 管线消失与首版 3:2 压扁后定规）
+- 问题：
+  1. `MID_08` 原单侧材质（`modules/mat_B0_mid08.py`）使用 `MapRange(Normal.X, 0.25, 0.50)` 遮蔽内面；在整船合龙镜像至左舷 `-X` 后，左舷外立面 `Normal.X ≈ -1.0`，导致 4 个 `MID08_*` 材质共 7 处遮罩归零，左舷 `08` 全部 4K 装甲浮雕、45° 检修盖、连接颈管线与战损消失；
+  2. 活 GUI 曾残留 `pixel_aspect_x=3.0, pixel_aspect_y=2.0`，造成首张 4K 渲染图横向严重压扁。
+- 决定：
+  1. 将 `MID08_*` 外向法线遮罩统一改为 `SIGN(MIRROR_ORIGIN_X0.X) * TexCoord.Normal.X`（活 GUI 4 材质 / 7 遮罩热修验收通过，并已同步写回 `modules/mat_B0_mid08.py` 与 `modules/mat_ship_core.py::fix_mid08_mirror_normals()`，兼顾单件与整船双舷镜像且满足 D042 Object-Space 锁死）；
+  2. 所有出图脚本与活 GUI 强制校验 `pixel_aspect_x = pixel_aspect_y = 1.0`。
+
+---
+
+## D048 · 活 GUI 方案 B 视口性能优化、冗余 Action 清理与 9877 桌面安全重启
+
+- 时间：2026-11-28 10:48（实测 GUI RSS 达 3.68 GB 且视口交互卡顿后执行优化与重启）
+- 问题：常开 GUI 连续编辑后内存升至 `3680.2 MB`，且 `preview_samples=4096`、37 个 Shader AO 节点 `samples=8`、172 条 Action 中存在 162 条全帧数值恒定的冗余曲线，导致视口旋转卡顿与 depsgraph 开销过大。
+- 决定：
+  1. **只降视口开销、不降最终渲染画质**：设 `preview_samples 4096→64` + OPTIX 视口降噪 + `preview_pixel_size='2'` + `use_compositor='CAMERA'` + 37 个 AO `8→2` + `bounces 6/3/3/6/0` + 视口 `texture_limit='2048'`（最终 F12 渲染仍走完整 4K）；
+  2. **无损清洗恒定冗余 Action**：移除 162 条无变化 Action，仅保留 10 个有效运动对象动画（6 个抽样帧验证变换矩阵最大漂移 `0.0`），同步留档备份 `build/gui/_archive/before_perf_opt_202611281045.blend`；
+  3. 优雅退出旧进程并经 9877 桌面通道重拉 GUI（11.78s，RSS `3680.2 MB → 1286.7 MB` / **-65.0%**，9876 往返 `69.8 ms`）。
+
+---
+
+## D047 · `08_HULL_LIGHTS` 暖金重工船体灯体系、Blender 4.5 Glare 接口与活 GUI `undo_push` 铁律
+
+- 时间：2026-11-28 10:40（完成船体灯光 v2 热更入活 GUI 并修复 `Ctrl+Z` 回滚隐患后定规）
+- 问题：
+  1. 重工星舰在暗调深空下需通过高辨识度暖金功能灯具、航行红信标与微弱嵌缝自发光支撑体量尺度；
+  2. Blender 4.5 的 `CompositorNodeGlare` 将旧版属性（`threshold` / `mix` / `size`）迁至输入端口（`inputs["Threshold"]` 等），旧写法静默失效且配合 `AgX` 易过曝；
+  3. 经 9876 `execute_code` 向活 GUI 批量注入物体后若不推 Undo 步骤，用户按一次 `Ctrl+Z` 会把整批脚本注入的灯具一并撤回。
+- 决定：
+  1. 新建 `tools/gen_tex_hull_emissive.py`（3 张 4K 嵌缝自发光贴图）与 `tools/build_hull_lights.py`，构建 `08_HULL_LIGHTS` 集合（15 个雕塑灯具 + 34 盏实光：6 对多角度探照/聚光灯、4 组对接环槽灯、9 盏笼罩红信标、尾双芯青格栅灯、5 处暗槽内照 + 驾驶舱适中暖白内照），并挂接 `SHIP_ROOT` 随船运动；
+  2. 合成器节点按 Blender 4.5 端口 API 编写并配合 `AgX` 校准曝光；
+  3. **活 GUI 注入铁律**：所有经 9876 对活 GUI 执行写操作的脚本，末尾必须调用 `bpy.ops.ed.undo_push(message=...)` 落盘撤回点，并在大改前先 `save_as_mainfile(..., copy=True)` 留档。
+
+---
+
 ## D046 · GUI 手 K 动画绝对保护红线 & 热更贴图缓存清除规范
 
 - 时间：2026-11-28 05:25（修完 GUI 热更空图 `[0, 0]` 与旧 GPU 缓存问题后定规）

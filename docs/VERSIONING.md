@@ -9,19 +9,21 @@
 3. 快照名带编号和一句话描述，不要只写 v1/v2
 4. 快照只在关键节点存（形态确定、配色确定、结构确定），不是每改一个数字都存
 
-## 全船里程碑与 `v11` 封版快照（2026-11-28 09:35 更新）
+## 全船里程碑与 `v11` Epoch 1–3 封版快照（2026-11-29 07:55 更新）
 
-| 文件（`build/epochs/`） | 状态 | 说明 |
+| 文件（`build/epochs/` 及 `build/export/`） | 状态 | 说明 |
 |---|---|---|
-| `ship_v11_anim20s.blend` | **现行动画快照（只读留底）** | 44.99 MB / 172 条 Action，老大在 GUI 手 K 的 20s 矢量倾转动画 + 隐藏部件状态（经 `copy=True` 无损备份） |
-| `ship_v11_epoch2_damaged.blend` | **现行战损标杆封版** | 8 总成 / 141 镜像网格 / 292,380 tris / 15 `PIVOT_*` / 5 级深灰 / 5 大区 4K SDF 细节 + 4 处单侧 Logo + 烤漆钢集装箱全 packed |
-| `ship_v11_epoch2_textured.blend` | **现行标准服役封版** | 同上（`damaged=False`，干净服役状态） |
-| `ship_v11_epoch1_clay_done.blend` | **现行白模封版** | `v11` 8 总成白模标准版（0 非流形 / 0 退化 / 0 意外 BVH 穿插） |
-| `_archive/ship_v10_*.blend` | 历史可回退 | D040 7 总成结构深化版（不含 R8 着陆滑撬与 R9 下探三货箱） |
-| `_archive/ship_core6_*.blend` | 历史可回退 | 早期 6 总成通宵封版 |
-| `_archive/mid08_epoch*.blend` | 历史标杆 | `08` 侧甲单件封版 |
+| `build/epochs/ship_v11_epoch3_final.blend` | **Epoch 3 终版封存（只读里程碑）** | `34.77 MB` 压缩（SHA-256 `738e811ea3339b09`）；`238` 对象 / `32/32` 贴图全 packed / `0` 外部库 / `10` 条有效运动 Action；集齐 `v11` 8 总成 + 20s 动画 + 左舷法线修复 + 暖金船体灯 + Light Linking 体积光束 + 卡西尼土星 v7 + `AgX - Very High Contrast` |
+| `build/export/SpaceShip_v11_Saturn_Packed.blend` | **单文件群友分享成品包** | 与 `ship_v11_epoch3_final.blend` 字节级完全一致，专供外部直接拖拽发送与开箱 F12 渲染（说明见 `build/export/README.md`） |
+| `build/epochs/ship_v11_anim20s.blend` | **纯棚拍 20s 动画基线（只读）** | `44.95 MB` / `226` 对象 / 49 船体灯件 / `10` 条有效运动 Action（已清理 162 条恒定冗余 Action 并经方案 B 视口优化，不含太空环境） |
+| `build/epochs/ship_v11_epoch2_damaged.blend` | **Epoch 2 战损标杆封版** | 8 总成 / 141 镜像网格 / 292,380 tris / 15 `PIVOT_*` / 5 级深灰 / 5 大区 4K SDF 细节 + 4 处单侧 Logo + 烤漆钢集装箱 + 船体灯全 packed |
+| `build/epochs/ship_v11_epoch2_textured.blend` | **Epoch 2 标准服役封版** | 同上（`damaged=False`，干净服役状态） |
+| `build/epochs/ship_v11_epoch1_clay_done.blend` | **Epoch 1 白模封版** | `v11` 8 总成白模标准版（0 非流形 / 0 退化 / 0 意外 BVH 穿插） |
+| `build/epochs/_archive/ship_v10_*.blend` | 历史可回退 | D040 7 总成结构深化版（不含 R8 着陆滑撬与 R9 下探三货箱） |
+| `build/epochs/_archive/ship_core6_*.blend` | 历史可回退 | 早期 6 总成通宵封版 |
+| `build/epochs/_archive/mid08_epoch*.blend` | 历史标杆 | `08` 侧甲单件封版 |
 
-> **历史归档路径（2026-11-28 整理，零硬删）**：旧 GUI 备份在 `build/gui/_archive/`（92 文件）、旧单件迭代在 `build/samples/_archive/`（109 文件）、旧里程碑在 `build/epochs/_archive/`（18 文件）、旧成品图在 `renders/final/_archive/`（20 文件）。
+> **历史归档路径（2026-11-29 终版整理，零硬删）**：旧 GUI 备份在 `build/gui/_archive/`（95 文件）、旧单件迭代与 R8/R9b QA 杂项在 `build/samples/_archive/`（118 文件）、旧里程碑与 `.blend1` 在 `build/epochs/_archive/`（20 文件）、旧成品与迭代渲染在 `renders/final/_archive/`（32 文件）、早期根部调试日志在 `renders/_archive_logs/`（10 文件）。
 
 ---
 

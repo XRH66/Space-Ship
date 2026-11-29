@@ -1,7 +1,17 @@
 # tools/ 索引
 
-> 更新：2026-11-28 09:35（America/Los_Angeles）　维护：主控
-> 项目已接入 Git（分支 `main`）；大资产与版本快照同时靠 `modules/versions/`、`build/samples/`、`build/epochs/` 与本索引留档。
+> 更新：2026-11-29 07:55（America/Los_Angeles）　维护：主控
+> 项目已接入 Git（分支 `main`）；大资产与版本快照同时靠 `modules/versions/`、`build/samples/`、`build/epochs/`、`build/export/` 与本索引留档。
+
+## Epoch 3 船体灯光、体积光束与三套 360° 3D 环境管线（现行终版）
+
+| 文件 | 干什么 | 怎么用 |
+|---|---|---|
+| `gen_tex_hull_emissive.py` | 生成全船 3 张 4K 嵌缝自发光贴图（`top_fwd_emissive` / `top_spd_emissive` / `side_fwd_pod_emissive`） | `python tools/gen_tex_hull_emissive.py` |
+| `build_hull_lights.py` | 构建 `08_HULL_LIGHTS` 暖金重工船体灯体系（15 灯具 + 34 实光 + Blender 4.5 `Glare` + `undo_push`，挂接 `SHIP_ROOT`） | 无头或 9876 `execute_code` 调用 `apply_hull_lights(...)` |
+| `build_hull_light_beams.py` | 方案 A 局部体积探照光束域（`08_HULL_LIGHT_BEAMS` + Blender 4.5 Light Linking `LL_EXCLUDE_BEAM_DOMAIN`，仅 12 盏 `HL_S*` 投射光柱） | 无头或 9876 `execute_code` 调用 `apply_hull_light_beams(...)` |
+| `gen_env_textures.py` | 生成 `build/textures/env/` 下 4 张高精球面/径向环境贴图（深空星野、卡西尼土星气巨星带纹、土星环、风暴天穹） | `python tools/gen_env_textures.py` |
+| `build_env_presets.py` | 构建并一键切换三套 360° 暗调 3D 电影环境：`deep_space`（卡西尼土星 v7 + 无限分辨率流体云带 + 4500 颗 3D 冰粒环 + 统一单太阳主光）、`storm_cloud`（暗夜真 3D 体积雷暴云海）、`deep_abyss`（玄武岩裂谷 + 无缝丁达尔光柱） | `blender.exe -b <file> --python tools/build_env_presets.py -- --preset=deep_space` 或 9876 调 `apply_env_preset(scene, "deep_space")` |
 
 ## `v11` 现行核心管线（全船 8 总成合龙、15 枢轴装配与 5 大区 4K 硬表面贴图）
 

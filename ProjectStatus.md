@@ -1,25 +1,32 @@
 # 项目状态
 
-> 核实时间：2026-11-28 10:48（America/Los_Angeles）　当前主控：Antigravity（D028 / D038 / D040–D046）
+> 核实时间：2026-11-29 07:55（America/Los_Angeles）　当前主控：Antigravity（D028 / D038 / D040–D051）
 > **这是唯一权威进度快照。任何时刻以本文件为准，不以对话记忆为准。**
 
 ## 当前阶段
 
-**待命 · `v11` 全船 8 总成建模、15 枢轴装配、5 级深灰、5 大区 4K 硬表面、`08_HULL_LIGHTS` 暖金船体灯体系与方案 B 视口性能优化均已落地，GUI Blender 已安全重启释放内存**（2026-11-28 10:48）。
+**项目收官待命 · Epoch 3 全船终版全部验收封官：`v11` 8 大总成（48/48 `passed`）、15 枢轴 20s 动画、5 大区 4K 硬表面与左舷镜像法线修复、暖金船体灯 v2、Light Linking 局部体积探照光束、三套 360° 暗调 3D 环境（终版落地卡西尼土星 v7）、4K 512spp 主镜头成片与 `34.77 MB` 单文件群友分享包均已验收留档并完成全仓归档与文档同步**（2026-11-29 07:55）。
 
-- **现行 `v11` 三版封存 + 动画快照（`build/epochs/` 顶层唯一现行，历史均归入 `_archive/`）**：
+- **Epoch 3 终版里程碑与单文件分享包（字节级一致，SHA-256 `738e811ea3339b09`）**：
+  - **独立分享成品包**：`build/export/SpaceShip_v11_Saturn_Packed.blend`（**`34.77 MB`** 压缩 / `238` 对象 / `32/32` 贴图全 packed / `0` 外部库 / `0` 空图 / `10` 条有效运动 Action / `AgX - Very High Contrast` + 原生 `Glare` / `摄像机` `clip_end=25000 m` / 相对输出 `//render_out/`，隔离无头开档与冒烟渲染 0 报错）
+  - **Epoch 3 官方只读快照**：`build/epochs/ship_v11_epoch3_final.blend`（与上完全一致，纳入 Git 封存）
+- **前序阶段 `v11` 基线快照（`build/epochs/` 顶层保留，更早历史均归入 `_archive/`）**：
   - 白模标准版：`build/epochs/ship_v11_epoch1_clay_done.blend`（8 大总成 / 141 镜像正式网格 / **292,380 tris** / **非流形 0 / 退化 0 / BVH 意外穿插 0**）
-  - 标准服役材质版：`build/epochs/ship_v11_epoch2_textured.blend`（15 `PIVOT_*` 装配 + 5 级深灰 + 5 大区 4K SDF 细节全 packed + 船体灯）
+  - 标准服役材质版：`build/epochs/ship_v11_epoch2_textured.blend`（15 `PIVOT_*` + 5 级深灰 + 5 大区 4K SDF 细节全 packed + 船体灯）
   - 战损标杆版：`build/epochs/ship_v11_epoch2_damaged.blend`（无损叠加三层剥漆/烟熏 + 4 处单侧不对称 Logo + 烤漆钢集装箱 + 船体灯）
-  - **20s 手 K 动画只读快照**：`build/epochs/ship_v11_anim20s.blend`（44.95 MB / 226 对象 / 49 船体灯件 / 10 条有效运动 Action，已清理 162 条静止冗余 Action 并经方案 B 视口优化）
-- **现行核验图（`renders/final/` 顶层）**：`ship_v11_epoch2_damaged_{top_full,side_full,hero_front34,hero_rear34,cargo_closeup,close_cockpit,close_nozzles}.png`
-- **收官记录与现行交接**：`WorkLogs/WorkLog202611280935_v11装配材质与4K硬表面全船收官.md` / `Handoffs/Handoff202611280935.md`
-- **GUI 动画保护红线（D046）**：当前常开 GUI（新 PID `51268/59896`，端口 `9876`，RSS `1286.7 MB`）正在运行 `build/gui/view_ship_v11_epoch2_damaged.blend`，含老大最新手 K 的 20s 动画、自定义蓝色 `点光` 与 `08_HULL_LIGHTS`；**严禁运行 `tools/gui_open.py` 重载覆盖！**
+  - 20s 动画纯棚拍基线：`build/epochs/ship_v11_anim20s.blend`（44.95 MB / 226 对象 / 10 条有效运动 Action）
+- **终版核验与大片（`renders/final/` 顶层 18 文件，32 张迭代图归入 `_archive/`）**：
+  - 终版 4K 512spp 主镜头：`ship_v11_saturn_cam_4k_202611290331.png`（`3840×2160` / `8.34 MB`，同目录保留用户 `.zip`）
+  - 三套 3D 环境终版预览：`ship_v11_env_saturn_v7_final_202611290231.png`、`ship_v11_env_storm_cloud_dark_202611290201.png`、`ship_v11_env_deep_abyss_dark_202611290201.png`
+  - 4K 暗调湿反光大片：`ship_v11_4k_cinematic_v2_202611281155.png`（`3840×2160` / `23.77 MB`）
+  - 12 张 `ship_v11_epoch2_{textured,damaged}_*.png` 标准/战损核验图
+- **收官记录与现行交接**：`WorkLogs/WorkLog202611290755_船体灯光土星环境与终版打包收官.md` / `Handoffs/Handoff202611290755.md`
+- **GUI 动画保护红线（D046 / D047）**：当前常开 GUI（PID `51268/59896`，端口 `9876`）正在运行 `build/gui/view_ship_v11_epoch2_damaged.blend`（含最新土星 v7、船体灯光与体积光束）；**严禁运行 `tools/gui_open.py` 重载覆盖！**
 
 ## 下一步
 
-1. **待命听候老大指令**：当前不修改任何模型/材质/GUI 场景。
-2. 老大确认 20s 动画定稿后，可承接无头 OPTIX GPU 序列帧批量渲染与 MP4 合成，或按需补充镜头、太空背景与局部细节微调。
+1. **项目收官待命**：全部建模、材质、灯光、环境、4K 出片、独立打包与全仓归档同步均已结束，不空转、不加戏。
+2. 后续如需返场，可随时基于 `build/epochs/ship_v11_epoch3_final.blend` 渲染 20s 动画序列合成 MP4，或一键切换 `storm_cloud` / `deep_abyss` 渲染姐妹大片。
 
 ## 口径（要点，全文见 DECISIONS）
 
@@ -29,6 +36,9 @@
 - 深灰 5 级功能分化 + 46 m 尺度宏观/微观双尺度噪波分离（D043）
 - 4K SDF 2.5D 硬表面规范：45° 硬折线、严禁 `X=0` 中轴切线与直角网格、4 处单侧不对称 Logo、烤漆钢集装箱去 `TexWave`（D044）
 - 外包贴图必过 numpy 通道中位数审计 + 确认会话 `idle` 防迟到覆写（D045）；GUI 动画红线保护 + 热更销毁旧缓存图（D046）
+- 暖金船体灯体系 + Blender 4.5 Glare 端口 API + 活 GUI 必推 `undo_push`（D047）；方案 B 视口优化与 9877 重启（D048）
+- `MID08_*` 左舷 `-X` 镜像法线 `SIGN(MIRROR_ORIGIN_X0.X) * TexCoord.Normal.X` 源码+现场双修 + `1:1` 像素比（D049）
+- 方案 A 局部体积光束域 + Blender 4.5 Light Linking 隔离（D050）；三套 360° 暗调 3D 环境 + 卡西尼土星 v7 + 单文件 0 外库分享打包标准（D051）
 
 > 说明：心跳表下方旧段「准备工作」小节为立项初期快照，已归史保留。
 
@@ -36,6 +46,12 @@
 
 | 时间 | 批次 | 完成 | 异常 |
 |---|---|---|---|
+| 2026-11-29 07:55 | **项目收官归档** | **Epoch 3 终版封官 + 全仓无损归档 + 源码/文档全同步**：12 张迭代图迁入 `renders/final/_archive/`、9 份 `build/tmp/` 杂项迁入 `build/samples/_archive/tmp_r8_r9b/`、10 份根部调试日志迁入 `renders/_archive_logs/`、4 个 `.blend1` 迁入 `build/epochs/_archive/`；落地只读终版 `build/epochs/ship_v11_epoch3_final.blend`（与 `build/export/SpaceShip_v11_Saturn_Packed.blend` SHA-256 一致，`34.77 MB`）；补写 `build/export/README.md`；将 D049 左舷镜像法线修复同步回 `modules/mat_B0_mid08.py` 与 `modules/mat_ship_core.py`；补齐 D047–D051、`WorkLog202611290755`、`Handoff202611290755`，全面同步六类库、`VERSIONING.md`、`tools/README.md`、`build/textures/README.md` 与 `TASK_LEDGER.json` | 无；GUI 现场零扰动，**项目正式收官待命** |
+| 2026-11-29 07:43 | 独立打包导出 | **全素材单文件打包与隔离复验（D051）**：`pack_all()` 实测 `32/32` 贴图全内嵌（`0` 空图）、剥离 `Render Raw` 残留外部库 `render_raw_nodes_4-5.blend`、恢复 `AgX - Very High Contrast` 与原生 `Glare` 合成器、设相对输出 `//render_out/`，压缩导出 `build/export/SpaceShip_v11_Saturn_Packed.blend`（`34.77 MB` / `238` 对象 / `10` Action）；经隔离 `--factory-startup` 无头开档与 640×360 冒烟渲染 0 报错、0 粉图验收通过 | 原 `Render Raw` 残留外库已彻底剥离 |
+| 2026-11-29 03:38 | 4K 终版出片 | **修复 `摄像机` `clip_end=25000 m` + 恢复 `Render Raw` 误触 + 4K 512spp 主镜头出图**：补齐新建活动机位远裁剪面；误触 `Render Raw` 后还原 `AgX - Very High Contrast` 与 `渲染层→眩光→色彩平衡→合成`；帧 24 渲染 `renders/final/ship_v11_saturn_cam_4k_202611290331.png`（`3840×2160` / `8.34 MB`），老大随后在 PS 中精调定稿 | 无 |
+| 2026-11-29 02:34 | 三套 3D 环境 | **360° 暗调 3D 环境研发与卡西尼土星 v7 安装入 GUI（`d115829`→`05ebf1d`，D051）**：新建 `tools/gen_env_textures.py`（4 张高精环境贴图入 `build/textures/env/`）与 `tools/build_env_presets.py`（`deep_space` / `storm_cloud` / `deep_abyss`）；经 7 轮迭代定型卡西尼土星 v7（`256×128` 扁球 + 无限分辨率 3D 流体云带 + 指数真 `Volume Scatter` 大气 + 4,500 颗 3D 冰粒环 + 统一单太阳主光 `ENV1_STAR_SUN`），修中文 Blender `BSDF_PRINCIPLED` 键名兼容，安装入活 GUI | 备份 `before_saturn_env_202611290225.blend` |
+| 2026-11-29 00:13 | 体积探照光束 | **方案 A 局部体积光束与 Light Linking（`da88e2c`，D050）**：新建 `tools/build_hull_light_beams.py`，建立可开关 `08_HULL_LIGHT_BEAMS` 局部体积域（挂接 `SHIP_ROOT` + 20% 边缘平滑衰减），通过 `LL_EXCLUDE_BEAM_DOMAIN` 排除全部 27 盏非探照光源并关世界体积散射 | 预览验收通过 |
+| 2026-11-28 11:58 | MID08 修复与 4K | **左舷 `-X` 镜像法线修复 + 4K 暗调主渲染（D049）**：修复 4 个 `MID08_*` 材质共 7 处左舷 `Normal.X` 遮罩归零问题，修正 `pixel_aspect 3:2 → 1:1` 与视口灯光开关，出 4K 大片 `ship_v11_4k_cinematic_v2_202611281155.png`（`3840×2160` / `23.77 MB`） | 源码已于 `11-29 07:55` 同步闭环 |
 | 2026-11-28 10:48 | GUI 优化与重启 | **方案 B 视口优化 + GUI 安全重启**：先留档 `build/gui/_archive/before_perf_opt_202611281045.blend`（45.6 MB）；`preview_samples 4096→64` + OPTIX 降噪 + `preview_pixel_size='2'` + `use_compositor='CAMERA'` + 37 个 AO `8→2` + `bounces 6/3/3/6/0` + `texture_limit='2048'`（渲染仍 4K）+ 清理 162 条恒定冗余 Action（保留 10 个运动对象，6 抽样帧 `max_mat_diff=0.0`）；无头重开复验全过（226 对象 / 49 船体灯件 / 10 Action / 0 空图）。优雅退出旧 GUI（PID `52932/57904`，RSS `3680.2 MB`）并经 9877 桌面重拉 `view_ship_v11_epoch2_damaged.blend`（11.78s，新 PID `51268/59896`，RSS 降至 `1286.7 MB` / **-65.0%**，9876 往返 `69.8 ms`，RTX 5070 Ti OPTIX 在线） | 同步刷新 `ship_v11_anim20s.blend`；待命 |
 | 2026-11-28 10:40 | 船体灯光 v2 | **`08_HULL_LIGHTS` 暖金重工船体灯体系热更入 GUI（`613c679`/`4765c16`）**：15 雕塑灯具 + 34 实光（含 6 对多角度探照/聚光灯、4 组对接环槽灯、9 笼罩红信标、尾双芯青格栅灯、5 暗槽内照 + 驾驶舱适中暖白内照）+ 3 张 4K 嵌缝自发光贴图；修复 Blender 4.5 `CompositorNodeGlare` 端口与 `AgX` 过曝，补 `undo_push` 防 `Ctrl+Z` 回滚 | 备份 `before_lights_202611281038.blend` |
 | 2026-11-28 09:35 | 归档收官 | **`v11` 全仓归档 + 20s 动画快照 + 六类库同步**：另存 `build/epochs/ship_v11_anim20s.blend`（44.99 MB / 172 Actions）；归档 239 个历史文件（~440 MB）入 `_archive/`；同步 `WorkLogs`/`DECISIONS` D041–D046/`Handoffs`/`Index`/`TASK_LEDGER` | 无；GUI 现场零扰动，待命 |

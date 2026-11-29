@@ -1,7 +1,7 @@
 {
   "project": "Space-Ship",
   "created": "2026-11-26T09:05:00-08:00",
-  "updated": "2026-11-28 09:35",
+  "updated": "2026-11-29 07:55",
   "legend": {
     "state_machine": [
       "pending",
@@ -640,6 +640,8 @@
     "textured": "build/epochs/ship_v11_epoch2_textured.blend",
     "damaged": "build/epochs/ship_v11_epoch2_damaged.blend",
     "anim20s_snapshot": "build/epochs/ship_v11_anim20s.blend",
+    "epoch3_final": "build/epochs/ship_v11_epoch3_final.blend",
+    "standalone_export": "build/export/SpaceShip_v11_Saturn_Packed.blend",
     "live_gui_protected": "build/gui/view_ship_v11_epoch2_damaged.blend"
   }
 }
