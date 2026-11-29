@@ -1072,6 +1072,42 @@ def apply_top_detail_maps(damaged=False):
     return stats
 
 
+def fix_mid08_mirror_normals():
+    """D049: 修复预烘焙 MID08_* 材质在左舷 (-X) 镜像面上 out_mask=MapRange(Normal.X, 0.25..0.50) 归零问题。"""
+    mirror_obj = bpy.data.objects.get("MIRROR_ORIGIN_X0")
+    patched = 0
+    for mat in bpy.data.materials:
+        if not (mat.name.startswith("MID08_") and mat.use_nodes and mat.node_tree):
+            continue
+        nt = mat.node_tree
+        for n in list(nt.nodes):
+            if n.type != "MAP_RANGE" or not n.inputs[0].is_linked:
+                continue
+            if abs(n.inputs[1].default_value - 0.25) > 0.02 or abs(n.inputs[2].default_value - 0.50) > 0.02:
+                continue
+            src_sock = n.inputs[0].links[0].from_socket
+            nsep = src_sock.node
+            if nsep.type != "SEPXYZ" or src_sock.name != "X" or not nsep.inputs[0].is_linked:
+                continue
+            norm_src = nsep.inputs[0].links[0].from_socket
+            if norm_src.name != "Normal":
+                continue
+            # 若原法线来自世界空间 NewGeometry，顺手升级为对象空间 TexCoord.Normal（D042）
+            if norm_src.node.type == "NEW_GEOMETRY":
+                tc_n = _new(nt, "ShaderNodeTexCoord")
+                _in(nt, nsep.inputs[0], tc_n.outputs["Normal"])
+            tc_ref = _new(nt, "ShaderNodeTexCoord")
+            if mirror_obj is not None:
+                tc_ref.object = mirror_obj
+            sep_x = _new(nt, "ShaderNodeSeparateXYZ")
+            _in(nt, sep_x.inputs[0], tc_ref.outputs["Object"])
+            x_sign = _math(nt, "SIGN", sep_x.outputs["X"])
+            nx_out = _math(nt, "MULTIPLY", x_sign, nsep.outputs["X"])
+            _in(nt, n.inputs[0], nx_out)
+            patched += 1
+    return patched
+
+
 # ------------------------------------------------------------------ 总入口
 def apply_ship_materials(scene, damaged=False, with_plumes=True):
     """对当前全船合龙场景执行材质升级（MID_08 保持已封版标杆材质不动）。"""
@@ -1079,7 +1115,7 @@ def apply_ship_materials(scene, damaged=False, with_plumes=True):
     img_fwd = _load_packed_image(decals["fwd_a1a"], "sRGB")
     img_aft = _load_packed_image(decals["aft_a1a"], "sRGB")
 
-    # 1. 先隔离 MID_08 已封版标杆材质，防止被全局通用槽覆盖
+    # 1. 先隔离 MID_08 已封版标杆材质，防止被全局通用槽覆盖，并补齐左舷 (-X) 镜像法线修复（D049）
     mid_coll = bpy.data.collections.get("ASM_MID_08")
     mid_objs = set(mid_coll.objects) if mid_coll else set()
     mid_mats = {}
@@ -1094,6 +1130,7 @@ def apply_ship_materials(scene, damaged=False, with_plumes=True):
                     nm.name = "MID08_" + old_m.name
                     mid_mats[old_m.name] = nm
                 slot.material = mid_mats[old_m.name]
+    fix_mid08_mirror_normals()
 
     # 2. 为其余 5 大总成构建统一且按功能分化的重工物理材质
     m_orange = bpy.data.materials.get("M_Orange") or bpy.data.materials.new("M_Orange")

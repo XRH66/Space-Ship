@@ -209,11 +209,15 @@ def _side_uv_and_mask(nt, co):
     _in(nt, uv.inputs["Y"], v)
     uv.inputs["Z"].default_value = 0.0
 
-    geo = _new(nt, "ShaderNodeNewGeometry")
+    # D042/D049: Object-Space Normal + 镜像符号修正（右舷 +X 取 +nx，左舷镜像 -X 取 -nx），
+    # 保证单件 +X 与整船左右双舷镜像后 4K 装甲浮雕/颈部管线/战损全部正向显影且随枢轴旋转锁死。
+    tc_n = _new(nt, "ShaderNodeTexCoord")
     nsep = _new(nt, "ShaderNodeSeparateXYZ")
-    _in(nt, nsep.inputs[0], geo.outputs["Normal"])
-    out_mask = _mr(nt, nsep.outputs["X"], 0.25, 0.50, 0.0, 1.0, smooth=True)
-    return uv.outputs["Vector"], out_mask, geo, sep, nsep
+    _in(nt, nsep.inputs[0], tc_n.outputs["Normal"])
+    x_sign = _math(nt, "SIGN", sep.outputs["X"])
+    nx_out = _math(nt, "MULTIPLY", x_sign, nsep.outputs["X"])
+    out_mask = _mr(nt, nx_out, 0.25, 0.50, 0.0, 1.0, smooth=True)
+    return uv.outputs["Vector"], out_mask, tc_n, sep, nsep
 
 
 def _tex_image(nt, img, uv):
