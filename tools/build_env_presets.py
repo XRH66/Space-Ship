@@ -455,7 +455,7 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
 
     mat_rp = bpy.data.materials.new("M_ENV1_Ring_IceParticles")
     mat_rp.use_nodes = True
-    bs_rp = mat_rp.node_tree.nodes["Principled BSDF"]
+    bs_rp = next(n for n in mat_rp.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bs_rp.inputs["Base Color"].default_value = (0.76, 0.70, 0.58, 1.0)  # Matches Saturn's champagne ice rings!
     bs_rp.inputs["Roughness"].default_value = 0.28
     bs_rp.inputs["Metallic"].default_value = 0.12
@@ -475,7 +475,7 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     ob_m.location = moon_pos
     mat_m = bpy.data.materials.new("M_ENV1_Moon")
     mat_m.use_nodes = True
-    bs_m = mat_m.node_tree.nodes["Principled BSDF"]
+    bs_m = next(n for n in mat_m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bs_m.inputs["Base Color"].default_value = (0.48, 0.44, 0.38, 1.0)
     bs_m.inputs["Roughness"].default_value = 0.92
     ob_m.data.materials.append(mat_m)
