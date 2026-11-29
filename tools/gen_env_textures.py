@@ -218,113 +218,115 @@ def gen_space_starfield():
 
 
 def gen_gas_giant_planet():
-    """4096x2048 Cassini-style banded ice/steel-ochre gas giant planet texture."""
+    """4096x2048 authentic Cassini Saturn banded zonal-jet atmosphere (muted champagne/ochre/taupe + polar blue-slate)."""
     t0 = time.time()
-    W, H = 2048, 1024  # 2K crisp smooth fluid bands, upsampled cleanly to 4K
+    W, H = 2048, 1024
     dx, dy, dz = sphere_dirs(W, H)
 
-    # Domain-warped zonal jet turbulence (shear stretched horizontally along longitude!)
-    shear1 = fbm_3d(dx * 3.5, dy * 3.5, dz * 11.0, octaves=5, seed=701)
-    shear2 = fbm_3d(dx * 7.5 + shear1 * 1.4, dy * 7.5 - shear1 * 1.4, dz * 22.0 + shear1 * 0.6, octaves=4, seed=702)
-    fine_eddy = fbm_3d(dx * 14.0 + shear2 * 1.2, dy * 14.0 + shear1 * 1.2, dz * 32.0, octaves=4, seed=703)
+    # Multi-scale horizontal zonal jet shear + Kelvin-Helmholtz fluid eddies
+    shear1 = fbm_3d(dx * 3.2, dy * 3.2, dz * 13.0, octaves=5, seed=711)
+    shear2 = fbm_3d(dx * 7.8 + shear1 * 1.5, dy * 7.8 - shear1 * 1.5, dz * 26.0 + shear1 * 0.7, octaves=5, seed=712)
+    fine_eddy = fbm_3d(dx * 16.0 + shear2 * 1.3, dy * 16.0 + shear1 * 1.3, dz * 42.0, octaves=4, seed=713)
 
-    # Warped latitude coordinate for non-uniform atmospheric belts
-    lat_w = dz + (shear1 - 0.5) * 0.14 + (shear2 - 0.5) * 0.055 + (fine_eddy - 0.5) * 0.018
+    # Warped latitude for non-uniform Saturnian jet belts (subtle fluid waviness, zero repetitive stripes!)
+    lat_w = dz + (shear1 - 0.5) * 0.085 + (shear2 - 0.5) * 0.036 + (fine_eddy - 0.5) * 0.014
 
-    # Asymmetric multi-frequency zonal belts (cool steel-blue, pale ice-cream, muted slate-teal, subtle ochre band)
+    # Rich multi-frequency asymmetric Saturn zonal belts (equatorial bright cream band + mid-lat ochre/taupe belts)
+    eq_bright = np.exp(-((lat_w / 0.16) ** 2)) * 0.24
     band_sig = (
-        0.50
-        + 0.22 * np.sin(lat_w * 15.5 + 0.4)
-        + 0.14 * np.sin(lat_w * 31.0 - 1.2)
-        + 0.09 * np.cos(lat_w * 54.0 + shear2 * 3.2)
-        + 0.06 * np.sin(lat_w * 92.0 + fine_eddy * 4.0)
+        0.46
+        + eq_bright
+        + 0.20 * np.sin(lat_w * 19.0 + 0.5)
+        + 0.13 * np.cos(lat_w * 37.0 - 1.1)
+        + 0.09 * np.sin(lat_w * 68.0 + shear2 * 3.4)
+        + 0.06 * np.cos(lat_w * 118.0 + fine_eddy * 4.2)
     )
     band_sig = np.clip(band_sig, 0.0, 1.0)
 
-    # Polar darkening / deep slate vortex near poles
-    polar = np.clip((np.abs(dz) - 0.62) / 0.38, 0.0, 1.0) ** 1.5
+    # Authentic Saturn dark slate-teal polar hood (Cassini northern hexagon region tone)
+    polar = np.clip((np.abs(dz) - 0.64) / 0.36, 0.0, 1.0) ** 1.4
 
-    # Palette stops (cinematic ice-giant / Saturnian muted realism)
-    p0 = np.array([0.11, 0.16, 0.23], dtype=np.float32)  # Deep slate-blue belt
-    p1 = np.array([0.24, 0.34, 0.44], dtype=np.float32)  # Steel cyan-grey zone
-    p2 = np.array([0.52, 0.58, 0.64], dtype=np.float32)  # Pale icy cloud deck
-    p3 = np.array([0.66, 0.62, 0.56], dtype=np.float32)  # Muted warm-cream ammonia band
-    p_pole = np.array([0.08, 0.13, 0.20], dtype=np.float32)
+    # Authentic muted Cassini Saturn palette (harmonizes seamlessly with warm-gold/orange industrial starship!)
+    p0 = np.array([0.24, 0.20, 0.16], dtype=np.float32)  # Deep dusty umber-taupe belt
+    p1 = np.array([0.46, 0.39, 0.30], dtype=np.float32)  # Muted ochre-tan mid-latitude band
+    p2 = np.array([0.66, 0.59, 0.46], dtype=np.float32)  # Classic Saturn pale butterscotch/champagne zone
+    p3 = np.array([0.78, 0.72, 0.60], dtype=np.float32)  # Bright equatorial ammonia cream cloud top
+    p_pole = np.array([0.16, 0.21, 0.25], dtype=np.float32)  # Muted polar slate-blue vortex
 
     img = np.zeros((H, W, 3), dtype=np.float32)
     for c in range(3):
         t = band_sig
         col = np.where(
-            t < 0.35,
-            p0[c] + (p1[c] - p0[c]) * (t / 0.35),
+            t < 0.32,
+            p0[c] + (p1[c] - p0[c]) * (t / 0.32),
             np.where(
-                t < 0.72,
-                p1[c] + (p2[c] - p1[c]) * ((t - 0.35) / 0.37),
-                p2[c] + (p3[c] - p2[c]) * ((t - 0.72) / 0.28),
+                t < 0.70,
+                p1[c] + (p2[c] - p1[c]) * ((t - 0.32) / 0.38),
+                p2[c] + (p3[c] - p2[c]) * ((t - 0.70) / 0.30),
             ),
         )
-        col = col * (1.0 - 0.65 * polar) + p_pole[c] * (0.65 * polar)
+        col = col * (1.0 - 0.72 * polar) + p_pole[c] * (0.72 * polar)
         img[:, :, c] = col
 
-    # Add 3 asymmetric anticyclonic storm ovals (swirling eyes)
+    # Add 4 subtle asymmetric Saturnian storm eddies / dragon-storm ovals along mid-latitudes
     u_g = np.linspace(0, 1, W, dtype=np.float32)[None, :]
     v_g = np.linspace(0, 1, H, dtype=np.float32)[:, None]
     for su, sv, rx, ry, scol in [
-        (0.36, 0.38, 0.042, 0.022, np.array([0.74, 0.64, 0.54])),
-        (0.62, 0.56, 0.028, 0.015, np.array([0.64, 0.72, 0.78])),
-        (0.48, 0.29, 0.019, 0.011, np.array([0.16, 0.24, 0.33])),
+        (0.28, 0.36, 0.048, 0.020, np.array([0.82, 0.76, 0.66])),
+        (0.54, 0.44, 0.036, 0.016, np.array([0.34, 0.27, 0.21])),
+        (0.72, 0.32, 0.030, 0.014, np.array([0.74, 0.66, 0.54])),
+        (0.16, 0.60, 0.042, 0.018, np.array([0.30, 0.26, 0.22])),
     ]:
         du = ((u_g - su + 0.5) % 1.0 - 0.5) / rx
         dv = (v_g - sv) / ry
         r2 = du * du + dv * dv
-        eye = np.exp(-r2 * 1.8) * (0.75 + 0.25 * np.sin(np.sqrt(r2 + 1e-4) * 9.0 + fine_eddy * 3.0))
+        eye = np.exp(-r2 * 1.9) * (0.72 + 0.28 * np.sin(np.sqrt(r2 + 1e-4) * 10.0 + fine_eddy * 3.5))
         for c in range(3):
-            img[:, :, c] = img[:, :, c] * (1.0 - 0.65 * eye) + scol[c] * (0.65 * eye)
+            img[:, :, c] = img[:, :, c] * (1.0 - 0.62 * eye) + scol[c] * (0.62 * eye)
 
-    # Subtle micro cloud crispness
-    img *= (0.93 + 0.14 * fine_eddy)[:, :, None]
+    # Crisp wispy cloud turbulence texture
+    img *= (0.88 + 0.22 * fine_eddy)[:, :, None]
     out_img = Image.fromarray(np.clip(img * 255.0, 0, 255).astype(np.uint8), mode="RGB").resize(
         (4096, 2048), Image.Resampling.BICUBIC
     )
     out_path = os.path.join(OUT_DIR, "env_planet_gas_giant_4k.png")
     out_img.save(out_path, optimize=False)
-    print(f"Saved {out_path} ({time.time()-t0:.2f}s)")
+    print(f"Saved Saturn {out_path} ({time.time()-t0:.2f}s)")
 
 
 def gen_planet_rings():
-    """2048x64 radial icy planetary rings with Cassini & Encke gaps (RGBA)."""
+    """2048x64 authentic Cassini Saturnian icy champagne-silver radial rings with sharp Cassini & Encke gaps (RGBA)."""
     t0 = time.time()
     W, H = 2048, 64
-    r = np.linspace(0.0, 1.0, W, dtype=np.float32)  # 0 = inner edge, 1 = outer edge
+    r = np.linspace(0.0, 1.0, W, dtype=np.float32)
 
-    # Multi-frequency fine concentric ringlets
-    rng = np.random.default_rng(4207)
+    rng = np.random.default_rng(4209)
     alpha = np.zeros(W, dtype=np.float32)
-    # C-ring (faint inner dusty band 0.06..0.24)
-    c_mask = np.clip((r - 0.05) / 0.04, 0, 1) * np.clip((0.25 - r) / 0.03, 0, 1)
-    alpha += c_mask * (0.14 + 0.08 * np.sin(r * 210.0) + 0.05 * np.cos(r * 530.0))
-    # B-ring (dense bright icy main band 0.24..0.60)
-    b_mask = np.clip((r - 0.23) / 0.025, 0, 1) * np.clip((0.61 - r) / 0.018, 0, 1)
-    alpha += b_mask * (0.62 + 0.18 * np.sin(r * 145.0) + 0.12 * np.cos(r * 410.0) + 0.09 * np.sin(r * 980.0))
-    # Cassini Division gap (0.61..0.68 -> nearly transparent!)
-    # A-ring (medium icy outer band 0.68..0.93)
-    a_mask = np.clip((r - 0.67) / 0.015, 0, 1) * np.clip((0.94 - r) / 0.025, 0, 1)
-    alpha += a_mask * (0.42 + 0.14 * np.cos(r * 190.0) + 0.10 * np.sin(r * 620.0))
-    # Encke gap sharp slit around 0.87
-    encke = np.exp(-((r - 0.875) / 0.008) ** 2)
-    alpha *= (1.0 - 0.92 * encke)
-    # Thin outer F-ring filament at 0.965
-    alpha += 0.35 * np.exp(-((r - 0.965) / 0.005) ** 2)
+    # C-ring (faint smoky inner crepe ring 0.05..0.24)
+    c_mask = np.clip((r - 0.04) / 0.03, 0, 1) * np.clip((0.24 - r) / 0.02, 0, 1)
+    alpha += c_mask * (0.20 + 0.09 * np.sin(r * 240.0) + 0.06 * np.cos(r * 580.0))
+    # B-ring (dense bright icy-champagne main ring 0.24..0.60)
+    b_mask = np.clip((r - 0.235) / 0.018, 0, 1) * np.clip((0.605 - r) / 0.012, 0, 1)
+    alpha += b_mask * (0.76 + 0.14 * np.sin(r * 165.0) + 0.11 * np.cos(r * 440.0) + 0.09 * np.sin(r * 1050.0))
+    # Cassini Division (0.605..0.678 -> sharp dark gap!)
+    # A-ring (clean luminous silver-tan outer ring 0.678..0.93)
+    a_mask = np.clip((r - 0.675) / 0.012, 0, 1) * np.clip((0.935 - r) / 0.018, 0, 1)
+    alpha += a_mask * (0.56 + 0.15 * np.cos(r * 210.0) + 0.10 * np.sin(r * 660.0))
+    # Encke gap sharp slit at 0.875 + Keeler gap near 0.922
+    alpha *= (1.0 - 0.95 * np.exp(-((r - 0.875) / 0.007) ** 2))
+    alpha *= (1.0 - 0.85 * np.exp(-((r - 0.922) / 0.004) ** 2))
+    # Thin outer F-ring filament at 0.968
+    alpha += 0.42 * np.exp(-((r - 0.968) / 0.0045) ** 2)
 
-    # Add fine stochastic radial micro-ringlets
-    micro = np.convolve(rng.uniform(-0.12, 0.12, W + 4), np.ones(5) / 5.0, mode="valid")
-    alpha = np.clip(alpha + micro * (alpha > 0.05), 0.0, 0.88)
+    # Fine stochastic micro-ringlet variation
+    micro = np.convolve(rng.uniform(-0.14, 0.14, W + 4), np.ones(5) / 5.0, mode="valid")
+    alpha = np.clip(alpha + micro * (alpha > 0.05), 0.0, 0.94)
 
-    # Radial color variation (icy pearl-blue to pale dusty champagne)
-    warm = 0.5 + 0.5 * np.sin(r * 38.0 + 1.1)
-    cr = (0.58 + 0.22 * warm + 0.12 * b_mask).clip(0, 1)
-    cg = (0.66 + 0.16 * warm + 0.10 * b_mask).clip(0, 1)
-    cb = (0.76 + 0.08 * (1.0 - warm) + 0.08 * b_mask).clip(0, 1)
+    # Authentic Saturn ring tint: warm icy champagne in B-ring, cooler silver-beige in A-ring, smoky slate in C-ring
+    warm = 0.5 + 0.5 * np.sin(r * 44.0 + 0.8)
+    cr = (0.58 + 0.24 * b_mask + 0.12 * a_mask + 0.10 * warm - 0.18 * c_mask).clip(0, 1)
+    cg = (0.54 + 0.22 * b_mask + 0.13 * a_mask + 0.08 * warm - 0.16 * c_mask).clip(0, 1)
+    cb = (0.48 + 0.16 * b_mask + 0.16 * a_mask + 0.04 * (1.0 - warm) - 0.10 * c_mask).clip(0, 1)
 
     rgba = np.zeros((H, W, 4), dtype=np.uint8)
     rgba[:, :, 0] = (cr * 255.0).astype(np.uint8)[None, :]
@@ -334,7 +336,7 @@ def gen_planet_rings():
 
     out_path = os.path.join(OUT_DIR, "env_planet_rings_2k.png")
     Image.fromarray(rgba, mode="RGBA").save(out_path, optimize=False)
-    print(f"Saved {out_path} ({time.time()-t0:.2f}s)")
+    print(f"Saved Saturn rings {out_path} ({time.time()-t0:.2f}s)")
 
 
 def gen_storm_sky():
