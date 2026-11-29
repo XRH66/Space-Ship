@@ -142,15 +142,14 @@ def _set_compositor(glare_thresh=3.0, glare_str=0.22, lift=(1.0, 1.0, 1.0), gamm
 
 
 # ==============================================================================
-# PRESET 1 (v3): DARK DEEP SPACE — SUBDUED CRESCENT PLANET + PARTICLE RINGS + MOODY HULL
+# PRESET 1 (v4): DARK DEEP SPACE — TRUE VOLUMETRIC ATMOSPHERE + PARTICLE RINGS + DYNAMIC STARFIELD
 # ==============================================================================
 def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield_path=None):
     sc = bpy.context.scene
     col = _clean_collection("ENV_01_DEEP_SPACE")
     _hide_base_scene_helpers()
 
-    # 1. 360° Deep Space Starfield World with HDR Power + 3D Noise Star-Magnitude Breathing!
-    #    (Pass user's 8K starfield path to swap seamlessly to lossless 8K!)
+    # 1. 360° Dynamic Starfield World (keeps faint Milky Way & dark dust rifts PLUS boosts hero stars to HDR!)
     w = bpy.data.worlds.get("W_ENV_DEEP_SPACE") or bpy.data.worlds.new("W_ENV_DEEP_SPACE")
     w.use_nodes = True
     wt = w.node_tree
@@ -161,40 +160,50 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
 
     tc = wt.nodes.new("ShaderNodeTexCoord")
     mp = wt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Rotation"].default_value = (math.radians(20), math.radians(-16), math.radians(112))
+    mp.inputs["Rotation"].default_value = (math.radians(24), math.radians(-18), math.radians(102))
 
     tex_star = wt.nodes.new("ShaderNodeTexEnvironment")
     tex_star.image = _load_img(starfield_path or "env_space_starfield_4k.png", "sRGB")
 
-    # Raise star dynamic range: Power(2.1) pushes hero stars into crisp HDR glint while keeping sky pure ink-black
+    # Two-branch star luminance:
+    # Branch A = preserved soft Milky Way dust & dim stars (0.85x)
+    # Branch B = bright hero stars raised to HDR (Color^3.0 * 9.0) so bright stars gleam while dark rifts stay deep!
     sep_rgb = wt.nodes.new("ShaderNodeSeparateColor")
-    comb_rgb = wt.nodes.new("ShaderNodeCombineColor")
-    for ch_i, ch_name in enumerate(("Red", "Green", "Blue")):
-        pw = wt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 2.05
+    comb_hdr = wt.nodes.new("ShaderNodeCombineColor")
+    for ch_name in ("Red", "Green", "Blue"):
+        pw = wt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 3.0
+        sc_h = wt.nodes.new("ShaderNodeMath"); sc_h.operation = "MULTIPLY"; sc_h.inputs[1].default_value = 9.0
         wt.links.new(sep_rgb.outputs[ch_name], pw.inputs[0])
-        wt.links.new(pw.outputs["Value"], comb_rgb.inputs[ch_name])
+        wt.links.new(pw.outputs["Value"], sc_h.inputs[0])
+        wt.links.new(sc_h.outputs["Value"], comb_hdr.inputs[ch_name])
 
-    # Low-frequency 3D noise star-field luminance variation (0.55..1.45 -> organic star clusters, never flat!)
+    # Add base starfield + HDR bright star peaks
+    add_star = wt.nodes.new("ShaderNodeMix"); add_star.data_type = "RGBA"; add_star.blend_type = "ADD"; add_star.inputs["Factor"].default_value = 1.0
+
+    # Large-scale 3D noise brightness variation (0.38..1.65 -> rich dark-dust vs bright-cluster sky patches!)
     star_n = wt.nodes.new("ShaderNodeTexNoise")
-    star_n.inputs["Scale"].default_value = 4.2
-    star_n.inputs["Detail"].default_value = 3.0
+    star_n.inputs["Scale"].default_value = 2.6
+    star_n.inputs["Detail"].default_value = 4.0
+    star_n.inputs["Roughness"].default_value = 0.62
     star_mr = wt.nodes.new("ShaderNodeMapRange"); star_mr.clamp = True
-    star_mr.inputs["From Min"].default_value = 0.25
-    star_mr.inputs["From Max"].default_value = 0.78
-    star_mr.inputs["To Min"].default_value = 0.55
-    star_mr.inputs["To Max"].default_value = 1.55
+    star_mr.inputs["From Min"].default_value = 0.24
+    star_mr.inputs["From Max"].default_value = 0.76
+    star_mr.inputs["To Min"].default_value = 0.36
+    star_mr.inputs["To Max"].default_value = 1.75
 
-    star_gain = wt.nodes.new("ShaderNodeMath"); star_gain.operation = "MULTIPLY"; star_gain.inputs[1].default_value = 3.4
+    star_gain = wt.nodes.new("ShaderNodeMath"); star_gain.operation = "MULTIPLY"; star_gain.inputs[1].default_value = 1.25
 
     bg_cam = wt.nodes.new("ShaderNodeBackground")
     bg_amb = wt.nodes.new("ShaderNodeBackground")
     bg_amb.inputs["Color"].default_value = (0.08, 0.14, 0.24, 1.0)
-    bg_amb.inputs["Strength"].default_value = 0.08  # Very dark harsh space ambient!
+    bg_amb.inputs["Strength"].default_value = 0.08
 
     wt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
     wt.links.new(mp.outputs["Vector"], tex_star.inputs["Vector"])
     wt.links.new(tex_star.outputs["Color"], sep_rgb.inputs["Color"])
-    wt.links.new(comb_rgb.outputs["Color"], bg_cam.inputs["Color"])
+    wt.links.new(tex_star.outputs["Color"], add_star.inputs["A"])
+    wt.links.new(comb_hdr.outputs["Color"], add_star.inputs["B"])
+    wt.links.new(add_star.outputs["Result"], bg_cam.inputs["Color"])
 
     wt.links.new(mp.outputs["Vector"], star_n.inputs["Vector"])
     wt.links.new(star_n.outputs["Fac"], star_mr.inputs["Value"])
@@ -209,13 +218,15 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
         w.cycles_visibility.scatter = False
     sc.world = w
 
-    # 2. Dark, Brooding, Subdued Crescent Exoplanet (~80% in true dark night shadow!)
+    # 2. Dark, Photographic Crescent Exoplanet with TRUE PHYSICAL EXPONENTIAL VOLUMETRIC ATMOSPHERE!
+    #    (ZERO double-shell neon ring! Atmosphere scatters sunlight smoothly from cloud-top out into black vacuum!)
     D_p = 2750.0
     R_p = 1480.0
+    R_atmo = R_p * 1.045  # Smooth 4.5% atmospheric thickness with exponential decay -> completely seamless!
     planet_pos = cam_pos + cam_fwd * D_p + cam_right * (-0.36 * 1980.0) + cam_up * (-1.84 * 958.0)
 
-    # Strongly backlit-grazing sun -> leaves only a razor-thin dark-steel-blue crescent sliver along upper-left limb!
-    sun_to_light = (-cam_right * 0.42 + cam_up * 0.30 + cam_fwd * 0.856).normalized()
+    # Grazing side-backlit crescent sun: lights top-left planet crescent & illuminates planetary rings cleanly!
+    sun_to_light = (-cam_right * 0.56 + cam_up * 0.44 + cam_fwd * 0.70).normalized()
     sun_ray_dir = -sun_to_light
 
     bm = bmesh.new()
@@ -240,19 +251,18 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     p_tc = pt.nodes.new("ShaderNodeTexCoord")
     p_tex = pt.nodes.new("ShaderNodeTexEnvironment")
     p_tex.image = _load_img("env_planet_gas_giant_4k.png", "sRGB")
-    # Darken & desaturate planet surface so it sits naturally in dark deep space (never pastel/detached!)
     p_hsv = pt.nodes.new("ShaderNodeHueSaturation")
-    p_hsv.inputs["Saturation"].default_value = 0.78
-    p_hsv.inputs["Value"].default_value = 0.30
+    p_hsv.inputs["Saturation"].default_value = 0.72
+    p_hsv.inputs["Value"].default_value = 0.28
     pt.links.new(p_tc.outputs["Object"], p_tex.inputs["Vector"])
     pt.links.new(p_tex.outputs["Color"], p_hsv.inputs["Color"])
     pt.links.new(p_hsv.outputs["Color"], p_bsdf.inputs["Base Color"])
     pt.links.new(p_bsdf.outputs["BSDF"], p_out.inputs["Surface"])
     ob_p.data.materials.append(mat_p)
 
-    # Restrained Deep Steel-Blue Atmosphere Limb (80% dimmer than v2 -> integrates seamlessly into dark void!)
+    # TRUE PHYSICAL RAYLEIGH VOLUMETRIC ATMOSPHERE (exponential altitude density -> ZERO hard rim, real terminator!)
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=144, v_segments=72, radius=R_p * 1.024)
+    bmesh.ops.create_uvsphere(bm, u_segments=144, v_segments=72, radius=R_atmo)
     me_a = bpy.data.meshes.new("ENV1_Planet_Atmo_Mesh")
     bm.to_mesh(me_a); bm.free()
     for poly in me_a.polygons:
@@ -264,52 +274,36 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     ob_a.visible_diffuse = False
     ob_a.visible_glossy = False
 
-    mat_a = bpy.data.materials.new("M_ENV1_Planet_Atmo")
+    mat_a = bpy.data.materials.new("M_ENV1_Planet_Atmo_Vol")
     mat_a.use_nodes = True
     at = mat_a.node_tree
     at.nodes.clear()
     a_out = at.nodes.new("ShaderNodeOutputMaterial")
-    a_add = at.nodes.new("ShaderNodeAddShader")
-    a_trans = at.nodes.new("ShaderNodeBsdfTransparent")
-    a_emit = at.nodes.new("ShaderNodeEmission")
-    a_emit.inputs["Color"].default_value = (0.14, 0.36, 0.68, 1.0)  # Deep muted steel-blue, NOT neon cyan
+    a_vol = at.nodes.new("ShaderNodeVolumeScatter")
+    a_vol.inputs["Color"].default_value = (0.34, 0.62, 0.96, 1.0)  # Realistic cool Rayleigh atmospheric scatter
+    a_vol.inputs["Anisotropy"].default_value = 0.58                # Natural forward atmospheric scattering!
 
-    a_lw = at.nodes.new("ShaderNodeLayerWeight"); a_lw.inputs["Blend"].default_value = 0.5
-    a_inv = at.nodes.new("ShaderNodeMath"); a_inv.operation = "SUBTRACT"; a_inv.inputs[0].default_value = 1.0
-    a_p1 = at.nodes.new("ShaderNodeMath"); a_p1.operation = "POWER"; a_p1.inputs[1].default_value = 5.2
-    a_p2 = at.nodes.new("ShaderNodeMath"); a_p2.operation = "POWER"; a_p2.inputs[1].default_value = 0.80
-    a_rim = at.nodes.new("ShaderNodeMath"); a_rim.operation = "MULTIPLY"
+    # Altitude t = clamp((length(Object) - R_p) / (R_atmo - R_p), 0..1) -> Density = D0 * (1 - t)^4.2
+    a_tc = at.nodes.new("ShaderNodeTexCoord")
+    a_len = at.nodes.new("ShaderNodeVectorMath"); a_len.operation = "LENGTH"
+    a_alt = at.nodes.new("ShaderNodeMapRange"); a_alt.clamp = True
+    a_alt.inputs["From Min"].default_value = R_p * 0.998
+    a_alt.inputs["From Max"].default_value = R_atmo
+    a_alt.inputs["To Min"].default_value = 1.0
+    a_alt.inputs["To Max"].default_value = 0.0
+    a_exp = at.nodes.new("ShaderNodeMath"); a_exp.operation = "POWER"; a_exp.inputs[1].default_value = 4.2
+    a_dens = at.nodes.new("ShaderNodeMath"); a_dens.operation = "MULTIPLY"; a_dens.inputs[1].default_value = 0.0042
 
-    a_geo = at.nodes.new("ShaderNodeNewGeometry")
-    a_dot = at.nodes.new("ShaderNodeVectorMath"); a_dot.operation = "DOT_PRODUCT"
-    a_dot.inputs[1].default_value = tuple(sun_to_light)
-    a_sun_mr = at.nodes.new("ShaderNodeMapRange"); a_sun_mr.clamp = True
-    a_sun_mr.inputs["From Min"].default_value = -0.22
-    a_sun_mr.inputs["From Max"].default_value = 0.50
-    a_sun_mr.inputs["To Min"].default_value = 0.008
-    a_sun_mr.inputs["To Max"].default_value = 1.0
-
-    a_mul1 = at.nodes.new("ShaderNodeMath"); a_mul1.operation = "MULTIPLY"
-    a_gain = at.nodes.new("ShaderNodeMath"); a_gain.operation = "MULTIPLY"; a_gain.inputs[1].default_value = 5.5
-
-    at.links.new(a_lw.outputs["Facing"], a_inv.inputs[1])
-    at.links.new(a_lw.outputs["Facing"], a_p1.inputs[0])
-    at.links.new(a_inv.outputs["Value"], a_p2.inputs[0])
-    at.links.new(a_p1.outputs["Value"], a_rim.inputs[0])
-    at.links.new(a_p2.outputs["Value"], a_rim.inputs[1])
-    at.links.new(a_geo.outputs["Normal"], a_dot.inputs[0])
-    at.links.new(a_dot.outputs["Value"], a_sun_mr.inputs["Value"])
-    at.links.new(a_rim.outputs["Value"], a_mul1.inputs[0])
-    at.links.new(a_sun_mr.outputs["Result"], a_mul1.inputs[1])
-    at.links.new(a_mul1.outputs["Value"], a_gain.inputs[0])
-    at.links.new(a_gain.outputs["Value"], a_emit.inputs["Strength"])
-    at.links.new(a_trans.outputs["BSDF"], a_add.inputs[0])
-    at.links.new(a_emit.outputs["Emission"], a_add.inputs[1])
-    at.links.new(a_add.outputs["Shader"], a_out.inputs["Surface"])
+    at.links.new(a_tc.outputs["Object"], a_len.inputs[0])
+    at.links.new(a_len.outputs["Value"], a_alt.inputs["Value"])
+    at.links.new(a_alt.outputs["Result"], a_exp.inputs[0])
+    at.links.new(a_exp.outputs["Value"], a_dens.inputs[0])
+    at.links.new(a_dens.outputs["Value"], a_vol.inputs["Density"])
+    at.links.new(a_vol.outputs["Volume"], a_out.inputs["Volume"])
     ob_a.data.materials.append(mat_a)
 
-    # 3. PARTICLE-RICH GRANULAR PLANETARY RINGS (Granular Ice-Dust Shader + 2,200 Real 3D Ice Ring Particles!)
-    r_in, r_out = R_p * 1.24, R_p * 2.45
+    # 3. VISIBLE PARTICLE-RICH GRANULAR PLANETARY RINGS (Granular Ice-Dust + Backlit Sheen + 5,500 3D Ice Grains!)
+    r_in, r_out = R_p * 1.24, R_p * 2.48
     segs = 180
     bm = bmesh.new()
     uv_lay = bm.loops.layers.uv.new("UVMap")
@@ -334,7 +328,7 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     ring_rot = ring_n.to_track_quat("Z", "X")
     ob_r.rotation_euler = ring_rot.to_euler()
 
-    # Granular Ice-Grain Ring Shader (Voronoi micro-crystals + azimuthal dust clumps + specular sparkle!)
+    # Granular Icy Ring Shader: crisp backlit Translucent scattering + fine Voronoi crystal granulation!
     mat_r = bpy.data.materials.new("M_ENV1_Planet_Rings_Granular")
     mat_r.use_nodes = True
     rt = mat_r.node_tree
@@ -350,41 +344,43 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     r_tex.image = _load_img("env_planet_rings_2k.png", "sRGB")
     r_tex.extension = "CLIP"
 
-    # High-frequency granular ice-particle noise in Ring Object space (breaks up smooth vinyl stripes!)
+    # Fine multi-scale icy particle grain breaking up any smooth stripes!
     r_tc = rt.nodes.new("ShaderNodeTexCoord")
-    # Meso dust clumps
     r_clump = rt.nodes.new("ShaderNodeTexNoise")
-    r_clump.inputs["Scale"].default_value = 0.012
+    r_clump.inputs["Scale"].default_value = 0.018
     r_clump.inputs["Detail"].default_value = 8.0
-    r_clump.inputs["Roughness"].default_value = 0.72
+    r_clump.inputs["Roughness"].default_value = 0.74
     r_clump_mr = rt.nodes.new("ShaderNodeMapRange"); r_clump_mr.clamp = True
-    r_clump_mr.inputs["From Min"].default_value = 0.28; r_clump_mr.inputs["From Max"].default_value = 0.72
-    r_clump_mr.inputs["To Min"].default_value = 0.35; r_clump_mr.inputs["To Max"].default_value = 1.25
+    r_clump_mr.inputs["From Min"].default_value = 0.28; r_clump_mr.inputs["From Max"].default_value = 0.74
+    r_clump_mr.inputs["To Min"].default_value = 0.35; r_clump_mr.inputs["To Max"].default_value = 1.35
 
-    # Fine crystalline Voronoi ice grain sparkles!
+    # Sparkling Voronoi ice micro-grains!
     r_grain = rt.nodes.new("ShaderNodeTexVoronoi")
-    r_grain.inputs["Scale"].default_value = 0.095
+    r_grain.inputs["Scale"].default_value = 0.14
     r_grain_mr = rt.nodes.new("ShaderNodeMapRange"); r_grain_mr.clamp = True
-    r_grain_mr.inputs["From Min"].default_value = 0.05; r_grain_mr.inputs["From Max"].default_value = 0.55
-    r_grain_mr.inputs["To Min"].default_value = 1.35; r_grain_mr.inputs["To Max"].default_value = 0.45
+    r_grain_mr.inputs["From Min"].default_value = 0.02; r_grain_mr.inputs["From Max"].default_value = 0.42
+    r_grain_mr.inputs["To Min"].default_value = 1.85; r_grain_mr.inputs["To Max"].default_value = 0.30
 
     r_gmul = rt.nodes.new("ShaderNodeMath"); r_gmul.operation = "MULTIPLY"
     r_amul1 = rt.nodes.new("ShaderNodeMath"); r_amul1.operation = "MULTIPLY"
-    r_amul2 = rt.nodes.new("ShaderNodeMath"); r_amul2.operation = "MULTIPLY"; r_amul2.inputs[1].default_value = 0.58
+    r_amul2 = rt.nodes.new("ShaderNodeMath"); r_amul2.operation = "MULTIPLY"; r_amul2.inputs[1].default_value = 0.74
 
-    # Micro sparkle roughness (0.18 on ice glints -> 0.88 on dust)
+    # Sparkle brightness modulation on backlit ice grains
+    r_sparkle_col = rt.nodes.new("ShaderNodeMix"); r_sparkle_col.data_type = "RGBA"; r_sparkle_col.blend_type = "MULTIPLY"; r_sparkle_col.inputs["Factor"].default_value = 0.65
+
     r_rgh_mr = rt.nodes.new("ShaderNodeMapRange"); r_rgh_mr.clamp = True
-    r_rgh_mr.inputs["From Min"].default_value = 0.0; r_rgh_mr.inputs["From Max"].default_value = 0.40
-    r_rgh_mr.inputs["To Min"].default_value = 0.16; r_rgh_mr.inputs["To Max"].default_value = 0.88
+    r_rgh_mr.inputs["From Min"].default_value = 0.0; r_rgh_mr.inputs["From Max"].default_value = 0.35
+    r_rgh_mr.inputs["To Min"].default_value = 0.12; r_rgh_mr.inputs["To Max"].default_value = 0.85
 
-    # Subtle bump from grain crystals
-    r_bump = rt.nodes.new("ShaderNodeBump"); r_bump.inputs["Strength"].default_value = 0.35; r_bump.inputs["Distance"].default_value = 2.0
+    r_bump = rt.nodes.new("ShaderNodeBump"); r_bump.inputs["Strength"].default_value = 0.45; r_bump.inputs["Distance"].default_value = 2.0
 
-    # Mute ring brightness to match dark moody space
+    # Clearly visible icy-silver ring albedo + strong backlit translucent scatter (so ring shines cleanly while obeying planet shadow!)
     r_hsv = rt.nodes.new("ShaderNodeHueSaturation")
-    r_hsv.inputs["Saturation"].default_value = 0.65
-    r_hsv.inputs["Value"].default_value = 0.46
-    r_tlu_hsv = rt.nodes.new("ShaderNodeHueSaturation"); r_tlu_hsv.inputs["Value"].default_value = 0.32
+    r_hsv.inputs["Saturation"].default_value = 0.52
+    r_hsv.inputs["Value"].default_value = 0.72
+    r_tlu_hsv = rt.nodes.new("ShaderNodeHueSaturation")
+    r_tlu_hsv.inputs["Saturation"].default_value = 0.48
+    r_tlu_hsv.inputs["Value"].default_value = 0.88  # Strong backlit ice crystal forward scatter!
 
     rt.links.new(r_tc.outputs["Object"], r_clump.inputs["Vector"])
     rt.links.new(r_tc.outputs["Object"], r_grain.inputs["Vector"])
@@ -398,9 +394,12 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     rt.links.new(r_amul1.outputs["Value"], r_amul2.inputs[0])
 
     rt.links.new(r_tex.outputs["Color"], r_hsv.inputs["Color"])
-    rt.links.new(r_hsv.outputs["Color"], r_bsdf.inputs["Base Color"])
-    rt.links.new(r_hsv.outputs["Color"], r_tlu_hsv.inputs["Color"])
+    rt.links.new(r_hsv.outputs["Color"], r_sparkle_col.inputs["A"])
+    rt.links.new(r_grain_mr.outputs["Result"], r_sparkle_col.inputs["B"])
+    rt.links.new(r_sparkle_col.outputs["Result"], r_bsdf.inputs["Base Color"])
+    rt.links.new(r_sparkle_col.outputs["Result"], r_tlu_hsv.inputs["Color"])
     rt.links.new(r_tlu_hsv.outputs["Color"], r_tlu.inputs["Color"])
+
     rt.links.new(r_grain.outputs["Distance"], r_rgh_mr.inputs["Value"])
     rt.links.new(r_rgh_mr.outputs["Result"], r_bsdf.inputs["Roughness"])
     rt.links.new(r_grain.outputs["Distance"], r_bump.inputs["Height"])
@@ -414,30 +413,26 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     rt.links.new(r_mix.outputs["Shader"], r_out_n.inputs["Surface"])
     ob_r.data.materials.append(mat_r)
 
-    # Layer 2: 2,400 Real 3D Shimmering Ice-Ring Debris Particles scattered along the ring plane + orbital dust fringe!
-    rng = random.Random(202611)
+    # Layer 2: 5,500 Real 3D Sparkling Ice-Ring Grains scattered right along the visible ring bands & orbital fringe!
+    rng = random.Random(202619)
     ring_mat4 = Matrix.Translation(planet_pos) @ ring_rot.to_matrix().to_4x4()
     bm = bmesh.new()
-    # A) 1,900 ice boulders/grains distributed right along the visible ring arc (D ~ 1400..3600m)
-    for _ in range(1900):
-        # Concentrate along the visible upper/front ring arc + full 360° scatter
+    for _ in range(5000):
         rad_t = rng.uniform(0.06, 0.96)
-        # Skip Cassini gap (0.61..0.68) so 3D particles obey real ring physics!
         if 0.61 <= rad_t <= 0.68:
             continue
         rr = r_in + rad_t * (r_out - r_in)
         ang = rng.uniform(0.0, 2.0 * math.pi)
-        thick = rng.gauss(0.0, 9.0)
-        p_loc = Vector((rr * math.cos(ang), rr * math.sin(ang), thick))
-        p_w = ring_mat4 @ p_loc
-        sz = rng.uniform(1.8, 5.8) * (0.6 + 0.8 * (rng.random() ** 2.5))
+        thick = rng.gauss(0.0, 12.0)
+        p_w = ring_mat4 @ Vector((rr * math.cos(ang), rr * math.sin(ang), thick))
+        sz = rng.uniform(2.2, 7.5) * (0.55 + 0.9 * (rng.random() ** 2.2))
         ret = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=sz)
         sx, sy, sz_s = rng.uniform(0.6, 1.5), rng.uniform(0.6, 1.4), rng.uniform(0.4, 1.1)
         for v in ret["verts"]:
             v.co = Vector((v.co.x * sx, v.co.y * sy, v.co.z * sz_s)) + p_w
 
-    # B) 500 delicate orbital micro-ice dust flecks drifting through the ship's orbital corridor (catching subtle sunlight/searchlights!)
-    for _ in range(500):
+    # 550 fine sparkling orbital ice-dust flecks near the ship's flight path
+    for _ in range(550):
         p_w = ship_center + Vector((rng.uniform(-90, 90), rng.uniform(-100, 100), rng.uniform(-35, 42)))
         if (p_w - cam_pos).length < 14.0:
             continue
@@ -456,12 +451,15 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     mat_rp.use_nodes = True
     rpt = mat_rp.node_tree
     bs_rp = rpt.nodes["Principled BSDF"]
-    bs_rp.inputs["Base Color"].default_value = (0.58, 0.66, 0.74, 1.0)
-    bs_rp.inputs["Roughness"].default_value = 0.32
-    bs_rp.inputs["Metallic"].default_value = 0.15
+    bs_rp.inputs["Base Color"].default_value = (0.76, 0.84, 0.92, 1.0)
+    bs_rp.inputs["Roughness"].default_value = 0.22
+    bs_rp.inputs["Metallic"].default_value = 0.18
+    # Subtle sunlit ice sheen so 3D ring particles sparkle delicately against pitch black!
+    bs_rp.inputs["Emission Color"].default_value = (0.52, 0.64, 0.78, 1.0)
+    bs_rp.inputs["Emission Strength"].default_value = 0.18
     ob_rp.data.materials.append(mat_rp)
 
-    # 4. Distant Dark Shepherd Moon (subtle tiny balance point)
+    # 4. Distant Dark Shepherd Moon
     moon_pos = cam_pos + cam_fwd * 4400.0 + cam_right * (0.64 * 3168.0) + cam_up * (0.56 * 1534.0)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=62.0)
@@ -475,25 +473,24 @@ def build_deep_space(cam_pos, cam_fwd, cam_right, cam_up, ship_center, starfield
     mat_m = bpy.data.materials.new("M_ENV1_Moon")
     mat_m.use_nodes = True
     bs_m = mat_m.node_tree.nodes["Principled BSDF"]
-    bs_m.inputs["Base Color"].default_value = (0.26, 0.28, 0.32, 1.0)
+    bs_m.inputs["Base Color"].default_value = (0.28, 0.30, 0.34, 1.0)
     bs_m.inputs["Roughness"].default_value = 0.94
     ob_m.data.materials.append(mat_m)
 
-    # 5. Moody Dark Heavy-Industrial Ship Lighting (faithful to user's dark deep-space look!)
-    _add_sun_light(col, "ENV1_STAR_SUN", sun_ray_dir, energy=2.0, color=(1.0, 0.94, 0.86), angle_deg=0.45)
-    # Restrained directional grazing key (3.5x dimmer than v2 so ship stays dark, heavy, and dramatic!)
+    # 5. Moody Dark Heavy-Industrial Ship Lighting (preserves user's dark deep-space mood!)
+    _add_sun_light(col, "ENV1_STAR_SUN", sun_ray_dir, energy=2.8, color=(1.0, 0.95, 0.88), angle_deg=0.45)
     key_pos = ship_center + cam_right * 18.0 + cam_up * 26.0 - cam_fwd * 32.0
     _add_area_light(col, "ENV1_SHIP_KEY", key_pos, ship_center, energy=7200.0, color=(0.96, 0.90, 0.82), size_x=22.0, size_y=16.0)
-    # Whisper-subtle cold steel-blue planetshine bounce so dark underside/08 details remain legible without washing out shadows
     planet_bounce_pos = ship_center + cam_right * (-16.0) - cam_up * 24.0 - cam_fwd * 12.0
     _add_area_light(col, "ENV1_PLANET_BOUNCE", planet_bounce_pos, ship_center, energy=6200.0, color=(0.24, 0.54, 0.88), size_x=44.0, size_y=36.0)
 
     _set_beam_params(density=0.0048, anisotropy=0.76)
     sc.cycles.volume_bounces = 0
+    sc.cycles.volume_step_rate = 1.5
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
-    sc.view_settings.exposure = -0.18
-    _set_compositor(glare_thresh=2.6, glare_str=0.22, lift=(0.992, 0.996, 1.006), gamma=(1.00, 1.00, 1.00), gain=(1.018, 1.006, 0.990))
+    sc.view_settings.exposure = -0.15
+    _set_compositor(glare_thresh=2.4, glare_str=0.22, lift=(0.992, 0.996, 1.006), gamma=(1.00, 1.00, 1.00), gain=(1.018, 1.006, 0.990))
     return col
 
 

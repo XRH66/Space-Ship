@@ -123,14 +123,16 @@ def gen_space_starfield():
     dust_rift = np.clip((dust_raw - 0.44) * 3.2, 0.0, 1.0) * np.exp(-((g_lat / 0.13) ** 2))
     dust_att = 1.0 - 0.78 * dust_rift
 
-    # Subtle localized teal/indigo & warm-core glow pockets (no loud rainbow colors!)
-    glow_cool = np.clip((wisps - 0.42) * 2.2, 0.0, 1.0) ** 1.6 * band_wide * dust_att
-    glow_core = np.clip((wisps - 0.50) * 2.6, 0.0, 1.0) ** 2.0 * band * dust_att
+    # Rich astronomical depth: deep pitch-black dust rifts vs subtle smoky-indigo & warm-dust star-cloud patches!
+    glow_cool = np.clip((wisps - 0.36) * 2.1, 0.0, 1.0) ** 1.45 * band_wide * dust_att
+    glow_core = np.clip((wisps - 0.45) * 2.5, 0.0, 1.0) ** 1.75 * band * dust_att
+    # Large-scale dark-void vs subtle star-cloud pockets across entire sky (so sky isn't uniform black!)
+    sky_mottle = fbm_3d(dx * 1.8 - 1.2, dy * 1.8 + 2.7, dz * 1.8 - 0.8, octaves=4, seed=611)
+    sky_pockets = np.clip((sky_mottle - 0.42) * 2.4, 0.0, 1.0) ** 1.6 * dust_att
 
-    # Deep astronomical indigo-black base (never muddy, never neon)
-    r = 0.004 + glow_cool * 0.032 + glow_core * 0.078
-    g = 0.007 + glow_cool * 0.058 + glow_core * 0.072
-    b = 0.014 + glow_cool * 0.095 + glow_core * 0.092
+    r = 0.002 + sky_pockets * 0.016 + glow_cool * 0.048 + glow_core * 0.115
+    g = 0.004 + sky_pockets * 0.026 + glow_cool * 0.082 + glow_core * 0.110
+    b = 0.009 + sky_pockets * 0.048 + glow_cool * 0.145 + glow_core * 0.140
 
     # Upsample smooth background to 4096x2048
     bg_small = np.stack([r, g, b], axis=-1)
@@ -138,20 +140,19 @@ def gen_space_starfield():
     bg_img = Image.fromarray(bg_small_u8, mode="RGB").resize((W, H), Image.Resampling.BICUBIC)
     canvas = np.asarray(bg_img, dtype=np.float32) / 255.0
 
-    # Add 14,000 physically distributed stars (power-law magnitude + galactic concentration + blackbody color)
+    # Add 32,000 physically distributed multi-tier stars with spatial clustering (bright/dim zones!)
     rng = np.random.default_rng(20261129)
-    n_stars = 14000
-    # 60% concentrated near galactic plane, 40% uniform sphere
-    n_gal = int(n_stars * 0.62)
-    n_iso = n_stars - n_gal
+    n_stars = 32000
+    n_gal = int(n_stars * 0.58)
+    n_clust = int(n_stars * 0.17)
+    n_iso = n_stars - n_gal - n_clust
 
-    # Build orthonormal basis for galactic plane
     ref = np.array([0.0, 0.0, 1.0], dtype=np.float32)
     t1 = np.cross(gn, ref); t1 /= np.linalg.norm(t1)
     t2 = np.cross(gn, t1)
 
     ang_g = rng.uniform(0, 2 * math.pi, n_gal).astype(np.float32)
-    lat_g = rng.normal(0.0, 0.16, n_gal).clip(-1.45, 1.45).astype(np.float32)
+    lat_g = rng.normal(0.0, 0.20, n_gal).clip(-1.45, 1.45).astype(np.float32)
     cg = np.cos(lat_g)
     dirs_g = (
         (cg * np.cos(ang_g))[:, None] * t1[None, :]
@@ -159,47 +160,53 @@ def gen_space_starfield():
         + np.sin(lat_g)[:, None] * gn[None, :]
     )
 
+    # 18 open star clusters scattered organically so some patches sparkle densely while dust rifts stay dark!
+    n_centers = 18
+    cz = rng.uniform(-0.85, 0.85, n_centers).astype(np.float32)
+    ca = rng.uniform(0, 2 * math.pi, n_centers).astype(np.float32)
+    cr_c = np.sqrt(np.maximum(0.0, 1.0 - cz * cz))
+    centers = np.stack([cr_c * np.cos(ca), cr_c * np.sin(ca), cz], axis=-1)
+    cid = rng.integers(0, n_centers, n_clust)
+    dirs_c = centers[cid] + rng.normal(0.0, 0.075, (n_clust, 3)).astype(np.float32)
+    dirs_c /= np.linalg.norm(dirs_c, axis=1, keepdims=True)
+
     z_i = rng.uniform(-1.0, 1.0, n_iso).astype(np.float32)
     a_i = rng.uniform(0, 2 * math.pi, n_iso).astype(np.float32)
     r_i = np.sqrt(np.maximum(0.0, 1.0 - z_i * z_i))
     dirs_i = np.stack([r_i * np.cos(a_i), r_i * np.sin(a_i), z_i], axis=-1)
 
-    dirs = np.concatenate([dirs_g, dirs_i], axis=0)
+    dirs = np.concatenate([dirs_g, dirs_c, dirs_i], axis=0)
     lons = np.arctan2(dirs[:, 1], dirs[:, 0])
     lats = np.arcsin(np.clip(dirs[:, 2], -1.0, 1.0))
     px = ((lons / (2.0 * math.pi) + 0.5) * W).astype(np.int32) % W
     py = ((0.5 - lats / math.pi) * H).astype(np.int32).clip(1, H - 2)
 
-    # Power-law brightness (most faint pinpoint, few luminous)
+    # Wide multi-tier magnitude range (many subtle faint stars + clear medium stars + vivid hero stars)
     u_mag = rng.uniform(0.0, 1.0, n_stars).astype(np.float32)
-    bri = (0.08 + 0.92 * (u_mag ** 5.2))
+    bri = (0.10 + 0.90 * (u_mag ** 3.8))
 
-    # Realistic blackbody spectral classes
     palette = np.array([
-        [0.68, 0.82, 1.00],  # O/B blue-white
-        [0.86, 0.92, 1.00],  # A cool white
+        [0.64, 0.80, 1.00],  # O/B ice-blue
+        [0.86, 0.93, 1.00],  # A cool white
         [1.00, 0.98, 0.94],  # F pure white
-        [1.00, 0.92, 0.78],  # G pale gold
-        [1.00, 0.80, 0.60],  # K warm amber
+        [1.00, 0.90, 0.72],  # G warm gold
+        [1.00, 0.74, 0.52],  # K/M warm amber
     ], dtype=np.float32)
-    cls_idx = rng.choice(len(palette), size=n_stars, p=[0.22, 0.30, 0.24, 0.16, 0.08])
+    cls_idx = rng.choice(len(palette), size=n_stars, p=[0.24, 0.28, 0.22, 0.16, 0.10])
     cols = palette[cls_idx] * bri[:, None]
 
-    # Plot pinpoint stars
     np.add.at(canvas, (py, px), cols)
-    # Soft 1-px halo for medium-bright stars
-    med = bri > 0.26
-    for dy_o, dx_o, wgt in [(-1, 0, 0.35), (1, 0, 0.35), (0, -1, 0.35), (0, 1, 0.35),
-                             (-1, -1, 0.14), (1, 1, 0.14), (-1, 1, 0.14), (1, -1, 0.14)]:
+    med = bri > 0.28
+    for dy_o, dx_o, wgt in [(-1, 0, 0.40), (1, 0, 0.40), (0, -1, 0.40), (0, 1, 0.40),
+                             (-1, -1, 0.18), (1, 1, 0.18), (-1, 1, 0.18), (1, -1, 0.18)]:
         np.add.at(canvas, ((py[med] + dy_o).clip(0, H - 1), (px[med] + dx_o) % W), cols[med] * wgt)
 
-    # Delicate optical Airy bloom + tiny diffraction cross for ~24 hero stars
-    hero_idx = np.where(bri > 0.78)[0][:28]
+    hero_idx = np.where(bri > 0.76)[0][:60]
     for i in hero_idx:
         cx, cy = int(px[i]), int(py[i])
         c = cols[i]
-        for rad in range(1, 7):
-            att = math.exp(-rad * 0.62) * 0.45
+        for rad in range(1, 8):
+            att = math.exp(-rad * 0.52) * 0.55
             canvas[max(0, cy - rad), cx] += c * att
             canvas[min(H - 1, cy + rad), cx] += c * att
             canvas[cy, (cx - rad) % W] += c * att
