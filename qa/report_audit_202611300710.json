@@ -1,0 +1,1787 @@
+{
+ "results": [
+  {
+   "key": "plan",
+   "res": {
+    "findings": [
+     {
+      "id": "F1",
+      "severity": "low",
+      "title": "Y=-6.20 台阶立面是竖直的，没做 15° 后倾",
+      "detail": "方案 §3.4A、R2 薄单和 spec 的 FWD_SHELL_V2.deck_fwd.step_back_tilt_deg=15.0 都要求台阶面后倾约 15°。实测 FWD_deck_fwd_02 后端在 Z 4.10–5.28 的全部顶点都落在 Y=-6.200，是竖直立面。台阶高差 0.47 本身是对的，只是立面没倾斜。v10 与 v11 相同。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c1_step2.py：fwd_02 中 Y>-6.45 的 23 个唯一 (Y,Z) 顶点全部是 Y=-6.200（Z 4.100…5.280）。c1_step.py：X=3.2 截面在 Z 4.85/5.00/5.10 处后立面都是 Y=-6.200。在 modules/mod_B1_fwd_wedge.py 中 grep 'tilt|后倾|step_back' 无结果，说明该 spec 键没有被读取。",
+      "files": [
+       "X:/General-Project/Space-Ship/modules/mod_B1_fwd_wedge.py",
+       "X:/General-Project/Space-Ship/spec.py"
+      ],
+      "suggested_fix": "二选一：在建模中按 step_back_tilt_deg 切斜立面；或者在 spec 和方案里把这一项改成『竖直立面』，并在 DECISIONS 记一条。"
+     },
+     {
+      "id": "F2",
+      "severity": "low",
+      "title": "后低肩带顶面没做 Y 3.5 处 4.67 的下凹点",
+      "detail": "方案 §3.4B 和 spec 的 FWD_SHELL_V2.deck_aft.top_pts_yz 给的顶面是 4.81→4.78→4.67(Y3.5)→4.72(Y4.5)→4.86。R2 薄单把 aft_01 简化成单一平面 (-6.2,4.81)→(4.5,4.72)，所以 Y3.5 处实际高 4.728，比 spec 高 0.058，略超 0.05 容差。其他各点都吻合。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c1_deck.py v11（v10 几何相同）各 Y 处 topZ：-6.15→4.810，-2.00→4.775，3.50→4.728，4.45→4.720，7.85→4.848。briefs/R2_fwd_shell_v7a.md 中 FWD_deck_aft_01 写的就是这个单平面。",
+      "files": [
+       "X:/General-Project/Space-Ship/spec.py",
+       "X:/General-Project/Space-Ship/briefs/R2_fwd_shell_v7a.md"
+      ],
+      "suggested_fix": "按两块平面补出 4.67 的下凹；或者把 spec 的 top_pts_yz 改成实际采用的单平面。"
+     },
+     {
+      "id": "F3",
+      "severity": "low",
+      "title": "爬坡角度标注 16.3°/10.9° 与端点坐标不一致，几何按坐标做（实际 17.16°/10.68°）",
+      "detail": "spec 的 SPD_KEEL_V4.ramp 和 D040、方案 §1 S3 / §3.4C 写的是 16.3° 与 10.9°，但给出的端点 (0.30,5.66)→(3.15,6.54) 算出来是 atan(0.88/2.85)=17.16°，(3.15,6.54)→(4.37,6.77) 是 10.68°。几何（_ramp_z 由端点插值）精确命中端点，散热细管也平行于这条实际 17.15° 的坡。这是文档口径错误，不是几何缺陷。v10 与 v11 相同。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c3_spine.py：护轨顶 Y1.0→5.876，Y3.0→6.494，斜率 0.309，即 17.2°。c4_rad.py：管中心 Y1.3 时 Z=5.603，Y2.6 时 Z=6.004，即 17.15°。modules/mod_B1_spd_keel.py:74-78 的 _ramp_z 按端点线性插值。",
+      "files": [
+       "X:/General-Project/Space-Ship/spec.py",
+       "X:/General-Project/Space-Ship/DECISIONS.md",
+       "X:/General-Project/Space-Ship/WorkLogs/WorkLog202611271940三维结构深化评审与重构方案.md"
+      ],
+      "suggested_fix": "文档里的角度改成 17.2°/10.7°；或者说明 16.3° 是哪种口径下的读数。"
+     },
+     {
+      "id": "F4",
+      "severity": "low",
+      "title": "爬坡起点 Y0.3–0.85 的侧视顶线比 spec 坡线低 0.055–0.125 m，Y0.845 处有 0.117 m 突跳",
+      "detail": "按方案，护轨只在 Z3–Z4（Y≥0.83）存在，而坡从 Y0.3 起。所以 Y0.3–0.85 段侧视包络是顶板，比坡线低 0.125；护轨从 Y0.845 起，在 5.822 处突然出现。Y≈0.84 的偏差约 0.125 m，略超 R1 验收『≤2 px（约 0.11 m）』。这是方案自身定义（坡起点在 Z2、护轨只在 Z3–Z4）造成的，不是执行偏差。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c3_spine.py 的 envZ 与期望值对比：Y0.30 为 5.605 vs 5.660，Y0.40 为 5.605 vs 5.691，Y0.60 为 5.628 vs 5.753，Y0.85 为 5.822(rail) vs 5.830；Y1.0 时中心顶板 5.751，比护轨 5.876 低 0.125。",
+      "files": [
+       "X:/General-Project/Space-Ship/modules/mod_B1_spd_keel.py"
+      ],
+      "suggested_fix": "二选一：护轨或顶板前延到 Y0.3；或者在方案里把侧视坡起点改记为 Y0.83。"
+     },
+     {
+      "id": "F5",
+      "severity": "low",
+      "title": "S1 主管起点从 spec 的 Y -5.50 截短到 -4.62，未登记",
+      "detail": "spec 的 SPD_KEEL_V4.pipes.S1.pts_xyz 首点是 (2.55,-5.50)。但 Y<-4.69 属于 Z1 区，外墙半宽 2.65，S1 内缘 2.37 会穿墙。方案 §4.1『S1 内缘 2.37 > 2.30+0.03』只核了 Z2，漏了 Z1。模块在代码里把起点截到 -4.62 并以法兰收口，几何合理，但 spec、DECISIONS 和工作记录都没有记载这一改动。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c8_center.py：S1 长管分量范围 Y[-4.620,16.500]。modules/mod_B1_spd_keel.py:775 写着 `pts[0] = (pts[0][0], -4.62, pts[0][2])   # 收口：S1 起点在 Z1 本体外，避免穿墙`。在 DECISIONS.md 和 WorkLog202611272306 中 grep '4.62' 无结果。",
+      "files": [
+       "X:/General-Project/Space-Ship/modules/mod_B1_spd_keel.py",
+       "X:/General-Project/Space-Ship/spec.py"
+      ],
+      "suggested_fix": "把 spec 的 S1 首点改为 Y -4.62（或者改走 Z1 外侧），并在 DECISIONS 补记。"
+     },
+     {
+      "id": "F6",
+      "severity": "low",
+      "title": "管箍支座嵌入或穿透甲板，不是贴面",
+      "detail": "S2 支座底板 Z 4.643–4.807，而所在处甲板顶 4.758，底板嵌入 0.115 m。S3 底板 Z 4.459–4.708，整块埋在甲板内（甲板 4.463–4.783）。S1 外折段（Y≈2.2 和 4.4）的立柱 X3.68–3.82 从 Z4.415 穿过整块 0.32 m 甲板，脚板 Z 4.37–4.42 位于甲板底 4.419 之下（进入承台）。这与方案 §5『支座贴面、甲板不开孔』和 R3 验收『接触距离 <5 mm』不符；工作记录写的『gap ≤ 2 mm』看来只统计了悬空、没统计嵌入。这些都藏在内部；SPD/FWD 这一对在 BVH 白名单里，审计查不出来。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c8_sup.py 分量表：S2 在 Y≈0 处 Z[4.643,4.807]，deckTop=4.758；S3 在 Y≈-3 处 Z[4.459,4.708]；S1 在 Y2.09–2.31 的脚板 Z[4.385,4.415]、立柱 Z[4.415,4.905]。c8_deckz.py：X3.75、Y2.2 处 FWD_deck_aft_01 的 Z 范围是 [4.419,4.740]。",
+      "files": [
+       "X:/General-Project/Space-Ship/modules/mod_B1_spd_keel.py"
+      ],
+      "suggested_fix": "支座底统一落在甲板顶面（按逐点射线求 Z），审计时把嵌入深度也单独报出来。"
+     },
+     {
+      "id": "F7",
+      "severity": "low",
+      "title": "后低肩带甲板底嵌进顶部承台 0.01–0.11 m（同模块穿模）",
+      "detail": "FWD_deck_aft_01/02 底面（顶面 −0.32）在 Y -3 处是 4.463，Y 0 处 4.438，Y 2.2 处 4.419，aft_02 最低到 4.402。FWD_core_deck_01 顶面是 4.50，覆盖 X 0–4.35、Y -17.55–10.2。所以在 X 2.28–4.35 范围两者互相嵌入 0.04–0.10 m。方案本身（顶 4.67–4.89、板厚 0.32、承台顶 4.50）就隐含这个嵌入。两件同属 FWD_wedge 模块，模块间 BVH 不检查。藏在内部。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c8_deckz.py：X2.95/Y-3.0 处 deck_aft_01 Z[4.463,4.783]；X2.95/Y0.0 处 Z[4.438,4.758]；X3.75/Y2.2 处 Z[4.419,4.740]。c1_deck.py：deck_aft_02 Zmin 4.402。dump 列表中 FWD_core_deck_01 的 Z 范围是 [3.95,4.50]。",
+      "files": [
+       "X:/General-Project/Space-Ship/modules/mod_B1_fwd_wedge.py"
+      ],
+      "suggested_fix": "二选一：承台顶在甲板投影区降到 甲板底−0.03；或者改甲板厚度。也可以把这个嵌入写进白名单说明。"
+     },
+     {
+      "id": "F8",
+      "severity": "low",
+      "title": "芯壁外侧竖肋只在被货舱挡住的段落有，露空带一根都没有",
+      "detail": "方案 §4.2(1) 要求芯壁外面每 1.5 m 一道 0.18 m 竖肋，被货舱块挡住的区段可以省。实际只有 3 道外肋，在 Y -8.5、-7.0、-5.5（X 4.33–4.59），恰好在腰部货舱后面；露空带 Y -3.7–10.2 没有外肋（只有 X 4.055–4.105 的内衬条）。露空带的芯壁外面已被 TRS_wall 桁架墙（X 4.36–4.74）占用，可能是有意让位，但没有记录。另外这 3 道外肋凸到 X 4.59，伸进了 POD 腰舱的生根区（在白名单内）。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/c6_core.py 中 FWD_core_wall_01 的 +X 分量：外肋只有 X[4.330,4.570] 和 [4.564,4.590] 两类，Y 分别约 -8.5/-7.0/-5.5；其余壁板全部是 X[4.100,4.350]。",
+      "files": [
+       "X:/General-Project/Space-Ship/modules/mod_B1_fwd_wedge.py"
+      ],
+      "suggested_fix": "在方案或 DECISIONS 里说明露空带由 TRS 竖杆代替外肋；或者按 1.5 m 节距补外肋并与 TRS 竖杆对位。"
+     }
+    ],
+    "verified_ok": [
+     {
+      "item": "测量方法与 v10/v11 分离：检查 1–5、7、8 涉及的构件在 v10 与 v11 中逐顶点完全相同，R8/R9 没有动它们",
+      "evidence": "无头 Blender 4.5.12 以 -b --factory-startup 打开两个 .blend，只读导出 evaluated depsgraph 世界坐标网格（C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/dump_eval.py，未保存）。ident.py 结果：124 个对象逐顶点相同（差值 <1e-4），覆盖全部 SPD_*、FWD_deck_*/cheek/core_wall/core_deck/ring_frames/shell_details、TRS_*、ENG_upper_*/top_grille。有变化的只有 FWD_chin_front_01、FWD_aux_pod_01、FWD_core_floor_01（R8b）和 ENG_pod_upper/lower、ENG_aft_collar（R9b），对应 D041。三角面总数 v10 为 265,502、v11 为 292,380，与两份工作记录一致。"
+     },
+     {
+      "item": "检查 1：Y≈-6.2 台阶与 D1/D2",
+      "evidence": "c1_deck.py（v11，v10 相同）：Y-6.21 前甲板冠顶 5.280，Y-6.15 后肩带 4.810，Δz=0.470。D1/D2 冠顶实测与期望：Y-17.5 为 5.011/5.021，-16 为 5.085/5.085，-15 为 5.128/5.128，-13 为 5.241/5.241，-12 为 5.312/5.312，-10.25 为 5.436/5.436，都是直线，没有圆弧。fwd_02 从 5.438 线性降到 5.280。"
+     },
+     {
+      "item": "检查 2：俯视橙甲板外廓保角顶点，起点 Y≥-17.55",
+      "evidence": "c2_outline.py（v11 = v10），对 spec 折线的最大偏差 ≤0.055 m（-0.055 在 Y-17.546 起点倒角处，-0.050 在 Y7.896 处），直线段偏差 0.000。实测点：(-16.696,4.167)、(-3.726,6.395)、(-2.396,6.117)、(-1.0,5.563)、(1.5,4.798)；Y3.0–7.0 段 X=4.740；(7.264,4.699)、(7.896,3.298)。T1b 段：-17.5 为 3.533，-17.096 为 3.836，-16.996 为 4.046。FWD_deck_fwd_01 的 Ymin=-17.550，FWD_cheek_01 的 Ymin=-17.20。Y-1.02、1.46、4.50 三处截面为空，是凸块之间 25 mm 二级缝。"
+     },
+     {
+      "item": "检查 3：脊柱各区半宽、爬坡、桥盖、尾槽墙、高台止点",
+      "evidence": "c3_spine.py：外墙半宽 Z1 2.650、Z2 2.300、Z3/Z4 2.250（护轨；本体 1.950）、Z5 2.100、Z6 从 2.091 收到 Y20.3 处 1.720（期望 Y20.35 处 1.755，端部有倒角）。护轨顶命中坡线：Y1.0–3.0 逐点相等，Y3.15 为 6.540，Y4.30 为 6.757，高台 6.770 一直到 Y11.405。桥盖 Y-7.90..-6.70，板顶 6.20，中央纵筋（X±0.14）顶 6.27，所以侧视包络是 6.27（c3_trench.py）。尾槽墙顶 6.100，槽底约 5.565，开口。Z4、护轨、顶板都止于 11.405（Z5 从 11.435 起）。"
+     },
+     {
+      "item": "检查 4：11 根 Ø0.10 散热细管 + 2 道 Ø0.20 横集管",
+      "evidence": "c4_rad.py：共 16 个分量，其中细管 11 根，X=0、±0.165、±0.33、±0.495、±0.66、±0.825（节距 0.165），每根宽 0.100，Y0.986–2.914。横集管 2 道，Y0.902–1.102 与 2.798–2.998，截面 0.200×0.200，X±0.945。压条管卡在 Y1.95。管中心坡度 17.15°，平行实际主坡。X=0 无重合顶点（镜像未重复）。管顶 6.142 低于坡面。"
+     },
+     {
+      "item": "检查 5：ENG_upper 领口、V 口、罩顶、35° 尾切",
+      "evidence": "c5_eng.py：领口顶 6.766（Y10.555–13.95），之后线性落到 Y15.34 处 6.490。罩前倒角 Y15.40 为 6.488，升到 Y16.05 为 6.708。罩顶平台 6.708 到 Y20.85。尾切拟合斜率 -0.7213，即 35.80°，Y21.46 处 6.270。喷口 bbox 中心 (4.89, 21.00–22.66, 4.4825)，与 INTERFACES 一致，v10 与 v11 相同。"
+     },
+     {
+      "item": "检查 6：FWD_core 芯壁 4.35、无 >8 m³ 实心块、下颌、aux_pod 与 11 片百叶（v10 全部满足；v11 由 R8b 改动，有决策依据）",
+      "evidence": "c6_core.py：芯壁所有壁板外面都是 X=4.350，舰首段 ≤4.348。c6_vol.py：按单侧算，FWD_core 最大闭合块 5.832 m³（壁板），承台条 ≤5.51，底板 ≤4.46；若按镜像合并后跨 X=0 的中心条算，core_deck 为 11.03、floor 为 8.92，口径不同需注意。c6_chin.py：v10 在 |X|≤2.2 处前脸 Y=-17.497，|X|>2.2 处退到 -14.65。c6_pod2.py：aux_pod 主箱 X2.36–4.25、Y-18.10–-14.80、Z-2.80–0.10（内侧从 2.36 起，按 0.15 暗缝算）。横向百叶 11 片，X3.37–4.13，Z -2.549 到 -0.011，节距 0.235，内凹约 0.30。v11 由 R8b（D041-2，briefs/R8b_chin_sculpt.md）加了围裙和设备舱，前凸到 Y-17.65/-17.68；FWD_sensor 的生根块（X±2.12、Y-17.495..-17.05、Z-0.56..1.15）保留，耳板（Z0.02–0.98）与新横条（Z-0.66..-0.44）不重叠（c6_chin3.py）；底板前缘收到 Y-16.80，与 R8b §2 一致。"
+     },
+     {
+      "item": "检查 7：TRS_mid 横框站位、主框宽、侧桁架墙、X 区间",
+      "evidence": "c7_trs.py：横框按分量分组，中心 Y 为 -2.00、0.90、3.40（Y2.86–3.94，含法兰宽 1.08）、6.50、7.70。TRS_wall X4.36–4.74、Y-3.70–8.10，每开间有竖杆和斜撑（c7_wall.py）。全件 X 4.33–7.09（端板 7.09），底槛到 7.06。MID_08 肩/盖内缘实测 7.092、frame_int 7.251，都与 spec.INTERFACES 吻合。c7_clear.py：横框与甲板底的竖向净距 ≥0.021 m。"
+     },
+     {
+      "item": "检查 8：管线都在脊柱外墙以外，S1 平面与 Z 折点",
+      "evidence": "c8_center.py：S1 中心线 Y≤-1.5 段为 X2.55/Z5.49，Y0–4 段为 X3.55/Z5.14，Y≥8 段为 X2.55/Z5.64，管径 0.360。内缘到外墙的余量：Z2 段 ≥+0.070，Z4 段 +0.120，Z5 段 +0.270，都大于 0.03。S2 为 X2.95/Z4.99、Ø0.18，余量 ≥0.21。S3 为 X3.35/2.95，余量 ≥0.60。起点截短见 F5。"
+     },
+     {
+      "item": "检查 9：spec 键与曲率 JSON 标废",
+      "evidence": "spec.py:921 z_collar=6.77，spec.py:926 z_cowl=6.71，spec.py:802 rad_bay n_tubes=11、tube_d=0.10、pitch=0.165，几何吻合（见检查 4、5）。模块确实读取这些键：mod_B1_eng_housing.py:344-359，mod_B1_spd_keel.py:194、745。`python -B spec.py` 输出 PASS。gate/curvature_cad_spec.json:2 有 `_DEPRECATED` 说明被 1940/D040 作废。spec.py 中 grep 44.19/14.47/radius_R 无结果。"
+     }
+    ],
+    "notes": "结论：D040 / R0–R7 的大形基本都落到了几何上，9 项检查的主要数值都在约 0.05 m 以内。偏差共 8 条，都是低级别：文档口径不一致（F3、F5）、方案细节没执行（F1、F2、F8）、内部嵌入（F6、F7）、坡起点包络（F4）。\n\nR8/R9（D041）只改了下颌、aux_pod 下倒角、底板前缘、ENG 外侧尾舱和腰舱货箱，不影响检查 1–5、7、8（逐顶点相同）。\n\n其他观察：\n- 方案自身有矛盾：§1 T2 写直线 (-16.7,4.17)→(-3.73,6.40)，§3.4A/B 和 spec 却在 (-6.2,5.82) 设折点，两者在 Y-6.2 处相差 0.15 m。几何按 spec 做。\n- spec 的 FWD_SHELL_V2.deck_fwd.ledge_z=5.20 没有按绝对值实现：平台实际 Y-12 处 4.93–4.96、Y-16 处 4.70–4.73，按冠部下落约 0.36 m 处理；方案已把该站位记为待核。\n- L0 环框实际 15 道，Y -13.1..8.1，不是方案的 Y-16 起。\n- 其他总成仍保留大实心块，例如 SPD_aft_underframe 144 m³、ENG_pylon 107 m³、POD_a1a_shell 71 m³。方案写的是『现状沿用』，不算本轮缺陷。\n- ENG_pylon_01 的 evaluated 三角化里有 2 个零面积三角形（nm.py），其余 0 非流形。\n\n只读合规：没有改动项目内任何文件，git status 干净；只跑过无头 Blender，没有保存或渲染，也没有触碰 GUI 或 9876/9877。全部脚本与导出在 C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/plan/（导出数据在其下 out/ 子目录）。",
+    "unverified": [
+     "依赖渲染的验收项未核：§4.0 唇下暗缝连续可见 ≥70%、正视下颌单块平面 ≤1.5 m²、露空带斜撑亮度对比 ≥25/255、R4 唇下暗缝",
+     "与参考图叠图的『≤2 px』侧视验收未核（只核了 spec 数值，没对参考图像素）",
+     "POD_a1a v3（§4.4：40 mm 分缝、35° 切角、悬挑顶盖、2 级底裙、货舱拉缝）未测",
+     "ENG_upper v8 的不等倒角八角截面、护条、1.2×1.2 方格栅、尾端侧面内收 0.15 未测",
+     "BVH 白名单掩盖的跨模块嵌入未做系统审计（只抽查到 F6、F7）",
+     "R1–R6 各自样件 .blend（build/samples）未单独复测，只测了 epoch 合龙件"
+    ]
+   },
+   "ver": {
+    "verdicts": [
+     {
+      "id": "F1",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复现：m1.py 中 FWD_deck_fwd_02 在 Y>-6.45 的顶点 Y 只有 -6.2 一个值，Z 范围 4.10–5.28；X3.2 处 Z4.95/5.05 沿 +Y 打射线，命中点都是 Y=-6.200，v10 与 v11 相同。R2 薄单第 28 行明确要求后倾 15°。需要补充一点：代码并非完全没处理。mod_B1_fwd_wedge.py:953-954 写死了一刀 cut15（过点 (Y-6.2, Z5.28)，法向 (0,cos15,sin15)），但这块板的俯视矩形在 Y=-6.20 截止，而这个平面在 Z<5.28 时位于 Y>-6.2 一侧，所以什么也没切掉。尝试存在但没有生效，结论不变。"
+     },
+     {
+      "id": "F2",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复现：X2.95 和 X3.75 两处，deck_aft_01 在 Y3.5 的顶面都是 4.7284，spec 和方案第 144 行要求 4.67，差 0.058。R2 薄单第 29 行写的就是单平面 (-6.2,4.81)→(4.5,4.72)。另外，方案第 144 行写 Y5.5–8.0 为 4.84–4.89，但 spec 线和实测在 Y5.5 处都是 4.761；spec 自身与方案也不一致。"
+     },
+     {
+      "id": "F3",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复现：m2.py 中 SPD_rail 顶面 Y1.0→5.8761，Y3.0→6.4937，斜率 0.309，合 17.2°。按 spec 端点计算，atan(0.88/2.85)=17.16°，atan(0.23/1.22)=10.68°。spec.py:783-784 标的是 16.3/10.9，_ramp_z（mod_B1_spd_keel.py:74-78）按端点插值。只是文档口径错，几何没问题。"
+     },
+     {
+      "id": "F4",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复现侧视包络（X0–2.3 取最高 Z），SPD_top_plate 为：Y0.3 5.605（期望 5.660）、Y0.6 5.628（5.753）、Y0.8 5.689（5.814）。Y0.84 处顶板缺失（分区缝），Y0.85 处护轨出现，为 5.822。在坡段内，顶板始终比护轨低约 0.125（Y3.0：6.369 vs 6.494）。Z2 没有护轨，所以这一段的侧视线就是顶板。数值与审计一致，v10 与 v11 相同。"
+     },
+     {
+      "id": "F5",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复现：SPD_S1_01 长管分量 X[2.37,3.73]、Y[-4.62,16.5]，代码在 mod_B1_spd_keel.py:775 截短起点。R3 薄单第 16 行仍按 spec 写 (2.55,-5.50)。在 DECISIONS、WorkLogs、briefs 中 grep 'S1 起点/4.62' 都没有相关记载。另外 spec.py:1028 的自检只比对了 Z2 外墙，没查 Z1（2.65），所以 spec 自身没报出穿墙。"
+     },
+     {
+      "id": "F6",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复现：S2 在 Y0 处楔块 Z[4.643,4.807]，甲板顶 4.7579，嵌入 0.115。S3 在 Y-3 处块 Z[4.459,4.708]，整块低于甲板顶 4.783。S1 在 Y2.2 处脚板 Z[4.385,4.415]，在甲板底 4.419 之下；立柱 Z[4.415,4.905] 穿过甲板。补充根因：SPD 侧的 _deck_top（mod_B1_spd_keel.py:273-286）假定后低肩带在 X2.90–3.60 有 27° 边切，但实测 deck_aft_01 在 X2.95 与 X3.75 的顶面相同（Y0 处都是 4.7579），是平的，R2 薄单第 29 行也没有这道边切。所以支座按并不存在的斜面下沉，_stand_platform 的脚板落在 crown-0.357。WorkLog202611272306 第 13 行『25 处贴面支座（gap ≤ 2 mm）』与实测不符，R3 验收要求的『<5 mm』也未达到。"
+     },
+     {
+      "id": "F7",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复现：deck_aft_01 底面在 Y-3、0、2.2、4.45 处分别为 4.463、4.438、4.419、4.400，aft_02 包围盒 Zmin 4.402；FWD_core_deck_01 在同样位置的 Z 范围都是 [3.95,4.50]，两者 X 重叠区为 2.28–4.35，嵌入 0.04–0.10。方案第 220 行把承台写成『托住甲板底』，而方案顶面 4.67–4.84 减去板厚 0.32 后低于 4.50，可见嵌入是方案数字本身带来的。"
+     },
+     {
+      "id": "F8",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "核心成立：FWD_core_wall_01 的外肋只有 Y -8.5/-7.0/-5.5 三道，X[4.33,4.59]，其余只有 X4.055–4.105 的内衬条。从 +X 方向打射线，这三道肋全被 POD 挡住：v10 被 POD_waist_blocks_01 挡（首个命中 X≈6.95），v11 被 POD_cargo_01/waist_upper_01 挡（≈6.7–6.9）。Y-3.7–8.1 段由 TRS_wall_01（X4.36–4.74）占位。需要修正的是『没有记录』这一说法：模块头 mod_B1_fwd_wedge.py:48 与 :146 写明了『1.5 m 肋距，只落在露空腰舱带』，只是作者把腰舱带当成了露空带，与方案第 63 行对露空带的界定（TRS 立柱带）相反。所以准确地说，是记录的前提错了，而不是完全没有记录。"
+     }
+    ],
+    "missed": [
+     {
+      "title": "F6 的根因未指出：SPD 支座高度模型与 R2 实际甲板不符",
+      "severity": "low",
+      "evidence": "mod_B1_spd_keel.py:273-286 的 _deck_top 对 X2.90–3.60 按 27° 下斜，对 X>3.95 按 20° 下斜；实测 FWD_deck_aft_01 在 Y0 处 X2.95 与 X3.75 的顶面都是 4.7579（verify_plan/m1.py）。R2 薄单第 29 行 aft_01 只有顶面平面和 X>5.10 的 20° 外坡。所有『甲板支座』都按不存在的斜面下沉，修 F6 应该改 _deck_top 而不是逐个调整。"
+     },
+     {
+      "title": "完工记录的支座 gap 声明与实测矛盾",
+      "severity": "low",
+      "evidence": "WorkLogs/WorkLog202611272306三维结构深化v10全船封版.md:13 写『25 处贴面支座（gap ≤ 2 mm）』，实测嵌入 0.115 m（S2/S3）以及整板穿透（S1）。这一条属于留痕失实，应在 ProjectStatus 或 DECISIONS 中更正。"
+     },
+     {
+      "title": "方案、spec 与几何在后低肩带 Y5.5–8.0 的顶高不一致",
+      "severity": "low",
+      "evidence": "方案 §3.4B 第 144 行写 Y5.5–8.0 为 4.84–4.89；spec.py:849 的 (4.5,4.72)→(7.9,4.86) 在 Y5.5 处给 4.761，实测 deck_aft_02 在 X2.95、Y5.5 处为 4.7612。几何跟的是 spec，但 spec 与方案相差约 0.08，超过 0.05 容差，没有登记。"
+     }
+    ]
+   }
+  },
+  {
+   "key": "claims",
+   "res": {
+    "findings": [
+     {
+      "id": "F1",
+      "severity": "high",
+      "title": "「20s 动画」与文件不符：实际只有 40 帧（24fps 约 1.67 秒）",
+      "detail": "终版、anim20s 和清理前的 .blend1 三个文件的时间轴都是 1–40 帧，24fps，fps_base=1.0，没有时间重映射（frame_map 100/100）。10 条 Action 的关键帧最大都不超过第 40 帧（MID_raise_01 到第 30 帧为止）。文件里没有任何数据支撑 20 秒时长。Handoff §4.1 让下一位做「20s 动画批量出片 → ffmpeg 合成 MP4」，实际只能出 40 帧。",
+      "evidence": "无头脚本 audit_final.py 的输出 DSH_ACTIONS/DSH_TIME。ship_v11_epoch3_final.blend 和 ship_v11_anim20s.blend 都是 frame_range [1,40,24,1.0]、frame_map [100,100]，全部 kf_max≤40。_archive/ship_v11_anim20s.blend1（172 条 Action 版本）同样是 1–40。文档中的说法见 Handoff202611290755.md L11/L44、build/export/README.md L22、WorkLog202611280935 L16、TASK_LEDGER summary.note、ProjectStatus 当前阶段。",
+      "files": [
+       "X:/General-Project/Space-Ship/Handoffs/Handoff202611290755.md",
+       "X:/General-Project/Space-Ship/build/export/README.md",
+       "X:/General-Project/Space-Ship/build/epochs/ship_v11_anim20s.blend",
+       "X:/General-Project/Space-Ship/build/epochs/ship_v11_epoch3_final.blend"
+      ],
+      "suggested_fix": "先找老大确认：是动画本来就只有 40 帧，还是 20s 的版本没保存下来。确认后把文档统一改成「40 帧（约 1.7s@24fps）」，或者补齐时间轴。"
+     },
+     {
+      "id": "F2",
+      "severity": "medium",
+      "title": "v11 白模文件里是 149 个网格，不是 141 个（三角面、非流形、退化都对得上）",
+      "detail": "计数口径：对求值后的网格（Mirror/Bevel 等修改器生效）用 bmesh 统计，tris=Σmax(n-2,0)，与 ship_kit.audit_objects 一致；loop_triangles 的结果也是 292,380。非流形按 link_faces≠2 的边计，退化按面积<1e-6 的面计。文件里共 149 个 MESH 对象，全部带 MIRROR 修改器，tris=292,380，非流形 0，退化 0，没有 REF_ 对象，也没有隐藏的。141 是 build_ship.py 在调用 rig_ship._split_shared_objects 之前算出来的：拆分把 5 个对象拆成 13 个，多出 8 个，141+8=149，三角面总数不变。",
+      "evidence": "audit_clay.py 的 DSH_RESULT：MESH 149，all_meshes tris 292380 / looptris 292380 / nm 0 / degen 0。拆分逻辑见 tools/rig_ship.py:142-190（4+2+2+2+3 个产物），审计调用先于拆分见 tools/build_ship.py:526 对比 :553。文档写 141 的地方：WorkLog202611290755 L28、ProjectStatus、Index.md L23、TASK_LEDGER summary.note、WorkLog202611280935 L12。",
+      "files": [
+       "X:/General-Project/Space-Ship/build/epochs/ship_v11_epoch1_clay_done.blend",
+       "X:/General-Project/Space-Ship/tools/build_ship.py",
+       "X:/General-Project/Space-Ship/tools/rig_ship.py",
+       "X:/General-Project/Space-Ship/Index.md"
+      ],
+      "suggested_fix": "改写成「141 个审计网格（拆岛前）/ 文件内 149 个对象」。"
+     },
+     {
+      "id": "F3",
+      "severity": "medium",
+      "title": "终版里土星主光 ENV1_STAR_SUN 能量是 20.0，文档写的是 6.8",
+      "detail": "源码 tools/build_env_presets.py 写的是 energy=6.8，D051 和 WorkLog0755 都写 6.8，但打包好的终版文件里这盏灯是 20.0。多半是老大在 GUI 里手动调过，文档没跟上。",
+      "evidence": "audit_final.py 的输出：\"ENV1_STAR_SUN\": [\"LIGHT\", 20.0]。源码 tools/build_env_presets.py:542 为 energy=6.8。文档见 DECISIONS.md D051 第 2 条、WorkLog202611290755 L16。",
+      "files": [
+       "X:/General-Project/Space-Ship/build/epochs/ship_v11_epoch3_final.blend",
+       "X:/General-Project/Space-Ship/tools/build_env_presets.py",
+       "X:/General-Project/Space-Ship/DECISIONS.md"
+      ],
+      "suggested_fix": "文档注明「终版文件 20.0（脚本默认 6.8）」，或者把源码默认值改成 20.0。"
+     },
+     {
+      "id": "F4",
+      "severity": "medium",
+      "title": "分享包的渲染设置和「开箱即渲 / 4K 512spp / 帧 24」的说法不一致",
+      "detail": "分享包里存的设置是：分辨率 7000×3120@100%，Cycles 采样 8192，视口 preview_samples 4096（D048 说已降到 64，导出时又回到了 4096），当前帧 20。README 写的是「帧 24，直接 F12」。群友直接按 F12 得到的是 7000×3120、8192spp 的第 20 帧，不是文档说的 4K 512spp 第 24 帧。",
+      "evidence": "audit_final.py 的输出：resolution [7000,3120,100]，cycles_samples 8192，preview_samples 4096，frame_current 20。对照 build/export/README.md L17（帧 24，F12 即渲）、WorkLog0755 L13（preview_samples 4096→64）。anim20s 里 preview_samples 是 64，可见 D048 的优化确实存在过，是导出时丢的。",
+      "files": [
+       "X:/General-Project/Space-Ship/build/export/SpaceShip_v11_Saturn_Packed.blend",
+       "X:/General-Project/Space-Ship/build/export/README.md"
+      ],
+      "suggested_fix": "在副本上改回 3840×2160、512spp、帧 24、preview 64 后重新导出，或者在 README 里如实写明现在的设置。改动后两份文件的 SHA 要同步更新。"
+     },
+     {
+      "id": "F5",
+      "severity": "medium",
+      "title": "台账 48/48 passed 字面上成立，但有 9 条没有模块归属，v11 新件也没登记",
+      "detail": "AUX_module/link/gimbal 和 MEC_bolt/flange/rail/ring/rcs/light 共 9 条：module=null，notes 为空，白模里也没有 AUX_ 或 MEC_ 前缀的对象。commit 362371e 一次性把 39 条从 pending 改成 passed，没有逐件证据。v11 新件中，TRS_mid 已登记（TRS_wing/arm/joint 指向 mod_B3_trs_mid.py）；LDG_fwd（mod_B6_ldg_fwd.py，场景里有 6 个 LDG 网格）没有条目；FWD_aux_pod_01 也没有单独条目。",
+      "evidence": "用 python 解析 TASK_LEDGER.json：48 条全是 passed，by_batch 合计 48，上述 9 条 module 为 None。git 历史：f77da6e 时是 passed 9 / pending 39，到 362371e 变成 passed 48。grep LDG/aux_pod 在 TASK_LEDGER.json 中无结果。v11 白模的对象名前缀统计里没有 AUX 和 MEC。",
+      "files": [
+       "X:/General-Project/Space-Ship/TASK_LEDGER.json"
+      ],
+      "suggested_fix": "给这 9 条补上实际承载的模块或对象及验收依据，并新增 LDG_fwd 和 FWD_aux_pod 两个条目。"
+     },
+     {
+      "id": "F6",
+      "severity": "low",
+      "title": "anim20s 基线还是 3:2 像素比，文档没提醒",
+      "detail": "anim20s 最后一次刷新在 11-28 10:48，早于 D049 修 3:2 的 11:58，所以文件里仍是 pixel_aspect 3:2，look 为 Medium High Contrast，相机 clip_end 500。VERSIONING 和 ProjectStatus 把它当作可用基线，没有说明这一点，直接拿来出图会被拉伸。",
+      "evidence": "audit_final.py 对 anim20s 的输出：pixel_aspect [3.0,2.0]，look \"AgX - Medium High Contrast\"，CAM_SHOWCASE clip 500。对照 docs/VERSIONING.md L18。",
+      "files": [
+       "X:/General-Project/Space-Ship/build/epochs/ship_v11_anim20s.blend",
+       "X:/General-Project/Space-Ship/docs/VERSIONING.md"
+      ],
+      "suggested_fix": "在 VERSIONING 里加一句「像素比 3:2，未含 D049 修正」。"
+     },
+     {
+      "id": "F7",
+      "severity": "low",
+      "title": "打包贴图里留着本机绝对路径，README 说「零绝对路径依赖」",
+      "detail": "32 张贴图都已打包，所以不算依赖，但每张的 filepath 仍是 X:\\General-Project\\Space-Ship\\build\\textures\\...，本机目录结构会跟着分享包一起发出去。",
+      "evidence": "epoch3_final.json 的 images[].filepath。对照 build/export/README.md L5。",
+      "files": [
+       "X:/General-Project/Space-Ship/build/export/SpaceShip_v11_Saturn_Packed.blend"
+      ],
+      "suggested_fix": "导出前把路径转成相对路径（make_paths_relative），或者 README 改成「无外部依赖」。"
+     },
+     {
+      "id": "F8",
+      "severity": "low",
+      "title": ".blend1 搬迁数量前后说法不一",
+      "detail": "WorkLog0755 L52 说从 epochs 搬了 3 个，另从 export 搬了 1 个；ProjectStatus 07:55 心跳说 4 个进了 build/epochs/_archive。实际 _archive 里 v11 相关的 .blend1 有 5 个（anim20s、clay、damaged、textured，加 export 那个），都没入 git，无法确定各自是哪一轮搬的。",
+      "evidence": "ls build/epochs/_archive/*.blend1；git ls-files 结果为 0。",
+      "files": [
+       "X:/General-Project/Space-Ship/WorkLogs/WorkLog202611290755_船体灯光土星环境与终版打包收官.md",
+       "X:/General-Project/Space-Ship/ProjectStatus.md"
+      ]
+     },
+     {
+      "id": "F9",
+      "severity": "low",
+      "title": "Light Linking 排除数量写的是 27，现在是 30",
+      "detail": "终版共 42 盏灯：30 盏挂 LL_EXCLUDE_BEAM_DOMAIN，12 盏没挂（12 盏 HL_S* 探照灯）。多出来的 3 盏是后来加的 ENV_01 灯，排除行为本身没问题，只是 27 这个数字已经过时。",
+      "evidence": "audit_final.py 的输出：light_linking {LL_EXCLUDE_BEAM_DOMAIN:30, None:12}，HL_S_lights 12 个，lights_by_coll 中 ENV_01_DEEP_SPACE 3 盏。对照 WorkLog0755 L15。",
+      "files": [
+       "X:/General-Project/Space-Ship/WorkLogs/WorkLog202611290755_船体灯光土星环境与终版打包收官.md"
+      ]
+     }
+    ],
+    "verified_ok": [
+     {
+      "item": "终版与分享包字节级一致，SHA-256 前缀 738e811ea3339b09",
+      "evidence": "sha256sum 两个文件都是 738e811ea3339b09ea8f8e587ce8df09a649a802866e3f1dfd0f5cd9f3152204，cmp 结果 IDENTICAL；大小 36,457,112 B = 34.77 MiB；两者都在 git 中（commit 0b1b8e9）"
+     },
+     {
+      "item": "终版：238 个对象，32/32 贴图已打包且尺寸>0，0 个外部库，10 条 Action",
+      "evidence": "audit_final.py：n_objects 238，images_packed 32 / size_gt0 32（唯一未打包的是 Render Result，正常），libraries []，linked_ids 0，actions_total 10，带 Action 的对象 10 个"
+     },
+     {
+      "item": "终版：像素比 1:1，clip_end 25000，输出路径 //render_out/，AgX + Very High Contrast，原生 Glare 合成链",
+      "evidence": "pixel_aspect [1,1]；摄像机和 CAM_SHOWCASE 的 clip_end 都是 25000；filepath \"//render_out\\\"；look 为 AgX - Very High Contrast；合成节点链 渲染层→眩光→色彩平衡→合成"
+     },
+     {
+      "item": "15 个 PIVOT、08_HULL_LIGHTS 49 件（15 灯具 + 34 实光）、12 盏 HL_S 探照灯",
+      "evidence": "audit_final.py：n_pivots 15，collections['08_HULL_LIGHTS']=49，08_HULL_LIGHTS 内 LIGHT 34 盏，HL_S_lights 12 盏"
+     },
+     {
+      "item": "v11 白模：292,380 tris，0 非流形，0 退化",
+      "evidence": "audit_clay.py：对求值网格逐面统计 Σ(n-2) 与 loop_triangles 都是 292380，nm 0，degen 0（对象数的出入见 F2）"
+     },
+     {
+      "item": "v10 存档白模：135 个网格 / 265,502 tris / 0 / 0",
+      "evidence": "audit_clay.py 对 _archive/ship_v10_epoch1_clay_done.blend：MESH 135，tris 265502，nm 0，degen 0"
+     },
+     {
+      "item": "anim20s 的 Action 从保存时的 172 条清理到 10 条，文档前后一致",
+      "evidence": "_archive/ship_v11_anim20s.blend1 中 actions_total 172；现行 anim20s 为 10 条、226 个对象、47,137,241 B = 44.95 MiB，与 ProjectStatus 和 VERSIONING 一致；172−162=10 也对得上 D048。WorkLog0935 写 172 是当时的数字，不算矛盾"
+     },
+     {
+      "item": "D049 MID08 左舷法线修复：成品与源码都已修",
+      "evidence": "audit_mid08.py：MID08_ 材质中 Gunmetal 2 处、LabelGrey 1 处、Orange 2 处、White 2 处，共 4 个材质 7 处，都是 SIGN(TexCoord(MIRROR_ORIGIN_X0).X)×N.X，未修的为 0；源码见 modules/mat_ship_core.py:1075 fix_mid08_mirror_normals 和 modules/mat_B0_mid08.py:210-217（用的是对象自身坐标 X 的符号，MID 对象原点在 0，抽查 14,866 个顶点符号不一致数为 0，两种写法等效）"
+     },
+     {
+      "item": "WorkLog0755 表中 5 张成品图都在，分辨率和大小相符",
+      "evidence": "PIL 读取：saturn_cam_4k 3840×2160、8.34 MiB；env_saturn_v7、storm_cloud、deep_abyss 均为 2560×1240、9.10 MiB（三张哈希不同，体积接近是因为都是未压缩 PNG）；4k_cinematic_v2 3840×2160、23.77 MiB，元数据 samples=512"
+     },
+     {
+      "item": "整理归档的结果属实",
+      "evidence": "renders/final 顶层 18 个文件（12 张 epoch2 + 5 张 Epoch3 + 1 个 zip，zip 内 PNG 哈希与顶层同名文件相同），_archive 32 个；build/tmp 已不存在；renders/_archive_logs 10 个；build/samples/_archive/tmp_r8_r9b 9 个；build/epochs 顶层只剩 5 个 v11 文件加 README；build/export 只剩 2 个文件；三份 before_*.blend 备份都在"
+     },
+     {
+      "item": "spec 自检通过",
+      "evidence": "在 scratchpad 目录用 python -B 并设 PYTHONDONTWRITEBYTECODE=1 导入 spec，执行 spec.sanity() 结果为 PASS []；L=46，H=12.9，W_MAX=19.5（spec 不依赖 bpy）"
+     },
+     {
+      "item": "交接索引指向现行交接",
+      "evidence": "Handoffs/Index.md L5/L9 和 WorkLogs/Index.md L7 都指向 0755 为现行，0935 标为已取代"
+     },
+     {
+      "item": "全程只读，没有改动项目",
+      "evidence": "git status --short 为空；find -mmin -90 在项目内（不含 .git）没有新改动的文件"
+     }
+    ],
+    "notes": "逐条核对了 Antigravity 写的主要数字：大部分属实，有 1 处严重不符，4 处中度不符。\n- 严重：「20s 动画」实际只有 40 帧（24fps 约 1.7 秒）。\n- 中度：白模对象数是 149 不是 141；土星主光是 20.0 不是 6.8；分享包的渲染设置是 7000×3120、8192spp、帧 20，不是文档说的 4K、512spp、帧 24；台账有 9 条没有模块依据，LDG_fwd 没登记。\n- 补充：「BVH 意外穿插 0」是在白名单基础上得出的，白名单已扩到 9 对，其中 v11 新加了 ('POD_duc','TRS_mid')、('FWD_wedge','LDG_fwd')、('POD_duc','LDG_fwd')。这个 BVH 没有重跑。\n- 口径：三角面按求值网格（修改器生效后）逐面 Σ(n-2) 统计，与 ship_kit.audit_objects 一致，loop_triangles 交叉验证结果相同。\n- 方法：全部用无头 Blender 4.5.12（--factory-startup），一次只开一个进程，没有保存、没有渲染、没碰 GUI 和 9876/9877 端口。\n- 脚本和输出：C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/claims/ 下的 audit_clay.py、audit_final.py、audit_mid08.py，以及 v11_clay.json、v10_clay.json、epoch3_final.json、anim20s.json、anim20s_blend1.json。",
+    "unverified": [
+     "终版的「冒烟渲染 0 报错 / 0 粉图」：规则禁止渲染，没有复现",
+     "4K 主镜头的「512spp / 摄像机帧 24」：这张 PNG 里没有 Blender 的渲染元数据（其他成品图都带 Frame/Camera/samples），推测被 PS 等外部软件重存过，无法从文件确认",
+     "GUI 的 PID 51268/59896、RSS 1286.7MB、9876 往返 69.8ms：规则禁止探测 GUI",
+     "v10 工作记录里 R1–R6 各模块的分项数字（如 6,252 / 9,310 tris）：样件已归档，没有重跑",
+     "BVH 意外穿插为空：没有重跑跨模块 BVH",
+     "土星环的「4,500 颗 3D 冰粒」：场景里没有粒子系统，可能是网格实例，没有计数",
+     "D048 的「6 帧抽样矩阵漂移 0.0」和「9877 优雅重启」：只有过程记录，没有可复核的产物",
+     "docs/skill_distillation/ 三份文档的内容：不在本次核对范围内"
+    ]
+   },
+   "ver": {
+    "verdicts": [
+     {
+      "id": "F1",
+      "verdict": "confirmed",
+      "corrected_severity": "high",
+      "reason": "已复现。用无头 audit_scene.py 检查了 4 个版本：终版 epoch3_final、现在的 anim20s、_archive 里的 anim20s.blend1，以及用 git show 362371e 取出的 09:35 原始快照（172 条 Action）。四者都是 frame 1–40、24fps、fps_base 1.0、frame_map 100/100，没有 NLA，也没有 F-curve 修改器，所有 Action 的关键帧最大值都不超过 40。40 帧约 1.67 秒，任何存过的版本里都没有 20 秒的动画。文档里写 20s 的地方：Handoff L11/L44、export/README L21（审计员写成 L22）、WorkLog0935 L16、ProjectStatus L8/L17/L29、VERSIONING L16/L18、TASK_LEDGER summary.note。「20s」这个说法可能出自老大本人的口述（D046 L71），未核实来源。不管来源如何，文件数据都不支持这个时长。"
+     },
+     {
+      "id": "F2",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "数字核实无误：无头 bmesh 统计 v11 白模，MESH 149 个，全部带 Mirror；tris 292,380（loop_triangles 结果相同）；非流形 0，退化 0。原因也已坐实：用 git show 920abfe 取出 rig 之前的白模，正好是 141 个网格、292,380 tris、0/0。d08ff2f 的 rig_ship._split_shared_objects（rig_ship.py:142）把 5 件拆成 13 件，多出 8 个，才变成 149。审计调用在 build_ship.py:525（审计员写成 526），rig 在 :553。所以 141 是重新保存前那一版的旧计数，属于计数口径过期，几何结论全部成立，降为 low。审计员还漏列了一处：VERSIONING L19 把「141 镜像网格」写在了 epoch2_damaged 上。"
+     },
+     {
+      "id": "F3",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "无头 audit_lights.py 读到终版里 ENV1_STAR_SUN 是 SUN 类型，energy=20.0，参与渲染。源码 build_env_presets.py:542 写的是 6.8。git log -p 显示这个值历史上只出现过 2.0→2.8→1.75→6.8，从没出现过 20。D051 第 2 条和 WorkLog0755 L16 都写 6.8。顺带确认：RIG_SHOWCASE 三盏灯、「点光」「聚光」都已 hide_render，「统一单太阳」的说法本身成立。"
+     },
+     {
+      "id": "F4",
+      "verdict": "partly",
+      "corrected_severity": "medium",
+      "reason": "分享包里的数值已复现：resolution 7000×3120@100%，cycles.samples 8192，preview_samples 4096，frame_current 20。export/README 在 L16（不是 L17）写「帧 24，直接按 F12 渲染」，这一条与文件不符，成立。但 README 没有说这个文件是 4K 512spp：文档里的「4K 512spp」指的是主镜头成片，那张 PNG 用 PIL 量出来确实是 3840×2160。preview_samples 只影响视口。所以确认的不一致是「帧 24 → 实为 20」，以及「开箱即渲」实际会出 7000×3120、8192spp 这个隐性坑；标题里把「4K 512spp」归到文件上的说法不准确。"
+     },
+     {
+      "id": "F5",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "用 Python 解析 TASK_LEDGER：48 条的 status 全是 passed（字段名是 status，不是 state）；AUX_module/link/gimbal 和 MEC_bolt/flange/rail/ring/rcs/light 共 9 条 module=null、notes 为空。f77da6e 时是 passed 9 / pending 39，362371e 时变成全部 passed，这 9 条始终没有模块。v11 白模的对象前缀统计里没有 AUX 和 MEC。在 TASK_LEDGER 里 grep LDG 无结果，而 modules/mod_B6_ldg_fwd.py 存在，白模里有 6 个 LDG 网格。TRS 已登记（TRS_wing/arm/joint 指向 mod_B3_trs_mid.py）。小修正：FWD_aux_pod 是 v10 R4 加入的（v10 白模里已有 FWD_aux），不算 v11 新件，但确实没有单独条目。"
+     },
+     {
+      "id": "F6",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "无头审计 anim20s：pixel_aspect 3:2，look 为 AgX - Medium High Contrast，CAM_SHOWCASE clip_end 500，preview 64。文件 mtime 是 11-28 10:46 LA，早于 D049 的 11:58。补充一点：git show 362371e 取出的 09:35 原始快照是 1:1，3:2 是 4765c16/4b3fcd2 刷新快照时混进来的。VERSIONING L18 没有提醒这一点。Handoff §4 出片指向的是 epoch3_final，所以影响有限。"
+     },
+     {
+      "id": "F7",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "audit_final2.py 对分享包的输出：FILE 类贴图 32 张全是绝对路径 X:\\General-Project\\...，相对路径 0 张；32 张都已打包且 size>0，没有 0 尺寸的图。所以不构成依赖，只是本机目录结构会随包外泄；README L5「零绝对路径依赖」的措辞不严谨。"
+     },
+     {
+      "id": "F8",
+      "verdict": "refuted",
+      "corrected_severity": "none",
+      "reason": "两处文档说法一致：WorkLog0755 写 epochs 搬 3 个、export 搬 1 个，合计 4 个；ProjectStatus 07:55 心跳写 4 个。审计员说「前后不一」不成立。_archive 里 v11 相关的 .blend1 确实有 5 个，看 mtime（UTC 换算成 LA）：clay.blend1 是 11-28 01:06，在 09:35 那一轮归档之前就有了；textured/damaged/anim20s 三个是 10:17–10:38；export 那个是 11-29 07:42。这和「本轮 3+1，clay 那个早先一轮已搬走」的解释吻合。.blend1 被 .gitignore 忽略，具体哪一轮搬的无法验证。"
+     },
+     {
+      "id": "F9",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "audit_final2.py 的输出：42 盏灯中 30 盏的 receiver_collection 是 LL_EXCLUDE_BEAM_DOMAIN（集合里只有 HL_VOL_BEAM_DOMAIN）；没挂的 12 盏恰好就是 12 个 HL_S*。42−3（ENV）=39，39−12=27，说明 27 在 D050 那个时间点是对的，后来加了 ENV 的 3 盏才变成 30。WorkLog0755 L15 写的是 da88e2c 当时的状态，D050 第 2 条也写 27。数字过时，不算错误。"
+     }
+    ],
+    "missed": [
+     {
+      "title": "Handoff §4.3 说「追加 Color Balance 节点」，但终版合成器里已经有色彩平衡节点",
+      "severity": "low",
+      "evidence": "audit_final2.py 对分享包的输出：comp_nodes 为 R_LAYERS(渲染层)→GLARE(眩光)→COLORBALANCE(色彩平衡)→COMPOSITE。Handoff202611290755 §4.3 写「可在副本上追加 Color Balance + 轻颗粒节点」；README 和 D051 只提到 Glare，没提已有的 Color Balance。ProjectStatus 03:38 心跳写了「眩光→色彩平衡」。文档之间没对齐。"
+     },
+     {
+      "title": "anim20s 是在后续刷新时才变成 3:2 的（补充 F6 的成因）",
+      "severity": "low",
+      "evidence": "git show 362371e:build/epochs/ship_v11_anim20s.blend 取出后无头审计：pixel_aspect [1,1]，177 对象，172 Action，frame 1–40。现在的文件是 [3,2]、226 对象。也就是说 4765c16/4b3fcd2 两次「刷新 anim20s」反而把错误比例写进了基线，各文档都没有记录这一点。"
+     },
+     {
+      "title": "以下声明无法核验，列为 unverified",
+      "severity": "low",
+      "evidence": "(1) WorkLog0755 和 ProjectStatus 07:43 写的「隔离无头开档 + 640×360 冒烟渲染 0 报错」：硬规则禁止渲染，未复验，只确认了无头开档能正常加载。(2) 白模「BVH 意外穿插 0」：没跑 build_ship 的跨模块 BVH。(3) GUI PID 51268/59896：按规则没有探测 GUI。其余已复验通过的项：SHA-256 738e811ea3339b09…，cmp 字节一致；238 对象；32/32 已打包；0 库；10 Action；1:1 像素比；两台相机 clip_end 都是 25000；输出路径 //render_out/；AgX + Very High Contrast；v10 白模 135 网格 / 265,502 tris / 0 / 0；anim20s 226 对象 / 10 Action；0935 快照 172 Action、大小 44.99 MiB；5 张成片的分辨率和大小与 0755 表格一致（大小数字实为 MiB）；renders/final 顶层 18 个文件，_archive 里 32 个；spec.sanity() 返回 (True, [])；运行时禁止写 pyc，git status 保持干净。"
+     }
+    ]
+   }
+  },
+  {
+   "key": "docsync",
+   "res": {
+    "findings": [
+     {
+      "id": "F01",
+      "severity": "high",
+      "title": "归档后“现行管线”脚本仍硬编码已移入 _archive 的 epoch 路径，文档仍标为现行可用",
+      "detail": "362371e 把 build/epochs/mid08_epoch{1_clay_done,2_textured,2_damaged}.blend 与 ship_core6_* 移到 build/epochs/_archive/，但 tools/README.md 与现行交接仍把 build_ship.py / run_ship_materials.py / run_mat_mid08*.py 列为现行管线。按文档给的命令跑会因找不到文件报错（build_ship.py:151 显式抛 FileNotFoundError）。docs/skill_distillation/03:38 自己写了“巡检出 build_ship.py / run_ship_materials.py 仍指向顶层 mid08_epoch*.blend”，但代码没修，ProjectStatus/DECISIONS 里也没记。另外 run_ship_materials.py:139 会直接覆盖 build/epochs/{tag}_epoch2_{mode}.blend，而且不加船体灯，所以就算路径修好，重跑也会把已封版的 ship_v11_epoch2_* 覆盖成没有灯光的版本。",
+      "evidence": "git log -M：R100 build/epochs/mid08_epoch1_clay_done.blend → _archive/（362371e）。静态检查：tools/build_ship.py:149-152（默认 --mid08=epoch1，见 :72）；tools/run_ship_materials.py:92（默认 tag=ship_core6，见 :175）、:105（mid08_epoch2_*）、:139 save_as_mainfile 写到 epochs；tools/run_mat_mid08.py:17；tools/run_mat_mid08_damaged.py:26；tools/probes/epoch_verify.py:2；tools/checks_trs_mid_v1.py:30；tools/checks_B1_fwd_wedge_v7a.py:7（std_B2_cockpit_clay 也已归档）。这些路径用 ls 查都不存在。文档：tools/README.md:20-21,33-34,39-40,65；Handoffs/Handoff202611290755.md:35-36。只做了静态分析，没有实际运行。",
+      "files": [
+       "tools/build_ship.py",
+       "tools/run_ship_materials.py",
+       "tools/run_mat_mid08.py",
+       "tools/run_mat_mid08_damaged.py",
+       "tools/probes/epoch_verify.py",
+       "tools/checks_trs_mid_v1.py",
+       "tools/README.md",
+       "Handoffs/Handoff202611290755.md",
+       "docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "二选一：①把 6 个脚本里的路径改成 build/epochs/_archive/…，或加一个“先找顶层、找不到再找 _archive/”的辅助函数；②在 tools/README.md 的 build_ship/run_ship_materials/run_mat_* 行注明“归档后需加 _archive/ 路径；run_ship_materials 会覆盖 build/epochs/{tag}_epoch2_*.blend 且不含船体灯，禁止对 ship_v11 重跑”。另在 ProjectStatus 新增“## 遗留项”记一条：『归档后硬编码路径断链（skill_distillation/03:38 已发现），待修』。"
+     },
+     {
+      "id": "F02",
+      "severity": "high",
+      "title": "ProjectStatus.md 有两个“## 下一步”，旧段还跟着 76 行游离心跳行",
+      "detail": "唯一权威快照里，L26 的新“下一步”和 L148 的旧“下一步”（1. 老大过目构件树… 2. 阶段 1：B1 批 4 件… 3. 阶段 2 定级…）并存；旧的“## 尚未开始”（L137-142：gate/ident.json、build_ship.py、全部建模 都写成未开始）和“## 阻塞”也还在。L153-228 共 76 行心跳记录（11-26 17:53 → 11-28 04:34）没有表头，紧贴在旧列表第 3 项后面，GFM 会把它们并进第 3 项正文。主表 L65-91 的行没有日期，日期跨 11-26/11-27 顺序也乱。还有时间矛盾：L218“20:55 D040 拍板”写在 L219“20:38 R0 完成”前面，而 R0 依赖 D040。L43 的说明写“下方旧段已归史”，但旧段仍用一样的二级标题，抢着回答“下一步”。你提到的“0.（20:55 起现行）…”那行已在 362371e 删掉（git log -S 可查），但旧的 1–3 项还在 L150-152。",
+      "evidence": "grep -n '^## ' ProjectStatus.md → 26:## 下一步、148:## 下一步、137:## 尚未开始、144:## 阻塞；sed -n 148,228p；git log -S '起现行' -- ProjectStatus.md → 94acb9f 引入、362371e 删除。心跳表最后一行 L49 = 2026-11-29 09:53。",
+      "files": [
+       "ProjectStatus.md"
+      ],
+      "suggested_fix": "①把 L124-152 的旧段（准备工作产出/尚未开始/阻塞/下一步）整体改名为“## 附录 · 立项初期快照（2026-11-26，已过时）”，L148 降成“### （历史）当时的下一步”；②把 L153-228 移回心跳表，补全日期（2026-11-26 / 11-27 / 11-28），按倒序插入；L65-91 补日期；③L218/L219 按真实时间改正，或者注明“约”。"
+     },
+     {
+      "id": "F03",
+      "severity": "high",
+      "title": "AGENTS.md 自 11-26 后再没改过，多条规则与后来的实际做法和决策冲突",
+      "detail": "①L33-34 要求“每版出来先执行 tools/gui_open.py”，但 D046（DECISIONS:72-74）、ProjectStatus:24、Handoff290755:27 都写了“严禁运行 tools/gui_open.py”；②L34“GUI 只显示不建模”与 D046/D047 的“一律经 9876 原位热更”“向活 GUI 注入灯光”冲突；③写作用域 L132-134：主代理只写 spec/build_*/状态文件，但 D029 定了主控直写 modules/mat_B0_mid08.py 和 tools/gen_mid08_maps.py，D047 主控新建 tools/build_hull_lights.py，D045 写明由 DeepSeek 写 4K 贴图代码（tools/gen_tex_*.py），qa/report_* 一份也没产出过；④L48 阶段快照命名 build/epochs/epoch1_blockout.blend…，实际是 ship_v11_epoch*.blend，epoch1_blockout 从来没有过；⑤L42 要求 3 槽轮转，但 build/autosave 三个槽最后写入时间是 2026-11-26T22:05Z；⑥完全没有 git 规则（见 F10）；⑦没写“终端直启的 GUI 会落到隐藏桌面，须走 9877 POST /launch”这条经验（ProjectStatus:200、skill_distillation/03:18）；⑧L18 写“X 盘剩 377GB”，现在 df 显示 310G；⑨L97“定时唤醒”与 D027 停用看门狗冲突。",
+      "evidence": "git log -- AGENTS.md → 只有 a3127af（2026-11-26 23:52）。grep -n AGENTS.md：3,18,33-34,42,48,97,117,132-134。DECISIONS.md:72-74、:309、:85、:58-62。ls --time-style 查 build/autosave/。df -h X: → 310G avail。",
+      "files": [
+       "AGENTS.md"
+      ],
+      "suggested_fix": "AGENTS.md 加一节“2026-11-29 修订”：①L33 改为『送显：仅当 GUI 内没有用户手工编辑或手 K 动画时，才允许跑 tools/gui_open.py；否则（D046）走 save_as_mainfile(copy=True) + 9876 原位热更 + undo_push（D047）』；②写作用域表加一行『主控（Antigravity）：另含 modules/mat_*.py、tools/*.py、docs/、Index.md、Handoffs/、build/*/README.md（D029/D047）』，DeepSeek 行加『tools/gen_tex_*.py（须过 D045 numpy 门禁）』；③L48 改为『build/epochs/ship_v11_epoch{1_clay_done,2_textured,2_damaged,3_final}.blend + ship_v11_anim20s.blend』；④autosave：要么写明“收官待命期停用”，要么恢复使用；⑤加“## Git”节（见 F10）；⑥加“GUI 重启须经 9877 POST /launch”；⑦“最后更新”改成实际修订时间。"
+     },
+     {
+      "id": "F04",
+      "severity": "medium",
+      "title": "briefs/README.md 只给 61 份派活单里的 28 份分了类，33 份未登记",
+      "detail": "整组 B1_eng_housing_v1..v7、B1_fwd_wedge_v1..v6、B1_spd_keel_v1..v3、B2_cockpit_v1/v2、B5_pod_duc_v1/v2、R1–R9b（11 份）、steer_cpk_v2、steer_fwd_v5_d036 都没进 现行/历史/作废 三类。“现行/范例”一节只列了 08 的单子。表头还引用已取代的 Handoff202611280935。L3 写“文件一律保留，不删”，但 D040（DECISIONS:153）引用的 B1_spd_keel_v4_layered.md / B1_fwd_trs_v7_layered.md 在 383674c 被删了，README 里没说明。",
+      "evidence": "脚本比对 briefs/*.md 与 README 文本 → 33 份未覆盖。git log --all -- briefs/B1_spd_keel_v4_layered.md → 94acb9f 新增、383674c 删除。ProjectStatus:206 写“已叫停旧 v5/v4”（对应 B1_eng_housing_v5 / B1_fwd_wedge_v4）。archive_v11_tex 的 7 份全部已登记。",
+      "files": [
+       "briefs/README.md"
+      ],
+      "suggested_fix": "新增两节：『## 全船铺开（B1–B5，历史）』列 B1_*/B2_*/B5_*，其中 B1_eng_housing_v5、B1_fwd_wedge_v4 标“作废（D035 叫停）”；『## D040 结构深化 R 系列（v10/v11 最终版依据）』列 R1–R9b；steer_* 放进历史。另加一行：『B1_spd_keel_v4_layered.md、B1_fwd_trs_v7_layered.md：D040 作废并于 383674c 删除，可从 94acb9f 恢复』。表头改为『更新 2026-11-29；模板见 Handoff202611290755 / briefs/R5_trs_mid_v1.md』。"
+     },
+     {
+      "id": "F05",
+      "severity": "medium",
+      "title": "docs/VERSIONING.md 漏列 28 份全船模块快照，08 材质“≡现行”的说法已失效，路径也过期",
+      "detail": "modules/versions/ 下有 57 份快照，cockpit_v1/v2、eng_housing_v1–v9、fwd_wedge_v1–v7c、ldg_fwd_v1、pod_duc_v1–v4、spd_keel_v1–v4b、trs_mid_v1 共 28 份没进任何表。L46 写 mat_mid08_m6.py ≡ modules/mat_B0_mid08.py，但 443e17b 已经把 D049 左舷法线修复写进现行模块，两者不再一致。L46-47 的快照路径 build/epochs/mid08_epoch2_*.blend 已在 _archive/。L30 标题“当前快照（2026-11-26 23:31）”已过时。L38 写“v6–v11”，但实际没有 mid08_v9.py，只有 v9_rewrite。现行 mod_B2_cockpit.py 与 cockpit_v2.py 有 115 行差异，等于现行版没有对应快照。",
+      "evidence": "脚本比对 → 28 份未列出。cmp：mat_mid08_m6.py 与 mat_B0_mid08.py 在 line 212 起不同（SIGN×Normal.X 的 D049 改动）；mid08_v13f==mod_B0_mid08、mat_mid08_m6_damaged==mat_B0_mid08_damaged、eng_housing_v9/spd_keel_v4b/pod_duc_v4/trs_mid_v1/ldg_fwd_v1 都与现行一致；diff cockpit_v2 与 mod_B2_cockpit 共 115 行。",
+      "files": [
+       "docs/VERSIONING.md",
+       "modules/versions/"
+      ],
+      "suggested_fix": "新增『## 全船 8 总成模块快照（v11 现行 ≡）』表：eng_housing_v9 / spd_keel_v4b / pod_duc_v4 / trs_mid_v1 / ldg_fwd_v1 ≡ 现行；fwd_wedge_v7c ≈ 现行（仅注释与 1 个常量不同）；cockpit_v2 ≠ 现行（建议补存 cockpit_v2_final.py）；其余列为历史。L46 改为『mat_mid08_m6.py = D049 修复前基线；现行 mat_B0_mid08.py = m6 + D049（建议补快照 mat_mid08_m6_d049.py）；快照位于 build/epochs/_archive/mid08_epoch2_textured.blend』。"
+     },
+     {
+      "id": "F06",
+      "severity": "medium",
+      "title": "tools/README.md 漏列 18 个工具脚本，还把 gui_open.py 列为“日常流程必用”",
+      "detail": "未登记：analyze_ship_structure.py、compute_curvature_spec.py、review_corner_check.py、review_plan_overlay.py、make_progress_board.py、checks_B1_fwd_wedge_v7a.py、checks_B2_cockpit_v2.py、checks_B2_cockpit_v2_freeze.py、checks_b2_cockpit_v1.py、checks_eng_housing_v7.py、checks_fwd_wedge_v4/v5/v6.py、checks_trs_mid_v1.py、closeups_eng_housing_v7.py、closeups_fwd_wedge_v4.py、closeups_fwd_wedge_v6.py。L29/L44 把 gui_open.py 归入“现行基础工具（…日常流程必用）”，与 D046 红线冲突。L65 epoch_verify 的路径已过期（见 F01）。L46 ds.sh 指向已取代的 Handoff262331 §3。",
+      "evidence": "toolscheck.py 遍历 tools/ 与 README 文本比对；cat -n tools/README.md:29,44,46,65。",
+      "files": [
+       "tools/README.md"
+      ],
+      "suggested_fix": "历史区加一行『checks_/closeups_{fwd_wedge_v4,v5,v6,B1_fwd_wedge_v7a,eng_housing_v7,b2_cockpit_v1,B2_cockpit_v2(_freeze),trs_mid_v1}.py：全船各总成验收脚本』；新增『## 结构评审/实测（D039–D040）』：analyze_ship_structure.py（1815）、compute_curvature_spec.py（1835，结论已被 D040 作废）、review_corner_check.py / review_plan_overlay.py（1940 评审核对图）；make_progress_board.py 补入。L44 加注『⚠ D046：GUI 内有用户编辑时禁用』。"
+     },
+     {
+      "id": "F07",
+      "severity": "medium",
+      "title": "COMPONENT_TREE.md 仍是“草案 v1”，没有补 v10/v11 新增总成；FUNCTION_LIST 已过期，Index 却当现行文档引用",
+      "detail": "COMPONENT_TREE 只在 a3127af 提交过一次。标题写“草案 v1，待检查点 A 过目”。里面没有 LDG（着陆滑撬，现在有独立集合 07_LANDING_GEAR 和 PIVOT_LDG_FWD）、FWD_aux_pod、POD 腰部上 2 横箱 + 3 只下探货箱（POD_cargo_01..03）、TRS_mid（Warren 侧翼桁架；树里的 TRS 还是“悬挑护盾翼板”的语义）、ENG X 型四斜置推进器 / 阶梯尾舱（D035/R9b），ENG_nozzle 仍写“矩形 ×4”。统计写“节点 48”，表里实际 49 行（含 TRS_gap），TASK_LEDGER 是 48 条（不含 TRS_gap），口径可以对上，但新增总成在两边都没有节点。FUNCTION_LIST L3 自己标了“状态过期”。Index.md:31 把两份当“构件定级、建模规范”列出，没有标过期。",
+      "evidence": "git log -- docs/COMPONENT_TREE.md docs/FUNCTION_LIST.md → 只有 a3127af；sed -n 1,20p、72-122p、136-145p；比对 TASK_LEDGER id 与树 id 差集 → {TRS_gap}（POD_A1A 是正则漏匹配）；epoch3_final 无头探针：顶层集合含 07_LANDING_GEAR，PIVOT 含 PIVOT_LDG_FWD / PIVOT_FWD_AUX_POD / PIVOT_CARGO_01..03。",
+      "files": [
+       "docs/COMPONENT_TREE.md",
+       "docs/FUNCTION_LIST.md",
+       "Index.md"
+      ],
+      "suggested_fix": "COMPONENT_TREE 标题改为『构件树 v11（2026-11-29 终版对齐）』，新增『## 11. LDG 前底着陆滑撬（D041 R8，mod_B6_ldg_fwd.py）』，补 FWD_aux_pod_01、POD_waist_upper / POD_cargo_01..03（R9a）、TRS_mid（D040 R5，取代原悬挑护盾语义），ENG_nozzle 改为『X 型四斜置推进器（D035）』，并把每个节点映射到 v11 集合 01–07。Index.md:31 在 FUNCTION_LIST 后注明『（历史，已过期）』。"
+     },
+     {
+      "id": "F08",
+      "severity": "medium",
+      "title": "TASK_LEDGER 一次性把 41 条改成 passed，其中 9 条没有模块也没有备注；新增总成没进台账",
+      "detail": "362371e（文档归档提交）把剩下的 41 个 pending 一次全改成 passed，状态机里的 built/audited 两步没有逐条留证据。其中 AUX_module/AUX_link/AUX_gimbal、MEC_bolt/flange/rail/ring/rcs/light 共 9 条 module=null、notes 为空，查不到这些构件在哪里建的。这与 AGENTS“未实测就写已完成”的禁令相抵触。LDG_fwd（mod_B6_ldg_fwd.py）在台账里没有条目。MID_plate 备注里的路径 build/epochs/mid08_epoch1_clay_done.blend 已归档。skill_distillation/01:59-60 却把这套状态机写成实际执行过的门禁。",
+      "evidence": "git show <c>:TASK_LEDGER.json 统计：a3127af 47 pending → f77da6e 39 pending → 362371e 全 48 passed；grep -n '\"module\": null' TASK_LEDGER.json → 538,550,562,574,586,598,610,622,634（AUX/MEC）；TASK_LEDGER.json:251 的路径过期。",
+      "files": [
+       "TASK_LEDGER.json",
+       "docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md"
+      ],
+      "suggested_fix": "给 9 条 null 补 module 和 notes（例如『MEC_rcs → mod_B2_cockpit.py CPK RCS 簇』，或标『并入 X 核销（D0xx）』）；查不到实体的改回 audited 或标『未建（收官范围外）』，并写进 ProjectStatus 遗留项。新增 LDG_fwd 条目（B12，mod_B6_ldg_fwd.py，passed：v11 封版）。L251 的路径改为 _archive/。"
+     },
+     {
+      "id": "F09",
+      "severity": "medium",
+      "title": "skill 沉淀文档（09:53）没进交接链，ProjectStatus 的“下一步”也没写交给 Opus 5.5 抽象 skill",
+      "detail": "Handoff202611290755 和 Handoffs/Index（07:55）都早于 docs/skill_distillation/01..03（09:50/09:53），里面完全没提这三份文档。心跳 L49 写了“交接 Opus 5.5 抽象通用 Skill”，但当前阶段（L8）和下一步（L26-29）只写“收官待命 / 返场渲染”，没有 skill 这条线，所以 ProjectStatus 单独读答不出“下一步做 skill”。WorkLogs/Index 也没登记这次沉淀。",
+      "evidence": "find -newer Handoffs/Handoff202611290755.md → skill_distillation 3 份、Index.md、ProjectStatus.md 等；grep skill Handoffs/*.md → 无；ProjectStatus.md:8,26-29,49。",
+      "files": [
+       "ProjectStatus.md",
+       "Handoffs/Index.md",
+       "Handoffs/Handoff202611290755.md"
+      ],
+      "suggested_fix": "ProjectStatus 下一步加一条『3. （现行）由 Opus 5.5 依据 docs/skill_distillation/01→02→03 抽象/完善通用 skill（blender-reference-modeling），模型资产冻结不动』；Handoff290755 §4 补第 4 条，指向 skill_distillation；Handoffs/Index L5 补一句『09:53 补 Skill 沉淀素材，见 Index.md 阅读路线』。"
+     },
+     {
+      "id": "F10",
+      "severity": "medium",
+      "title": "Git 规则前后矛盾；仓库 1.1 GB，本地领先远端 24 个提交（约 515 MB）",
+      "detail": "Handoff262331:24 要求“每轮收尾 git add -A; git commit; git push”；DECISIONS:178、Handoff280935:4,16、Handoff290755:4,29 改成“严禁 git push（未经老大要求）”；AGENTS.md 对 git 只字未提。远端跟踪分支 origin/main=1d2d37f（11-27 17:27），说明 ProjectStatus:215 记“未 push”之后其实推送过。现在 main ahead 24，未推送 blob 磁盘占用约 515 MB。.git 共 1.1 GB（pack 861 MiB + 松散对象 235 MiB）；HEAD 树原始体积 1300 MB，其中 renders/sample 525 MB/432 个 PNG、renders/final/_archive 198 MB。24.9 MB 的 4K PNG 基本是未压缩存储（压缩比 1.002）。renders/final/*.zip 里只有一张与同名 PNG 逐字节相同的图（sha256 一致）。单文件最大 45 MB，不超 GitHub 100 MB 上限，但一次推送 515 MB 再加 1 GB 级仓库，已经接近 GitHub 的建议上限。没用 LFS。",
+      "evidence": "git branch -vv → ahead 24；git rev-list --objects origin/main..main | cat-file → 399 blobs、raw 1031.7 MB、disk 515.4 MB；git count-objects -vH；du -sh .git=1.1G；git ls-tree -r -l HEAD 按目录汇总；PNG IHDR 解析；zipfile 比对 sha 0930a73d…；.gitattributes 只有 binary 标记。",
+      "files": [
+       ".gitignore",
+       ".gitattributes",
+       "AGENTS.md",
+       "Handoffs/Handoff202611262331.md",
+       "Handoffs/Handoff202611290755.md",
+       "renders/final/ship_v11_saturn_cam_4k_202611290331.zip"
+      ],
+      "suggested_fix": "AGENTS.md 新增『## Git』：『远端 XRH66/Space-Ship（私有）；只在老大明确要求时 push；push 前先跑 git count-objects -vH，单文件 >50MB 或单次增量 >300MB 时先问；大二进制考虑 LFS（*.blend、renders/**/*.png）』。ProjectStatus 当前阶段加一行『Git：本地领先 origin/main 24 个提交，未推送』。可选：今后 4K 渲染存 PNG 时开压缩；删掉 zip，或把它加进 .gitignore。"
+     },
+     {
+      "id": "F11",
+      "severity": "medium",
+      "title": "build/export/README 写的“开箱即渲”参数和打包文件实际设置不一致",
+      "detail": "README:16 写的是活动机位“帧 24”、按 F12 直接渲染，各文档还都写“4K 512spp 主镜头”。实际打包文件的 frame_current=20，分辨率 7000×3120@100%，Cycles samples=8192。接收方按 F12 得到的是第 20 帧、超大分辨率、8192 采样，耗时会远超预期。另外 RIG_SHOWCASE（4 个对象）这个集合也在包里，README 的集合清单 L17-21 没提。其余声明都已核实（见 verified_ok）。",
+      "evidence": "只读无头探针（scratchpad/audit1129/docsync/probe_final.py，未保存未渲染），ship_v11_epoch3_final.blend：frame_current 20、res [7000,3120,100]、cycles_samples 8192、top_collections 含 RIG_SHOWCASE；两个文件 sha256 都是 738e811e…。",
+      "files": [
+       "build/export/README.md",
+       "ProjectStatus.md",
+       "Handoffs/Handoff202611290755.md"
+      ],
+      "suggested_fix": "改文档（不改资产时）：README:16 改为『当前帧 20；渲染设置 7000×3120 @ 8192 spp（终版主镜头曾按 3840×2160 / 512 spp、第 24 帧出图），群友可在 Output 里改回 3840×2160、512 spp』；L17-21 加『RIG_SHOWCASE：棚拍三点布光（与土星单太阳并存，按需关闭）』。如果要改资产，得由老大决定后在副本上改，再重算 SHA。"
+     },
+     {
+      "id": "F12",
+      "severity": "medium",
+      "title": "ProjectContext.md 的交付物、范围、完成判定还停在立项时，与终版对不上",
+      "detail": "L15-19 列的交付物 build/ship_master.blend、renders/ortho_compare.png、renders/hero_4k.png、renders/macro_*.png、build/materials_lib.blend、build/ship_epoch3.blend 一个都不存在。L34 写“不做：动画、绑定…导出格式”，而实际已经做了 15 PIVOT 装配（D042）、20s 动画、单文件导出包（D051）。L27-29 的完成判定要“对比板 + 主视图 + 微距”和“ProjectStatus 写明遗留项”，但 ProjectStatus 没有遗留项一节。Index.md:11 仍把它当“交付物/完成判定”的入口。renders/README.md:5 的命名规范也是同一套旧名。",
+      "evidence": "tickcheck.py → ProjectContext.md:15,16,17,19 MISSING；ProjectContext.md:3 最后更新 2026-11-26 08:35；renders/README.md:5 MISSING；ls renders/ 下没有 ortho_compare/hero_4k。",
+      "files": [
+       "ProjectContext.md",
+       "renders/README.md",
+       "Index.md"
+      ],
+      "suggested_fix": "ProjectContext 加『## 终版交付映射（2026-11-29）』：主资产 → build/epochs/ship_v11_epoch3_final.blend；分享包 → build/export/SpaceShip_v11_Saturn_Packed.blend；主视图 → renders/final/ship_v11_saturn_cam_4k_202611290331.png；特写 → renders/final/ship_v11_epoch2_*_close_*.png；对比板 → 写明现状（未出则列为遗留）。范围改为『已扩展：动画级装配 + 20s 动画 + 单文件打包（老大 11-28/29 追加，D042/D051）』。renders/README 改写实际子目录（final/ sample/ assembly/ preview/ blockout*/ progress/ _archive_logs/）。"
+     },
+     {
+      "id": "F13",
+      "severity": "low",
+      "title": "build/README.md 与 build/epochs/README.md 内容过时",
+      "detail": "build/README 只列了 autosave/、epochs/ 和两个运行时临时文件，没提 export/、samples/、textures/、gui/（gitignore）、_archive 约定，也没提 build 根目录的 29 个 ds_*.json/log 等派活残留（都已提交进 git）。build/epochs/README:5 的命名 epoch1_blockout/epoch1_clay_done/… 与实际 ship_v11_epoch{1_clay_done,2_textured,2_damaged,3_final}.blend + ship_v11_anim20s.blend + _archive/ 不符。",
+      "evidence": "cat build/README.md、build/epochs/README.md；ls build/epochs；git ls-files build/ | grep ds_ 等 → 29 个。",
+      "files": [
+       "build/README.md",
+       "build/epochs/README.md"
+      ],
+      "suggested_fix": "build/README 补：『export/ 单文件分享包；samples/ 8 总成单模样件（旧版在 _archive/）；textures/ 4K 贴图（见其 README）；gui/ GUI 显示副本（gitignore）；根目录 ds_*.json、*_result.json 为 08 阶段 dsh 派活请求/回执存档』。epochs/README 改为现行 5 个文件清单 + 『历史 20 个文件在 _archive/，见 docs/VERSIONING.md』。"
+     },
+     {
+      "id": "F14",
+      "severity": "low",
+      "title": "Index.md 漏引几份关键文件，部分描述没标过期",
+      "detail": "Index 没提 TASK_LEDGER.json（AGENTS 心跳第一步要读）、docs/MID08_v13f.md、docs/MID08_m6_materials.md、docs/MID_PLATE_SPEC.md、docs/OVERNIGHT_PLAN_20261127.md、tools/dsh_patches/。L48 的产物目录没提 renders/sample（525 MB/432 张，仓库里最大）、renders/assembly/preview/blockout*。L28 列了 gui_open.py，没标 D046 红线。“最后更新 09:53”与 HEAD 25bc831 的提交时间一致（这一点没问题）。",
+      "evidence": "grep -c 对照表：TASK_LEDGER 0、MID08_v13f 0、MID08_m6_materials 0、MID_PLATE_SPEC 0、OVERNIGHT_PLAN 0、renders/sample 0；Index.md:28,31,48。",
+      "files": [
+       "Index.md"
+      ],
+      "suggested_fix": "六类职责表『项目状态』行补『+ TASK_LEDGER.json（48 件台账）』；业务正文加一行『08 标杆说明：docs/MID08_v13f.md（白模）、docs/MID08_m6_materials.md（材质）；历史：docs/MID_PLATE_SPEC.md、docs/OVERNIGHT_PLAN_20261127.md』；L48 补『renders/sample/ assembly/ preview/ blockout*/ 迭代过程图』；L28 的 gui_open.py 后加『（D046：GUI 有手工编辑时禁用）』。"
+     },
+     {
+      "id": "F15",
+      "severity": "low",
+      "title": "已取代的交接和作废结论缺少醒目标注",
+      "detail": "Handoff202611262331.md 和 Handoff202611280935.md 文件头没有“已被取代”横幅（只有 1805 有）。WorkLog202611271835 的 R 值结论已被 D040 作废，文件头没有标作废，WorkLogs/Index:12 的状态也只写了“已评审”。D039（DECISIONS:157）的执行路线（v4_layered/v7_layered 薄单）被 D040 作废，D039 本身没标。D040 时间写 20:55，但包含 D040 的提交 94acb9f 时间是 20:27:59，ProjectStatus:219 的 R0 完成时间 20:38 也早于 20:55。",
+      "evidence": "head 各 Handoff；head WorkLog202611271835；git show 94acb9f:DECISIONS.md 已含 D040 且写“时间：2026-11-27 20:55”；git log 94acb9f 的 %ad=20:27:59 -0800。",
+      "files": [
+       "Handoffs/Handoff202611262331.md",
+       "Handoffs/Handoff202611280935.md",
+       "WorkLogs/WorkLog202611271835硬表面与流线型曲率尺寸计算报告.md",
+       "WorkLogs/Index.md",
+       "DECISIONS.md"
+      ],
+      "suggested_fix": "两份旧交接第 2 行加『> **已被取代**：现行交接见 Handoff202611290755.md』；WorkLog1835 文件头加『> **结论已被 D040 / WorkLog1940 v2.1 修正，R 值作废**』，WorkLogs/Index:12 状态改『已作废（D040）』；D039 加『- 状态：执行路线已被 D040 取代（两份 layered 薄单已删）』；D040 时间改为『约 20:25（以 94acb9f 为准）』，或注明时钟误差。"
+     },
+     {
+      "id": "F16",
+      "severity": "low",
+      "title": "docs/BUILD_CONVENTIONS.md 没吸收 D041–D051 的材质和装配硬规则，表头日期过期",
+      "detail": "表头写“最后更新 2026-11-27 07:31”，但 §4g（D040）是 11-27 20:38 才加的（383674c）。文中查不到 D041–D051，也没有 Object-Space TexCoord 锁死（D042）、镜像法线 SIGN 修正（D049）、4K 贴图通道契约与 numpy 门禁（D044/D045）、活 GUI undo_push（D047）。它是“子代理必读”的文件，这些规则目前只散在 DECISIONS 和 build/textures/README 里。",
+      "evidence": "grep -c 'D04[1-9]|D05[01]' docs/BUILD_CONVENTIONS.md → 0；git log → 最后改动 383674c 23:06；sed -n 1,5p。",
+      "files": [
+       "docs/BUILD_CONVENTIONS.md"
+      ],
+      "suggested_fix": "新增『## 5c. 装配与材质硬规则（D042–D049）』，各写一行：TexCoord.Object/Normal 禁用 NewGeometry；左舷 SIGN(MIRROR_ORIGIN_X0.X)*Normal.X；relief/col 通道中位数门禁；外包会话 idle 后再覆写；活 GUI 写入末尾 undo_push。表头日期更新。"
+     },
+     {
+      "id": "F17",
+      "severity": "low",
+      "title": "skill 沉淀文档有几处说法与仓库证据不符",
+      "detail": "01:41 把“轮转 3 槽自动存档”写成已落实的护栏，但 build/autosave 三槽最后写入是 2026-11-26T22:05Z，之后一直没用。01:7 标题“6 阶段工业流水线”，实际列了 Phase 0 到 Phase 6 共 7 个阶段（Index.md:32 也写“6 阶段”）。01:59-60 把 pending→built→audited→passed 写成门禁，但台账实际是一次性改成 passed 的（见 F08）。03:38 承认归档后路径断链，但没写“仍未修复”。这些文档要拿来抽象 skill，证据纪律方面应先修正。",
+      "evidence": "ls --time-style build/autosave；sed -n 1,60p 01_END_TO_END…；03:38；F08 的 git 证据。",
+      "files": [
+       "docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md",
+       "docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md",
+       "Index.md"
+      ],
+      "suggested_fix": "01:41 末尾加『（本项目实际只在 11-26 使用过，此后依赖 epochs 具名快照 + GUI copy 备份——属于规定未落实，抽象 skill 时应改为强制或删除）』；标题改『7 阶段（Phase 0–6）』，Index.md:32 同步；01:59 补『本项目后期一次性核销，缺 built/audited 逐件证据（反例）』；03:38 补『截至 2026-11-29 18:00 尚未修复，见 ProjectStatus 遗留项』。"
+     },
+     {
+      "id": "F18",
+      "severity": "low",
+      "title": "gate/README 自称“台账权威来源”，与实际做法不符；_probe 下有少量未登记的派活文本",
+      "detail": "gate/README:3 说 gate/ 是构件台账的权威来源，但 gate/accept.json、ident.json 最后提交都在 11-26，v10/v11 阶段一直以 TASK_LEDGER.json 为准。qa/ 只有 README，从没产出过报告。_probe/ 里有 90 个已提交文件，其中 steer_spd_v1.md、stop_old.md、stop_v3.md 是派活/叫停文本，briefs/README 没有收录；_probe/pod_v3_final.log 被提交了（.gitignore 只忽略 png 和 txt）。另外 ProjectStatus:50 说“4 个 .blend1 迁入 epochs/_archive”，实际有 6 个，它们都被 gitignore，只在本地盘上，算不上“零硬删可回退”。",
+      "evidence": "git log -1 -- gate/*.json；ls qa；git ls-files _probe | grep -vE '\\.py$|\\.md$' → pod_v3_final.log；ls build/epochs/_archive 中 .blend1 有 6 个；git ls-files | grep blend1 → 无。",
+      "files": [
+       "gate/README.md",
+       "qa/README.md",
+       "_probe/",
+       "ProjectStatus.md",
+       ".gitignore"
+      ],
+      "suggested_fix": "gate/README:3 改为『立项阶段闸门数据（11-26）；v10 起台账以 TASK_LEDGER.json 为准』；qa/README 注『本项目未使用，审计结果在各 WorkLog 和 build/ds_*_result.json』；briefs/README 历史区收录 _probe/steer_spd_v1.md、stop_*.md；.gitignore 加 _probe/*.log；ProjectStatus:50 改为『6 个 .blend1（仅本地，git 忽略）』。"
+     }
+    ],
+    "verified_ok": [
+     {
+      "item": "所有非 _archive 目录下 *.md 的相对 Markdown 链接都能解析",
+      "evidence": "linkcheck.py（含 URL 解码与锚点处理，已用自测样例验证能报出坏链）：123 个 md、65 条相对链接，0 条坏链；没有带 #锚点 的链接"
+     },
+     {
+      "item": "Handoffs/Index.md 只标了一份现行交接，且就是 Handoff202611290755.md",
+      "evidence": "Handoffs/Index.md:5,9 标现行；:10-12 三份旧交接都标为已取代/已失效"
+     },
+     {
+      "item": "WorkLogs/Index.md 与实际 14 份 WorkLog 一一对应",
+      "evidence": "ls WorkLogs 有 14 份 WorkLog*.md，Index 列了 14 行，链接全部能解析，没有列出不存在的文件"
+     },
+     {
+      "item": "DECISIONS 编号 D051→D001 连续无缺无重，按时间倒序",
+      "evidence": "python 正则提取 51 个编号，等于 range(51,0,-1)；逐条“时间”字段单调递减（D016/D017 无具体时刻，不影响顺序）"
+     },
+     {
+      "item": "D040 的数值与 spec.py 一致",
+      "evidence": "spec.py:921 z_collar 6.77、:926 z_cowl 6.71、:802 tube_d 0.10 / n_tubes 11，:1020-1022 sanity 断言也覆盖了这几项；gate/curvature_cad_spec.json 带 _DEPRECATED 标记"
+     },
+     {
+      "item": "终版文件与分享包逐字节相同，主要声明属实",
+      "evidence": "sha256sum：两个文件都是 738e811ea3339b09…，36457112 B = 34.77 MiB；只读无头探针结果：238 对象、32/32 贴图已打包、0 外部库、10 Action / 10 动画对象、15 PIVOT_*、摄像机 clip_end 25000、AgX - Very High Contrast、含 Glare 节点、输出路径 //render_out\\"
+     },
+     {
+      "item": "build/epochs 顶层文件与各归档目录的数量和文档一致",
+      "evidence": "epochs 顶层 5 个 .blend；find 计数 gui/_archive 95、samples/_archive 118、epochs/_archive 20、renders/final/_archive 32、renders/_archive_logs 10，与 VERSIONING.md:26 一致；anim20s 47137241 B = 44.95 MiB，与 VERSIONING:18 一致"
+     },
+     {
+      "item": "renders/final 顶层 18 个文件、其中 12 张 epoch2 图",
+      "evidence": "git ls-tree renders/final：18 个顶层文件（含 zip），epoch2 textured 5 张 + damaged 7 张，_archive 32 张"
+     },
+     {
+      "item": "build/textures/README 的分辨率表与实际贴图一致",
+      "evidence": "读 PNG IHDR：top_fwd 4096×2048、top_spd 4096×1024、side_fwd_pod/cargo 4096×2816、side_eng 4096×3328、mid08 4096×2048、a1a decal 2048×1024，全部吻合；env 4 张都在"
+     },
+     {
+      "item": "GUI 进程 PID 与文档相符",
+      "evidence": "tasklist / Get-Process（只读）：51268 打开 view_ship_v11_epoch2_damaged.blend，59896 子进程，启动于 2026/11/28 10:47，与 ProjectStatus:24、Handoff290755:27 一致"
+     },
+     {
+      "item": ".gitignore 对 build/gui、build/autosave、.blend1 生效",
+      "evidence": "git check-ignore -v：build/gui/ 对应 .gitignore:15，build/autosave/ 对应 :13；git ls-files 里没有 .blend1，_probe 的 png/txt 都没进 git"
+     },
+     {
+      "item": "Index.md 的“最后更新 09:53”与最近一次改动一致",
+      "evidence": "HEAD 25bc831 提交时间 2026-11-29 09:53:13 -0800；find -newer ProjectStatus.md 没有更新的项目文件；工作区干净"
+     },
+     {
+      "item": "ProjectStatus 里旧的“0.（20:55 起现行）…”一行已删",
+      "evidence": "git log -S '起现行' -- ProjectStatus.md：94acb9f 引入、362371e 删除；当前文件 grep 不到"
+     },
+     {
+      "item": "部分模块快照与现行模块一致",
+      "evidence": "cmp：mid08_v13f 与 mod_B0_mid08 相同；mat_mid08_m6_damaged 与 mat_B0_mid08_damaged 相同；gen_mid08_*_m6 与 tools/gen_* 相同；eng_housing_v9、spd_keel_v4b、pod_duc_v4、trs_mid_v1、ldg_fwd_v1 都与现行一致"
+     },
+     {
+      "item": "TASK_LEDGER 共 48 条，全部 passed，v11_milestones 的路径都存在",
+      "evidence": "json 解析：Counter passed=48；v11_milestones 的 7 个路径用 ls 查都存在（live_gui_protected 在 build/gui，被 gitignore）"
+     }
+    ],
+    "notes": "全程只读：所有辅助脚本和输出都在 C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/docsync/（linkcheck.py、tickcheck.py、toolscheck.py、probe_final.py、probe_final_out.txt）。只起过 1 次无头 Blender 只读打开 ship_v11_epoch3_final.blend：没保存、没渲染、没碰 9876/9877。没有运行任何改状态的 git 命令。例外：开头跑过一次 git status --short，可能顺带刷新了 .git/index 的 stat 缓存，不影响任何内容；之后都改用 git --no-optional-locks。建议的修改顺序：先修 F01（脚本路径断链，影响复现），再修 F02 和 F03（权威快照与规则文件），然后补 F04–F09 的索引和交接。",
+    "unverified": [
+     "build_ship.py / run_ship_materials.py 运行时是否真的失败：只做了静态路径分析，没有执行（执行会写 build/epochs，违反只读要求）",
+     "Index.md:23 与 VERSIONING:21 里 epoch1 的 141 网格 / 292,380 tris / 0 非流形 / 0 退化 等几何审计数字没有复算",
+     "TASK_LEDGER 里 module=null 的 AUX×3、MEC×6 是否以别的形式建过（比如 cockpit 的 RCS 簇），没有做几何核查",
+     "TRS_wing（最外侧悬挑护盾翼板）在 mod_B3_trs_mid.py 里是否真有对应件，没有核查",
+     "origin/main 由谁推送、远端当前实际状态：没有联网 fetch，只看了本地远端跟踪分支",
+     "ship_v11_epoch2_textured/damaged.blend 是否真含船体灯（VERSIONING:19 的说法）没有用探针打开核实",
+     "WorkLog202611290755 和 skill_distillation/02 正文里其余数字没有逐条核对"
+    ]
+   },
+   "ver": {
+    "verdicts": [
+     {
+      "id": "F01",
+      "verdict": "confirmed",
+      "corrected_severity": "high",
+      "reason": "已复现。ls 结果：build/epochs/ 顶层只剩 ship_v11_* 5 个文件，mid08_epoch*、ship_core6_*、std_B2_cockpit_clay 都在 _archive/，362371e 的提交里显示 A build/epochs/_archive/mid08_epoch1_clay_done.blend。下列位置仍硬编码顶层路径：build_ship.py:149-152（默认 epoch1，找不到文件时抛 FileNotFoundError）；run_ship_materials.py:92 和 :175，默认 tag=ship_core6，:104-105 读 mid08_epoch2_*，:139-140 用 save_as_mainfile 写到 build/epochs/{tag}_epoch2_{mode}.blend；run_ship_materials.py:124-131 会删掉全部 LIGHT 再重建 RIG_SHOWCASE，所以船体灯会丢；还有 run_mat_mid08.py:17、run_mat_mid08_damaged.py:26、probes/epoch_verify.py:2、checks_trs_mid_v1.py:30、checks_B1_fwd_wedge_v7a.py:7。tools/README.md:21,34,39,40,65 和 Handoff290755 §3 仍把这些脚本列为现行；skill_distillation/03 第 20 条承认路径断链，但没写修没修。以上均为静态检查，没有实际运行脚本。"
+     },
+     {
+      "id": "F02",
+      "verdict": "confirmed",
+      "corrected_severity": "high",
+      "reason": "grep '^## ' 的结果：26:## 下一步、137:## 尚未开始、144:## 阻塞、148:## 下一步，两段「下一步」并存；L150-152 还是旧的 1–3 项；L153-228 共 76 行心跳行没有表头，接在列表后面。L218 是 20:55（D040），L219 是 20:38（R0），顺序颠倒。L65-91 的行没有日期。git log -S '起现行' 显示这一行由 94acb9f 引入、362371e 删除。心跳表最后一行 L49 是 2026-11-29 09:53。"
+     },
+     {
+      "id": "F03",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "git log -- AGENTS.md 只有 a3127af（11-26 23:52）一次提交。L33-34 写「每版先送显 gui_open」，与 DECISIONS:71-74（D046）和 ProjectStatus:24 冲突；不过 D046 原文是有条件的（「只要用户在 GUI 里有未落盘动画」），审计员写成了绝对禁止。build/autosave 三个槽最后写入时间是 2026-11-26 22:05Z。AGENTS 里没有 Git 一节。另外 X 盘可用空间实测 332G（df），不是审计员说的 310G，数值会浮动，但 377GB 确实过时。这份文件是规则文件，冲突是实打实的，但不影响资产，所以降为 medium。"
+     },
+     {
+      "id": "F04",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "脚本比对时把 README 里的通配写法（rework2/3/3b、v9*、v10*、rework3c–3f 等）算作已登记，结果仍有 33 份没覆盖：B1_eng_housing v1–v7（7 份）、B1_fwd_wedge v1–v6（6 份）、B1_spd_keel v1–v3、B2_cockpit v1/v2、B5_pod_duc v1/v2、R1–R9b（11 份）、steer_cpk_v2、steer_fwd_v5_d036。README:3 表头写的是「更新 2026-11-28 09:35」，引用的是 Handoff280935，并写「文件一律保留，不删」；但 git log --all 显示 B1_spd_keel_v4_layered.md 在 94acb9f 新增、383674c 删除。archive_v11_tex 的 7 份都已登记。"
+     },
+     {
+      "id": "F05",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "modules/versions 下共 57 份快照，其中 28 份全船总成快照（cockpit/eng/fwd/ldg/pod/spd/trs 开头）在 VERSIONING.md 里一份都没有。cmp 结果：mat_mid08_m6.py 和 mat_B0_mid08.py 从第 212 行起不同，是 D049 的 SIGN×Normal.X 改动，所以 L46 写的「≡」已经不成立。diff 行数：cockpit_v2 与 mod_B2_cockpit 差 115 行；eng_housing_v9、spd_keel_v4b、pod_duc_v4、ldg_fwd_v1、mid08_v13f 都是 0；trs_mid_v1 与 mod_B3_trs_mid 是 0；fwd_wedge_v7c 差 6 行。L46-47 写的 build/epochs/mid08_epoch2_* 实际已移到 _archive/。L30 的日期是 2026-11-26，已过时。"
+     },
+     {
+      "id": "F06",
+      "verdict": "partly",
+      "corrected_severity": "medium",
+      "reason": "漏列的脚本实际是 17 个，不是 18 个：审计员自己的清单也只有 17 个名字，checks/closeups_mid08_v13c/d/e 已由 README:84 的缩写覆盖。gui_open.py 确实列在 L29「日常流程必用」下（L44），没有 D046 警示；L65 epoch_verify 的路径已过期；L46 ds.sh 引用的是 Handoff262331 §3。核心问题成立。"
+     },
+     {
+      "id": "F07",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "COMPONENT_TREE.md 和 FUNCTION_LIST.md 都只有 a3127af 一次提交。COMPONENT_TREE 标题仍是「草案 v1」；grep 不到 LDG、aux、cargo、waist；TRS 仍写作「悬挑护盾」（L16、L81-88）；ENG_nozzle 仍是「矩形带内腔」（L109）；L141 写「节点 48」。FUNCTION_LIST L3 自己标了「状态过期」。Index.md:31 把两份文件当规范引用，没有标过期。无头探针在打包文件里确认有 07_LANDING_GEAR 集合，以及 PIVOT_LDG_FWD、PIVOT_FWD_AUX_POD、PIVOT_CARGO_01..03。"
+     },
+     {
+      "id": "F08",
+      "verdict": "partly",
+      "corrected_severity": "medium",
+      "reason": "git show 统计各版本的 pending 数：a3127af 47、f77da6e 39、362371e~1 39、362371e 0（48 条全部 passed）。所以一次改为 passed 的是 39 条，不是审计员说的 41 条，他自己引用的 39 也前后矛盾。9 条 module 为空、notes 为空的条目已核实：AUX_module/link/gimbal，MEC_bolt/flange/rail/ring/rcs/light。台账里没有 LDG 条目。TASK_LEDGER.json:251 引用的路径 mid08_epoch1_clay_done.blend 已归档。skill 01:59-60 只写了「定义状态机」，说它「写成实际执行过的门禁」有些夸大。"
+     },
+     {
+      "id": "F09",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "grep skill Handoffs/*.md 只命中 1805 和 2331 两份旧交接，Handoff290755 和 Handoffs/Index 都没提 skill_distillation。ProjectStatus 只有 L49 心跳提到 Opus 5.5，「当前阶段」(L8) 和「下一步」(L26-29) 都没有 skill 这条线。Index.md:32 已经登记了这三份文档，这一点没问题。"
+     },
+     {
+      "id": "F10",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "git branch -vv 显示 ahead 24，origin/main=1d2d37f（11-27 17:27），说明当时推送过。origin/main..main 范围内 399 个 blob，原始 1031.7 MB，磁盘 515.4 MB。count-objects 显示 pack 861.34 MiB、松散对象 234.94 MiB，du .git=1.1G。zip 里只有一张 PNG，与同名 PNG 的 sha256 前缀都是 0930a73d4b293997。Handoff262331:24 要求「git push」，DECISIONS:178 要求「严禁 git push」。最大文件 47.1 MB（ship_v11_anim20s.blend）。.gitignore 已正确忽略 build/gui/、*.blend1、autosave。"
+     },
+     {
+      "id": "F11",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "本人用无头只读探针打开 SpaceShip_v11_Saturn_Packed.blend，没有保存也没有渲染。结果：frame_current=20，res=7000×3120@100%，cycles samples=8192，top collections 第一个是 RIG_SHOWCASE（4 个对象）。export/README:16 写的是「帧 24」，README 集合清单没提 RIG_SHOWCASE。clip_end=25000、对象数 238、0 外部库、AgX Very High Contrast、//render_out/ 这几项与 README 一致。"
+     },
+     {
+      "id": "F12",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "ls 查不到 build/ship_master.blend、renders/ortho_compare.png、hero_4k.png、build/materials_lib.blend、build/ship_epoch3.blend。ProjectContext:3 的最后更新是 2026-11-26 08:35；L34「不做：动画、绑定」与 D042 和 20s 动画不符；L29 要求的「遗留项」在 ProjectStatus 里找不到。renders/README:5 仍是旧的命名规范，实际子目录是 final/sample/assembly/preview/blockout*/progress/_archive_logs。"
+     },
+     {
+      "id": "F13",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "build/README.md 只列了 autosave、epochs、flag、lock。build/epochs/README.md 写的命名是 epoch1_blockout 等，与实际的 ship_v11_* 不符。git ls-files 显示 build 根目录除 README 外还有 29 个已提交的 ds_*.json、log 等文件。"
+     },
+     {
+      "id": "F14",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "grep -c 结果：TASK_LEDGER、MID08_v13f.md、MID08_m6_materials、MID_PLATE_SPEC、OVERNIGHT_PLAN、renders/sample、dsh_patches 在 Index.md 里都是 0 次，这些文件在 docs/ 下都存在。gui_open 在 L28 出现，没有 D046 标注。L3 的「最后更新 09:53」与 25bc831 的提交时间一致。"
+     },
+     {
+      "id": "F15",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "head 检查：Handoff262331 和 Handoff280935 文件头都没有「已被取代」横幅（Handoffs/Index 已正确标注）。WorkLog1835 文件头没有作废说明，WorkLogs/Index 里的状态是「已评审」。D039（DECISIONS:157）没标被 D040 取代。git log 显示 94acb9f 的作者日期和提交日期都是 20:27:59，但该版 DECISIONS 已经写着 D040「时间：2026-11-27 20:55」，时间矛盾成立。"
+     },
+     {
+      "id": "F16",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "BUILD_CONVENTIONS.md:4 写「最后更新 2026-11-27 07:31」，git 显示最后一次改动在 383674c（11-27 23:06）；grep D041–D051 的结果是 0。"
+     },
+     {
+      "id": "F17",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "01:41 把轮转 3 槽写成护栏，但 autosave 槽最后写入是 11-26 22:05Z，这一点成立；03 第 20 条没写修复状态，也成立。「6 阶段」实际列的是 Phase 0–6，属于计数口径问题（Phase 0 是前置），算轻微瑕疵。01:59-60 写的是「定义状态机」，并没有说执行过，审计员这条有点夸大。"
+     },
+     {
+      "id": "F18",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "已核实：gate/README:3 自称「权威来源」，gate/*.json 最后提交在 a3127af；qa/ 下只有 README；_probe 里的 steer_spd_v1.md、stop_old.md、stop_v3.md 没进 briefs/README；_probe/pod_v3_final.log 已提交。_archive 里现在确实有 6 个 .blend1，git ls-files 里一个都没有。但 ProjectStatus:50 说的是 07:55 这一批迁入了 4 个，另外 2 个（ship_core6 的 mtime 是 11-27，ship_v11_epoch1 的是 11-28 09:06Z）可能是更早那次归档迁进去的。这些文件被 gitignore，没有历史可查，所以「应为 6」这一点 unverified。"
+     }
+    ],
+    "missed": [
+     {
+      "title": "「20s 动画」说法与文件实际帧范围不符",
+      "severity": "medium",
+      "evidence": "我对 build/epochs/ship_v11_anim20s.blend 和 build/export/SpaceShip_v11_Saturn_Packed.blend 各跑了一次无头只读探针（scratchpad/audit1129/verify_docsync/probe_fps.py），两个文件都是 fps=24、frame_start/end=1–40，10 条在用 Action 的 frame_range 都在 1–40 以内（MID_raise_01 是 1–30），时长约 1.67 秒。ProjectStatus:8、:26-29（建议「渲染 20s 动画序列合成 MP4」）、build/export/README:21（写「含 20s 动画关键帧」）、DECISIONS:71、VERSIONING:18 都按 20 秒描述。可能是命名口径不同，也可能是文档写错，需要老大确认后统一。"
+     },
+     {
+      "title": "链接检查（审计项 1）无断链，审计员没报这一项的结论",
+      "severity": "none",
+      "evidence": "我写了 links.py，对 _archive 以外所有 *.md 的相对链接做了 URL 解码并去掉锚点，结果 BAD 0。另外 DECISIONS 的 D001–D051 编号连续、倒序（grep '^## D0'）；renders/final 顶层 18 个文件、_archive 32 个，与 ProjectStatus:17 一致。"
+     }
+    ]
+   }
+  },
+  {
+   "key": "code",
+   "res": {
+    "findings": [
+     {
+      "id": "H1",
+      "severity": "high",
+      "title": "D049 回写把 mat_B0_mid08.build_white 改坏了：现在必抛 KeyError",
+      "detail": "提交 443e17b 把 _side_uv_and_mask 第 3 个返回值从 NewGeometry 节点换成了 TexCoord 节点（mat_B0_mid08.py:214-220），但 build_white 在 :450 仍然读 geo.outputs[\"Pointiness\"]，而 TexCoord 节点没有 Pointiness 输出。结果是 apply_materials() 跑到 build_white 就崩，run_mat_mid08.py 用不了；mat_B0_mid08_damaged.apply_materials() 第一步就调 BASE.apply_materials()，所以 run_mat_mid08_damaged.py 也用不了。MID08 的标准版和战损版材质目前都无法从源码重建。",
+      "evidence": "无头实测脚本 t1_mat_builders.py（4.5.12，空场景+占位图，未保存任何文件）：build_orange/gunmetal/labelgrey/black/redlamp 都 ok，build_white 报 KeyError: 'bpy_prop_collection[key]: key \"Pointiness\" not found'，出错行就是 :450。TexCoord 输出只有 [Generated, Normal, UV, Object, Camera, Window, Reflection]。git show 443e17b 能看到删掉 geo=NewGeometry 的那段 diff。",
+      "files": [
+       "modules/mat_B0_mid08.py",
+       "modules/mat_B0_mid08_damaged.py",
+       "tools/run_mat_mid08.py",
+       "tools/run_mat_mid08_damaged.py"
+      ],
+      "suggested_fix": "在 build_white 里单独新建一个 ShaderNodeNewGeometry 只用来取 Pointiness（D042 只禁 Position/Normal，Pointiness 不算违规），或者改用 AO 做棱边遮罩。改完用无头脚本再跑一遍 apply_materials 验证。"
+     },
+     {
+      "id": "H2",
+      "severity": "high",
+      "title": "归档后硬编码路径断了，主管线默认参数直接失败；文档 03 第 20 条说已巡检出，但代码没修",
+      "detail": "mid08_epoch*.blend、ship_core6_*.blend 在 362371e（11-28 09:39）移进了 build/epochs/_archive/，下面这些引用仍指向顶层：\n（1）build_ship.py:149-152 默认 --mid08=epoch1，指向不存在的文件，直接抛 FileNotFoundError；tools/README.md:34 的示例命令就带 --mid08=epoch1。\n（2）run_ship_materials.py:92 默认 tag=ship_core6，clay 文件已归档；:104-105 不管 tag 是什么都去读 mid08_epoch2_{textured,damaged}.blend，也已归档。另外 :139 会写 build/epochs/<tag>_epoch2_<mode>.blend，如果用 tag=ship_v11 跑，会覆盖只读里程碑 ship_v11_epoch2_*.blend。\n（3）run_mat_mid08.py:17、run_mat_mid08_damaged.py:26、tools/probes/epoch_verify.py:2、gui_restart.py:67-68（默认 ship_assembly_v1.blend）、measure_assemblies.py:645（blockout_v1.blend）、checks_trs_mid_v1.py:30-31。\n（4）历史脚本也断：checks_B1_fwd_wedge_v7a.py:7、checks_eng_housing_v7.py:16-17、checks_mid08_v13.py:93、checks_mid08_v13d.py:19、closeups_eng_housing_v7.py:16、closeups_mid08_v13{,c,d,e,f}.py:4。\n以上目标文件都能在对应目录的 _archive/ 下找到。",
+      "evidence": "AST 扫描脚本 scan_paths.py 检查所有 os.path.join(ROOT,...) 常量路径，输出 scan_out.json：17 处 MISSING，全部 archive=True。ls build/epochs 顶层只剩 ship_v11_*。git log --name-status 显示 R100 build/epochs/mid08_epoch1_clay_done.blend → _archive/（362371e）。",
+      "files": [
+       "tools/build_ship.py",
+       "tools/run_ship_materials.py",
+       "tools/run_mat_mid08.py",
+       "tools/run_mat_mid08_damaged.py",
+       "tools/probes/epoch_verify.py",
+       "tools/gui_restart.py",
+       "tools/measure_assemblies.py",
+       "tools/checks_trs_mid_v1.py",
+       "tools/README.md",
+       "docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "加一个公共的 resolve_asset(path)：先找顶层，找不到回落到同目录 _archive/。build_ship 默认改成 --mid08=build，或改指 _archive。run_ship_materials 的输出改写到 build/samples/，禁止写 build/epochs/。同步改 tools/README 里的示例命令。"
+     },
+     {
+      "id": "M1",
+      "severity": "medium",
+      "title": "D049 公式有三种写法，源码实现和成品 .blend 用的参考系不一样",
+      "detail": "三种写法：\n（a）D049 和 WorkLog 0755 写成 SIGN(MIRROR_ORIGIN_X0.X)*TexCoord.Normal.X。按字面理解是取空物体自身 X 坐标的符号，而它的 X=0，SIGN(0)=0，遮罩会全部归零。写法有歧义。\n（b）文档 01 Phase4 第 3 条、文档 03 第 16 条写成 SIGN(TexCoord(MIRROR_ORIGIN_X0).Object.X)*Normal.X，和 mat_ship_core.fix_mid08_mirror_normals（:1099-1104）以及成品 .blend 一致。\n（c）mat_B0_mid08.py:217 实际是 SIGN(自身 TexCoord.Object.X)，没有引用 MIRROR_ORIGIN_X0。\n数学上：着色点在镜像基准系下的 X 在左舷为负，SIGN 取 -1；左舷外立面在对象空间里 Normal.X≈-1，相乘得 +1，显影；两舷朝船体的内面都得 -1，被遮掉。所以 (b) 是对的。(c) 只在对象原点落在镜像面上、并且对象相对镜像基准没有大角度旋转时才等价，本资产恰好满足。在 X=0 面上 SIGN=0，会有一条遮罩为 0 的线。另外 UV 取的是 Object Y/Z，左舷侧投影贴花的文字应该是左右反的（推断，没出图核对）。工作记录里说的“代码与成品 100% 同步”，在写法上不成立。",
+      "evidence": "t2_inspect_final.py 只读打开 ship_v11_epoch3_final.blend：4 个 MID08_* 材质共 7 处遮罩，全部是 MULTIPLY(SEPXYZ.X←TexCoord.Normal, SIGN(SEPXYZ.X←TexCoord.Object, tc_object=MIRROR_ORIGIN_X0))。49 个 MID_ 对象的世界原点 X 全为 0，父级 PIVOT_MID_08，网格局部 X 范围 [7.0922, 8.8577]。源码见 mat_B0_mid08.py:214-219。",
+      "files": [
+       "modules/mat_B0_mid08.py",
+       "modules/mat_ship_core.py",
+       "DECISIONS.md",
+       "WorkLogs/WorkLog202611290755_船体灯光土星环境与终版打包收官.md",
+       "docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md"
+      ],
+      "suggested_fix": "mat_B0_mid08 改为在存在 MIRROR_ORIGIN_X0 时给 TexCoord.object 赋值，不存在时回落到自身坐标系；D049 和 WorkLog 统一写成 SIGN(TexCoord(MIRROR_ORIGIN_X0).Object.X)，并注明适用前提和 SIGN(0) 的边界情况。"
+     },
+     {
+      "id": "M2",
+      "severity": "medium",
+      "title": "Epoch2 两个里程碑仍是未修复的左舷法线遮罩",
+      "detail": "ship_v11_epoch2_textured.blend 和 ship_v11_epoch2_damaged.blend 里的 MID08_* 遮罩还是直接用 TexCoord.Normal.X，没有乘 SIGN。拿这两个文件出图，左舷 08 的 4K 浮雕、管线和战损都会消失。VERSIONING.md 把它们列为“封版”，没有注明这个缺陷。",
+      "evidence": "t4_mid08_masks.py 只读追踪：epoch2_damaged 4 个材质 7 处、epoch2_textured 4 处，全部是 SEPXYZ.X←TEX_COORD.Normal；t3 输出 MID08_texcoord_objects 为空。",
+      "files": [
+       "build/epochs/ship_v11_epoch2_textured.blend",
+       "build/epochs/ship_v11_epoch2_damaged.blend",
+       "docs/VERSIONING.md"
+      ],
+      "suggested_fix": "在 VERSIONING 和 epochs/README 里注明“D049 前状态，出图前先跑 fix_mid08_mirror_normals()”，或者在副本上补修后另存新里程碑。"
+     },
+     {
+      "id": "M3",
+      "severity": "medium",
+      "title": "D045 的 numpy 通道中位数门禁只有文字，没有代码",
+      "detail": "tools/ 和 modules/ 里找不到任何按 R_med/G_med/B_med/col_A_med 判定的代码。_load_detail_set 和 _reload_packed_image（mat_ship_core.py:895-920）载入贴图前都不做通道检查。文档 01、02、03 都写成“自动门禁 / 不达标禁止入节点”。另外阈值本身前后不一致：D045 是 G≥250、A<95，WorkLog 0935 是 G=255、A<90。",
+      "evidence": "grep median|_med|col_A_med 只在无关上下文命中，例如 mat_B0_mid08.py:316 的变量名 r_med。我另写了只读审计 tex_gate.py：现有 13 张 relief/col 贴图全部达标，例如 side_cargo_relief 中位数为 (128,254,0)，side_cargo_col 的 A=82，top_spd_relief 的 R=143。",
+      "files": [
+       "modules/mat_ship_core.py",
+       "DECISIONS.md",
+       "docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md"
+      ],
+      "suggested_fix": "新建 tools/verify_textures_gate.py，在 _load_detail_set 里调用，不达标就 raise；同时把阈值统一成一套。"
+     },
+     {
+      "id": "M4",
+      "severity": "medium",
+      "title": "tools/README 写的调用入口在代码里不存在",
+      "detail": "（1）README:11 写调用 apply_hull_lights(...)，实际函数是 build_hull_lights(apply_emissive_maps=True)（build_hull_lights.py:354）；README 还说该文件含 4.5 Glare，但文件里没有任何合成器代码。\n（2）README:12 写 apply_hull_light_beams(...)，实际是 build_beams()（build_hull_light_beams.py:126）。\n（3）README:14 写 `-- --preset=deep_space` 和 apply_env_preset(scene,...)。build_env_presets.py 没有 __main__，不解析 argv，也没有 apply_env_preset，文件末尾只有 PRESETS 字典（:1131-1135）；各 build_* 函数都必须传入 cam_pos/cam_fwd/cam_right/cam_up/ship_center。照 README 的命令跑，什么都不会发生。",
+      "evidence": "grep 'def apply_|__main__|argv|preset=' 在这三个文件里都没命中 README 写的入口；全仓 grep apply_env_preset/apply_hull_lights 只在 tools/README.md 里出现。",
+      "files": [
+       "tools/README.md",
+       "tools/build_hull_lights.py",
+       "tools/build_hull_light_beams.py",
+       "tools/build_env_presets.py"
+      ],
+      "suggested_fix": "二选一：把 README 改成真实函数名；或者在 build_env_presets 里补一个从 scene.camera 推导相机向量的 apply_env_preset 和 argv 入口。"
+     },
+     {
+      "id": "M5",
+      "severity": "medium",
+      "title": "成品 .blend 有几项设置是 GUI 里手调的，源码里没有，“代码与成品 100% 同步”不成立",
+      "detail": "（1）build_env_presets.py:563-565 把 deep_space 设为 look='AgX - Punchy'、exposure=-0.02，成品是 'AgX - Very High Contrast'、exposure=0.5。重跑预设会改回去。\n（2）clip_end=25000 不在任何代码里，代码里只有 build_ship.py:382 和 run_ship_materials.py:71 的 500。成品里两台相机都是 25000，但 10 个工作区视口里只有 Layout 是 25000，其余都是 1000，和 D051 的“所有 3D 视口”不符。\n（3）D049 写“所有出图脚本强制校验 pixel_aspect=1”，全仓 grep pixel_aspect 0 命中。\n（4）成品里 37 个 AO 节点 samples=2，源码是 8（mat_B0_mid08.py:170 等）。",
+      "evidence": "t2/t3 只读输出：color={AgX, Very High Contrast, 0.5}；cameras 都是 25000；viewport_clip_end 只有 Layout 为 25000；pixel_aspect=[1,1]；ao_samples_hist={2:37}。grep 结果见行号。",
+      "files": [
+       "tools/build_env_presets.py",
+       "tools/build_ship.py",
+       "tools/run_ship_materials.py",
+       "WorkLogs/WorkLog202611290755_船体灯光土星环境与终版打包收官.md"
+      ],
+      "suggested_fix": "把 look/exposure/clip_end/pixel_aspect 写回 build_env_presets（或一个 finalize_export 脚本），并在出图脚本里断言 pixel_aspect==1。"
+     },
+     {
+      "id": "M6",
+      "severity": "medium",
+      "title": "D048 说“只降视口、不降最终画质”，但部分改动其实影响 F12 成片",
+      "detail": "Shader AO 节点的 samples 和 scene.cycles 的 bounces 在最终渲染时同样生效，不是视口专用设置。终版 epoch3_final 和与它字节一致的分享包里，AO samples 是 2，bounces 是 6/3/3/6/0；对照 epoch2_damaged：AO 是 8，bounces 是 8/4/4/12/2。只有 preview_samples、texture_limit（视口那一项）、preview_pixel_size 是纯视口设置。",
+      "evidence": "t3 输出：epoch3_final 的 bounces 为 max 6/diff 3/gloss 3/trans 6/vol 0，ao_samples_hist={2:37}，texture_limit_vp='2048'、texture_limit_render='OFF'；epoch2_damaged 的 bounces 为 8/4/4/12/2，ao={8:37}。",
+      "files": [
+       "DECISIONS.md",
+       "docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md",
+       "build/epochs/ship_v11_epoch3_final.blend"
+      ],
+      "suggested_fix": "修正 D048 和文档 03 第 12 条：AO samples 和 bounces 标为“影响成片”；出终版前把它们恢复，或在文档里明确接受这个画质折衷。"
+     },
+     {
+      "id": "L1",
+      "severity": "low",
+      "title": "BVH 白名单放在 spec 里，不在 ship_kit；合龙结果的 ok 不看 BVH 和法线",
+      "detail": "ship_kit.bvh_overlap_pairs（:900-912）没有白名单参数。白名单在 spec.MASKS['bvh_whitelist']（spec.py:979-989，9 对），由 build_ship.py:526-540 套用。build_ship.py:562 的 ok 只看 nonmanifold、degenerate、bad_slots，bvh_unexpected 非空也照样判 ok。kit.audit_objects（:932-972）不检查法线朝向，但文档 01 把“法线一致朝外”和 bvh==[] 列为门禁。",
+      "evidence": "见上述行号的源码。",
+      "files": [
+       "modules/ship_kit.py",
+       "tools/build_ship.py",
+       "spec.py"
+      ],
+      "suggested_fix": "把 not bvh_unexpected 计入 ok；如果文档坚持法线门禁，就在 audit_objects 里补法线一致性检查。"
+     },
+     {
+      "id": "L2",
+      "severity": "low",
+      "title": "仍有按显示名查 Principled BSDF 的代码",
+      "detail": "ship_kit.py:55、mod_B0_mid08.py:83、mod_B2_cockpit.py:280、mod_B1_blockout.py:192、mod_mid_plate.py:20、run_module.py:202、build_ship.py:210、build_l1.py:78 都用 nodes.get(\"Principled BSDF\")。它们都有 if b 保护，不会 KeyError，但在中文 GUI 新建的材质上会静默跳过赋值。这和文档 03 第 8 条“严禁按显示名查找”冲突。",
+      "evidence": "grep 结果见上述行号。成品 .blend 里有 22 个 Principled 节点是中文名（GUI 新建），13 个是英文名（t2 的 principled_node_names）。",
+      "files": [
+       "modules/ship_kit.py",
+       "modules/mod_B2_cockpit.py",
+       "modules/mod_B0_mid08.py",
+       "tools/run_module.py",
+       "tools/build_ship.py"
+      ],
+      "suggested_fix": "统一改成 next((n for n in nodes if n.type=='BSDF_PRINCIPLED'), None)。"
+     },
+     {
+      "id": "L3",
+      "severity": "low",
+      "title": "光束隔离和 GUI 写入规范只做了一部分",
+      "detail": "（1）Light Linking 只覆盖 LIGHT 对象。成品里 54 个带自发光材质的网格都没有设置 receiver_collection，理论上可以照亮体积域（推断，没出图验证）。\n（2）storm_cloud 预设设了 volume_bounces=1（build_env_presets.py:854），和 D050 文档写的 0 不一致。\n（3）build_hull_light_beams.py:49 注释写“外 15%”，实际 MapRange 是 0.40..0.50，即半边长的 20%，和文档一致，只是注释错。\n（4）build_env_presets 和 build_hull_light_beams 都没有 undo_push，也没有包 use_global_undo，而 README 说可以经 9876 调用，与 D047 规则不符。全仓 undo_push 只在 build_hull_lights.py:521。",
+      "evidence": "t3：emissive_meshes 共 54 个，linked_to_LL=0。其余见 grep 和行号。",
+      "files": [
+       "tools/build_hull_light_beams.py",
+       "tools/build_env_presets.py"
+      ],
+      "suggested_fix": "自发光网格也挂上排除集合，或在文档里注明例外；storm 的 bounces 在 D050 里注明；两个脚本补上 undo 包装和 undo_push。"
+     },
+     {
+      "id": "L4",
+      "severity": "low",
+      "title": "另一个贴图载入函数还是旧写法，有旧缓存风险",
+      "detail": "mat_ship_core._load_packed_image（:182-192）见到已有同名图就直接复用（check_existing=True，不删除），用在 A1.A 贴花上。但 generate_a1a_decals 每次调用都会重写磁盘上的 PNG，所以 GUI 热更时会继续用旧图。D046 要求的 SOLID→RENDERED 刷新也不在任何代码里。",
+      "evidence": "见行号；grep SOLID/shading.type 只在 gui_open.py、gui_restart.py 命中。",
+      "files": [
+       "modules/mat_ship_core.py"
+      ],
+      "suggested_fix": "A1.A 贴花也改用 _reload_packed_image。"
+     },
+     {
+      "id": "L5",
+      "severity": "low",
+      "title": "部分模块和最新快照不一致，文档没写明",
+      "detail": "（1）mod_B2_cockpit.py 和 cockpit_v2.py 有 102 行差异：顶灯透镜几何（约 :883-891）和文档串都改过，没有更新的快照；两个文件在 f77da6e 首次提交时内容就不同。\n（2）mat_B0_mid08.py 比 mat_mid08_m6.py 多了 D049 的 12 行，但 VERSIONING.md:46 写成“≡”，还把对应快照写成已归档的 build/epochs/mid08_epoch2_textured.blend。\n（3）mod_B1_fwd_wedge 和 v7c 只差文档串加一个没用到的 CHIN_Z_HOLE 常量，无害。\n（4）mod_mid_plate 和 v56 差 104 行，是旧线。\n其余模块（mid08/eng_housing/spd_keel/trs_mid/pod_duc/ldg_fwd/damaged/gen_maps）和最新快照逐字相同。",
+      "evidence": "diff 计数：cockpit 102、mat 12、fwd 3、mid_plate 104，其余为 0。",
+      "files": [
+       "modules/mod_B2_cockpit.py",
+       "modules/mat_B0_mid08.py",
+       "docs/VERSIONING.md"
+      ],
+      "suggested_fix": "补存 cockpit_v2b 和 mat_mid08_m7 快照，并更新 VERSIONING。"
+     },
+     {
+      "id": "L6",
+      "severity": "low",
+      "title": "§4g 规定多梯队倒角用 WEIGHT/VGROUP，但公共库默认还是 ANGLE",
+      "detail": "ship_kit.add_bevel（:701-712）固定 limit_method='ANGLE'、40°，finish() 对所有模块都走它；40° 的阈值会漏掉 ≤8° 和 8-30° 的折脊。只有 mod_B1_fwd_wedge.py:248 用了 WEIGHT；mod_B0_mid08.py:560 和 :730 也是 ANGLE。",
+      "evidence": "grep limit_method 的结果。",
+      "files": [
+       "modules/ship_kit.py",
+       "docs/BUILD_CONVENTIONS.md"
+      ],
+      "suggested_fix": "给 add_bevel 加一个 limit 参数，主壳传 WEIGHT；或者在 §4g 注明只对新主壳生效。"
+     },
+     {
+      "id": "L7",
+      "severity": "low",
+      "title": "几处文字描述和代码细节对不上",
+      "detail": "（1）土星大气写的是“指数衰减”，代码实际是幂律 (1-h)^5.2（build_env_presets.py:369-382）。\n（2）build_env_presets.py:16 的 TEX_DIR 写死了绝对路径。\n（3）rig_ship._lock_materials_to_object_space（:250-282）会改写全部材质；如果在环境预设之后重跑 rig，会把 storm/abyss 里有意使用的 NewGeometry.Position（:647、:733、:941、:1029）也改掉。",
+      "evidence": "见行号。",
+      "files": [
+       "tools/build_env_presets.py",
+       "tools/rig_ship.py"
+      ],
+      "suggested_fix": "改措辞；路径改为相对 __file__；rig 只处理船体材质。"
+     }
+    ],
+    "verified_ok": [
+     {
+      "item": "ship_kit 有 polytope_from_planes 和 bvh_overlap_pairs；build_ship 用 BVH 白名单",
+      "evidence": "ship_kit.py:863-873 和 :900-912；build_ship.py:524-540 读取 spec.MASKS['bvh_whitelist']（9 对，含 D041 的 ('POD_duc','TRS_mid')）"
+     },
+     {
+      "item": "spec.INTERFACES 存在，是实测值",
+      "evidence": "spec.py:719-767，注释写“R0 无头实测”。MID_08.shoulder_x_in=7.0922，与成品 MID 网格局部 X 最小值 7.0922 一致（t2）。spec.sanity() 返回 (True, [])"
+     },
+     {
+      "item": "_reload_packed_image 符合 D046 写法",
+      "evidence": "mat_ship_core.py:895-912：先删同名图（含 .NNN 后缀），再 load(check_existing=False)，检查 size>0 后 pack"
+     },
+     {
+      "item": "fix_mid08_mirror_normals 存在并已接入；成品里 4 个材质共 7 处遮罩已修",
+      "evidence": "mat_ship_core.py:1075-1108，在 apply_ship_materials:1129 调用；t2 显示 Gunmetal 2 处、LabelGrey 1 处、Orange 2 处、White 2 处，都是 SIGN(TexCoord(MIRROR_ORIGIN_X0).Object.X)*Normal.X"
+     },
+     {
+      "item": "D042：船体材质不用 NewGeometry 的 Position/Normal",
+      "evidence": "成品 .blend 里连到 NEW_GEOMETRY Position/Normal 的材质数为 0（t2）；源码用 TexCoord.Object/Normal（mat_ship_core:233-234、338-339、786-788）。NewGeometry 只剩没连线的空节点（mat_ship_core:230、335）和静态环境预设"
+     },
+     {
+      "item": "rig_ship：SHIP_ROOT、MIRROR_ORIGIN_X0、15 个 PIVOT、mirror_object 指向",
+      "evidence": "rig_ship.py:299-303、230-246（15 条）、325、344。成品里有 15 个 PIVOT_*；168/168 个镜像修改器都指向 MIRROR_ORIGIN_X0；MIRROR_ORIGIN_X0 的父级是 SHIP_ROOT，世界 X=0"
+     },
+     {
+      "item": "新环境和材质代码按类型查找 Principled 节点",
+      "evidence": "mat_ship_core.py:950-1042、build_env_presets.py:516 和 :535、mat_B0_mid08_damaged.py:37 都用 n.type=='BSDF_PRINCIPLED'"
+     },
+     {
+      "item": "Glare 节点按 4.5 端口写法，两处一致",
+      "evidence": "在 4.5.12 实测，Glare 输入口包含 Threshold/Strength/Size；mat_ship_core:697-711 和 build_env_presets:122-130 都写输入口。成品里是 FOG_GLOW/HIGH，Threshold 2.6、Strength 0.28、Size 0.36，与 deep_space 代码参数一致"
+     },
+     {
+      "item": "Light Linking、世界散射、volume_bounces（deep_space 和终版）",
+      "evidence": "build_hull_light_beams.py:181-205；成品里排除集合为 EXCLUDE，只含 HL_VOL_BEAM_DOMAIN（父级 SHIP_ROOT，尺寸 76×104×52）；12 盏光束灯，30 盏被排除，0 盏遗漏；world 散射可见性为 False；volume_bounces=0"
+     },
+     {
+      "item": "D051 分享包的硬指标",
+      "evidence": "0 个外部库；32/32 贴图已打包，0 张空图；输出路径 //render_out\\；pixel_aspect 为 1:1；look 为 Very High Contrast；两台相机 clip_end 都是 25000；238 个对象；SHA-256 前缀 738e811ea3339b09 与文档一致；用 cmp 比对与 export 文件字节一致；土星两个球体各 32768 面（256×128）；冰粒 90000 面 = 4500×20"
+     },
+     {
+      "item": "NumPy 2.x 防溢出写法已落地",
+      "evidence": "gen_env_textures.py:33-42 使用 np.uint32 并包了 np.errstate(over='ignore')"
+     },
+     {
+      "item": "文档引用的版本快照都在；多数模块与最新快照一致",
+      "evidence": "文档引用的 versions/*.py 只缺 mid08_v5（文档已注明缺失）。mid08_v13f、eng_housing_v9、spd_keel_v4b、trs_mid_v1、pod_duc_v4、ldg_fwd_v1、mat_mid08_m6_damaged、两个 gen_maps_m6 与当前文件 diff 为 0"
+     },
+     {
+      "item": "现有贴图满足 D045 数值阈值",
+      "evidence": "只读审计 tex_gate.py：13 张 relief/col 全部通过"
+     },
+     {
+      "item": "VERSIONING 里的 sha 和体积数字正确",
+      "evidence": "_archive 下 mid08_epoch2_textured 为 34c5887a291ac5b6，damaged 为 6f79a6465a9d85ae；36457112 字节 = 34.77 MiB"
+     }
+    ],
+    "unverified": [
+     "D047 说 Glare 旧属性写法“静默失效”：4.5.12 上 threshold/mix/size 属性仍然存在（hasattr 为 True），没出图验证是否真的不生效",
+     "54 个自发光网格是否在体积域里产生肉眼可见的散射：没有渲染",
+     "左舷侧投影贴花文字是否左右反：只是推断，没出图",
+     "PIVOT 旋转时对称误差 ≤2 μm：内存测试得到 0.0，但这些枢轴都有动画，我设的旋转可能被动画覆盖，只能算一致、不能算证实",
+     "rig_ship 的 5 处连通岛拆分、喷焰去重的实际数量：没有重跑",
+     "D048 的 RSS 和耗时数字：没有核对",
+     "ship_v11_epoch1_clay_done 里是否已有 MIRROR_ORIGIN_X0：这决定 run_ship_materials 里 fix_mid08 是否走回落分支，没有检查"
+    ],
+    "notes": "全程只读：git status 保持干净，没有保存任何 .blend，没碰 9876/9877 和 GUI 进程。无头 Blender 一次只开一个，打开的文件：ship_v11_epoch3_final、ship_v11_epoch2_damaged（两次）、ship_v11_epoch2_textured，另有一次空场景测试。脚本和输出在 C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/code/（scan_paths.py、scan_out.json、tex_gate.py、t1_mat_builders.py、t2_inspect_final.py、t2_out.txt、t3_inspect_misc.py、t3_*.txt、t4_mid08_masks.py）。modules/__pycache__ 里的 cpython-312 文件时间是 11-29 15:55 UTC，早于我的运行，不是我写的。最需要先处理的是 H1（MID08 材质无法重建）和 H2（主管线默认路径失效）。"
+   },
+   "ver": {
+    "verdicts": [
+     {
+      "id": "H1",
+      "verdict": "confirmed",
+      "corrected_severity": "high",
+      "reason": "复核成立。mat_B0_mid08.py:214 中 _side_uv_and_mask 返回的第 3 个值是 ShaderNodeTexCoord（tc_n），:442 用 geo 接收后，:450 读取 geo.outputs[\"Pointiness\"]。我用无头 4.5.12 打开 clay.py 列出 TexCoord 的输出，只有 [Generated, Normal, UV, Object, Camera, Window, Reflection]，没有 Pointiness，所以 build_white 必然抛 KeyError。mat_B0_mid08_damaged.py:84 第一步就调用 BASE.apply_materials()，同样会崩。旁证：inspect.py 读 epoch2_textured、epoch2_damaged、epoch3_final 三个文件，MID08 材质里都还有 NEW_GEOMETRY:Pointiness 连线，说明成品 .blend 是旧代码生成的，回写后的源码已经重建不出来。"
+     },
+     {
+      "id": "H2",
+      "verdict": "confirmed",
+      "corrected_severity": "high",
+      "reason": "复核成立。ls 显示 build/epochs 顶层只剩 ship_v11_*，mid08_epoch*、ship_core6_* 都在 _archive/ 下。build_ship.py:149-152 会抛 FileNotFoundError。run_ship_materials.py:104-105 写死读 mid08_epoch2_*.blend；:139 的输出路径是 build/epochs/{tag}_epoch2_{mode}.blend，tag=ship_v11 时会覆盖里程碑。以下引用也都指向已归档文件（grep 核实）：run_mat_mid08.py:17、run_mat_mid08_damaged.py:26、probes/epoch_verify.py:2、checks_trs_mid_v1.py:30-31、gui_restart.py:68、measure_assemblies.py:645。其中 ship_assembly_v1.blend、ship_assembly_r4_preview.blend、blockout_v1.blend 在 build/samples/_archive 下。tools/README.md:34 的示例仍带 --mid08=epoch1。文档 03 第 38 行说已经巡检出这个问题，但代码没修。"
+     },
+     {
+      "id": "M1",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "复核成立。DECISIONS.md:37 写的是 SIGN(MIRROR_ORIGIN_X0.X)，有歧义。mat_ship_core.py:1099-1104 给 tc_ref.object 赋了 MIRROR_ORIGIN_X0。mat_B0_mid08.py:217 用的却是本物体 TexCoord.Object 的 X（sep 来自 co）。inspect.py 读 epoch3_final 得到 7 处遮罩，全部是 SIGN(SEPXYZ<TEX_COORD.Object(obj=MIRROR_ORIGIN_X0))，与源码不一致。补充两点：(1) MID 网格局部 X 在 [7.09, 8.86]，不会落到 X=0，所以 SIGN(0) 那条线在本资产上不会出现；(2) PIVOT_MID_08 只绕 X 轴旋转 0.0717 rad，所以两种写法在当前资产上结果相同。如果枢轴绕 Z 轴旋转，Mirror 修改器以 MIRROR_ORIGIN_X0 为镜像中心，这时只有 (b) 写法稳健，所以审计员判 (b) 正确是合理的。“UV 镜像后文字左右反”属于推断，没有核实。"
+     },
+     {
+      "id": "M2",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "复核成立。inspect.py 只读输出：epoch2_textured 有 4 处遮罩、epoch2_damaged 有 7 处，都是 SEPXYZ<TEX_COORD.Normal，没有 SIGN。docs/VERSIONING.md:19-20 把这两个文件标为封版，没有写明 D049 之前的缺陷。另外 VERSIONING.md:46-47 仍把对应快照写成已归档的 build/epochs/mid08_epoch2_*.blend。"
+     },
+     {
+      "id": "M3",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "复核成立。在 tools、modules、spec.py 里 grep median|R_med|G_med|col_A_med，只命中无关代码。mat_ship_core.py:895-920 的 _reload_packed_image 和 _load_detail_set 只检查 size>0，不检查通道。阈值前后不一致：DECISIONS.md:84 是 G≥250、A<95，WorkLog 0935:40 是 G=255、A<90。审计员说现有贴图全部达标，这一点我没有复测（unverified）。"
+     },
+     {
+      "id": "M4",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "复核成立。grep ^def 的结果：build_hull_lights.py:354 只有 build_hull_lights，没有 apply_hull_lights，也没有 Glare 代码；build_hull_light_beams.py:126 是 build_beams；build_env_presets.py 没有 __main__、argv，也没有 apply_env_preset，各 build_* 函数都要求传入 cam_*/ship_center。README:11-14 的说法全部不成立。"
+     },
+     {
+      "id": "M5",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "复核成立。build_env_presets.py:564-565 设的是 AgX - Punchy 和 exposure -0.02，inspect.py 读成品得到 Very High Contrast 和 0.5。grep clip_end 只命中 build_ship.py:382 和 run_ship_materials.py:71（都是 500），以及 run_module.py:460；成品视口里只有 Layout 是 25000，其余都是 1000，与 DECISIONS 中 D051 的“所有 3D 视口”不符。全仓 grep pixel_aspect 0 命中，DECISIONS.md:38 写的“强制校验”没有代码。成品 AO 节点 samples 统计为 {2:37}，源码 mat_B0_mid08.py:172 是 8。"
+     },
+     {
+      "id": "M6",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "复核成立。DECISIONS.md:47 写的是“只降视口”，但改动里包括 AO 8→2 和 bounces 6/3/3/6/0，这两项在 F12 渲染时同样生效。inspect.py 读出 epoch3_final 的 bounces=[6,3,3,6,0]、AO={2:37}，epoch2 的 bounces=[8,4,4,12,2]、AO={8:37}。小修正：成品 volume_bounces=0 也是 D050 deep_space 预设（build_env_presets.py:561）有意设置的，不全是 D048 的副作用。文档 03:26 的“保留 F12 4K 终渲质量不变”同样不成立。"
+     },
+     {
+      "id": "L1",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复核成立。ship_kit.py:900 的 bvh_overlap_pairs(objs_a, objs_b) 没有白名单参数。白名单在 spec.py:979，由 build_ship.py:526-540 套用。build_ship.py:562 的 ok 不包含 bvh_unexpected。audit_objects（ship_kit.py:932 起）只返回 nonmanifold、degenerate、bad_slots 等，不检查法线；文档 01:84 却把“法线一致朝外”列为门禁。"
+     },
+     {
+      "id": "L2",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复核成立。grep 结果与审计员列出的行号一致：ship_kit.py:55、mod_B0_mid08.py:83、mod_B2_cockpit.py:280、mod_B1_blockout.py:192、mod_mid_plate.py:20、run_module.py:202、build_ship.py:210、build_l1.py:78，都是 nodes.get(\"Principled BSDF\")。inspect.py 读成品得到 Principled 节点名统计 {'Principled BSDF':13, '原理化 BSDF':22}，所以中文名场景确实存在。"
+     },
+     {
+      "id": "L3",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "(2)(3)(4) 复核成立：build_env_presets.py:854 设了 volume_bounces=1；build_hull_light_beams.py:49 注释写“外 15%”，实际 MapRange 是 0.40..0.50；undo_push 和 use_global_undo 只出现在 build_hull_lights.py:357-521。(1) 有出入：inspect.py 读成品，42 盏灯中 30 盏挂了 receiver_collection，与 D050 设计一致（12 盏 HL_S* 不挂）。我的脚本按“材质含发射项”粗略统计出 54 个自发光网格且都没挂 Light Linking，但其中很多只是带链接发射强度的 Principled 材质（例如 CPK_seat），是否真的照亮体积域没有验证（unverified）。"
+     },
+     {
+      "id": "L4",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复核成立。mat_ship_core.py:182-192 的 _load_packed_image 按名字找到已有图就直接复用，不会重新载入。generate_a1a_decals 在 :161 和 :177 每次都重写 PNG，apply_ship_materials 在 :1114-1116 用的就是它。"
+     },
+     {
+      "id": "L5",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复核成立。diff 行数：cockpit 与 cockpit_v2 差 102 行，mat_B0_mid08 与 mat_mid08_m6 差 12 行，fwd_wedge 与 v7c 差 3 行，mod_mid_plate 与 mid_plate_v56_trapezoid 差 104 行，mod_B0_mid08 与 mid08_v13f 差 0 行。VERSIONING.md:46 把 mat_B0_mid08 写成“≡”，与 diff 不符。另外 grep cockpit 在 VERSIONING.md 里 0 命中，驾驶舱根本没有版本条目，缺口比审计员说的更大。"
+     },
+     {
+      "id": "L6",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "核心成立：ship_kit.py:708 固定 limit_method='ANGLE'；BUILD_CONVENTIONS.md:211 要求多梯队倒角用 WEIGHT/VGROUP、禁止 ANGLE。细节有误：角度不是写死的，add_bevel 有 angle_deg 参数（默认 40），mod_B1_eng_housing 就传过 50。"
+     },
+     {
+      "id": "L7",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复核成立。build_env_presets.py:376 是 POWER 5.2，而 DECISIONS 中 D051 写“指数衰减”。:16 的 TEX_DIR 写死了绝对路径。rig_ship.py:250-282 会遍历全部材质，把 NewGeometry 的 Position/Normal 改接到 TexCoord；build_env_presets.py:647、:733、:941、:1029 使用了 NewGeometry.Position；rig_ship 在 :399 有 __main__ 入口可以单独运行，所以重跑会把这些环境材质也改掉。这一条是潜在风险，我没有实际触发。"
+     }
+    ],
+    "missed": [
+     {
+      "title": "rig_ship._lock_materials_to_object_space 复用材质里第一个 TexCoord 节点，可能接到带 object 引用的节点上",
+      "severity": "low",
+      "evidence": "rig_ship.py:265 用 tc = next((n for n in nt.nodes if n.type=='TEX_COORD'), None) 复用第一个 TexCoord 节点，没有检查它的 .object 是否为空。如果某个材质里已经有一个 object 设为 MIRROR_ORIGIN_X0 或环境物体的 TexCoord，Position 会被改接到那个物体的坐标系，纹理就跟错了物体。MID08 目前只用 NewGeometry 的 Pointiness，不会触发 need_patch，所以现有资产没有中招（inspect.py 读出 newgeo_used 只有 MID08*:Pointiness）。"
+     },
+     {
+      "title": "VERSIONING.md 完全没有驾驶舱（cockpit）条目",
+      "severity": "low",
+      "evidence": "grep -n cockpit docs/VERSIONING.md 0 命中，但 modules/versions/ 下有 cockpit_v1.py 和 cockpit_v2.py，现行的 mod_B2_cockpit.py 与 v2 差 102 行。"
+     },
+     {
+      "title": "run_mat_mid08 与 H1 叠加，标准 MID08 材质源码链有两处断点",
+      "severity": "high",
+      "evidence": "run_mat_mid08.py:17 的 SRC 指向已归档的 mid08_epoch1_clay_done.blend（H2）；就算修好路径，apply_materials 跑到 build_white（mat_B0_mid08.py:450）也会因 Pointiness 抛 KeyError（H1）。两处都要修，才能从源码重建 MID08 材质。"
+     }
+    ]
+   }
+  },
+  {
+   "key": "skill",
+   "res": {
+    "findings": [
+     {
+      "id": "F1",
+      "severity": "medium",
+      "title": "「Blender 4.2.x CUDA kernel 不覆盖 sm_120」与安装包实物矛盾",
+      "detail": "doc03 §一#1、doc01 Phase0 和 AGENTS.md:9 都写 4.2 不支持 Blackwell，必须用 4.5+。但本机 4.2.9 安装包里带有 kernel_sm_120.cubin.zst，CUDA 内核集合与 4.5.12 一致（sm_30…sm_89、sm_120，外加 compute_75 PTX）。立项 WorkLog 只写了『覆盖不足不采用』，没有留实测记录。4.2.9 实际能否在 5070 Ti 上跑起来没有测（本次只允许用 4.5.12，且禁止渲染），但『内核不覆盖』这个理由不成立，不能作为硬事实写进通用 skill。",
+      "evidence": "find X:/Blender_Version/blender-4.2.9-windows-x64 -iname 'kernel_sm_*' → 4.2/scripts/addons_core/cycles/lib/kernel_sm_120.cubin.zst（3578874 B，2025-04-15），4.5.12 下有同名文件；X:/General-Project/Space-Ship/WorkLogs/WorkLog202611260840立项与方案冻结.md:11 没有测试数据；同一说法还出现在 PROMPT_v2.md:19",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md",
+       "X:/General-Project/Space-Ship/docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md",
+       "X:/General-Project/Space-Ship/AGENTS.md"
+      ],
+      "suggested_fix": "通用 skill 改写为：『开工先跑 get_devices() 列设备，再做一次小分辨率 GPU 渲染并计时，按实测结果选版本，不凭版本号推断』。项目文档把 4.2.9 的理由改成『未实测，按 4.5 LTS 统一』，或者补做一次实测。"
+     },
+     {
+      "id": "F2",
+      "severity": "medium",
+      "title": "D049 镜像侧法线公式不是无条件通用",
+      "detail": "SIGN(TexCoord(MIRROR_ORIGIN).Object.X)*TexCoord.Normal.X 只在部件自身的局部 X 轴平行于镜像面法线时成立：部件不旋转或只绕 X 旋转，两舷都得 +1。部件绕 Z 转 90°（例如枢轴偏航）后，TexCoord.Normal 用的是部件自己的局部轴，两舷外侧面都得 0，遮罩照样归零。另有两处：『Normal.X>+0.65 锁右舷』也会选中左舷朝 +X 的内侧面，需要再乘 Object.X>0；在镜像面上 SIGN(0)=0。",
+      "evidence": "无头实测 C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/skill/factcheck.py 的 mirror()：用求值网格算外侧面，aligned→+X:1.0/-X:1.0；绕 X 转 30°→1.0/1.0；绕 Z 转 90°→0.0/0.0（结果见同目录 run1.log）",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md",
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "写成带前提的公式：『外侧遮罩 = sign(镜像空物体空间的 X) × 镜像法线分量；部件有绕 Y/Z 的旋转时，法线要换到镜像空物体空间（Vector Transform 节点 Object→World→该空物体），或者改用 abs』。单侧徽标用 Object.X>0 且 Normal.X>阈值 两个条件。"
+     },
+     {
+      "id": "F3",
+      "severity": "medium",
+      "title": "Glare 4.5 API 描述不准确",
+      "detail": "实测结果：threshold/mix/size 三个 RNA 属性仍然存在，描述里标着 Deprecated。给 threshold 和 mix 赋值不报 Python 异常，控制台只打一行 RNA_float_set，回读 0.0，端口没有变化，等于静默失效。size 赋值仍然生效（7→Size 端口 0.25）。mix 对应的是 Strength 端口，没有叫 Mix 的端口。Threshold 端口的 identifier 是 'Highlights Threshold'。新建节点默认类型是 STREAKS，这时按名字取 inputs['Size'] 会 KeyError，必须先设 glare_type=FOG_GLOW/BLOOM。原文『threshold/mix/size 改为端口，旧属性静默失效或报错』把这三者混为一谈。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/skill/run3.log：0_new_default STREAKS Size=None；2_after_old_props Threshold 1.0 不变、Size 0.25、Strength 1.0 不变；属性描述为 '(Deprecated: Use Threshold/Strength/Size input instead)'；run2.log 报 KeyError 'Size'",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "写成：先设 glare_type，再写 inputs['Threshold'/'Strength'/'Size'].default_value；旧属性 threshold、mix 静默失效（mix 改用 Strength）；写完回读端口值核对。"
+     },
+     {
+      "id": "F4",
+      "severity": "medium",
+      "title": "NumPy 2.x 溢出条目机理写错，且漏了 Blender 自带 numpy 是 1.26",
+      "detail": "实测两个版本：uint32 数组相乘溢出都静默回绕，不报错；标量溢出都只给 RuntimeWarning，errstate(over='ignore') 能压掉。NumPy 2（NEP 50）真正的变化是：超出 dtype 范围的 Python int 直接抛 OverflowError，例如 int32 数组×2654435761、np.uint32(-1)、uint32×2**33，而且 errstate 压不住。项目修法有效，是因为把常数显式转成了 np.uint32，和 errstate 无关。另外 Blender 4.5.12 自带 numpy 1.26.4，系统 Python 是 2.5.2：同一段哈希代码放在 Blender 里和系统 Python 里行为不同，这才是更值得写进 skill 的坑。",
+      "evidence": "run1.log 中 numpy_version 1.26.4，arr_i32*2654435761 返回 18581050327（静默升级为 int64）；C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/skill/np_check.py 在系统 Python（numpy 2.5.2）下：arr_i32*pyint → OverflowError，加 errstate ignore 仍 OverflowError；np.uint32(-1) → OverflowError；arr_u32*u32 → 静默回绕",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md",
+       "X:/General-Project/Space-Ship/tools/gen_env_textures.py"
+      ],
+      "suggested_fix": "改写为：『哈希常数和种子先 & 0xFFFFFFFF 再转 np.uint32，整条运算保持在 uint32 内；errstate 只用来压标量告警。同一脚本可能跑在 Blender 自带的 numpy 1.26 和系统 numpy 2.x 两边，开头打印 np.__version__。』"
+     },
+     {
+      "id": "F5",
+      "severity": "medium",
+      "title": "贴图热更配方：[0,0] 的成因写错，并且漏了重新绑定节点",
+      "detail": "实测：load 的 check_existing 默认就是 False，不先删旧图会生成 xxx.001；设成 True 则拿回旧的 datablock。文件还在时，unpack(USE_ORIGINAL)+reload 得到正确尺寸。真正出现 [0,0] 且 has_data=False 的情形是磁盘上的源文件被移走或路径失效，这正好对应归档后路径断链。另外 bpy.data.images.remove 默认 do_unlink=True，会把 Image Texture 节点的 image 清成 None；照文档『先 remove 再 load』做而不回绑节点，贴图会直接丢失。",
+      "evidence": "C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/skill/run2.log：6_names ['work_a.png','work_a.png.001',...]；5_after_unpack_reload_size [16,16]；8_after_file_moved_reload_size [0,0]、has_data false。factcheck4.py 的输出：after_remove_node_image null；新 load 后 node_image 仍为 null",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md",
+       "X:/General-Project/Space-Ship/docs/skill_distillation/02_MULTI_AGENT_AND_HUMAN_COLLAB_PLAYBOOK.md"
+      ],
+      "suggested_fix": "配方改为：先记下引用旧图的节点 → remove → load → 校验 size[0]>0 和 has_data → pack → 逐个节点回绑 node.image → 刷新视口（视口刷新这一步待 GUI 验证）。[0,0] 归因到『源路径失效』。"
+     },
+     {
+      "id": "F6",
+      "severity": "medium",
+      "title": "与现有 skill 冲突：灯光、世界、合成的归属",
+      "detail": "现有 skill 多处规定灯光、世界、合成、视图变换归用户，构建只做几何与材质。新文档 Phase5/6 却让 agent 建灯、建体积光束和环境、配 Glare 与 AgX look，打包时还要『恢复原生色彩管理与合成器』。直接并入会让 skill 自相矛盾，也会重演修仙牌楼项目里构建脚本覆盖用户灯光的事故。",
+      "evidence": "SKILL.md:60、references/toolchain.md:41、references/research.md:59、references/pitfalls.md:27-28、references/case-xiuxian.md:57 与 doc01:129-141、doc01:149 对照",
+      "files": [
+       "C:/Users/13179/.claude/skills/blender-reference-modeling/SKILL.md",
+       "C:/Users/13179/.claude/skills/blender-reference-modeling/references/toolchain.md",
+       "X:/General-Project/Space-Ship/docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md"
+      ],
+      "suggested_fix": "默认规则保持『归用户』，补一条例外：用户明确把灯光或环境交给 agent 时，按 lighting-env.md 做；全部放进可一键开关的独立集合，改前用 copy=True 留底；打包前要动用户的合成或色彩管理，先问用户。"
+     },
+     {
+      "id": "F7",
+      "severity": "medium",
+      "title": "与现有 skill 冲突：materials.md 风化层用世界 z",
+      "detail": "materials.md:13『地脚泥渍（世界 z）』用的是世界空间坐标；新文档 D042 规定可动件的材质一律用对象空间，否则部件一转纹理就滑。静态建筑用世界 z 没问题，可动件或要做动画的资产不行，现有 skill 没写这个条件。",
+      "evidence": "references/materials.md:13 与 doc01:97-99、doc03 §一#15 对照；TexCoord 的 Object/Normal 输出和 object 属性已在 run1.log 的 coord_nodes 中确认存在",
+      "files": [
+       "C:/Users/13179/.claude/skills/blender-reference-modeling/references/materials.md"
+      ],
+      "suggested_fix": "materials.md 第 4 条加限定：『资产有可动件时，高度类遮罩用对象空间或固定参考空物体的坐标，不用世界坐标』。"
+     },
+     {
+      "id": "F8",
+      "severity": "low",
+      "title": "与现有 skill 冲突：检查点频率与每版先送显",
+      "detail": "SKILL.md:49 规定只在 A/B/C 三个检查点停下，阶段内不打断用户；新文档要求每个版本都先送进 GUI，每过一个视觉节点都出图。两者需要明确区分：送显不阻塞，检查点阻塞。另外 math-form.md:51-56 写的是『自己拟合为主，用户画线为辅』，新文档写的是『文字纠偏超过 2 轮就主动请用户画线』。后者应当限定在设计意图和版式这类参考图里量不出来的东西。",
+      "evidence": "SKILL.md:49；doc02:29-31、doc02:106-108；math-form.md:51-56",
+      "files": [
+       "C:/Users/13179/.claude/skills/blender-reference-modeling/SKILL.md",
+       "C:/Users/13179/.claude/skills/blender-reference-modeling/references/math-form.md"
+      ],
+      "suggested_fix": "在 collab.md 里写清：送显 = 不等回复的展示；检查点 = 等用户确认。请用户画线只用在参考图读不出的审美或版式意图。"
+     },
+     {
+      "id": "F9",
+      "severity": "low",
+      "title": "『视口看不见灯』只提了 Rendered 模式的开关",
+      "detail": "use_scene_lights_render 是 Rendered 模式下的『场景灯光』开关，默认 True。Material Preview 模式用的是另一个开关 use_scene_lights，默认 False，这才是更常见的看不见灯的原因，文档没提。",
+      "evidence": "run1.log：use_scene_lights_render=true、use_scene_lights=false；X:/Blender_Version/blender-4.5.12-windows-x64/4.5/scripts/startup/bl_ui/space_view3d.py:6624（MATERIAL→use_scene_lights）、:6655（RENDERED）；addons_core/cycles/ui.py:2425（Cycles 的 Rendered 面板）",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "写成：Material Preview 模式查 use_scene_lights（默认关），Rendered 模式查 use_scene_lights_render（默认开）。"
+     },
+     {
+      "id": "F10",
+      "severity": "low",
+      "title": "光束配方的措辞问题：volume_bounces 本来就是 0，Light Linking 没有『排除集合』这种对象",
+      "detail": "scene.cycles.volume_bounces 默认已经是 0，文档写成一个需要改的步骤。Light Linking 的 API 是：在光源对象上设 light_linking.receiver_collection，再把集合里每个成员的 link_state 设为 EXCLUDE；并不存在单独的排除集合对象。world.cycles_visibility.scatter 存在，默认 True。",
+      "evidence": "run1.log：volume_bounces_default 0；object_light_linking_props [receiver_collection, blocker_collection]；link_state 可选 [INCLUDE, EXCLUDE]；world_cycles_visibility_props 含 scatter，默认 true",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/01_END_TO_END_WORKFLOW_AND_ARCHITECTURE.md",
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "写成『每盏非探照灯的 receiver_collection 里放体积盒并设 EXCLUDE』；volume_bounces 写成『保持 0（默认值），只做单次散射』。"
+     },
+     {
+      "id": "F11",
+      "severity": "low",
+      "title": "clip_end 条目：启动场景相机默认是 100 m，新建相机才是 1000 m",
+      "detail": "bpy.data.cameras.new 新建的相机 clip_end=1000，与文档一致；factory 启动场景自带的 Camera 是 100 m；视口默认 1000 m（clip_start 0.01）。通用写法应当是『脚本遍历所有相机和视口统一设置』。clip_end 抬到 25000 m 而 clip_start 不动，视口可能出深度精度问题，这是建议，未测。",
+      "evidence": "run1.log 中 camera_viewport：new_cam_clip_end 1000.0，startup_scene_camera ['Camera',0.1,100.0]，view3d clip_end 1000.0 / clip_start 0.01",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "写成『大场景按最远物体距离设所有相机和视口的 clip_end，clip_start 等比抬高』，不写死 25000。"
+     },
+     {
+      "id": "F12",
+      "severity": "low",
+      "title": "中文 UI 节点名：取决于『翻译新建数据』开关，且不止 BSDF 节点",
+      "detail": "实测设 zh_HANS 且 use_translate_new_dataname=True（默认值）时，节点名为『原理化 BSDF』『材质输出』，材质名为『材质』，nodes['Principled BSDF'] 找不到；关掉这个开关就恢复英文名。按类型查找的修法正确，但要扩展到 OUTPUT_MATERIAL 等所有按名字查节点的地方。",
+      "evidence": "run1.log 中 zh_ui：zh_translate_new_on 的节点名为 原理化 BSDF / 材质输出，exists=false；zh_translate_new_off 恢复英文名，exists=true",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "写成：『界面语言非英文且开启翻译新建数据时，所有默认节点名和数据名都会本地化；一律按 node.type / bl_idname 查找』。"
+     },
+     {
+      "id": "F13",
+      "severity": "low",
+      "title": "doc03 §三 建议的目录重组与现有 skill 结构冲突",
+      "detail": "doc03 建议另起 blender-hard-surface-asset，或者把 references 重排成 01_…05_。现有 skill 已经按方法分好文件（levels / fitting / geometry-math / materials / toolchain / pitfalls），SKILL.md 文档索引和 code-index 都依赖这套结构；另起炉灶会造成两套 skill 规则漂移。它还建议把 20 条坑单独做成 blender45_pitfalls.md，其中一半是插件和本机环境特有的条目。",
+      "evidence": "doc03:62-89 与 SKILL.md:206-218 对照",
+      "files": [
+       "X:/General-Project/Space-Ship/docs/skill_distillation/03_TECHNICAL_PITFALLS_AND_SKILL_ABSTRACTION_GUIDE.md"
+      ],
+      "suggested_fix": "按 notes 里 C 节的增量方案并入现有 skill，不重排目录。"
+     }
+    ],
+    "verified_ok": [
+     {
+      "item": "doc03#2 / doc01 Phase0：无头默认 compute_device_type=NONE、scene.cycles.device=CPU",
+      "evidence": "run1.log cycles_defaults：NONE / CPU，调用 get_devices 前设备数为 0（在 --factory-startup 下测；不加该参数时取决于用户偏好）"
+     },
+     {
+      "item": "doc03#18：新建相机默认 clip_end=1000 m",
+      "evidence": "run1.log：bpy.data.cameras.new 得到 clip_end 1000.0、clip_start 0.1"
+     },
+     {
+      "item": "doc03#8：中文 UI 下默认节点名为『原理化 BSDF』（含空格，与原文字面一致），按 type 查找可绕开",
+      "evidence": "run1.log zh_ui，节点 type 仍为 BSDF_PRINCIPLED"
+     },
+     {
+      "item": "doc03#14：Light Linking API 名称、world.cycles_visibility.scatter、scene.cycles.volume_bounces 均存在",
+      "evidence": "run1.log light_world 段"
+     },
+     {
+      "item": "doc03#11：shading.use_scene_lights_render 存在，在 Cycles 和 EEVEE 的 Rendered 面板里显示",
+      "evidence": "cycles/ui.py:2425；space_view3d.py:6655；默认 True"
+     },
+     {
+      "item": "doc02 / doc01：'AgX - Very High Contrast' 可用，AgX 是 4.5 factory 默认视图变换",
+      "evidence": "run1.log agx：set_AgX_VHC 成功，look 枚举列表中包含该项"
+     },
+     {
+      "item": "doc03#9：images.load 签名",
+      "evidence": "run1.log：'BlendDataImages.load(filepath, check_existing=False)'（默认值就是 False）"
+     },
+     {
+      "item": "doc03#12：方案 B 用到的 API 枚举均存在",
+      "evidence": "preview_pixel_size 含 '2'；use_compositor 含 DISABLED/CAMERA/ALWAYS；texture_limit 含 '2048'，另有独立的 texture_limit_render（所以不影响 F12）；preview_denoiser 含 AUTO/OPTIX/OPENIMAGEDENOISE（run2.log）；preview_samples 默认 1024；AO 节点 samples 默认 16，原文『8→2』里的 8 是项目值"
+     },
+     {
+      "item": "doc02 / doc01 Phase6：save_as_mainfile 有 copy/compress/relative_remap 参数；ed.undo_push 有 message 参数；file.pack_all 存在",
+      "evidence": "run1.log 中的 save_as_mainfile_props / ed_undo_push_props / pack_all_exists"
+     },
+     {
+      "item": "doc03#10：pixel_aspect_x/y 存在，默认 1.0",
+      "evidence": "run1.log：pixel_aspect_default [1.0,1.0]"
+     },
+     {
+      "item": "doc03#15：TexCoord 有 Object/Normal 输出和 object 属性，Geometry 有 Position/Normal 输出",
+      "evidence": "run1.log coord_nodes"
+     },
+     {
+      "item": "doc03#16：部件局部轴与镜像空物体对齐，或只绕 X 旋转时，公式两舷都得 +1",
+      "evidence": "run1.log mirror_formula：aligned_part 与 part_rotated_about_X_30deg 两侧均为 1.0"
+     },
+     {
+      "item": "doc03#13：Glare 有 FOG_GLOW 类型和 Threshold/Strength/Size 端口",
+      "evidence": "run1.log：glare_type 可选 [BLOOM,GHOSTS,STREAKS,FOG_GLOW,SIMPLE_STAR]"
+     },
+     {
+      "item": "doc03#20：标量溢出确实只给 RuntimeWarning，errstate(over='ignore') 能压掉",
+      "evidence": "run1.log（numpy 1.26.4）和 np_check.py（numpy 2.5.2）结果一致"
+     },
+     {
+      "item": "doc01 提到的 ship_kit 原语确实存在",
+      "evidence": "modules/ship_kit.py：clip_path_z:254、SectionXZ:622、chamfer_plane:842、polytope_from_planes:863、bvh_overlap_pairs:900"
+     },
+     {
+      "item": "doc03 §三.3 的 7 个相对链接都能解析到文件",
+      "evidence": "在 docs/skill_distillation 下逐个 [ -e ] 检查，全部 OK；doc01 里写的 COMPONENT_TREE.md 实际在 docs/ 下（doc01 只写了文件名，不是链接）"
+     },
+     {
+      "item": "两份 skill 副本内容一致",
+      "evidence": "diff -r --exclude=__pycache__ 两份目录返回 IDENTICAL；~/.claude/skills/blender-reference-modeling 是指向 X:/Document/deepseek-harness/skills/blender-reference-modeling 的符号链接，~/.dsh 下是独立的实体副本（两边 SKILL.md 的 mtime 都是 2026-11-23 07:20:58Z）"
+     }
+    ],
+    "unverified": [
+     "doc03#3：undo 栈是长时间跑脚本卡死的主因（GUI 行为，无头下测不了；只确认了 use_global_undo 默认 True、undo_steps 32）",
+     "doc03#4/#5/#6：插件 autosave 报错、三步探活、终端直启落入隐藏桌面（插件和本机环境特有，且本次禁止接触 9876/9877）",
+     "doc03#7：不调 undo_push 时 Ctrl+Z 会撤回整批脚本注入（GUI 行为）",
+     "doc03#9：切 SOLID→RENDERED 能刷新 Cycles 的 GPU 纹理缓存（GUI 行为）",
+     "doc03#14：局部体积盒 + Light Linking 的实际光束效果，以及边缘 20% 衰减（本次禁止渲染）",
+     "doc03#15：Geometry.Position 在着色中是世界空间（与官方手册一致，但没有出图验证）",
+     "4.2.9 在 5070 Ti 上的实际运行情况（只核对了内核文件，没有运行 4.2.9）",
+     "Glare 端口化是从 4.4 还是 4.5 开始的",
+     "doc03#17、doc01 中的经验数值：噪波 0.75–1.5 / 10–18、70/20/10、缝隙梯队 150–450 / 25–45 / 6–15 mm、折脊 8°/30°、SDF 中位数门限、>8 m³（都是单项目经验值）",
+     "doc01/02 中的项目测量值：对称误差 ≤2 μm、Action 172→10、内存降 65%、34.77 MB 等",
+     "EEVEE 是否支持 Light Linking",
+     "clip_start 需随 clip_end 等比抬高以防视口深度精度问题（本报告提出的建议，未测）"
+    ],
+    "notes": "本次审查全程只读：没有改动项目内任何文件，没有执行改变 git 状态的命令，Blender 只用 4.5.12 -b --factory-startup 依次跑了 4 个进程，没有保存、没有渲染。脚本和日志都在 C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/skill/ 下（factcheck.py、factcheck2.py、factcheck3.py、factcheck4.py、np_check.py、run1.log、run2.log、run3.log、result1.json）。\n\n## A. doc03 §一 20 条逐项判定\n1 错（F1）｜2 正确（仅限 factory-startup）｜3 测不了（GUI）｜4 测不了，插件特有｜5 测不了，插件特有（toolchain.md:90 已记过类似症状）｜6 测不了，本机环境特有｜7 API 正确，行为测不了｜8 正确但有前提（F12）｜9 不准确（F5）｜10 API 正确，成因测不了｜11 不准确（F9）｜12 API 全部正确（AO 默认 16）｜13 不准确（F3）｜14 API 正确，措辞不准确（F10），效果测不了｜15 API 正确，世界空间语义未出图验证｜16 有前提才成立（F2）｜17 测不了（经验值），方向与 materials.md:22,30 一致｜18 正确，补充见 F11｜19 测不了，插件名属于项目特有｜20 机理错（F4）；『归档后硬编码路径』可泛化，并与 F5 中 [0,0] 的成因吻合。\ndoc01 可测项：Phase0 的 GPU 设置同第 2 条；Phase5 的 Glare/AgX/Light Linking/clip_end 见上；Phase6 的 pack_all、compress、copy、pixel_aspect 参数存在；冒烟渲染本次禁止，没有测。\n\n## B. 覆盖映射（已覆盖 / 部分覆盖 / 新且可泛化 / 项目特有）\n- 单一数值源 spec、单一生成器、命名前缀、改拓扑前快照：已覆盖（SKILL.md:56-59）\n- 证据三分（实测 / 目测 / 推断）：部分覆盖，SKILL.md:21（形参要有来源）、:65（生成图伪影归为存疑）、:74（描述要在放大图上对得上）、:77（量尺寸靠工具）。新增可泛化的两条：不从模糊像素推语义；推断要画成叠图让人否决。\n- 参考图分辨率不构成细节上限，看不清的工程细节按规制自创：部分覆盖（SKILL.md:21『规制 / 审美决定』、research.md）。新增：写明边界并要求标注来源。\n- 多视图里先定主权威视图：部分覆盖（SKILL.md:66 视图清点 primary/aux；fitting.md §2b）\n- 粗模 → 检查点 A：已覆盖（SKILL.md:80-89）\n- 先做一件到位：已覆盖几何部分（SKILL.md:128）。新增：标杆要覆盖到材质和变体，再铺开全资产。\n- 纵深四层（内骨架 → 凹槽 → 阶梯甲 → 悬挑薄板）、反裸方块、70/20/10 留白：新且可泛化，但目前只在一个项目验证过，标 [实测-单项目]。与 L0–L4 定级是两个维度，命名要区分开。\n- 保角折面 + 三级折脊：部分覆盖（geometry-math.md §2 折面板、SKILL.md:131 硬表面截面用折线）。三级阈值是新的经验值。\n- 三级缝隙梯队：新。可泛化成『按相对尺度和像素覆盖分流』：大缝做几何，中缝做几何或倒角，微缝做贴图。毫米数是项目特有。\n- 半边建模 + Mirror：已覆盖（gn-patterns.md:16、SKILL.md:137）。新增：镜像空物体挂在根物体下，跟随装配一起动。\n- 冻结清单 + 固定机位像素差回归（只改点名的）：新且可泛化（SKILL.md:187 只有『与上一轮并排』）\n- 审计：非流形、退化、法线、BVH 白名单：已覆盖（SKILL.md:159-166、geometry-math.md §9 写了设计上嵌入的件要排除并注明）\n- 构件台账状态机：新，偏项目管理，放进 collab 即可\n- 可动件装配（连通岛拆分、根物体、镜像原点、PIVOT、Object 空间锁定）：完全新，可泛化。现有 skill 完全不涉及动画（SKILL.md 的 description 也没提）。\n- 镜像侧法线遮罩：新，可泛化，但要带前提（F2）\n- 按功能分档物理材质、双尺度噪波：部分覆盖（materials.md:16 两级 Bump；:22,30 尺度带与像素可见性；:45 金属涂装还是 [待验证]）。新增：提供金属硬表面的项目实测、大尺度资产的尺度带、禁用 Wave 冒充冲压肋（与 materials.md:35 同一思路）。\n- 几何对齐的 4K SDF 细节层（锚点导出 → 通道契约 → 中位数门禁）：新，可泛化，正好对应现有 detail route = normal/material（SKILL.md:71、levels.md:47）。通道约定和门限数值属于项目约定，只能作为示例。\n- 战损变体在只读副本上叠加：新，可泛化（变体另存文件，两版并存）\n- 功能灯光、局部体积光束、360° 环境、单主光：新，但与现有『灯光归用户』冲突（F6）。只能作为用户授权后才启用的附录；行星、云、裂谷这类具体做法属于项目特有。\n- 交付：pack_all、零外部库、相对输出路径、pixel_aspect、隔离重开冒烟：部分覆盖（SKILL.md:170 只写了 md5、烘焙、导出校验）。新增部分可泛化。\n- 归档零硬删、六类文档、断链扫描：用户个人或项目约定，不进 skill\n- 双通道、租约、无头先跑通：已覆盖（SKILL.md:54、toolchain.md:15-46）\n- GPU 门禁与 OPTIX 设置：新，可泛化（放 toolchain）\n- undo 包裹、3 槽轮转存档、保存后无头重开验证、真实往返探活、渲染并发锁：新，可泛化（放 toolchain 的『长会话运维』小节）；探活第三步的 rt_do 改成通用说法\n- 活 GUI 保护模式（copy=True 留底 → 原位执行 → undo_push → 显式刷新）：新，可泛化，部分覆盖（SKILL.md:60『用户 GUI 开着的文件不覆盖』）\n- 方案 B 视口降载：新，可泛化（放 toolchain）\n- 每版送显：新，与检查点要做协调（F8）\n- 文字纠偏不收敛就切视觉沟通：部分覆盖（math-form.md §3.2 用户画线、ref_trace red_marks）\n- 直觉词 → 物理根因翻译表：可泛化的是方法，示例多数是项目特有（土星、火山）\n- 外包 / 直写路由、薄单预审、写作用域、外包贴图门禁、反审美惯性禁令、防迟到覆写：新，可泛化到多代理协作（SKILL.md:89 只提了冷读子代理）。DeepSeek、dsh 这些名字要去掉。\n- 坑表重复：Render Raw 与 pitfalls.md:27 部分重复（旧条目讲合成调色，新条目讲外部库残留）；『像塑料』与 materials.md:30 重复；『无头先复现再进 GUI』与 toolchain.md:90、pitfalls.md:38 重复；factory 默认物体与 pitfalls.md:35 相关。\n\n## C. 整合方案（增量并入，不重排目录；SKILL.md 目标不超过约 240 行）\n1. SKILL.md（约 +18 行）\n   - §0 协作边界：『灯光、世界、合成归用户』后面加例外：用户授权时按 lighting-env.md 做，放进独立开关集合，改前留底，动合成或色彩管理先问。\n   - §1 过关后加一行证据三分：实测 / 目测 / 推断；不从模糊像素推语义；推断画成叠图交人否决。\n   - §4 加两行：标杆件要覆盖到材质和变体再铺开；只改点名的件（冻结清单 + 同机位像素差回归）。纵深分层与留白各一句，指向 geometry-math §10。\n   - 流程图里 4b 和 5 之间加一个可选步『4c 装配（有可动件时）』，指向 animated-assets.md，并写明材质坐标必须在这一步之前锁成对象空间。\n   - §5 加一句：细节低于几何阈值的走 detail-maps.md（route=normal/material）。\n   - §7 交付加 3 行：pack_all 后逐张校验 packed 且 size>0；libraries==0；输出路径改相对；pixel_aspect=1；隔离 --factory-startup 重开 + 冒烟渲染（脚本 verify_packed.py）。\n   - §10 加 3 行回退信号：转动部件后纹理滑 → 坐标空间；镜像侧贴图消失 → 法线遮罩；实心砖感 → 缺纵深分层。\n   - 文档索引补上新文件；description 加『可动件装配与坐标锁定、几何对齐细节贴图、打包交付』。\n2. 新文件 references/animated-assets.md：连通岛拆分、根物体与镜像原点（挂在根下）、PIVOT、Object 空间规则及例外、镜像侧遮罩公式（带 F2 前提，并附空间变换方案）、单侧徽标、验收方式（转动枢轴后像素零漂移）。\n3. 新文件 references/detail-maps.md：何时走贴图层、从几何导出锚点和底图、通道契约（中性值写成参数，不写死）、中位数门禁、透明底、单侧和对称贴花、缝隙梯队按尺度分流、把用户草图约束写成代码约束（如禁等分网格、禁贯穿中轴）、变体放在只读副本上。新脚本 scripts/texture_gate.py：读契约 JSON 校验各通道中位数和分位数，先标 [自检]。\n4. 新文件 references/lighting-env.md（opt-in）：开头写明『仅在用户授权时加载』；内容包括单主光一致、局部体积 + Light Linking（按 F10 修正后的 API 写法）、world scatter 可见性、clip_end/clip_start、贴图分辨率与视场的关系（叠加程序化细节）、真体积替代假壳层、Glare 4.5 端口写法（F3）。\n5. 新文件 references/collab.md：送显不阻塞、检查点阻塞（F8）；活 GUI 保护模式的检测与流程；视觉沟通升级规则；直觉 → 根因翻译只留通用行；多代理部分写路由矩阵、薄单三视角预审、写作用域、外包产物必过门禁、任务单里写明反惯性禁令、接管前确认旧会话已结束。\n6. 新文件 references/blender-api.md（或在 pitfalls.md 末尾加『Blender 4.5 API / 环境』小节）：只收本次验证过的条目，每条带版本号和测法——GPU 设置、默认值（clip_end、volume_bounces、use_scene_lights）、中文 UI 下的数据名、Glare、images 的 load/pack/remove 与回绑、numpy 1.26 与 2.x 的差异、undo_push、use_global_undo 包裹（标 [实测-项目]）。\n7. toolchain.md：新增『长会话运维』小节（3 槽轮转 + 里程碑快照、保存后无头重开验证、真实往返探活、渲染并发锁、方案 B 视口降载）。DSH 插件特有的两条（autosave handler 报错、经 9877 launch 避免落入隐藏桌面）放进现有的插件坑表，标上插件版本。\n8. materials.md：按 F7 修正世界 z 那一行；金属涂装配方补上项目实测（按功能分档，噪波尺度按像素可见性取）；尺度带表加『大型载具』一行。\n9. geometry-math.md 新增 §10：纵深分层、反裸方块、70/20/10、三级折脊阈值，全部标 [实测-单项目]。\n10. pitfalls.md 补几行建模相关的坑：纹理滑皮、镜像侧遮罩归零、贴图通道中性值写错、AI 爱用等分网格、实心砖感、归档后硬编码路径。纯 API 类的放第 6 项的文件。\n11. 新文件 references/case-spaceship.md（按 SKILL §8 每个案例一页）：项目名可以保留（与现有案例写法一致），项目特有的数值和教训放在这里，不进正文。\n12. code-index.md 登记 texture_gate.py、verify_packed.py；polytope_from_planes、chamfer_plane 可以作为候选原语，但按 §8 规则要先有合成 selftest，再在第二个不同领域的案例上验证。\n13. 两份副本：.claude 下是指向 deepseek-harness 的符号链接，.dsh 下是独立副本，目前内容一致。改完要同步，或把 .dsh 也改成同一个符号链接。\n\n## C2. 不能进入通用 skill 的内容\n本机路径（X:\\\\Blender_Version…、C:\\\\Users\\\\…）、PID、主机与显卡型号；端口只能沿用 toolchain 里『DSH 示例』的写法。用户称呼『老大』；DeepSeek、dsh、Antigravity、Opus 这些代理名。D 编号（D006/D042/D049 等，只能放在案例页）。总成名（MID_08 等）、标识文字和配色（08、A1.A、HHL-08、工业橙）。土星、雷暴、裂谷的参数和冰粒数量。项目脚本名（gui_open.py、gui_restart.py、health.ps1、run_module.py、build_ship.py）。项目文档体系（WorkLogs、Handoffs、Index、ProjectStatus、TASK_LEDGER、六类库、0 断链）、归档零硬删（属于用户全局规则）。被写成通用常数的尺寸（46 m、25000 m、12 mm、>8 m³、SDF 门限值）。插件名 Render Raw（改成『第三方调色或合成插件』）。PS 胶片调色（属于个人工作流）。\n另外，现有 skill 自己也有类似的通用性欠账：toolchain.md:101-106 列的是用户本机已装的插件，code-index.md:65-75 和几个 case 文件引用了作者本机的 default-workspace 路径。建议这次顺手收敛，或者明确标成『作者本机示例』。"
+   },
+   "ver": {
+    "verdicts": [
+     {
+      "id": "F1",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "复核属实：find 显示 4.2.9 的 cycles/lib 下有 kernel_sm_120.cubin.zst（3578874 B），CUDA 内核集合与 4.5.12 一致，OptiX 走 PTX（kernel_optix.ptx.zst）由驱动 JIT。项目里找不到 4.2.9 的实测记录：WorkLog202611260840:11 只有结论；_probe/ 下 grep 不到 4.2；AGENTS.md:9、PROMPT_v2.md:19、Handoff202611290755.md:28 都只是复述。4.2.9 实际能不能跑没有验证。降为 low：建议用 4.5 LTS 本身无害，问题只在于它的理由不能作为硬事实写进通用 skill。"
+     },
+     {
+      "id": "F2",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "推导成立：TexCoord.Normal 是部件自身的物体空间法线。部件绕 Z 转 90° 后，世界 ±X 外侧面的局部法线是 (0,∓1,0)，X 分量为 0，公式输出 0。审计方 run1.log 的 part_rotated_about_Z_90deg 也是 0/0。D049（DECISIONS.md:37）只用在 MID08_* 上，这些部件没有绕 Z 的旋转，所以项目里没出问题，但 doc01:121 和 doc03:32 把它写成『通用公式』。另外，单侧徽标在项目里的实现 mat_ship_core.py:805 right_only_mask=MapRange(nx,0.65..) 确实没乘位置符号，左舷朝 +X 的内侧面也会被选中。"
+     },
+     {
+      "id": "F3",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "独立复现（verify_skill/v1.log）：新建节点默认 STREAKS，inputs['Size'] 报 KeyError；改成 FOG_GLOW 后，设 threshold=0.3 和 mix=0.5 都不报错，但端口值不变（静默失效）；设 size=6 后 Size 端口变为 0.125，确实生效；Threshold 端口的 identifier 是 'Highlights Threshold'；没有 Mix 端口。doc03:29 把三者笼统说成『静默失效或报错』，与实测不符。项目代码（mat_ship_core.py:698-704、build_env_presets.py:123-130）都是先设 glare_type 再写端口，实际不受影响，所以降为 low。"
+     },
+     {
+      "id": "F4",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "复现：Blender 自带 numpy 1.26.4 下，i32*2654435761 静默升到 int64，结果 18581050327。系统 Python 的 numpy 2.5.2 下同一运算抛 OverflowError，加了 errstate(over='ignore') 照样抛；np.uint32(-1) 也抛 OverflowError；uint32×uint32 两个版本都静默回绕。所以 doc03:37 归因成『errstate』是错的，起作用的是 gen_env_textures.py:35-38 里显式转 uint32 再 &0xFFFFFFFF。保留 medium，理由是现有 skill 的 toolchain.md:46 规定『几何在系统 Python 用 numpy 算，再在 Blender 里成件』，同一套 numpy 代码会跑在两个大版本上，这个差异和现有 skill 直接相关。"
+     },
+     {
+      "id": "F5",
+      "verdict": "partly",
+      "corrected_severity": "medium",
+      "reason": "核心部分属实。load 签名里 check_existing=False；第二次 load 生成 a.png.001；remove 后 TexImage 节点的 image 变成 None，重新 load 也不会自动回绑（v1.log）。源文件被移走后 reload 得到 [0,0]、has_data=False，复现成功。但审计方说『正好对应归档后路径断链』不成立：D046 是 2026-11-28 05:25 定的规，早于归档提交 0b1b8e9。我用旧实现 e01a94b:_reload_packed_image（unpack REMOVE + 改 filepath + reload）在源文件存在时无头复现，尺寸正常，8→16 都对（v2.log）。所以 GUI 里出现 [0,0] 的真实原因未定，标 unverified。项目新代码把 load 返回的 img 传给材质构建，不受回绑问题影响；但 doc 写成的通用配方漏了回绑这一步。"
+     },
+     {
+      "id": "F6",
+      "verdict": "confirmed",
+      "corrected_severity": "medium",
+      "reason": "逐行核对：SKILL.md:60、toolchain.md:41、pitfalls.md:27-28、case-xiuxian.md:57、research.md:59 都规定灯光、世界、合成归用户；doc01:129-141 的 Phase5 由 agent 建灯光、光束和环境，doc01:149 还要『恢复原生色彩管理与合成器』。pitfalls.md:27 写的是『Render Raw 不动用户合成』，doc03:35 第 19 条要求剥离外部库并恢复 AgX，两者直接相反。"
+     },
+     {
+      "id": "F7",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "materials.md:13 的『地脚泥渍（世界 z）』确实存在。但 materials.md:6 和 :18 以及 layered_material.py:15 已经规定纹理坐标用 Object 空间，冲突只限于风化这一条，范围比审计方说的小。审计方还漏了一处：layered_material.py:262-265 的 up() 同样用 ShaderNodeNewGeometry 的世界法线，供 :320、:351、:478 的朝上遮罩使用，可动件转动时也会滑。"
+     },
+     {
+      "id": "F8",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "SKILL.md:49（只在 A/B/C 停下）、math-form.md:51-56（自己拟合为主，用户画线为辅）与 doc02:29-31、:48、:106-108 都核对过，内容属实。这是节奏上的张力，不是硬矛盾，按『送显不阻塞、检查点阻塞』区分即可化解。"
+     },
+     {
+      "id": "F9",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "v1.log：factory 启动后所有 VIEW_3D 的 use_scene_lights=False（Material Preview），use_scene_lights_render=True（Rendered）。doc03:25 只提了后者。"
+     },
+     {
+      "id": "F10",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "事实部分都对：volume_bounces 默认 0；light_linking 属性是 [receiver_collection, blocker_collection]；link_state 取值 INCLUDE/EXCLUDE；world.cycles_visibility.scatter 存在且默认 True（v1.log）。但项目代码 build_hull_light_beams.py:18、182-195 就是把集合命名为 LL_EXCLUDE_BEAM_DOMAIN，然后设 receiver_collection 并把成员设为 EXCLUDE，『排除集合』只是简称。GUI 场景可能被人改过，显式写 volume_bounces=0 是防御性做法，不算错。这条属于措辞问题。"
+     },
+     {
+      "id": "F11",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "v1.log：cameras.new 新建相机 clip_end=1000；启动场景自带 Camera 为 0.1/100；VIEW_3D 为 0.01/1000。doc03:34 只说了新建相机。clip_start 应同步抬高属于建议，深度精度问题未测。"
+     },
+     {
+      "id": "F12",
+      "verdict": "confirmed",
+      "corrected_severity": "low",
+      "reason": "v1.log：zh_HANS 加 use_translate_new_dataname=True（默认值）时，材质节点名为 原理化 BSDF / 材质输出，世界节点名为 背景 / 世界输出，新材质名为 材质；关掉开关后恢复英文名。按 type 查找的修法正确，但需要覆盖到所有默认节点。现有 skill 脚本里就有这个问题，见 missed 第 1 条。"
+     },
+     {
+      "id": "F13",
+      "verdict": "partly",
+      "corrected_severity": "low",
+      "reason": "doc03:74-89 的重排目录和独立 pitfalls 文件与 SKILL.md:206-218 的索引结构确实不一致。但 doc03:62 原文写的是『例如命名为 blender-hard-surface-asset 或升级现有建模 Skill』，本身给了增量并入的选项。这是一个待权衡的建议，不是矛盾。"
+     }
+    ],
+    "missed": [
+     {
+      "title": "现有 skill 脚本自身按显示名查节点，中文 UI 下会出错",
+      "severity": "medium",
+      "evidence": "C:/Users/13179/.claude/skills/blender-reference-modeling/scripts/layered_material.py:606 用 sc.world.node_tree.nodes[\"Background\"]，在 zh_HANS 且开启翻译新建数据时节点名是『背景』，会直接 KeyError（v1.log zh_on_world_nodes=[背景, 世界输出]）。scripts/polys_bpy.py:37 用 nodes.get(\"Principled BSDF\")，中文 UI 下返回 None，底色和粗糙度静默不设置。项目提交 be4d377 就修过同类问题，用户的 GUI 是中文界面。--factory-startup 无头运行不受影响，问题只在 GUI 通道出现。"
+     },
+     {
+      "title": "layered_material.py 的 up() 也走世界空间，补充 F7",
+      "severity": "low",
+      "evidence": "scripts/layered_material.py:131-134 的 geo() 用的是 ShaderNodeNewGeometry；:262-265 的 up() 取 Normal 的 Z 分量，在 :320、:351、:478 使用；:267-270 的 world_z() 取 Position。两者都是世界空间，可动件转动时纹理会滑。"
+     },
+     {
+      "title": "Glare 旧属性的 getter 也不可信，不能用来回读核对",
+      "severity": "low",
+      "evidence": "v1.log：Strength 端口设为 0.4 后，g.mix 读出 -0.6（getter 映射到 Strength-1），但给 mix 赋值不会写回端口；threshold 的读写都打印 RNA_float_get/set 'NodeSocket.default_value not found'，读出 0.0。核对必须读端口值，不能读旧属性。"
+     },
+     {
+      "title": "has_data 是惰性的，F5 建议的校验顺序有坑",
+      "severity": "low",
+      "evidence": "v2.log 的 third_no_access：reload 后先读 has_data 得到 False，之后读 size 得到 [16,16]。所以门禁要先访问 size 或像素，再判断 has_data，否则会误报为空图。"
+     },
+     {
+      "title": "两份 skill 副本内容一致（审计方的 findings 里没有报告这一项）",
+      "severity": "none",
+      "evidence": "diff -rq --exclude=__pycache__ C:/Users/13179/.claude/skills/blender-reference-modeling C:/Users/13179/.dsh/skills/blender-reference-modeling 无输出，内容没有分叉。"
+     },
+     {
+      "title": "『无头默认 compute_device_type=NONE』只在 --factory-startup 下成立",
+      "severity": "low",
+      "evidence": "v1.log 中 NONE/CPU 是在 --factory-startup 下得到的；doc03:14 写的是『无头启动默认』。不加 factory-startup 时会读取用户偏好，结果可能不同。按任务规则未测试，标 unverified。"
+     }
+    ]
+   }
+  }
+ ],
+ "critic": {
+  "unchecked": [
+   {
+    "area": "成片目视检查（5 个审计员都没看过 renders/final 的图像内容）",
+    "result": "已补查。缩略图和裁切图在 C:/Users/13179/AppData/Local/Temp/claude/1917332368acb29c/bd8d02b1-d9a1-49db-92b7-38778cfd0d62/scratchpad/audit1129/critic/（thumb.py、crop.py、cine_crop.jpg）。终版成片 renders/final/ship_v11_4k_cinematic_v2_202611281155.png 拍的是左舷，舷号显示成『80』，A1.A 也左右反（见 cine_crop.jpg）。右舷各图正常：epoch2_*_side_full、hero_rear34 和土星 4K 主图都是『08』。这就坐实了 code 审计员只停留在推断的『左舷侧投影贴花文字左右反』。epoch3_final 用的是同一条 Object Y/Z 投影节点链（code 审计 t2），推断也有同样问题，但规则禁止渲染，所以 epoch3_final 这一项未核。"
+   },
+   {
+    "area": "成片来源：渲染所用的源 .blend 在项目外",
+    "result": "已补查。PNG 元数据（crop.py 输出）显示 cinematic_v2 的源文件是 C:/Users/13179/.gemini/antigravity/brain/389a84e5…/scratch/render_vp_v2_src.blend。同一目录下还有 render_cam_4k_src.blend 等 6 个文件，共约 300MB。git grep 查 'render_cam_4k_src|render_vp_v2_src|.gemini' 无结果，说明交付图的出处没有进项目，也没有记录。我用无头只读探针 probe_src.py 打开了这两个文件：render_vp_v2_src 的帧范围 1–40，当前帧 322，分辨率 1280×1080，像素比 3:2；render_cam_4k_src 的帧范围 1–40，当前帧 24，7000×3120，8192spp，ENV1_STAR_SUN=20.0。"
+   },
+   {
+    "area": "『20s 动画』是否在别的文件里存在",
+    "result": "已补查，结论是哪里都没有。上述两个 GUI 渲染源也都是 1–40 帧，10 条 Action，kf_max=40，没有 NLA。cinematic 元数据里的 Frame 322 / 13.4s 只是当前帧停在了帧范围外，不代表有更长的动画。剩下的唯一可能是活 GUI 里有手 K 但没落盘的内容，这一点按规则不能探测，未核。"
+   },
+   {
+    "area": "仓库是否提交了密钥（本地领先 24 个提交、约 515MB 待推送）",
+    "result": "已补查，未发现。git grep 查 sk-/ghp_/Bearer/api_key/password/authorization/secret 均无命中。build/ds_*.json 里只有 session_id 和 request_id。"
+   },
+   {
+    "area": "40 帧装配动画的运动正确性（各帧枢轴运动是否干涉或穿模）",
+    "result": "没人查过，未核。需要无头逐帧求值再跑 BVH，成本较高。"
+   },
+   {
+    "area": "docs/skill_distillation/02 里的项目数字（RSS 降 65%、172→10 等）和协作流程描述",
+    "result": "只有 skill 审计员核了其中的 API 事实，项目数字未核。"
+   },
+   {
+    "area": "与参考图叠图的 ≤2px 侧视验收，以及依赖渲染的验收项（唇下暗缝、斜撑亮度对比等）",
+    "result": "plan 审计员已声明未核，仍未核。"
+   },
+   {
+    "area": "ship_v11_epoch2_textured/damaged 里是否含船体灯（VERSIONING:19 的说法）",
+    "result": "未核。"
+   },
+   {
+    "area": "tools/dsh_patches/ 与 DSH 插件 0.2.3 补丁的现状",
+    "result": "只用 ls 看到 4 个文件，内容未核，与本次交付关系不大。"
+   }
+  ],
+  "contradictions": [
+   "D049 源码状态：claims 审计员写的是『成品与源码都已修，两种写法等效』，但 code 审计员的 H1 实测发现 mat_B0_mid08.build_white:450 必抛 KeyError（Pointiness），M1 也指出源码和成品的参考系不同。以 code 为准：claims 只读了代码，没有执行。",
+   "141 还是 149 个网格：claims F2 定为 medium，verifier 降为 low。几何数字没问题，只是计数口径过期。另外 docsync 的 unverified 里把这项列为未复算，其实 claims 已经复算过了。",
+   "分享包的『4K 512spp / 帧 24』：claims F4 把它当成文件属性，verifier 只部分认可。docsync F11 只认帧 24 与 20 的出入。我补的探针显示，土星 4K 主图的源文件存的是帧 24、7000×3120、8192spp，所以『帧 24』说的是出图时的帧号，而打包文件停在了 20；『512spp』在任何文件里都找不到依据，仍未核。",
+   "台账一次性改成 passed 的条数：docsync F08 说 41 条，verifier 和 claims 都是 39 条。以 39 为准。",
+   "X 盘剩余空间：docsync 写 310G，verifier 测得 332G。数值会浮动，两边结论都是『377GB 已过时』。",
+   "gui_open.py：docsync F03 说是『严禁』，verifier 指出 D046 是有条件禁用（GUI 里有未落盘的手 K 或编辑时才禁）。",
+   "归档路径断链的修法：docsync F01 建议改路径就行，但 code H1 加上 verifier 补充的 missed 项表明，改完路径以后 run_mat_mid08 还会因为 KeyError 崩，只改路径不够。",
+   "『20s』的成因：claims F1 推测『20s 版本没保存』，我补查的两个 GUI 渲染源也都只有 40 帧，所以这个推测只剩『活 GUI 里有未落盘内容』这一种可能，未核。",
+   "贴图 [0,0] 的成因：skill F5 归因于路径失效，verifier 用旧实现复现时尺寸正常，驳回了这个归因。真实成因未定。",
+   ".blend1 数量：claims F8 说前后不一致，被驳回；docsync F18 说 6 个、claims 说 v11 相关的 5 个，两者其实一致，第 6 个是 ship_core6 的。",
+   "plan F8『芯壁外肋没有记录』：verifier 修正为模块头部有记录，但记录的前提错了，把腰舱带当成了露空带。"
+  ],
+  "top_issues": [
+   {
+    "title": "源码已重建不出 MID08 材质，主管线默认路径也断了",
+    "severity": "high",
+    "source": "code H1/H2，docsync F01，verifier missed",
+    "detail": "一是 443e17b 回写 D049 时，mat_B0_mid08.py:214-220 把 NewGeometry 换成了 TexCoord，导致 :450 的 build_white 必抛 KeyError（Pointiness），标准版和战损版材质都重建不了；现有成品是用旧代码生成的。二是 362371e 归档以后，build_ship.py:149（默认 epoch1）、run_ship_materials.py:92/104、run_mat_mid08*.py 等 17 处硬编码路径都指向已移走的文件。三是 run_ship_materials.py:139 会覆盖 build/epochs/{tag}_epoch2_*，而且会删灯（:124-131），用 tag=ship_v11 重跑会毁掉已封版的里程碑。skill 文档 03:38 自己承认了路径断链，但代码没修。",
+    "fix": "build_white 里单独新建一个 ShaderNodeNewGeometry 只取 Pointiness；加一个 resolve_asset()，先找顶层、找不到再找 _archive/；run_ship_materials 改为只写 build/samples/。改完用无头脚本把 apply_materials 跑通一遍。"
+   },
+   {
+    "title": "『20s 动画』在任何文件里都不存在，实际是 40 帧（约 1.67s）",
+    "severity": "high",
+    "source": "claims F1，docsync verifier missed，critic 补查",
+    "detail": "epoch3_final、anim20s、.blend1、362371e 快照，以及项目外的两个 GUI 渲染源（render_vp_v2_src、render_cam_4k_src，用 probe_src.py 查），全部是 1–40 帧、24fps，没有 NLA，kf_max=40。Handoff §4.1 让下一位出 20s 序列合成 MP4，按现有文件只能出 1.7 秒。写了 20s 的地方有 Handoff L11/L44、export/README L21、ProjectStatus L8/L17/L29、VERSIONING L16/L18、TASK_LEDGER note。",
+    "fix": "先问老大：20s 是目标还是口误，还有活 GUI 里有没有没落盘的手 K。确认后把文档统一改成『40 帧≈1.7s@24fps』，或者补齐时间轴后再存档。"
+   },
+   {
+    "title": "终版成片左舷舷号反成『80』，A1.A 也左右反",
+    "severity": "high",
+    "source": "critic 补查（code M1 推断的实证）",
+    "detail": "renders/final/ship_v11_4k_cinematic_v2_202611281155.png 拍的是左舷，舷号读作『80』，A1.A 是镜像字（裁切图 critic/cine_crop.jpg）。成因：贴花的 UV 取 Object Y/Z，左舷由 Mirror 生成后，从 -X 方向看就是反的。D049 修好了左舷遮罩，结果把反字也显出来了。右舷的图都正常。没有任何文档记录这个问题，而『08』是参考图里可辨的核心标识。",
+    "fix": "左舷贴花的 UV.Y 乘 SIGN(TexCoord(MIRROR_ORIGIN_X0).Object.X)，或者只在右舷显示文字；左舷文字另做一张正向贴图。修好后在副本上重出 cinematic 图；修之前先把这张图从 final 里撤下或标注。"
+   },
+   {
+    "title": "分享包和成品的渲染设置与文档对不上，D048 的降载影响了终渲画质",
+    "severity": "medium",
+    "source": "claims F3/F4，docsync F11，code M5/M6，critic 探针",
+    "detail": "打包文件当前帧 20（README 写 24），7000×3120 @ 8192spp，按 F12 会非常慢。主光 ENV1_STAR_SUN 实际是 20.0，4K 出图时也是 20.0（render_cam_4k_src），源码和 D051 写的却是 6.8。look 和 exposure 是 VHC/0.5，源码是 Punchy/-0.02；clip_end=25000、pixel_aspect 校验在代码里都没有。D048 说『只降视口』，实际 AO samples 8→2、bounces 降到 6/3/3/6/0，这两项 F12 也吃。WorkLog 里『代码与成品 100% 同步』的说法不成立。",
+    "fix": "先问老大要不要保留 20.0 和 AO 2/bounces 这个折衷。之后把 look、exposure、主光、clip_end、pixel_aspect 写进一个 finalize_export 脚本；在副本上把帧改回 24、分辨率改回 3840×2160、采样改回 512 后重新导出，并更新 SHA。README 和 D048、D051 如实改写。"
+   },
+   {
+    "title": "ProjectStatus 答不出『现在在哪、下一步做什么』，skill 这条线也没进交接链",
+    "severity": "high",
+    "source": "docsync F02/F09",
+    "detail": "文件里有两个『## 下一步』：L26 是新的，L148 是立项时的旧 1–3 项。旧段『尚未开始/阻塞』还在，后面跟着 76 行没有表头的心跳（L153-228），时间顺序也颠倒（L218 20:55 排在 L219 20:38 前面）。用户眼下的主线是完善 skill，但『当前阶段』和『下一步』都没写，Handoff290755 和 Handoffs/Index 也没提 skill_distillation。",
+    "fix": "把旧段整体降成『附录·立项快照（已过时）』，76 行心跳补上日期后放回心跳表；『下一步』加一条『由 Opus 5.5 按 skill_distillation 01→03 完善 blender-reference-modeling，模型冻结』；Handoff290755 的 §4 补一条指针。"
+   },
+   {
+    "title": "skill 沉淀文档有多处事实错误，并且和现有 skill 冲突",
+    "severity": "medium",
+    "source": "skill F1-F13 及 verifier missed",
+    "detail": "API 描述错误：Glare 的 threshold/mix 是静默失效，size 仍然生效，默认类型 STREAKS 下取 Size 会 KeyError；NumPy 那一条，真正起作用的是显式转 uint32，不是 errstate，而且 Blender 自带 numpy 1.26，系统 Python 是 2.x；remove 旧贴图后节点的 image 被清空，需要回绑；has_data 是惰性求值；Material Preview 下看场景灯要开 use_scene_lights（默认关）。镜像侧遮罩公式只在部件没有绕 Y/Z 旋转时成立。『4.2 不含 sm_120』与安装包实物不符。文档把 3 槽 autosave 写成已落实的护栏，实际 11-26 之后没再用过。Phase5/6 让 agent 建灯、配合成和色彩管理，与现有 skill『灯光/世界/合成归用户』冲突。另外现有 skill 脚本自己就有问题：layered_material.py:606 的 nodes['Background'] 在中文 UI 下 KeyError，polys_bpy.py:37 也是按显示名查节点。",
+    "fix": "按 skill 审计员 notes 里 C 节的增量方案并入，不重排目录。只收录实测过的条目，每条带版本号和测法；灯光和环境做成用户授权后才加载的 opt-in 文件；同时修掉现有脚本里按显示名查节点的地方；两份 skill 副本同步。"
+   },
+   {
+    "title": "规则文件 AGENTS.md 自 11-26 起没更新，与后来的决策冲突",
+    "severity": "medium",
+    "source": "docsync F03/F10",
+    "detail": "送显流程（gui_open）与 D046 冲突；写作用域与 D029/D045/D047 的实际做法冲突；阶段快照仍写 epoch1_blockout，实际已改名；3 槽轮转规定了但没执行；完全没有 Git 规则，而 Handoff262331 要求 push、D 系列决策又禁止 push。本地现在领先远端 24 个提交、约 515MB，.git 有 1.1GB。",
+    "fix": "加一节『2026-11-29 修订』：送显只在 GUI 内没有手工编辑时才跑 gui_open，否则走 copy 加原位热更；写作用域按实际改写；快照命名改为 ship_v11_*；autosave 写明停用或者恢复；新增 Git 节，规定只在老大要求时 push，push 前先查体积。"
+   },
+   {
+    "title": "台账写着 48/48 passed，其中 9 条没有任何实体依据，新总成也没登记",
+    "severity": "medium",
+    "source": "claims F5，docsync F08",
+    "detail": "362371e 一次性把 39 条 pending 改成 passed。AUX×3 和 MEC×6 这 9 条 module=null、notes 为空，白模里也没有 AUX_ 或 MEC_ 前缀的对象。LDG_fwd（mod_B6_ldg_fwd.py，场景里有 6 个网格）没有条目。TASK_LEDGER:251 的路径已经归档。这违反 AGENTS『未实测就写已完成』的禁令，而 skill 文档还拿这套状态机当范例。",
+    "fix": "9 条要么补上承载模块和验收依据，要么改成『未建，收官范围外』并记进遗留项；新增 LDG_fwd 和 FWD_aux_pod 两个条目；skill 文档里注明这是反例。"
+   },
+   {
+    "title": "Epoch2 里程碑和 anim20s 带着已知缺陷，却标成『封版』",
+    "severity": "medium",
+    "source": "code M2，claims F6",
+    "detail": "ship_v11_epoch2_textured/damaged 还是 D049 之前的遮罩，左舷的浮雕和战损会消失。anim20s 的像素比是 3:2、look 是 Medium High Contrast、clip_end 500，3:2 是 4765c16/4b3fcd2 两次刷新时混进来的。VERSIONING 没有提醒，拿来出图会出错。",
+    "fix": "在 VERSIONING 和 epochs/README 里逐个文件写清已知缺陷；需要时在副本上补修后另存新的里程碑。"
+   },
+   {
+    "title": "文档索引普遍过期，部分入口写错，几何留痕失实",
+    "severity": "medium",
+    "source": "docsync F04-F07/F12-F15，code M4/L5，plan F5/F6，claims F2",
+    "detail": "tools/README 写的 apply_hull_lights、apply_env_preset、--preset 入口在代码里都不存在（M4）。VERSIONING 漏了 28 份模块快照，也没有驾驶舱条目；『mat_m6≡现行』已经不成立。briefs/README 有 33 份未登记。COMPONENT_TREE 还是草案 v1，缺 LDG、TRS_mid、货箱。ProjectContext 列的交付物一个都不存在。白模写 141，实际文件里是 149 个对象。WorkLog2306 写『支座 gap≤2mm』，实测 S2/S3 嵌入甲板 0.115m、S1 支座穿透甲板。S1 截短到 -4.62 也没登记。",
+    "fix": "按 docsync 建议逐份更新：tools/README 改成真实函数名；VERSIONING 补全船快照表；briefs/README 增加 R 系列和全船铺开两节；COMPONENT_TREE 对齐 v11；ProjectContext 增加终版交付映射；白模写『141 审计网格（拆岛前）/149 对象』；DECISIONS 补记支座嵌入、S1 截短，并更正那条 gap 声明。"
+   }
+  ]
+ }
+}

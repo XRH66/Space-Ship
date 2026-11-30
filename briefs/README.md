@@ -12,6 +12,13 @@
 | `archive_v11_tex/tex_side_eng.md` | 尾上引擎贯通 45° 折线 + 尾暗舱上下折线 + 单侧右舷 `V-08 // DRIVE` 徽标 |
 | `archive_v11_tex/tex_top_fwd.md`、`tex_top_spd.md` | 首轮试点任务单（已被 v2 取代，留档对照） |
 
+## 收官修复（2026-11-30，Claude 写，派 Codex 中的 DeepSeek，按序执行）
+| 文件 | 说明 |
+|---|---|
+| `F1_repro_fixes.md` | 审计 H1 MID08 材质崩溃 / H2 归档断路径 27 处（`tools/asset_paths.py`）/ H3 封版写入护栏 / tools README 纠错补登 / BSDF 按类型查找 |
+| `F2_port_text_flip.md` | D052 左舷文字翻正：「08」几何旋转拷贝 + 8 张贴花字框原地翻转、着色器按法线朝向切换；终版只在副本上增量打补丁。**F1 验收后才开始** |
+| `S1_skill_retrospective.md` | skill 整合：按 `docs/skill_distillation/00_FRAMEWORK_v1.md` 复盘取证（时间线 / 返工台账 / 教训映射 / API 复测），停下待主控审，再起草 staging 增量稿；不碰正式 skill。与 F1/F2 写作用域不相交，可并行 |
+
 ## 现行 / 范例（`08` 标杆与建模模板）
 | 文件 | 说明 |
 |---|---|
