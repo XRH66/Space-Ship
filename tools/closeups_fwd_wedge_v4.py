@@ -4,9 +4,12 @@ import bpy, math, os, sys
 from mathutils import Vector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-PATH = ARGV[0] if ARGV else "build/samples/fwd_wedge_v4.blend"
+PATH = resolve_asset(ARGV[0] if ARGV else "build/samples/fwd_wedge_v4.blend")
 bpy.ops.wm.open_mainfile(filepath=PATH)
 scene = bpy.context.scene
 scene.render.resolution_x = 1400

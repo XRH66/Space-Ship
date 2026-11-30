@@ -1,0 +1,6691 @@
+{"state":"ended","reason":{"kind":"completed"},"final_message":"老大，F2 已按派单跑完：补丁副本、8 张贴图、8 张特写、V1–V7 全过。完整验收原样塞在 [ds_F2_result.json](</X:/General-Project/Space-Ship/build/ds_F2_result.json>)，补丁副本在 [ship_v11_epoch3_final_portfix.blend](</X:/General-Project/Space-Ship/build/samples/ship_v11_epoch3_final_portfix.blend>)（SHA-256 `9FCC14DAD70E67CAE9E5AEEA45AF0EE062226DD1F8B8F838C695F0EC10F506E5`）。\n\n```json\n{\n  \"brief\": \"F2\",\n  \"ok\": true,\n  \"boxes_final\": {\n    \"count\": 42,\n    \"per_image\": {\n      \"mid08_tech_decal.png\": 14,\n      \"mid08_damage_col.png\": 1,\n      \"mid08_damage_data.png\": 1,\n      \"ship_pod_a1a_decal.png\": 1,\n      \"ship_eng_a1a_decal.png\": 1,\n      \"side_fwd_pod_decal.png\": 6,\n      \"side_cargo_decal.png\": 11,\n      \"side_eng_decal.png\": 7\n    },\n    \"moved_boxes\": {\n      \"ship_pod_a1a_decal.png:A1.A group\": {\"flip_center_u\": 1005, \"target_u0\": 788},\n      \"side_fwd_pod_decal.png:INTAKE BAY\": {\"flip_center_u\": 1481, \"target_u0\": 1232},\n      \"side_fwd_pod_decal.png:LAT 04\": {\"flip_center_u\": 1481, \"target_u0\": 1346}\n    },\n    \"file\": \"tools/port_text_boxes.json\"\n  },\n  \"shared_center_clusters\": [\n    {\n      \"labels\": [\"mid08_tech_decal.png:JACK\", \"mid08_damage_col.png:REP-04+FIELD WELD\", \"mid08_damage_data.png:REP-04+FIELD WELD\"],\n      \"world_y_center\": 4.798091,\n      \"fallback\": true,\n      \"reason\": \"target_alpha:mid08_damage_col.png:REP-04+FIELD WELD:target_alpha_7189_px\"\n    },\n    {\n      \"labels\": [\"ship_pod_a1a_decal.png:A1.A group\", \"side_fwd_pod_decal.png:INTAKE BAY\", \"side_fwd_pod_decal.png:LAT 04\"],\n      \"world_y_center\": -12.980396,\n      \"fallback\": false,\n      \"reason\": null\n    }\n  ],\n  \"patched\": {\"materials\": 10, \"nodes\": 16},\n  \"mid_number\": \"Yc=4.522782；80→160 顶点 / 128→256 面，求值 160/256；左舷 32(0)/48(8) 岛 Y[4.612,5.534]/[3.511,4.434]；前平面 nx<0；Mirror_X 已删；帧 1/20/40 世界 bbox 镜像误差 ≤1.43e-6 m。\",\n  \"checks_portflip\": {\n    \"ok\": true,\n    \"elapsed_s\": 270.85,\n    \"control_ok\": true,\n    \"v1\": \"8 张 port 图逐框逐字节通过；框外不变；damage_data R 通道整张不变；RGB/RGBA 模式保留。\",\n    \"v2\": \"10 材质 / 16 个 T；T2、Mix、LESS_THAN 因子链全部符合；8 张 port 图 packed、色彩空间正确。\",\n    \"v3\": \"36/42 框可判读；左/右 color NCC=1.000000、alpha NCC≈1；fliplr 对照最高 0.686；未打补丁对照组 36/36 反向；6 个 LIFT 框两侧恒定，记为不可判读。\",\n    \"v4\": \"帧 1/20/40 四岛；左舷 s(0)<s(8)，斜杠斜率 +1.0 两舷同号；世界 bbox 镜像误差 1.43e-6 m。\",\n    \"v5\": \"10 个 factor 节点 nx=+1→0、nx=-1→1；右舷 17,238 个采样点 port mix 与原 TEX_IMAGE 最大差 0；177 个网格对象几何哈希不变。\",\n    \"v6\": \"build/epochs 26 文件、build/export 2 文件验收前后 mtime/size 完全一致。\",\n    \"v7\": \"空场景重跑 generate_a1a_decals，两张 A1.A port 图生成并通过门禁。\",\n    \"full_result\": \"build/ds_F2_result.json#checks_portflip\"\n  },\n  \"renders\": [\n    \"renders/sample/portflip_port_z1.png\",\n    \"renders/sample/portflip_port_z2.png\",\n    \"renders/sample/portflip_port_z3.png\",\n    \"renders/sample/portflip_port_z4.png\",\n    \"renders/sample/portflip_stbd_z1.png\",\n    \"renders/sample/portflip_stbd_z2.png\",\n    \"renders/sample/portflip_stbd_z3.png\",\n    \"renders/sample/portflip_stbd_z4.png\"\n  ],\n  \"files_changed\": [\n    \"tools/portflip_lib.py (new)\",\n    \"tools/port_text_boxes.json (new)\",\n    \"tools/gen_port_text_variants.py (new)\",\n    \"modules/mat_ship_core.py\",\n    \"tools/build_ship.py\",\n    \"tools/run_ship_materials.py\",\n    \"tools/patch_portflip.py (new)\",\n    \"tools/checks_portflip.py (new)\",\n    \"tools/closeups_portflip.py (new)\",\n    \"tools/README.md\",\n    \"build/textures/*_port.png (8)\",\n    \"build/samples/ship_v11_epoch3_final_portfix.blend\",\n    \"renders/sample/portflip_*.png (8)\",\n    \"build/ds_F2_result.json\"\n  ],\n  \"not_done\": [\n    \"20s 动画 / 老大 GUI 里的 20s 版本不在本单范围；anim20s 的 MID08 材质未打 D049，需先补 D049。\",\n    \"未跑全船源码材质重建（apply_ship_materials 端到端）；只跑了 build_ship 烟测（141 对象 / 292,380 tris / 非流形 0）与 V7 A1.A 源码路径。\",\n    \"LIFT-01..06 在纯侧面 V3 不可判读；V1 已证明贴图翻转，但若实际落在近 nx=0 的底面，factor 不会切 port 图。\",\n    \"Z2/Z3 的次要丝印被旋转后的舱体遮挡，未进特写；V3 已按实际连线逐框验证。\",\n    \"Z4 的 C-02/C-03 被 08 模块遮挡，特写只看到 C-01。\",\n    \"右舷文案按派单保持原样，未改字内容。\"\n  ],\n  \"side_findings\": [\n    \"共享中心自动扫描命中 A1.A 组 + INTAKE BAY + LAT 04（通过）与 JACK + REP-04（7189 px 不透明，整簇回退自身中心）。\",\n    \"A1.A 整组因共用中心在世界 Y 上平移约 0.118 m；这是设计上的共用中心副作用，建议整船大图里再看一眼。\",\n    \"apply_port_text_flip 幂等；10/16 分布与派单表逐项一致。\",\n    \"左舷特写比右舷暗是既有灯光/环境所致；未改灯光、世界、色彩管理。\",\n    \"8 张 port 图 packed 字节与磁盘 md5 全部一致。\"\n  ],\n  \"most_likely_issue\": \"side_cargo_decal 的 LIFT-01..06：贴图层已逐字节翻正，但纯侧视不可判读；若它们实际位于近 nx=0 的底面/下折面，按朝向的 factor 不会切到 port 图，左舷仍可能看到反字。建议下一版补一张左舷低位/斜视全船图专门确认 LIFT PT。\"\n}\n```\n\n最可能还有问题的地方：**`side_cargo_decal` 的 LIFT-01..06**。V1 证明这 6 个框的贴图像素已经翻正，但第 20 帧纯侧面射线只能命中字框底部两行，decal 输出恒定，V3 判不了读向；如果这些字实际落在近 `nx=0` 的底面/下折面上，`PORTFLIP_FACTOR` 按朝向不会切 port 图，左舷仍可能看到反字。其次是 Z4 里被 08 模块挡住的 C-02/C-03，纯侧视看不到，需要斜视或低位补图确认。","diagnostics":[{"seq":296,"error":{"name":"CodeRunFailedError","code":"CODE_RUN_FAILED"}},{"seq":740,"error":{"name":"CodeRunFailedError","code":"CODE_RUN_FAILED"}}]}
+null
+    },
+    {
+     "label": "LIFT-03",
+     "box": [
+      1607,
+      2668,
+      1706,
+      2688
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "LIFT-04",
+     "box": [
+      2391,
+      2668,
+      2490,
+      2688
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "LIFT-05",
+     "box": [
+      2949,
+      2668,
+      3048,
+      2688
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "LIFT-06",
+     "box": [
+      3733,
+      2668,
+      3832,
+      2688
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    }
+   ]
+  },
+  "side_eng_decal.png": {
+   "size": [
+    4096,
+    3328
+   ],
+   "bounds": [
+    10.2,
+    23.2,
+    -3.5,
+    7
+   ],
+   "colorspace": "sRGB",
+   "boxes": [
+    {
+     "label": "INTAKE-04",
+     "box": [
+      1240,
+      494,
+      1441,
+      523
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "SVC-01",
+     "box": [
+      1943,
+      430,
+      2155,
+      507
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "CAUTION HOT",
+     "box": [
+      3300,
+      462,
+      3527,
+      492
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "A2 // 07",
+     "box": [
+      1887,
+      1907,
+      2036,
+      1941
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "THRUST-U",
+     "box": [
+      2554,
+      1994,
+      2779,
+      2025
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "LIFT",
+     "box": [
+      1149,
+      2937,
+      1288,
+      3005
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    },
+    {
+     "label": "GND",
+     "box": [
+      2954,
+      2960,
+      3049,
+      2989
+     ],
+     "pad": 4,
+     "mode": "rect",
+     "flip_center_u": null
+    }
+   ]
+  }
+ },
+ "shared_center_clusters": [
+  {
+   "images": [
+    "mid08_damage_col.png",
+    "mid08_damage_data.png",
+    "mid08_tech_decal.png"
+   ],
+   "labels": [
+    "mid08_tech_decal.png:JACK",
+    "mid08_damage_col.png:REP-04+FIELD WELD",
+    "mid08_damage_data.png:REP-04+FIELD WELD"
+   ],
+   "world_y_center": 4.798091,
+   "fallback": true,
+   "reason": "target_alpha:mid08_damage_col.png:REP-04+FIELD WELD:target_alpha_7189_px"
+  },
+  {
+   "images": [
+    "ship_pod_a1a_decal.png",
+    "side_fwd_pod_decal.png"
+   ],
+   "labels": [
+    "ship_pod_a1a_decal.png:A1.A group",
+    "side_fwd_pod_decal.png:INTAKE BAY",
+    "side_fwd_pod_decal.png:LAT 04"
+   ],
+   "world_y_center": -12.980396,
+   "fallback": false,
+   "reason": null
+  }
+ ],
+ "patched": {
+  "materials": 10,
+  "nodes": 16,
+  "per_material": {
+   "M_Cargo_Container": 1,
+   "M_Dark_Armor_EngSide": 1,
+   "M_Gunmetal_ENG_A1A": 2,
+   "M_Orange_EngUpper": 1,
+   "M_Orange_FwdTop": 1,
+   "M_Orange_POD_A1A": 2,
+   "MID08_M_Gunmetal.001": 2,
+   "MID08_M_LabelGrey.001": 1,
+   "MID08_M_Orange.001": 3,
+   "MID08_M_White.001": 2
+  }
+ },
+ "mid_number": "MID_number_01: Yc=4.522782; 基础网格 80→160 顶点 / 128→256 面，求值 160/256；左舷岛 32 顶点(0) Y[4.612,5.534]、48 顶点(8) Y[3.511,4.434]，前平面法线 nx<0；Mirror_X 已删除；帧 1/20/40 世界 bbox 关于 X=0 镜像误差 ≤1.43e-6 m，斜杠斜率符号两舷一致。",
+ "checks_portflip": {
+  "brief": "F2",
+  "mode": "patched",
+  "blend": "X:\\General-Project\\Space-Ship\\build\\samples\\ship_v11_epoch3_final_portfix.blend",
+  "ok": true,
+  "errors": [],
+  "v1": {
+   "ok": true,
+   "images": {
+    "mid08_tech_decal.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 14,
+     "size": [
+      4096,
+      2048
+     ],
+     "orig_mode": "RGBA",
+     "port_mode": "RGBA",
+     "shape_match": true,
+     "shared_center": []
+    },
+    "mid08_damage_col.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 1,
+     "size": [
+      4096,
+      2048
+     ],
+     "orig_mode": "RGBA",
+     "port_mode": "RGBA",
+     "shape_match": true,
+     "shared_center": []
+    },
+    "mid08_damage_data.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 1,
+     "size": [
+      4096,
+      2048
+     ],
+     "orig_mode": "RGB",
+     "port_mode": "RGB",
+     "shape_match": true,
+     "r_channel_unchanged": true,
+     "shared_center": []
+    },
+    "ship_pod_a1a_decal.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 1,
+     "size": [
+      2048,
+      1024
+     ],
+     "orig_mode": "RGBA",
+     "port_mode": "RGBA",
+     "shape_match": true,
+     "shared_center": [
+      [
+       "A1.A group",
+       1005
+      ]
+     ]
+    },
+    "ship_eng_a1a_decal.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 1,
+     "size": [
+      2048,
+      1024
+     ],
+     "orig_mode": "RGBA",
+     "port_mode": "RGBA",
+     "shape_match": true,
+     "shared_center": []
+    },
+    "side_fwd_pod_decal.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 6,
+     "size": [
+      4096,
+      2816
+     ],
+     "orig_mode": "RGBA",
+     "port_mode": "RGBA",
+     "shape_match": true,
+     "shared_center": [
+      [
+       "INTAKE BAY",
+       1481
+      ],
+      [
+       "LAT 04",
+       1481
+      ]
+     ]
+    },
+    "side_cargo_decal.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 11,
+     "size": [
+      4096,
+      2816
+     ],
+     "orig_mode": "RGBA",
+     "port_mode": "RGBA",
+     "shape_match": true,
+     "shared_center": []
+    },
+    "side_eng_decal.png": {
+     "ok": true,
+     "errors": [],
+     "n_boxes": 7,
+     "size": [
+      4096,
+      3328
+     ],
+     "orig_mode": "RGBA",
+     "port_mode": "RGBA",
+     "shape_match": true,
+     "shared_center": []
+    }
+   },
+   "clusters": [
+    {
+     "images": [
+      "mid08_damage_col.png",
+      "mid08_damage_data.png",
+      "mid08_tech_decal.png"
+     ],
+     "labels": [
+      "mid08_tech_decal.png:JACK",
+      "mid08_damage_col.png:REP-04+FIELD WELD",
+      "mid08_damage_data.png:REP-04+FIELD WELD"
+     ],
+     "world_y_center": 4.798091,
+     "fallback": true,
+     "reason": "target_alpha:mid08_damage_col.png:REP-04+FIELD WELD:target_alpha_7189_px"
+    },
+    {
+     "images": [
+      "ship_pod_a1a_decal.png",
+      "side_fwd_pod_decal.png"
+     ],
+     "labels": [
+      "ship_pod_a1a_decal.png:A1.A group",
+      "side_fwd_pod_decal.png:INTAKE BAY",
+      "side_fwd_pod_decal.png:LAT 04"
+     ],
+     "world_y_center": -12.980396,
+     "fallback": false,
+     "reason": null
+    }
+   ],
+   "errors": [
+    {
+     "cluster": [
+      "mid08_tech_decal.png:JACK",
+      "mid08_damage_col.png:REP-04+FIELD WELD",
+      "mid08_damage_data.png:REP-04+FIELD WELD"
+     ],
+     "fallback": "own_center",
+     "reason": "target_alpha:mid08_damage_col.png:REP-04+FIELD WELD:target_alpha_7189_px"
+    }
+   ]
+  },
+  "v2": {
+   "ok": true,
+   "materials": {
+    "M_Cargo_Container": {
+     "n_t": 1,
+     "errors": []
+    },
+    "M_Dark_Armor_EngSide": {
+     "n_t": 1,
+     "errors": []
+    },
+    "M_Gunmetal_ENG_A1A": {
+     "n_t": 2,
+     "errors": []
+    },
+    "M_Orange_EngUpper": {
+     "n_t": 1,
+     "errors": []
+    },
+    "M_Orange_FwdTop": {
+     "n_t": 1,
+     "errors": []
+    },
+    "M_Orange_POD_A1A": {
+     "n_t": 2,
+     "errors": []
+    },
+    "MID08_M_Gunmetal.001": {
+     "n_t": 2,
+     "errors": []
+    },
+    "MID08_M_LabelGrey.001": {
+     "n_t": 1,
+     "errors": []
+    },
+    "MID08_M_Orange.001": {
+     "n_t": 3,
+     "errors": []
+    },
+    "MID08_M_White.001": {
+     "n_t": 2,
+     "errors": []
+    }
+   },
+   "errors": [],
+   "port_images": {
+    "mid08_tech_decal_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "sRGB",
+     "expected_colorspace": "sRGB",
+     "size": [
+      4096,
+      2048
+     ],
+     "expected_size": [
+      4096,
+      2048
+     ]
+    },
+    "mid08_damage_col_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "sRGB",
+     "expected_colorspace": "sRGB",
+     "size": [
+      4096,
+      2048
+     ],
+     "expected_size": [
+      4096,
+      2048
+     ]
+    },
+    "mid08_damage_data_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "Non-Color",
+     "expected_colorspace": "Non-Color",
+     "size": [
+      4096,
+      2048
+     ],
+     "expected_size": [
+      4096,
+      2048
+     ]
+    },
+    "ship_pod_a1a_decal_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "sRGB",
+     "expected_colorspace": "sRGB",
+     "size": [
+      2048,
+      1024
+     ],
+     "expected_size": [
+      2048,
+      1024
+     ]
+    },
+    "ship_eng_a1a_decal_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "sRGB",
+     "expected_colorspace": "sRGB",
+     "size": [
+      2048,
+      1024
+     ],
+     "expected_size": [
+      2048,
+      1024
+     ]
+    },
+    "side_fwd_pod_decal_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "sRGB",
+     "expected_colorspace": "sRGB",
+     "size": [
+      4096,
+      2816
+     ],
+     "expected_size": [
+      4096,
+      2816
+     ]
+    },
+    "side_cargo_decal_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "sRGB",
+     "expected_colorspace": "sRGB",
+     "size": [
+      4096,
+      2816
+     ],
+     "expected_size": [
+      4096,
+      2816
+     ]
+    },
+    "side_eng_decal_port.png": {
+     "found": true,
+     "packed": true,
+     "colorspace": "sRGB",
+     "expected_colorspace": "sRGB",
+     "size": [
+      4096,
+      3328
+     ],
+     "expected_size": [
+      4096,
+      3328
+     ]
+    }
+   },
+   "total_T": 16
+  },
+  "v3": {
+   "ok": true,
+   "patched": true,
+   "frames": {
+    "1": [
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.9999999999846719,
+      "color_lfr": 0.3268923104845017,
+      "alpha_lr": 0.9999999999824937,
+      "alpha_lfr": 0.34496019820188095,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 256
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.9999999995492256,
+      "color_lfr": 0.30424179867601,
+      "alpha_lr": 0.999999999408536,
+      "alpha_lfr": 0.38510181792579684,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": 0.999999999984884,
+      "color_lfr": -0.1068634257174803,
+      "alpha_lr": 0.9999999999864008,
+      "alpha_lfr": -0.07763033163073489,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.9999999989655042,
+      "color_lfr": 0.5277295948488302,
+      "alpha_lr": 0.9999999989194884,
+      "alpha_lfr": 0.5097047025604182,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.9999999998884168,
+      "color_lfr": 0.45358854568997536,
+      "alpha_lr": 0.9999999999443991,
+      "alpha_lfr": 0.4488311810901889,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.9999999999946855,
+      "color_lfr": 0.002135195175737546,
+      "alpha_lr": 0.9999999999945702,
+      "alpha_lfr": 0.021079080309050695,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.9999999999863023,
+      "color_lfr": 0.2936916789749125,
+      "alpha_lr": 0.9999999999869904,
+      "alpha_lfr": 0.31101249553378035,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": 0.9999999994114546,
+      "color_lfr": -0.048175281522455544,
+      "alpha_lr": 0.9999999994723382,
+      "alpha_lfr": -0.052407322902524596,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": 0.9999999999306924,
+      "color_lfr": -0.07274229638925747,
+      "alpha_lr": 0.999999999949491,
+      "alpha_lfr": -0.07763949975293713,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.999999999844972,
+      "color_lfr": 0.2452182621337781,
+      "alpha_lr": 0.9999999998317142,
+      "alpha_lfr": 0.25980451506226576,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.9999999999654404,
+      "color_lfr": 0.6861207260259347,
+      "alpha_lr": 0.9999999999822904,
+      "alpha_lfr": 0.6961825906766707,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 224
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": 0.9999999999992596,
+      "color_lfr": -0.008605076899519844,
+      "alpha_lr": 0.9999999999927035,
+      "alpha_lfr": -0.01017225927477823,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 222
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": 0.9999999982305245,
+      "color_lfr": -0.11521364065747271,
+      "alpha_lr": 0.9999999994671916,
+      "alpha_lfr": -0.12202190739655412,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 176
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.9999999950985636,
+      "color_lfr": 0.5528409875186141,
+      "alpha_lr": 0.9999999975636227,
+      "alpha_lfr": 0.6083556259447004,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 208
+     },
+     {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.9999999987756212,
+      "color_lfr": -0.019078291380326375,
+      "alpha_lr": 0.9999999987280536,
+      "alpha_lfr": -0.015588485080281777,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.999999998757007,
+      "color_lfr": -0.0190689172779239,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999904517044,
+      "color_lfr": 0.020803497826796982,
+      "alpha_lr": 0.9999999937870464,
+      "alpha_lfr": -0.021658994278963308,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 160
+     },
+     {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999950162226,
+      "color_lfr": 0.004493608299838647,
+      "alpha_lr": 0.999999997092119,
+      "alpha_lfr": 0.018264133083951768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": 0.9999999999999981,
+      "color_lfr": -0.1252031289977159,
+      "alpha_lr": 0.9999999999999966,
+      "alpha_lfr": -0.08186418488499032,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": 0.9999999999999999,
+      "color_lfr": -0.043388391330477616,
+      "alpha_lr": 1,
+      "alpha_lfr": -0.028425797505301532,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.2671993829022999,
+      "alpha_lr": 0.999999999999996,
+      "alpha_lfr": 0.22830014049077768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 152
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": 1,
+      "color_lfr": -0.06582413860002186,
+      "alpha_lr": 0.9999999999999998,
+      "alpha_lfr": -0.06966472943459641,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 192
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.617221980340909,
+      "alpha_lr": 0.9999999999999999,
+      "alpha_lfr": 0.6154653135096215,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 196
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.3473761864428664,
+      "alpha_lr": 1,
+      "alpha_lfr": 0.3774944009755699,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.9999999999866994,
+      "color_lfr": 0.24224767719959786,
+      "alpha_lr": 0.9999999999877923,
+      "alpha_lfr": 0.27828691651969856,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": 0.9999999988245898,
+      "color_lfr": -0.10271567371796819,
+      "alpha_lr": 0.9999999992066132,
+      "alpha_lfr": -0.08682170365060375,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": 0.9999999999974744,
+      "color_lfr": -0.08369887942623737,
+      "alpha_lr": 0.9999999999967644,
+      "alpha_lfr": -0.17332174229325345,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": 0.999999999578285,
+      "color_lfr": -0.1272610093298721,
+      "alpha_lr": 0.9999999995659771,
+      "alpha_lfr": -0.29009828660351544,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": 0.9999999999690747,
+      "color_lfr": -0.12362180872258809,
+      "alpha_lr": 0.9999999999277769,
+      "alpha_lfr": -0.2673146933896303,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.999999994046472,
+      "color_lfr": 0.08122146455590783,
+      "alpha_lr": 0.9999999940454729,
+      "alpha_lfr": 0.08122146402677728,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.9999999840847873,
+      "color_lfr": 0.6095220901260546,
+      "alpha_lr": 0.9999999840825335,
+      "alpha_lfr": 0.6095220829826368,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": 0.99999999744121,
+      "color_lfr": -0.07701421790470901,
+      "alpha_lr": 0.9999999974412624,
+      "alpha_lfr": -0.07701422091045189,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.9999999750788363,
+      "color_lfr": 0.49902812765533316,
+      "alpha_lr": 0.9999999750791114,
+      "alpha_lfr": 0.49902813947139874,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.9999999946677205,
+      "color_lfr": 0.10608041251885988,
+      "alpha_lr": 0.9999999946661746,
+      "alpha_lfr": 0.10608039389876846,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 80
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": 0.9999999994967443,
+      "color_lfr": -0.01560301767387986,
+      "alpha_lr": 0.9999999994960015,
+      "alpha_lfr": -0.015603017778291383,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 120
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.9999999951271408,
+      "color_lfr": 0.43890930159838254,
+      "alpha_lr": 0.9999999951258627,
+      "alpha_lfr": 0.4389092903473998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    ],
+    "20": [
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.9999999999846719,
+      "color_lfr": 0.3268923104845017,
+      "alpha_lr": 0.9999999999824937,
+      "alpha_lfr": 0.34496019820188095,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 256
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.9999999995492256,
+      "color_lfr": 0.30424179867601,
+      "alpha_lr": 0.999999999408536,
+      "alpha_lfr": 0.38510181792579684,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": 0.999999999984884,
+      "color_lfr": -0.1068634257174803,
+      "alpha_lr": 0.9999999999864008,
+      "alpha_lfr": -0.07763033163073489,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.9999999989655042,
+      "color_lfr": 0.5277295948488302,
+      "alpha_lr": 0.9999999989194884,
+      "alpha_lfr": 0.5097047025604182,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.9999999998884168,
+      "color_lfr": 0.45358854568997536,
+      "alpha_lr": 0.9999999999443991,
+      "alpha_lfr": 0.4488311810901889,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.9999999999946855,
+      "color_lfr": 0.002135195175737546,
+      "alpha_lr": 0.9999999999945702,
+      "alpha_lfr": 0.021079080309050695,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.9999999999863023,
+      "color_lfr": 0.2936916789749125,
+      "alpha_lr": 0.9999999999869904,
+      "alpha_lfr": 0.31101249553378035,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": 0.9999999994114546,
+      "color_lfr": -0.048175281522455544,
+      "alpha_lr": 0.9999999994723382,
+      "alpha_lfr": -0.052407322902524596,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": 0.9999999999306924,
+      "color_lfr": -0.07274229638925747,
+      "alpha_lr": 0.999999999949491,
+      "alpha_lfr": -0.07763949975293713,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.999999999844972,
+      "color_lfr": 0.2452182621337781,
+      "alpha_lr": 0.9999999998317142,
+      "alpha_lfr": 0.25980451506226576,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.9999999999654404,
+      "color_lfr": 0.6861207260259347,
+      "alpha_lr": 0.9999999999822904,
+      "alpha_lfr": 0.6961825906766707,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 224
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": 0.9999999999992596,
+      "color_lfr": -0.008605076899519844,
+      "alpha_lr": 0.9999999999927035,
+      "alpha_lfr": -0.01017225927477823,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 222
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": 0.9999999982305245,
+      "color_lfr": -0.11521364065747271,
+      "alpha_lr": 0.9999999994671916,
+      "alpha_lfr": -0.12202190739655412,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 176
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.9999999950985636,
+      "color_lfr": 0.5528409875186141,
+      "alpha_lr": 0.9999999975636227,
+      "alpha_lfr": 0.6083556259447004,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 208
+     },
+     {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.9999999987756212,
+      "color_lfr": -0.019078291380326375,
+      "alpha_lr": 0.9999999987280536,
+      "alpha_lfr": -0.015588485080281777,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.999999998757007,
+      "color_lfr": -0.0190689172779239,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999904517044,
+      "color_lfr": 0.020803497826796982,
+      "alpha_lr": 0.9999999937870464,
+      "alpha_lfr": -0.021658994278963308,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 160
+     },
+     {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999950162226,
+      "color_lfr": 0.004493608299838647,
+      "alpha_lr": 0.999999997092119,
+      "alpha_lfr": 0.018264133083951768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": 0.9999999999999981,
+      "color_lfr": -0.1252031289977159,
+      "alpha_lr": 0.9999999999999966,
+      "alpha_lfr": -0.08186418488499032,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": 0.9999999999999999,
+      "color_lfr": -0.043388391330477616,
+      "alpha_lr": 1,
+      "alpha_lfr": -0.028425797505301532,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.2671993829022999,
+      "alpha_lr": 0.999999999999996,
+      "alpha_lfr": 0.22830014049077768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 152
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": 1,
+      "color_lfr": -0.06582413860002186,
+      "alpha_lr": 0.9999999999999998,
+      "alpha_lfr": -0.06966472943459641,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 192
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.617221980340909,
+      "alpha_lr": 0.9999999999999999,
+      "alpha_lfr": 0.6154653135096215,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 196
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.3473761864428664,
+      "alpha_lr": 1,
+      "alpha_lfr": 0.3774944009755699,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.9999999999866994,
+      "color_lfr": 0.24224767719959786,
+      "alpha_lr": 0.9999999999877923,
+      "alpha_lfr": 0.27828691651969856,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": 0.9999999988245898,
+      "color_lfr": -0.10271567371796819,
+      "alpha_lr": 0.9999999992066132,
+      "alpha_lfr": -0.08682170365060375,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": 0.9999999999974744,
+      "color_lfr": -0.08369887942623737,
+      "alpha_lr": 0.9999999999967644,
+      "alpha_lfr": -0.17332174229325345,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": 0.999999999578285,
+      "color_lfr": -0.1272610093298721,
+      "alpha_lr": 0.9999999995659771,
+      "alpha_lfr": -0.29009828660351544,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": 0.9999999999690747,
+      "color_lfr": -0.12362180872258809,
+      "alpha_lr": 0.9999999999277769,
+      "alpha_lfr": -0.2673146933896303,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.999999994046472,
+      "color_lfr": 0.08122146455590783,
+      "alpha_lr": 0.9999999940454729,
+      "alpha_lfr": 0.08122146402677728,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.9999999840847873,
+      "color_lfr": 0.6095220901260546,
+      "alpha_lr": 0.9999999840825335,
+      "alpha_lfr": 0.6095220829826368,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": 0.99999999744121,
+      "color_lfr": -0.07701421790470901,
+      "alpha_lr": 0.9999999974412624,
+      "alpha_lfr": -0.07701422091045189,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.9999999750788363,
+      "color_lfr": 0.49902812765533316,
+      "alpha_lr": 0.9999999750791114,
+      "alpha_lfr": 0.49902813947139874,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.9999999946677205,
+      "color_lfr": 0.10608041251885988,
+      "alpha_lr": 0.9999999946661746,
+      "alpha_lfr": 0.10608039389876846,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 80
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": 0.9999999994967443,
+      "color_lfr": -0.01560301767387986,
+      "alpha_lr": 0.9999999994960015,
+      "alpha_lfr": -0.015603017778291383,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 120
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.9999999951271408,
+      "color_lfr": 0.43890930159838254,
+      "alpha_lr": 0.9999999951258627,
+      "alpha_lfr": 0.4389092903473998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    ],
+    "40": [
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.9999999999846719,
+      "color_lfr": 0.3268923104845017,
+      "alpha_lr": 0.9999999999824937,
+      "alpha_lfr": 0.34496019820188095,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 256
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.9999999995492256,
+      "color_lfr": 0.30424179867601,
+      "alpha_lr": 0.999999999408536,
+      "alpha_lfr": 0.38510181792579684,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": 0.999999999984884,
+      "color_lfr": -0.1068634257174803,
+      "alpha_lr": 0.9999999999864008,
+      "alpha_lfr": -0.07763033163073489,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.9999999989655042,
+      "color_lfr": 0.5277295948488302,
+      "alpha_lr": 0.9999999989194884,
+      "alpha_lfr": 0.5097047025604182,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.9999999998884168,
+      "color_lfr": 0.45358854568997536,
+      "alpha_lr": 0.9999999999443991,
+      "alpha_lfr": 0.4488311810901889,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.9999999999946855,
+      "color_lfr": 0.002135195175737546,
+      "alpha_lr": 0.9999999999945702,
+      "alpha_lfr": 0.021079080309050695,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.9999999999863023,
+      "color_lfr": 0.2936916789749125,
+      "alpha_lr": 0.9999999999869904,
+      "alpha_lfr": 0.31101249553378035,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": 0.9999999994114546,
+      "color_lfr": -0.048175281522455544,
+      "alpha_lr": 0.9999999994723382,
+      "alpha_lfr": -0.052407322902524596,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": 0.9999999999306924,
+      "color_lfr": -0.07274229638925747,
+      "alpha_lr": 0.999999999949491,
+      "alpha_lfr": -0.07763949975293713,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.999999999844972,
+      "color_lfr": 0.2452182621337781,
+      "alpha_lr": 0.9999999998317142,
+      "alpha_lfr": 0.25980451506226576,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.9999999999654404,
+      "color_lfr": 0.6861207260259347,
+      "alpha_lr": 0.9999999999822904,
+      "alpha_lfr": 0.6961825906766707,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 224
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": 0.9999999999992596,
+      "color_lfr": -0.008605076899519844,
+      "alpha_lr": 0.9999999999927035,
+      "alpha_lfr": -0.01017225927477823,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 222
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": 0.9999999982305245,
+      "color_lfr": -0.11521364065747271,
+      "alpha_lr": 0.9999999994671916,
+      "alpha_lfr": -0.12202190739655412,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 176
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.9999999950985636,
+      "color_lfr": 0.5528409875186141,
+      "alpha_lr": 0.9999999975636227,
+      "alpha_lfr": 0.6083556259447004,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 208
+     },
+     {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.9999999987756212,
+      "color_lfr": -0.019078291380326375,
+      "alpha_lr": 0.9999999987280536,
+      "alpha_lfr": -0.015588485080281777,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.999999998757007,
+      "color_lfr": -0.0190689172779239,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999904517044,
+      "color_lfr": 0.020803497826796982,
+      "alpha_lr": 0.9999999937870464,
+      "alpha_lfr": -0.021658994278963308,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 160
+     },
+     {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999950162226,
+      "color_lfr": 0.004493608299838647,
+      "alpha_lr": 0.999999997092119,
+      "alpha_lfr": 0.018264133083951768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": 0.9999999999999981,
+      "color_lfr": -0.1252031289977159,
+      "alpha_lr": 0.9999999999999966,
+      "alpha_lfr": -0.08186418488499032,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": 0.9999999999999999,
+      "color_lfr": -0.043388391330477616,
+      "alpha_lr": 1,
+      "alpha_lfr": -0.028425797505301532,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.2671993829022999,
+      "alpha_lr": 0.999999999999996,
+      "alpha_lfr": 0.22830014049077768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 152
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": 1,
+      "color_lfr": -0.06582413860002186,
+      "alpha_lr": 0.9999999999999998,
+      "alpha_lfr": -0.06966472943459641,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 192
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.617221980340909,
+      "alpha_lr": 0.9999999999999999,
+      "alpha_lfr": 0.6154653135096215,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 196
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.3473761864428664,
+      "alpha_lr": 1,
+      "alpha_lfr": 0.3774944009755699,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.9999999999866994,
+      "color_lfr": 0.24224767719959786,
+      "alpha_lr": 0.9999999999877923,
+      "alpha_lfr": 0.27828691651969856,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": 0.9999999988245898,
+      "color_lfr": -0.10271567371796819,
+      "alpha_lr": 0.9999999992066132,
+      "alpha_lfr": -0.08682170365060375,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": 0.9999999999974744,
+      "color_lfr": -0.08369887942623737,
+      "alpha_lr": 0.9999999999967644,
+      "alpha_lfr": -0.17332174229325345,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": 0.999999999578285,
+      "color_lfr": -0.1272610093298721,
+      "alpha_lr": 0.9999999995659771,
+      "alpha_lfr": -0.29009828660351544,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": 0.9999999999690747,
+      "color_lfr": -0.12362180872258809,
+      "alpha_lr": 0.9999999999277769,
+      "alpha_lfr": -0.2673146933896303,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.999999994046472,
+      "color_lfr": 0.08122146455590783,
+      "alpha_lr": 0.9999999940454729,
+      "alpha_lfr": 0.08122146402677728,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.9999999840847873,
+      "color_lfr": 0.6095220901260546,
+      "alpha_lr": 0.9999999840825335,
+      "alpha_lfr": 0.6095220829826368,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": 0.99999999744121,
+      "color_lfr": -0.07701421790470901,
+      "alpha_lr": 0.9999999974412624,
+      "alpha_lfr": -0.07701422091045189,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.9999999750788363,
+      "color_lfr": 0.49902812765533316,
+      "alpha_lr": 0.9999999750791114,
+      "alpha_lfr": 0.49902813947139874,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.9999999946677205,
+      "color_lfr": 0.10608041251885988,
+      "alpha_lr": 0.9999999946661746,
+      "alpha_lfr": 0.10608039389876846,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 80
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": 0.9999999994967443,
+      "color_lfr": -0.01560301767387986,
+      "alpha_lr": 0.9999999994960015,
+      "alpha_lfr": -0.015603017778291383,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 120
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.9999999951271408,
+      "color_lfr": 0.43890930159838254,
+      "alpha_lr": 0.9999999951258627,
+      "alpha_lfr": 0.4389092903473998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    ]
+   },
+   "errors": [],
+   "boxes": {
+    "mid08_tech_decal.png:ARMOR-R": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.9999999999846719,
+      "color_lfr": 0.3268923104845017,
+      "alpha_lr": 0.9999999999824937,
+      "alpha_lfr": 0.34496019820188095,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 256
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.9999999999846719,
+      "color_lfr": 0.3268923104845017,
+      "alpha_lr": 0.9999999999824937,
+      "alpha_lfr": 0.34496019820188095,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 256
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.9999999999846719,
+      "color_lfr": 0.3268923104845017,
+      "alpha_lr": 0.9999999999824937,
+      "alpha_lfr": 0.34496019820188095,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 256
+     }
+    },
+    "mid08_tech_decal.png:SHROUD": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.9999999995492256,
+      "color_lfr": 0.30424179867601,
+      "alpha_lr": 0.999999999408536,
+      "alpha_lfr": 0.38510181792579684,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.9999999995492256,
+      "color_lfr": 0.30424179867601,
+      "alpha_lr": 0.999999999408536,
+      "alpha_lfr": 0.38510181792579684,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.9999999995492256,
+      "color_lfr": 0.30424179867601,
+      "alpha_lr": 0.999999999408536,
+      "alpha_lfr": 0.38510181792579684,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:HULL MODULE": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": 0.999999999984884,
+      "color_lfr": -0.1068634257174803,
+      "alpha_lr": 0.9999999999864008,
+      "alpha_lfr": -0.07763033163073489,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": 0.999999999984884,
+      "color_lfr": -0.1068634257174803,
+      "alpha_lr": 0.9999999999864008,
+      "alpha_lfr": -0.07763033163073489,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": 0.999999999984884,
+      "color_lfr": -0.1068634257174803,
+      "alpha_lr": 0.9999999999864008,
+      "alpha_lfr": -0.07763033163073489,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:ACCESS+TORQUE": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.9999999989655042,
+      "color_lfr": 0.5277295948488302,
+      "alpha_lr": 0.9999999989194884,
+      "alpha_lfr": 0.5097047025604182,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.9999999989655042,
+      "color_lfr": 0.5277295948488302,
+      "alpha_lr": 0.9999999989194884,
+      "alpha_lfr": 0.5097047025604182,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.9999999989655042,
+      "color_lfr": 0.5277295948488302,
+      "alpha_lr": 0.9999999989194884,
+      "alpha_lfr": 0.5097047025604182,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:PRESSURIZED": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.9999999998884168,
+      "color_lfr": 0.45358854568997536,
+      "alpha_lr": 0.9999999999443991,
+      "alpha_lfr": 0.4488311810901889,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.9999999998884168,
+      "color_lfr": 0.45358854568997536,
+      "alpha_lr": 0.9999999999443991,
+      "alpha_lfr": 0.4488311810901889,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.9999999998884168,
+      "color_lfr": 0.45358854568997536,
+      "alpha_lr": 0.9999999999443991,
+      "alpha_lfr": 0.4488311810901889,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:HYD": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.9999999999946855,
+      "color_lfr": 0.002135195175737546,
+      "alpha_lr": 0.9999999999945702,
+      "alpha_lfr": 0.021079080309050695,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.9999999999946855,
+      "color_lfr": 0.002135195175737546,
+      "alpha_lr": 0.9999999999945702,
+      "alpha_lfr": 0.021079080309050695,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.9999999999946855,
+      "color_lfr": 0.002135195175737546,
+      "alpha_lr": 0.9999999999945702,
+      "alpha_lfr": 0.021079080309050695,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:DRAIN": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.9999999999863023,
+      "color_lfr": 0.2936916789749125,
+      "alpha_lr": 0.9999999999869904,
+      "alpha_lfr": 0.31101249553378035,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.9999999999863023,
+      "color_lfr": 0.2936916789749125,
+      "alpha_lr": 0.9999999999869904,
+      "alpha_lfr": 0.31101249553378035,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.9999999999863023,
+      "color_lfr": 0.2936916789749125,
+      "alpha_lr": 0.9999999999869904,
+      "alpha_lfr": 0.31101249553378035,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:JACK": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": 0.9999999994114546,
+      "color_lfr": -0.048175281522455544,
+      "alpha_lr": 0.9999999994723382,
+      "alpha_lfr": -0.052407322902524596,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": 0.9999999994114546,
+      "color_lfr": -0.048175281522455544,
+      "alpha_lr": 0.9999999994723382,
+      "alpha_lfr": -0.052407322902524596,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": 0.9999999994114546,
+      "color_lfr": -0.048175281522455544,
+      "alpha_lr": 0.9999999994723382,
+      "alpha_lfr": -0.052407322902524596,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:M+08-AFT": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": 0.9999999999306924,
+      "color_lfr": -0.07274229638925747,
+      "alpha_lr": 0.999999999949491,
+      "alpha_lfr": -0.07763949975293713,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": 0.9999999999306924,
+      "color_lfr": -0.07274229638925747,
+      "alpha_lr": 0.999999999949491,
+      "alpha_lfr": -0.07763949975293713,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": 0.9999999999306924,
+      "color_lfr": -0.07274229638925747,
+      "alpha_lr": 0.999999999949491,
+      "alpha_lfr": -0.07763949975293713,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:CAUTION AFT": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.999999999844972,
+      "color_lfr": 0.2452182621337781,
+      "alpha_lr": 0.9999999998317142,
+      "alpha_lfr": 0.25980451506226576,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.999999999844972,
+      "color_lfr": 0.2452182621337781,
+      "alpha_lr": 0.9999999998317142,
+      "alpha_lfr": 0.25980451506226576,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.999999999844972,
+      "color_lfr": 0.2452182621337781,
+      "alpha_lr": 0.9999999998317142,
+      "alpha_lfr": 0.25980451506226576,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "mid08_tech_decal.png:nameplate-01": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.9999999999654404,
+      "color_lfr": 0.6861207260259347,
+      "alpha_lr": 0.9999999999822904,
+      "alpha_lfr": 0.6961825906766707,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 224
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.9999999999654404,
+      "color_lfr": 0.6861207260259347,
+      "alpha_lr": 0.9999999999822904,
+      "alpha_lfr": 0.6961825906766707,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 224
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.9999999999654404,
+      "color_lfr": 0.6861207260259347,
+      "alpha_lr": 0.9999999999822904,
+      "alpha_lfr": 0.6961825906766707,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 224
+     }
+    },
+    "mid08_tech_decal.png:nameplate-02": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": 0.9999999999992596,
+      "color_lfr": -0.008605076899519844,
+      "alpha_lr": 0.9999999999927035,
+      "alpha_lfr": -0.01017225927477823,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 222
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": 0.9999999999992596,
+      "color_lfr": -0.008605076899519844,
+      "alpha_lr": 0.9999999999927035,
+      "alpha_lfr": -0.01017225927477823,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 222
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": 0.9999999999992596,
+      "color_lfr": -0.008605076899519844,
+      "alpha_lr": 0.9999999999927035,
+      "alpha_lfr": -0.01017225927477823,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 222
+     }
+    },
+    "mid08_tech_decal.png:nameplate-03": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": 0.9999999982305245,
+      "color_lfr": -0.11521364065747271,
+      "alpha_lr": 0.9999999994671916,
+      "alpha_lfr": -0.12202190739655412,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 176
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": 0.9999999982305245,
+      "color_lfr": -0.11521364065747271,
+      "alpha_lr": 0.9999999994671916,
+      "alpha_lfr": -0.12202190739655412,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 176
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": 0.9999999982305245,
+      "color_lfr": -0.11521364065747271,
+      "alpha_lr": 0.9999999994671916,
+      "alpha_lfr": -0.12202190739655412,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 176
+     }
+    },
+    "mid08_tech_decal.png:nameplate-04": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.9999999950985636,
+      "color_lfr": 0.5528409875186141,
+      "alpha_lr": 0.9999999975636227,
+      "alpha_lfr": 0.6083556259447004,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 208
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.9999999950985636,
+      "color_lfr": 0.5528409875186141,
+      "alpha_lr": 0.9999999975636227,
+      "alpha_lfr": 0.6083556259447004,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 208
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.9999999950985636,
+      "color_lfr": 0.5528409875186141,
+      "alpha_lr": 0.9999999975636227,
+      "alpha_lfr": 0.6083556259447004,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 208
+     }
+    },
+    "mid08_damage_col.png:REP-04+FIELD WELD": {
+     "1": {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.9999999987756212,
+      "color_lfr": -0.019078291380326375,
+      "alpha_lr": 0.9999999987280536,
+      "alpha_lfr": -0.015588485080281777,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     "20": {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.9999999987756212,
+      "color_lfr": -0.019078291380326375,
+      "alpha_lr": 0.9999999987280536,
+      "alpha_lfr": -0.015588485080281777,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     "40": {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.9999999987756212,
+      "color_lfr": -0.019078291380326375,
+      "alpha_lr": 0.9999999987280536,
+      "alpha_lfr": -0.015588485080281777,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     }
+    },
+    "mid08_damage_data.png:REP-04+FIELD WELD": {
+     "1": {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.999999998757007,
+      "color_lfr": -0.0190689172779239,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     "20": {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.999999998757007,
+      "color_lfr": -0.0190689172779239,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     },
+     "40": {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": 0.999999998757007,
+      "color_lfr": -0.0190689172779239,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 320
+     }
+    },
+    "ship_pod_a1a_decal.png:A1.A group": {
+     "1": {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999904517044,
+      "color_lfr": 0.020803497826796982,
+      "alpha_lr": 0.9999999937870464,
+      "alpha_lfr": -0.021658994278963308,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 160
+     },
+     "20": {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999904517044,
+      "color_lfr": 0.020803497826796982,
+      "alpha_lr": 0.9999999937870464,
+      "alpha_lfr": -0.021658994278963308,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 160
+     },
+     "40": {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999904517044,
+      "color_lfr": 0.020803497826796982,
+      "alpha_lr": 0.9999999937870464,
+      "alpha_lfr": -0.021658994278963308,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 160
+     }
+    },
+    "ship_eng_a1a_decal.png:A1.A group": {
+     "1": {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999950162226,
+      "color_lfr": 0.004493608299838647,
+      "alpha_lr": 0.999999997092119,
+      "alpha_lfr": 0.018264133083951768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999950162226,
+      "color_lfr": 0.004493608299838647,
+      "alpha_lr": 0.999999997092119,
+      "alpha_lfr": 0.018264133083951768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.9999999950162226,
+      "color_lfr": 0.004493608299838647,
+      "alpha_lr": 0.999999997092119,
+      "alpha_lfr": 0.018264133083951768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_fwd_pod_decal.png:INTAKE BAY": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": 0.9999999999999981,
+      "color_lfr": -0.1252031289977159,
+      "alpha_lr": 0.9999999999999966,
+      "alpha_lfr": -0.08186418488499032,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": 0.9999999999999981,
+      "color_lfr": -0.1252031289977159,
+      "alpha_lr": 0.9999999999999966,
+      "alpha_lfr": -0.08186418488499032,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": 0.9999999999999981,
+      "color_lfr": -0.1252031289977159,
+      "alpha_lr": 0.9999999999999966,
+      "alpha_lfr": -0.08186418488499032,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     }
+    },
+    "side_fwd_pod_decal.png:LAT 04": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": 0.9999999999999999,
+      "color_lfr": -0.043388391330477616,
+      "alpha_lr": 1,
+      "alpha_lfr": -0.028425797505301532,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": 0.9999999999999999,
+      "color_lfr": -0.043388391330477616,
+      "alpha_lr": 1,
+      "alpha_lfr": -0.028425797505301532,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": 0.9999999999999999,
+      "color_lfr": -0.043388391330477616,
+      "alpha_lr": 1,
+      "alpha_lfr": -0.028425797505301532,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 144
+     }
+    },
+    "side_fwd_pod_decal.png:POD A1a": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.2671993829022999,
+      "alpha_lr": 0.999999999999996,
+      "alpha_lfr": 0.22830014049077768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 152
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.2671993829022999,
+      "alpha_lr": 0.999999999999996,
+      "alpha_lfr": 0.22830014049077768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 152
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.2671993829022999,
+      "alpha_lr": 0.999999999999996,
+      "alpha_lfr": 0.22830014049077768,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 152
+     }
+    },
+    "side_fwd_pod_decal.png:MAINT": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": 1,
+      "color_lfr": -0.06582413860002186,
+      "alpha_lr": 0.9999999999999998,
+      "alpha_lfr": -0.06966472943459641,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 192
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": 1,
+      "color_lfr": -0.06582413860002186,
+      "alpha_lr": 0.9999999999999998,
+      "alpha_lfr": -0.06966472943459641,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 192
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": 1,
+      "color_lfr": -0.06582413860002186,
+      "alpha_lr": 0.9999999999999998,
+      "alpha_lfr": -0.06966472943459641,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 192
+     }
+    },
+    "side_fwd_pod_decal.png:L.SHOULDER": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.617221980340909,
+      "alpha_lr": 0.9999999999999999,
+      "alpha_lfr": 0.6154653135096215,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 196
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.617221980340909,
+      "alpha_lr": 0.9999999999999999,
+      "alpha_lfr": 0.6154653135096215,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 196
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.617221980340909,
+      "alpha_lr": 0.9999999999999999,
+      "alpha_lfr": 0.6154653135096215,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 196
+     }
+    },
+    "side_fwd_pod_decal.png:BLEED 04": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.3473761864428664,
+      "alpha_lr": 1,
+      "alpha_lfr": 0.3774944009755699,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.3473761864428664,
+      "alpha_lr": 1,
+      "alpha_lfr": 0.3774944009755699,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 1,
+      "color_lfr": 0.3473761864428664,
+      "alpha_lr": 1,
+      "alpha_lfr": 0.3774944009755699,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_cargo_decal.png:BAY-U1": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.9999999999866994,
+      "color_lfr": 0.24224767719959786,
+      "alpha_lr": 0.9999999999877923,
+      "alpha_lfr": 0.27828691651969856,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.9999999999866994,
+      "color_lfr": 0.24224767719959786,
+      "alpha_lr": 0.9999999999877923,
+      "alpha_lfr": 0.27828691651969856,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.9999999999866994,
+      "color_lfr": 0.24224767719959786,
+      "alpha_lr": 0.9999999999877923,
+      "alpha_lfr": 0.27828691651969856,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_cargo_decal.png:BAY-U2": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": 0.9999999988245898,
+      "color_lfr": -0.10271567371796819,
+      "alpha_lr": 0.9999999992066132,
+      "alpha_lfr": -0.08682170365060375,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": 0.9999999988245898,
+      "color_lfr": -0.10271567371796819,
+      "alpha_lr": 0.9999999992066132,
+      "alpha_lfr": -0.08682170365060375,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": 0.9999999988245898,
+      "color_lfr": -0.10271567371796819,
+      "alpha_lr": 0.9999999992066132,
+      "alpha_lfr": -0.08682170365060375,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_cargo_decal.png:C-01": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": 0.9999999999974744,
+      "color_lfr": -0.08369887942623737,
+      "alpha_lr": 0.9999999999967644,
+      "alpha_lfr": -0.17332174229325345,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": 0.9999999999974744,
+      "color_lfr": -0.08369887942623737,
+      "alpha_lr": 0.9999999999967644,
+      "alpha_lfr": -0.17332174229325345,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": 0.9999999999974744,
+      "color_lfr": -0.08369887942623737,
+      "alpha_lr": 0.9999999999967644,
+      "alpha_lfr": -0.17332174229325345,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     }
+    },
+    "side_cargo_decal.png:C-02": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": 0.999999999578285,
+      "color_lfr": -0.1272610093298721,
+      "alpha_lr": 0.9999999995659771,
+      "alpha_lfr": -0.29009828660351544,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": 0.999999999578285,
+      "color_lfr": -0.1272610093298721,
+      "alpha_lr": 0.9999999995659771,
+      "alpha_lfr": -0.29009828660351544,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": 0.999999999578285,
+      "color_lfr": -0.1272610093298721,
+      "alpha_lr": 0.9999999995659771,
+      "alpha_lfr": -0.29009828660351544,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     }
+    },
+    "side_cargo_decal.png:C-03": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": 0.9999999999690747,
+      "color_lfr": -0.12362180872258809,
+      "alpha_lr": 0.9999999999277769,
+      "alpha_lfr": -0.2673146933896303,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": 0.9999999999690747,
+      "color_lfr": -0.12362180872258809,
+      "alpha_lr": 0.9999999999277769,
+      "alpha_lfr": -0.2673146933896303,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": 0.9999999999690747,
+      "color_lfr": -0.12362180872258809,
+      "alpha_lr": 0.9999999999277769,
+      "alpha_lfr": -0.2673146933896303,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 112
+     }
+    },
+    "side_cargo_decal.png:LIFT-01": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-02": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-03": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-04": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-05": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-06": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 32,
+      "constant": true
+     }
+    },
+    "side_eng_decal.png:INTAKE-04": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.999999994046472,
+      "color_lfr": 0.08122146455590783,
+      "alpha_lr": 0.9999999940454729,
+      "alpha_lfr": 0.08122146402677728,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.999999994046472,
+      "color_lfr": 0.08122146455590783,
+      "alpha_lr": 0.9999999940454729,
+      "alpha_lfr": 0.08122146402677728,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.999999994046472,
+      "color_lfr": 0.08122146455590783,
+      "alpha_lr": 0.9999999940454729,
+      "alpha_lfr": 0.08122146402677728,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_eng_decal.png:SVC-01": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.9999999840847873,
+      "color_lfr": 0.6095220901260546,
+      "alpha_lr": 0.9999999840825335,
+      "alpha_lfr": 0.6095220829826368,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.9999999840847873,
+      "color_lfr": 0.6095220901260546,
+      "alpha_lr": 0.9999999840825335,
+      "alpha_lfr": 0.6095220829826368,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.9999999840847873,
+      "color_lfr": 0.6095220901260546,
+      "alpha_lr": 0.9999999840825335,
+      "alpha_lfr": 0.6095220829826368,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_eng_decal.png:CAUTION HOT": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": 0.99999999744121,
+      "color_lfr": -0.07701421790470901,
+      "alpha_lr": 0.9999999974412624,
+      "alpha_lfr": -0.07701422091045189,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": 0.99999999744121,
+      "color_lfr": -0.07701421790470901,
+      "alpha_lr": 0.9999999974412624,
+      "alpha_lfr": -0.07701422091045189,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": 0.99999999744121,
+      "color_lfr": -0.07701421790470901,
+      "alpha_lr": 0.9999999974412624,
+      "alpha_lfr": -0.07701422091045189,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_eng_decal.png:A2 // 07": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.9999999750788363,
+      "color_lfr": 0.49902812765533316,
+      "alpha_lr": 0.9999999750791114,
+      "alpha_lfr": 0.49902813947139874,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.9999999750788363,
+      "color_lfr": 0.49902812765533316,
+      "alpha_lr": 0.9999999750791114,
+      "alpha_lfr": 0.49902813947139874,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.9999999750788363,
+      "color_lfr": 0.49902812765533316,
+      "alpha_lr": 0.9999999750791114,
+      "alpha_lfr": 0.49902813947139874,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    },
+    "side_eng_decal.png:THRUST-U": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.9999999946677205,
+      "color_lfr": 0.10608041251885988,
+      "alpha_lr": 0.9999999946661746,
+      "alpha_lfr": 0.10608039389876846,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 80
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.9999999946677205,
+      "color_lfr": 0.10608041251885988,
+      "alpha_lr": 0.9999999946661746,
+      "alpha_lfr": 0.10608039389876846,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 80
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.9999999946677205,
+      "color_lfr": 0.10608041251885988,
+      "alpha_lr": 0.9999999946661746,
+      "alpha_lfr": 0.10608039389876846,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 80
+     }
+    },
+    "side_eng_decal.png:LIFT": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": 0.9999999994967443,
+      "color_lfr": -0.01560301767387986,
+      "alpha_lr": 0.9999999994960015,
+      "alpha_lfr": -0.015603017778291383,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 120
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": 0.9999999994967443,
+      "color_lfr": -0.01560301767387986,
+      "alpha_lr": 0.9999999994960015,
+      "alpha_lfr": -0.015603017778291383,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 120
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": 0.9999999994967443,
+      "color_lfr": -0.01560301767387986,
+      "alpha_lr": 0.9999999994960015,
+      "alpha_lfr": -0.015603017778291383,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 120
+     }
+    },
+    "side_eng_decal.png:GND": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.9999999951271408,
+      "color_lfr": 0.43890930159838254,
+      "alpha_lr": 0.9999999951258627,
+      "alpha_lfr": 0.4389092903473998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.9999999951271408,
+      "color_lfr": 0.43890930159838254,
+      "alpha_lr": 0.9999999951258627,
+      "alpha_lfr": 0.4389092903473998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.9999999951271408,
+      "color_lfr": 0.43890930159838254,
+      "alpha_lr": 0.9999999951258627,
+      "alpha_lfr": 0.4389092903473998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 128
+     }
+    }
+   },
+   "evaluable": {
+    "1": 36,
+    "20": 36,
+    "40": 36
+   },
+   "constant_boxes": [
+    "side_cargo_decal.png:LIFT-01",
+    "side_cargo_decal.png:LIFT-02",
+    "side_cargo_decal.png:LIFT-03",
+    "side_cargo_decal.png:LIFT-04",
+    "side_cargo_decal.png:LIFT-05",
+    "side_cargo_decal.png:LIFT-06"
+   ]
+  },
+  "v4": {
+   "ok": true,
+   "frames": {
+    "1": {
+     "n_verts": 160,
+     "n_faces": 256,
+     "n_islands": 4,
+     "left_verts": [
+      32,
+      48
+     ],
+     "right_verts": [
+      32,
+      48
+     ],
+     "s_left_0_8": [
+      -5.073130935430527,
+      -3.972436547279358
+     ],
+     "s_right_0_8": [
+      3.972434550523758,
+      5.073129057884216
+     ],
+     "slash_slope": [
+      1.0000009520195396,
+      1.0000006622744624
+     ],
+     "bbox_mirror_max_err_m": 0.000001430511474609375,
+     "bbox_left": [
+      [
+       -8.804500579833984,
+       3.5113344192504883,
+       -1.3902039527893066
+      ],
+      [
+       -8.80150032043457,
+       5.534232139587402,
+       0.09722200036048889
+      ]
+     ],
+     "bbox_right": [
+      [
+       8.80150032043457,
+       3.5113329887390137,
+       -1.3902039527893066
+      ],
+      [
+       8.804499626159668,
+       5.534231185913086,
+       0.09722200036048889
+      ]
+     ],
+     "errors": []
+    },
+    "20": {
+     "n_verts": 160,
+     "n_faces": 256,
+     "n_islands": 4,
+     "left_verts": [
+      32,
+      48
+     ],
+     "right_verts": [
+      32,
+      48
+     ],
+     "s_left_0_8": [
+      -3.78308467566967,
+      -2.6852165261904397
+     ],
+     "s_right_0_8": [
+      2.6852145344018936,
+      3.783082753419876
+     ],
+     "slash_slope": [
+      1.0000009520195396,
+      1.0000006622744624
+     ],
+     "bbox_mirror_max_err_m": 0.000001430511474609375,
+     "bbox_left": [
+      [
+       -8.804500579833984,
+       2.1849277019500732,
+       1.6338481903076172
+      ],
+      [
+       -8.80150032043457,
+       4.28337287902832,
+       3.2365448474884033
+      ]
+     ],
+     "bbox_right": [
+      [
+       8.80150032043457,
+       2.1849262714385986,
+       1.6338481903076172
+      ],
+      [
+       8.804499626159668,
+       4.283371925354004,
+       3.2365448474884033
+      ]
+     ],
+     "errors": []
+    },
+    "40": {
+     "n_verts": 160,
+     "n_faces": 256,
+     "n_islands": 4,
+     "left_verts": [
+      32,
+      48
+     ],
+     "right_verts": [
+      32,
+      48
+     ],
+     "s_left_0_8": [
+      -3.8416440784931183,
+      -2.753159542878469
+     ],
+     "s_right_0_8": [
+      2.75315760076046,
+      3.8416421910127005
+     ],
+     "slash_slope": [
+      1.0000009520195396,
+      1.0000006622744624
+     ],
+     "bbox_mirror_max_err_m": 0.000001430511474609375,
+     "bbox_left": [
+      [
+       -8.804500579833984,
+       2.2134408950805664,
+       4.909562110900879
+      ],
+      [
+       -8.80150032043457,
+       4.381361961364746,
+       6.627487659454346
+      ]
+     ],
+     "bbox_right": [
+      [
+       8.80150032043457,
+       2.213439464569092,
+       4.909561634063721
+      ],
+      [
+       8.804499626159668,
+       4.38136100769043,
+       6.627487659454346
+      ]
+     ],
+     "errors": []
+    }
+   },
+   "errors": []
+  },
+  "v3_baseline": {
+   "ok": true,
+   "patched": false,
+   "frames": {
+    "1": [
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.3268928292626952,
+      "color_lfr": 1,
+      "alpha_lr": 0.34496061692583146,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.30424408612854353,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.38510352499224787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": -0.1068627355675133,
+      "color_lfr": 1,
+      "alpha_lr": -0.0776298236051483,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.5277335818646202,
+      "color_lfr": 1,
+      "alpha_lr": 0.5097079303756242,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.4535908542182544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.4488332027149111,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.0021357941630916954,
+      "color_lfr": 1,
+      "alpha_lr": 0.021079582631674778,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.2936917516840471,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": 0.3110126053175427,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": -0.04817629603293163,
+      "color_lfr": 1,
+      "alpha_lr": -0.05240843574585181,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": -0.07274020220034544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.07763802734642059,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.24522040483569102,
+      "color_lfr": 1,
+      "alpha_lr": 0.2598063650749996,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.686118624594402,
+      "color_lfr": 1,
+      "alpha_lr": 0.6961814323473643,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": -0.008605067279940664,
+      "color_lfr": 1,
+      "alpha_lr": -0.010172230188204677,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": -0.11521521809567509,
+      "color_lfr": 1,
+      "alpha_lr": -0.12202236592049377,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.5528386854202028,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.6083511757510732,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.01907552647881485,
+      "color_lfr": 1,
+      "alpha_lr": -0.015585217007879477,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.019066194310725947,
+      "color_lfr": 1,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.02080163408928458,
+      "color_lfr": 1,
+      "alpha_lr": -0.02166141915281531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.004496406739994512,
+      "color_lfr": 1,
+      "alpha_lr": 0.018267773434689754,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": -0.12520312932684308,
+      "color_lfr": 1,
+      "alpha_lr": -0.08186418517133762,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": -0.04338839131321379,
+      "color_lfr": 1,
+      "alpha_lr": -0.028425797505301532,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 0.26719937448010134,
+      "color_lfr": 1,
+      "alpha_lr": 0.2283001333048279,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": -0.06582413864614325,
+      "color_lfr": 1,
+      "alpha_lr": -0.06966472943459641,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 0.617221980340909,
+      "color_lfr": 1,
+      "alpha_lr": 0.6154653135096215,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 0.3473761809803001,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.37749439831484527,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.24224852173307715,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.2782876519163056,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": -0.10271432629897072,
+      "color_lfr": 1,
+      "alpha_lr": -0.08681879269912711,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": -0.08369895905787156,
+      "color_lfr": 1,
+      "alpha_lr": -0.17332184868219472,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": -0.12726132164276308,
+      "color_lfr": 1,
+      "alpha_lr": -0.29010113470205173,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": -0.12362215293743042,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.26731436823430765,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.08121966380329837,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.08121966438460332,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.6095698993420626,
+      "color_lfr": 1,
+      "alpha_lr": 0.6095698699733297,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": -0.07700528290388631,
+      "color_lfr": 1,
+      "alpha_lr": -0.07700528485318531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.4990303711523546,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.49903039161781415,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.10606498093300752,
+      "color_lfr": 1,
+      "alpha_lr": 0.106064962081631,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": -0.015602816431142042,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": -0.015602816386891975,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.4389341453153585,
+      "color_lfr": 1,
+      "alpha_lr": 0.4389341401695787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    ],
+    "20": [
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.3268928292626952,
+      "color_lfr": 1,
+      "alpha_lr": 0.34496061692583146,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.30424408612854353,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.38510352499224787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": -0.1068627355675133,
+      "color_lfr": 1,
+      "alpha_lr": -0.0776298236051483,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.5277335818646202,
+      "color_lfr": 1,
+      "alpha_lr": 0.5097079303756242,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.4535908542182544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.4488332027149111,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.0021357941630916954,
+      "color_lfr": 1,
+      "alpha_lr": 0.021079582631674778,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.2936917516840471,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": 0.3110126053175427,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": -0.04817629603293163,
+      "color_lfr": 1,
+      "alpha_lr": -0.05240843574585181,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": -0.07274020220034544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.07763802734642059,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.24522040483569102,
+      "color_lfr": 1,
+      "alpha_lr": 0.2598063650749996,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.686118624594402,
+      "color_lfr": 1,
+      "alpha_lr": 0.6961814323473643,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": -0.008605067279940664,
+      "color_lfr": 1,
+      "alpha_lr": -0.010172230188204677,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": -0.11521521809567509,
+      "color_lfr": 1,
+      "alpha_lr": -0.12202236592049377,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.5528386854202028,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.6083511757510732,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.01907552647881485,
+      "color_lfr": 1,
+      "alpha_lr": -0.015585217007879477,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.019066194310725947,
+      "color_lfr": 1,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.02080163408928458,
+      "color_lfr": 1,
+      "alpha_lr": -0.02166141915281531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.004496406739994512,
+      "color_lfr": 1,
+      "alpha_lr": 0.018267773434689754,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": -0.12520312932684308,
+      "color_lfr": 1,
+      "alpha_lr": -0.08186418517133762,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": -0.04338839131321379,
+      "color_lfr": 1,
+      "alpha_lr": -0.028425797505301532,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 0.26719937448010134,
+      "color_lfr": 1,
+      "alpha_lr": 0.2283001333048279,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": -0.06582413864614325,
+      "color_lfr": 1,
+      "alpha_lr": -0.06966472943459641,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 0.617221980340909,
+      "color_lfr": 1,
+      "alpha_lr": 0.6154653135096215,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 0.3473761809803001,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.37749439831484527,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.24224852173307715,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.2782876519163056,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": -0.10271432629897072,
+      "color_lfr": 1,
+      "alpha_lr": -0.08681879269912711,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": -0.08369895905787156,
+      "color_lfr": 1,
+      "alpha_lr": -0.17332184868219472,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": -0.12726132164276308,
+      "color_lfr": 1,
+      "alpha_lr": -0.29010113470205173,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": -0.12362215293743042,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.26731436823430765,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.08121966380329837,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.08121966438460332,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.6095698993420626,
+      "color_lfr": 1,
+      "alpha_lr": 0.6095698699733297,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": -0.07700528290388631,
+      "color_lfr": 1,
+      "alpha_lr": -0.07700528485318531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.4990303711523546,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.49903039161781415,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.10606498093300752,
+      "color_lfr": 1,
+      "alpha_lr": 0.106064962081631,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": -0.015602816431142042,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": -0.015602816386891975,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.4389341453153585,
+      "color_lfr": 1,
+      "alpha_lr": 0.4389341401695787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    ],
+    "40": [
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.3268928292626952,
+      "color_lfr": 1,
+      "alpha_lr": 0.34496061692583146,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.30424408612854353,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.38510352499224787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": -0.1068627355675133,
+      "color_lfr": 1,
+      "alpha_lr": -0.0776298236051483,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.5277335818646202,
+      "color_lfr": 1,
+      "alpha_lr": 0.5097079303756242,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.4535908542182544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.4488332027149111,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.0021357941630916954,
+      "color_lfr": 1,
+      "alpha_lr": 0.021079582631674778,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.2936917516840471,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": 0.3110126053175427,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": -0.04817629603293163,
+      "color_lfr": 1,
+      "alpha_lr": -0.05240843574585181,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": -0.07274020220034544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.07763802734642059,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.24522040483569102,
+      "color_lfr": 1,
+      "alpha_lr": 0.2598063650749996,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.686118624594402,
+      "color_lfr": 1,
+      "alpha_lr": 0.6961814323473643,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": -0.008605067279940664,
+      "color_lfr": 1,
+      "alpha_lr": -0.010172230188204677,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": -0.11521521809567509,
+      "color_lfr": 1,
+      "alpha_lr": -0.12202236592049377,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.5528386854202028,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.6083511757510732,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.01907552647881485,
+      "color_lfr": 1,
+      "alpha_lr": -0.015585217007879477,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.019066194310725947,
+      "color_lfr": 1,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.02080163408928458,
+      "color_lfr": 1,
+      "alpha_lr": -0.02166141915281531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.004496406739994512,
+      "color_lfr": 1,
+      "alpha_lr": 0.018267773434689754,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": -0.12520312932684308,
+      "color_lfr": 1,
+      "alpha_lr": -0.08186418517133762,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": -0.04338839131321379,
+      "color_lfr": 1,
+      "alpha_lr": -0.028425797505301532,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 0.26719937448010134,
+      "color_lfr": 1,
+      "alpha_lr": 0.2283001333048279,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": -0.06582413864614325,
+      "color_lfr": 1,
+      "alpha_lr": -0.06966472943459641,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 0.617221980340909,
+      "color_lfr": 1,
+      "alpha_lr": 0.6154653135096215,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 0.3473761809803001,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.37749439831484527,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.24224852173307715,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.2782876519163056,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": -0.10271432629897072,
+      "color_lfr": 1,
+      "alpha_lr": -0.08681879269912711,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": -0.08369895905787156,
+      "color_lfr": 1,
+      "alpha_lr": -0.17332184868219472,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": -0.12726132164276308,
+      "color_lfr": 1,
+      "alpha_lr": -0.29010113470205173,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": -0.12362215293743042,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.26731436823430765,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.08121966380329837,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.08121966438460332,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.6095698993420626,
+      "color_lfr": 1,
+      "alpha_lr": 0.6095698699733297,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": -0.07700528290388631,
+      "color_lfr": 1,
+      "alpha_lr": -0.07700528485318531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.4990303711523546,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.49903039161781415,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.10606498093300752,
+      "color_lfr": 1,
+      "alpha_lr": 0.106064962081631,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": -0.015602816431142042,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": -0.015602816386891975,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.4389341453153585,
+      "color_lfr": 1,
+      "alpha_lr": 0.4389341401695787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    ]
+   },
+   "errors": [],
+   "boxes": {
+    "mid08_tech_decal.png:ARMOR-R": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.3268928292626952,
+      "color_lfr": 1,
+      "alpha_lr": 0.34496061692583146,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.3268928292626952,
+      "color_lfr": 1,
+      "alpha_lr": 0.34496061692583146,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "ARMOR-R",
+      "valid": 128,
+      "color_lr": 0.3268928292626952,
+      "color_lfr": 1,
+      "alpha_lr": 0.34496061692583146,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:SHROUD": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.30424408612854353,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.38510352499224787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.30424408612854353,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.38510352499224787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "SHROUD",
+      "valid": 128,
+      "color_lr": 0.30424408612854353,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.38510352499224787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:HULL MODULE": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": -0.1068627355675133,
+      "color_lfr": 1,
+      "alpha_lr": -0.0776298236051483,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": -0.1068627355675133,
+      "color_lfr": 1,
+      "alpha_lr": -0.0776298236051483,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "HULL MODULE",
+      "valid": 128,
+      "color_lr": -0.1068627355675133,
+      "color_lfr": 1,
+      "alpha_lr": -0.0776298236051483,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:ACCESS+TORQUE": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.5277335818646202,
+      "color_lfr": 1,
+      "alpha_lr": 0.5097079303756242,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.5277335818646202,
+      "color_lfr": 1,
+      "alpha_lr": 0.5097079303756242,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "ACCESS+TORQUE",
+      "valid": 128,
+      "color_lr": 0.5277335818646202,
+      "color_lfr": 1,
+      "alpha_lr": 0.5097079303756242,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:PRESSURIZED": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.4535908542182544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.4488332027149111,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.4535908542182544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.4488332027149111,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "PRESSURIZED",
+      "valid": 128,
+      "color_lr": 0.4535908542182544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.4488332027149111,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:HYD": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.0021357941630916954,
+      "color_lfr": 1,
+      "alpha_lr": 0.021079582631674778,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.0021357941630916954,
+      "color_lfr": 1,
+      "alpha_lr": 0.021079582631674778,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "HYD",
+      "valid": 128,
+      "color_lr": 0.0021357941630916954,
+      "color_lfr": 1,
+      "alpha_lr": 0.021079582631674778,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:DRAIN": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.2936917516840471,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": 0.3110126053175427,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.2936917516840471,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": 0.3110126053175427,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "DRAIN",
+      "valid": 128,
+      "color_lr": 0.2936917516840471,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": 0.3110126053175427,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:JACK": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": -0.04817629603293163,
+      "color_lfr": 1,
+      "alpha_lr": -0.05240843574585181,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": -0.04817629603293163,
+      "color_lfr": 1,
+      "alpha_lr": -0.05240843574585181,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "JACK",
+      "valid": 128,
+      "color_lr": -0.04817629603293163,
+      "color_lfr": 1,
+      "alpha_lr": -0.05240843574585181,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:M+08-AFT": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": -0.07274020220034544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.07763802734642059,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": -0.07274020220034544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.07763802734642059,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "M+08-AFT",
+      "valid": 128,
+      "color_lr": -0.07274020220034544,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.07763802734642059,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:CAUTION AFT": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.24522040483569102,
+      "color_lfr": 1,
+      "alpha_lr": 0.2598063650749996,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.24522040483569102,
+      "color_lfr": 1,
+      "alpha_lr": 0.2598063650749996,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "CAUTION AFT",
+      "valid": 128,
+      "color_lr": 0.24522040483569102,
+      "color_lfr": 1,
+      "alpha_lr": 0.2598063650749996,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:nameplate-01": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.686118624594402,
+      "color_lfr": 1,
+      "alpha_lr": 0.6961814323473643,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.686118624594402,
+      "color_lfr": 1,
+      "alpha_lr": 0.6961814323473643,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-01",
+      "valid": 128,
+      "color_lr": 0.686118624594402,
+      "color_lfr": 1,
+      "alpha_lr": 0.6961814323473643,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:nameplate-02": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": -0.008605067279940664,
+      "color_lfr": 1,
+      "alpha_lr": -0.010172230188204677,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": -0.008605067279940664,
+      "color_lfr": 1,
+      "alpha_lr": -0.010172230188204677,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-02",
+      "valid": 128,
+      "color_lr": -0.008605067279940664,
+      "color_lfr": 1,
+      "alpha_lr": -0.010172230188204677,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:nameplate-03": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": -0.11521521809567509,
+      "color_lfr": 1,
+      "alpha_lr": -0.12202236592049377,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": -0.11521521809567509,
+      "color_lfr": 1,
+      "alpha_lr": -0.12202236592049377,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-03",
+      "valid": 128,
+      "color_lr": -0.11521521809567509,
+      "color_lfr": 1,
+      "alpha_lr": -0.12202236592049377,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_tech_decal.png:nameplate-04": {
+     "1": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.5528386854202028,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.6083511757510732,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.5528386854202028,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.6083511757510732,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_tech_decal.png",
+      "label": "nameplate-04",
+      "valid": 128,
+      "color_lr": 0.5528386854202028,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.6083511757510732,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_damage_col.png:REP-04+FIELD WELD": {
+     "1": {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.01907552647881485,
+      "color_lfr": 1,
+      "alpha_lr": -0.015585217007879477,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.01907552647881485,
+      "color_lfr": 1,
+      "alpha_lr": -0.015585217007879477,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_damage_col.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.01907552647881485,
+      "color_lfr": 1,
+      "alpha_lr": -0.015585217007879477,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "mid08_damage_data.png:REP-04+FIELD WELD": {
+     "1": {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.019066194310725947,
+      "color_lfr": 1,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.019066194310725947,
+      "color_lfr": 1,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "mid08_damage_data.png",
+      "label": "REP-04+FIELD WELD",
+      "valid": 128,
+      "color_lr": -0.019066194310725947,
+      "color_lfr": 1,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "ship_pod_a1a_decal.png:A1.A group": {
+     "1": {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.02080163408928458,
+      "color_lfr": 1,
+      "alpha_lr": -0.02166141915281531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.02080163408928458,
+      "color_lfr": 1,
+      "alpha_lr": -0.02166141915281531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "ship_pod_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.02080163408928458,
+      "color_lfr": 1,
+      "alpha_lr": -0.02166141915281531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "ship_eng_a1a_decal.png:A1.A group": {
+     "1": {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.004496406739994512,
+      "color_lfr": 1,
+      "alpha_lr": 0.018267773434689754,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.004496406739994512,
+      "color_lfr": 1,
+      "alpha_lr": 0.018267773434689754,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "ship_eng_a1a_decal.png",
+      "label": "A1.A group",
+      "valid": 128,
+      "color_lr": 0.004496406739994512,
+      "color_lfr": 1,
+      "alpha_lr": 0.018267773434689754,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_fwd_pod_decal.png:INTAKE BAY": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": -0.12520312932684308,
+      "color_lfr": 1,
+      "alpha_lr": -0.08186418517133762,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": -0.12520312932684308,
+      "color_lfr": 1,
+      "alpha_lr": -0.08186418517133762,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "INTAKE BAY",
+      "valid": 128,
+      "color_lr": -0.12520312932684308,
+      "color_lfr": 1,
+      "alpha_lr": -0.08186418517133762,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_fwd_pod_decal.png:LAT 04": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": -0.04338839131321379,
+      "color_lfr": 1,
+      "alpha_lr": -0.028425797505301532,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": -0.04338839131321379,
+      "color_lfr": 1,
+      "alpha_lr": -0.028425797505301532,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "LAT 04",
+      "valid": 128,
+      "color_lr": -0.04338839131321379,
+      "color_lfr": 1,
+      "alpha_lr": -0.028425797505301532,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_fwd_pod_decal.png:POD A1a": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 0.26719937448010134,
+      "color_lfr": 1,
+      "alpha_lr": 0.2283001333048279,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 0.26719937448010134,
+      "color_lfr": 1,
+      "alpha_lr": 0.2283001333048279,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "POD A1a",
+      "valid": 128,
+      "color_lr": 0.26719937448010134,
+      "color_lfr": 1,
+      "alpha_lr": 0.2283001333048279,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_fwd_pod_decal.png:MAINT": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": -0.06582413864614325,
+      "color_lfr": 1,
+      "alpha_lr": -0.06966472943459641,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": -0.06582413864614325,
+      "color_lfr": 1,
+      "alpha_lr": -0.06966472943459641,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "MAINT",
+      "valid": 96,
+      "color_lr": -0.06582413864614325,
+      "color_lfr": 1,
+      "alpha_lr": -0.06966472943459641,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_fwd_pod_decal.png:L.SHOULDER": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 0.617221980340909,
+      "color_lfr": 1,
+      "alpha_lr": 0.6154653135096215,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 0.617221980340909,
+      "color_lfr": 1,
+      "alpha_lr": 0.6154653135096215,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "L.SHOULDER",
+      "valid": 128,
+      "color_lr": 0.617221980340909,
+      "color_lfr": 1,
+      "alpha_lr": 0.6154653135096215,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_fwd_pod_decal.png:BLEED 04": {
+     "1": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 0.3473761809803001,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.37749439831484527,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 0.3473761809803001,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.37749439831484527,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_fwd_pod_decal.png",
+      "label": "BLEED 04",
+      "valid": 128,
+      "color_lr": 0.3473761809803001,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.37749439831484527,
+      "alpha_lfr": 0.9999999999999999,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_cargo_decal.png:BAY-U1": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.24224852173307715,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.2782876519163056,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.24224852173307715,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.2782876519163056,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U1",
+      "valid": 128,
+      "color_lr": 0.24224852173307715,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.2782876519163056,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_cargo_decal.png:BAY-U2": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": -0.10271432629897072,
+      "color_lfr": 1,
+      "alpha_lr": -0.08681879269912711,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": -0.10271432629897072,
+      "color_lfr": 1,
+      "alpha_lr": -0.08681879269912711,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "BAY-U2",
+      "valid": 128,
+      "color_lr": -0.10271432629897072,
+      "color_lfr": 1,
+      "alpha_lr": -0.08681879269912711,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_cargo_decal.png:C-01": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": -0.08369895905787156,
+      "color_lfr": 1,
+      "alpha_lr": -0.17332184868219472,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": -0.08369895905787156,
+      "color_lfr": 1,
+      "alpha_lr": -0.17332184868219472,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "C-01",
+      "valid": 112,
+      "color_lr": -0.08369895905787156,
+      "color_lfr": 1,
+      "alpha_lr": -0.17332184868219472,
+      "alpha_lfr": 0.9999999999999998,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_cargo_decal.png:C-02": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": -0.12726132164276308,
+      "color_lfr": 1,
+      "alpha_lr": -0.29010113470205173,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": -0.12726132164276308,
+      "color_lfr": 1,
+      "alpha_lr": -0.29010113470205173,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "C-02",
+      "valid": 112,
+      "color_lr": -0.12726132164276308,
+      "color_lfr": 1,
+      "alpha_lr": -0.29010113470205173,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_cargo_decal.png:C-03": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": -0.12362215293743042,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.26731436823430765,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": -0.12362215293743042,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.26731436823430765,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "C-03",
+      "valid": 112,
+      "color_lr": -0.12362215293743042,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": -0.26731436823430765,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_cargo_decal.png:LIFT-01": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-01",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-02": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-02",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-03": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-03",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-04": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-04",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-05": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-05",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     }
+    },
+    "side_cargo_decal.png:LIFT-06": {
+     "1": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "20": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     },
+     "40": {
+      "image": "side_cargo_decal.png",
+      "label": "LIFT-06",
+      "valid": 32,
+      "color_lr": null,
+      "color_lfr": null,
+      "alpha_lr": null,
+      "alpha_lfr": null,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0,
+      "constant": true
+     }
+    },
+    "side_eng_decal.png:INTAKE-04": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.08121966380329837,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.08121966438460332,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.08121966380329837,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.08121966438460332,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "INTAKE-04",
+      "valid": 128,
+      "color_lr": 0.08121966380329837,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.08121966438460332,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_eng_decal.png:SVC-01": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.6095698993420626,
+      "color_lfr": 1,
+      "alpha_lr": 0.6095698699733297,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.6095698993420626,
+      "color_lfr": 1,
+      "alpha_lr": 0.6095698699733297,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "SVC-01",
+      "valid": 128,
+      "color_lr": 0.6095698993420626,
+      "color_lfr": 1,
+      "alpha_lr": 0.6095698699733297,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_eng_decal.png:CAUTION HOT": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": -0.07700528290388631,
+      "color_lfr": 1,
+      "alpha_lr": -0.07700528485318531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": -0.07700528290388631,
+      "color_lfr": 1,
+      "alpha_lr": -0.07700528485318531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "CAUTION HOT",
+      "valid": 128,
+      "color_lr": -0.07700528290388631,
+      "color_lfr": 1,
+      "alpha_lr": -0.07700528485318531,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_eng_decal.png:A2 // 07": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.4990303711523546,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.49903039161781415,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.4990303711523546,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.49903039161781415,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "A2 // 07",
+      "valid": 128,
+      "color_lr": 0.4990303711523546,
+      "color_lfr": 0.9999999999999999,
+      "alpha_lr": 0.49903039161781415,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_eng_decal.png:THRUST-U": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.10606498093300752,
+      "color_lfr": 1,
+      "alpha_lr": 0.106064962081631,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.10606498093300752,
+      "color_lfr": 1,
+      "alpha_lr": 0.106064962081631,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "THRUST-U",
+      "valid": 80,
+      "color_lr": 0.10606498093300752,
+      "color_lfr": 1,
+      "alpha_lr": 0.106064962081631,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_eng_decal.png:LIFT": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": -0.015602816431142042,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": -0.015602816386891975,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": -0.015602816431142042,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": -0.015602816386891975,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "LIFT",
+      "valid": 112,
+      "color_lr": -0.015602816431142042,
+      "color_lfr": 0.9999999999999998,
+      "alpha_lr": -0.015602816386891975,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    },
+    "side_eng_decal.png:GND": {
+     "1": {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.4389341453153585,
+      "color_lfr": 1,
+      "alpha_lr": 0.4389341401695787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "20": {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.4389341453153585,
+      "color_lfr": 1,
+      "alpha_lr": 0.4389341401695787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     },
+     "40": {
+      "image": "side_eng_decal.png",
+      "label": "GND",
+      "valid": 128,
+      "color_lr": 0.4389341453153585,
+      "color_lfr": 1,
+      "alpha_lr": 0.4389341401695787,
+      "alpha_lfr": 1,
+      "raw_right_max_diff": 0,
+      "raw_right_samples": 0
+     }
+    }
+   },
+   "evaluable": {
+    "1": 36,
+    "20": 36,
+    "40": 36
+   },
+   "constant_boxes": [
+    "side_cargo_decal.png:LIFT-01",
+    "side_cargo_decal.png:LIFT-02",
+    "side_cargo_decal.png:LIFT-03",
+    "side_cargo_decal.png:LIFT-04",
+    "side_cargo_decal.png:LIFT-05",
+    "side_cargo_decal.png:LIFT-06"
+   ]
+  },
+  "baseline_meta": {
+   "ok": true,
+   "mode": "baseline",
+   "error": null,
+   "returncode": null,
+   "elapsed_s": 65.13
+  },
+  "v5": {
+   "ok": true,
+   "errors": [],
+   "factor": {
+    "M_Cargo_Container": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "M_Dark_Armor_EngSide": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "M_Gunmetal_ENG_A1A": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "M_Orange_EngUpper": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "M_Orange_FwdTop": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "M_Orange_POD_A1A": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "MID08_M_Gunmetal.001": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "MID08_M_LabelGrey.001": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "MID08_M_Orange.001": {
+     "1.0": 0,
+     "-1.0": 1
+    },
+    "MID08_M_White.001": {
+     "1.0": 0,
+     "-1.0": 1
+    }
+   },
+   "geometry": {
+    "n_checked": 177,
+    "changed": [],
+    "mid": {
+     "md5": "020deb6fb3c01781417c2123eaff2328",
+     "verts": 160,
+     "faces": 256
+    }
+   },
+   "right_decal": {
+    "max_diff": 0,
+    "n_samples": 17238
+   }
+  },
+  "v6": {
+   "ok": true,
+   "changed": [],
+   "epochs_files": 26,
+   "export_files": 2,
+   "before_counts": {
+    "epochs": 26,
+    "export": 2
+   }
+  },
+  "v7": {
+   "ok": true,
+   "errors": [],
+   "paths": {
+    "fwd_a1a_port": {
+     "path": "X:\\General-Project\\Space-Ship\\build\\textures\\ship_pod_a1a_decal_port.png",
+     "exists": true
+    },
+    "aft_a1a_port": {
+     "path": "X:\\General-Project\\Space-Ship\\build\\textures\\ship_eng_a1a_decal_port.png",
+     "exists": true
+    }
+   },
+   "n_port_images": 8,
+   "fwd_a1a_port_gate_ok": true,
+   "fwd_a1a_port_errors": [],
+   "aft_a1a_port_gate_ok": true,
+   "aft_a1a_port_errors": []
+  },
+  "control_ok": true,
+  "elapsed_s": 270.85
+ },
+ "renders": [
+  "renders/sample/portflip_port_z1.png",
+  "renders/sample/portflip_port_z2.png",
+  "renders/sample/portflip_port_z3.png",
+  "renders/sample/portflip_port_z4.png",
+  "renders/sample/portflip_stbd_z1.png",
+  "renders/sample/portflip_stbd_z2.png",
+  "renders/sample/portflip_stbd_z3.png",
+  "renders/sample/portflip_stbd_z4.png"
+ ],
+ "files_changed": [
+  "tools/portflip_lib.py (new)",
+  "tools/port_text_boxes.json (new)",
+  "tools/gen_port_text_variants.py (new)",
+  "modules/mat_ship_core.py",
+  "tools/build_ship.py",
+  "tools/run_ship_materials.py",
+  "tools/patch_portflip.py (new)",
+  "tools/checks_portflip.py (new)",
+  "tools/closeups_portflip.py (new)",
+  "tools/README.md",
+  "build/textures/mid08_tech_decal_port.png",
+  "build/textures/mid08_damage_col_port.png",
+  "build/textures/mid08_damage_data_port.png",
+  "build/textures/ship_pod_a1a_decal_port.png",
+  "build/textures/ship_eng_a1a_decal_port.png",
+  "build/textures/side_fwd_pod_decal_port.png",
+  "build/textures/side_cargo_decal_port.png",
+  "build/textures/side_eng_decal_port.png",
+  "build/samples/ship_v11_epoch3_final_portfix.blend",
+  "renders/sample/portflip_port_z1.png",
+  "renders/sample/portflip_port_z2.png",
+  "renders/sample/portflip_port_z3.png",
+  "renders/sample/portflip_port_z4.png",
+  "renders/sample/portflip_stbd_z1.png",
+  "renders/sample/portflip_stbd_z2.png",
+  "renders/sample/portflip_stbd_z3.png",
+  "renders/sample/portflip_stbd_z4.png",
+  "build/ds_F2_result.json"
+ ],
+ "not_done": [
+  "20s 动画 / 老大 GUI 里的 20s 版本不在本单范围；实测 anim20s 的 MID08 材质未打 D049，需先补 D049 才能翻字。",
+  "未跑全船源码材质重建（apply_ship_materials 端到端）；只跑了 build_ship 烟测（141 对象 / 292,380 tris / 非流形 0）与 V7 的 A1.A 源码路径。",
+  "side_cargo 的 LIFT-01..06 在纯侧面 V3 不可判读：侧面射线只命中字框底部 2 行，T 的 decal 输出恒定；V1 已逐字节验证 port 图翻转，但若这些字实际落在近 nx=0 的底面上，PORTFLIP factor 不会翻转它们，需要在全船大图里再确认可见性。",
+  "Z2/Z3 的次要丝印（INTAKE BAY、POD A1a、L.SHOULDER、INTAKE-04、A2 // 07、THRUST-U）在第 20 帧正交侧视里被旋转后的舱体遮挡，未进 8 张特写；V3 已按补丁副本实际连线逐框采样验证。",
+  "Z4 的 C-02/C-03 被 08 模块遮挡（纯侧视几何遮挡），特写里只看到 C-01；C-01 读向正确。",
+  "右舷文案（-R/STBD 等）按派单要求保持原样，未改字内容。"
+ ],
+ "side_findings": [
+  "共享中心自动扫描命中两簇：① A1.A 组 + INTAKE BAY + LAT 04（Yc=-12.980396，全部通过目标透明门禁），A1.A 目标 u0=788（+40px）、INTAKE=1232（-55px）、LAT=1346（+47px），相对排列按同一世界中心镜像保留；A1.A 整组因此在世界 Y 上平移约 0.118 m。② JACK + REP-04/FIELD WELD（Yc=4.798091）目标区有 7189 px 不透明，按派单规则整簇回退自身中心，JACK 与 REP-04 各自原地翻。",
+  "MID08 damage_data 框内 R 通道恒为 168，翻转后整张 R 通道逐字节不变；该图保留 RGB 模式与 Non-Color 色彩空间。",
+  "apply_port_text_flip 命中恰好 10 材质 / 16 节点，分布与派单表逐项一致；二次调用 0 变更；V2 16 个 T 的 T2/Mix/factor 拓扑全过。",
+  "V5：10 个 factor 节点在 nx=+1 时 0、nx=-1 时 1；右舷 decal 采样 17,238 点，port mix 与原 TEX_IMAGE 节点逐点最大差 0；除 MID_number_01 外 177 个网格对象求值顶点哈希全不变。",
+  "V3：36/42 字框可判读，左/右 color NCC=1.000000、alpha NCC≈1，fliplr 对照最高仅 0.686；未打补丁终版对照组 36/36 全部反向（fliplr 更高）。6 个 LIFT 框两侧恒定，按规则记为不可判读而非通过。",
+  "8 张 port 图 packed 字节与磁盘 PNG md5 全部一致；V7 空场景重跑 generate_a1a_decals 产出两张 A1.A port 图并通过门禁。",
+  "特写：port/stbd 的 08、REP-04、A1.A、UNIT-01 // INTAKE-R、THRUST-MOD // CAUTION EXHAUST 均正向可读；左舷特写比右舷暗是场景既有灯光/环境所致，未改灯光、世界与色彩管理。",
+  "build/epochs（26 文件）与 build/export（2 文件）在验收前后 mtime/size 完全一致；补丁只写 build/samples 副本。"
+ ],
+ "most_likely_issue": "side_cargo_decal 的 LIFT-01..06：V1 已证明贴图翻转，但纯侧视采样不可判读；如果它们实际落在近 nx=0 的底面/下折面上，按朝向的 PORTFLIP factor 不会切到 port 图，左舷仍可能看到反字。建议下一版用一张左舷低位/斜视大图专门确认 LIFT PT。"
+}

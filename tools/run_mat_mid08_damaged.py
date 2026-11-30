@@ -22,8 +22,9 @@ sys.path.insert(0, os.path.join(ROOT, "modules"))
 
 import spec
 import mat_B0_mid08_damaged as MAT_DMG
+from tools.asset_paths import resolve_asset, guard_output
 
-SRC_EPOCH2 = os.path.join(ROOT, "build", "epochs", "mid08_epoch2_textured.blend")
+SRC_EPOCH2 = resolve_asset("build/epochs/mid08_epoch2_textured.blend")
 OUTDIR = os.path.join(ROOT, "renders", "sample")
 LOCK = os.path.join(ROOT, "build", "render.lock")
 EXPECT = {"objects": 51, "meshes": 49, "tris": 13398, "nonmanifold": 0, "degenerate": 0}
@@ -169,7 +170,7 @@ def make_compare(scene, cam, side_png, out_cmp):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     name = argv[0] if argv else "mid08_m5_damaged"
-    out_blend = os.path.join(ROOT, "build", "samples", f"{name}.blend")
+    out_blend = guard_output(os.path.join(ROOT, "build", "samples", f"{name}.blend"))
 
     sha_before = sha256(SRC_EPOCH2)
     shutil.copy2(SRC_EPOCH2, out_blend)

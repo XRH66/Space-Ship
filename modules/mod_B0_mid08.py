@@ -16,6 +16,7 @@ SKILL = r"C:\Users\13179\.dsh\skills\blender-reference-modeling\scripts"
 if SKILL not in sys.path:
     sys.path.insert(0, SKILL)
 import spec
+from modules.ship_kit import find_principled
 
 M = spec.MID08
 SD = spec.STANDARD
@@ -80,7 +81,7 @@ def _mats():
     for name in MATS:
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
         m.use_nodes = True
-        b = m.node_tree.nodes.get("Principled BSDF")
+        b = find_principled(m.node_tree)
         col, met, rough = MAT_DEF[name]
         if b:
             b.inputs["Base Color"].default_value = (col[0], col[1], col[2], 1.0)

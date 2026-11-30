@@ -9,6 +9,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, ROOT)
 sys.path.insert(0, r"C:\Users\13179\.dsh\skills\blender-reference-modeling\scripts")
 import spec
+from tools.asset_paths import resolve_asset
 M = spec.MID08
 SD = spec.STANDARD
 RES = {}
@@ -90,7 +91,7 @@ RES["1_side_diff_p99_masked"] = round(float(np.percentile(diff[mask], 99)), 1)
 RES["1_exempt_px_pct"] = round(100.0 * (1 - mask.sum() / float(H * W)), 2)
 
 # ---------- 5. 审计 ----------
-bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "build/samples/mid08_v13.blend"))
+bpy.ops.wm.open_mainfile(filepath=resolve_asset("build/samples/mid08_v13.blend"))
 nm = dg = 0
 mats = set()
 names = []

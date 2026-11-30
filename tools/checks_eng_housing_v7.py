@@ -9,12 +9,16 @@ import bmesh
 import hashlib
 import json
 import os
+import sys
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-V6 = os.path.join(ROOT, "build", "samples", "eng_housing_v6.blend")
-V7 = os.path.join(ROOT, "build", "samples", "eng_housing_v7.blend")
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
+V6 = resolve_asset("build/samples/eng_housing_v6.blend")
+V7 = resolve_asset("build/samples/eng_housing_v7.blend")
 
 FROZEN = [
     "ENG_upper_fwd_01", "ENG_upper_mech_01", "ENG_intake_vanes_01",

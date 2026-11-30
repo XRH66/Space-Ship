@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 import spec
+from tools.asset_paths import resolve_asset
 
 M = spec.MID08
 W, H = 1280, 720
@@ -49,7 +50,7 @@ def save_png(arr, path):
 
 shots = {}
 for nm in NAMES:
-    bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "build", "samples", nm + ".blend"))
+    bpy.ops.wm.open_mainfile(filepath=resolve_asset(f"build/samples/{nm}.blend"))
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 128

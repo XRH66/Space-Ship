@@ -18,6 +18,8 @@ ROOT = os.path.dirname(HERE)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 import spec
+from modules import ship_kit as kit
+from tools.asset_paths import guard_output
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 if len(ARGV) < 2:
@@ -199,7 +201,7 @@ def ensure_materials():
     for name, (col, met, rough) in MAT_DEF.items():
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
         m.use_nodes = True
-        b = m.node_tree.nodes.get("Principled BSDF")
+        b = kit.find_principled(m.node_tree)
         if b:
             b.inputs["Base Color"].default_value = (col[0], col[1], col[2], 1.0)
             b.inputs["Metallic"].default_value = met
@@ -856,7 +858,7 @@ def _run_main(t0):
 
     blend = None
     if DO_SAVE:
-        blend = os.path.join(SAMPLES_DIR, OUT_NAME + ".blend")
+        blend = guard_output(os.path.join(SAMPLES_DIR, OUT_NAME + ".blend"))
         bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
 
     if DO_RENDER and "section" in VIEWS:

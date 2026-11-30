@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from tools.asset_paths import guard_output
 
 
 def _split_mesh_by_islands(ob, classify_fn):
@@ -387,11 +388,11 @@ def apply_ship_rig(scene, verify_symmetry=True):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    if not argv:
-        print("usage: blender -b --python tools/rig_ship.py -- <in.blend> [out.blend]")
+    if len(argv) < 2:
+        print("usage: blender -b --python tools/rig_ship.py -- <in.blend> <out.blend>")
         sys.exit(2)
     in_path = argv[0]
-    out_path = argv[1] if len(argv) > 1 else in_path
+    out_path = guard_output(argv[1])
     prev_undo = bpy.context.preferences.edit.use_global_undo
     bpy.context.preferences.edit.use_global_undo = False
     try:

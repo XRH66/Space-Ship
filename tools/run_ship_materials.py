@@ -15,6 +15,7 @@ if ROOT not in sys.path:
 
 from tools import build_ship
 from modules import mat_ship_core
+from tools.asset_paths import resolve_asset, guard_output
 
 
 def _setup_cycles_gpu(scene, samples=64, res=(1600, 900)):
@@ -81,7 +82,11 @@ def _render_cam(scene, name, loc, target, lens, out_path):
 
 
 def run_edition(mode="textured", samples=64, res=(1600, 900), tag="ship_core6"):
-    """mode = 'textured' (Milestone #2) 或 'damaged' (Milestone #3)"""
+    """mode = 'textured' (Milestone #2) 或 'damaged' (Milestone #3)
+
+    注意：本函数会删除并重建场景内全部灯光与相机，只能用于白模源；
+    输出一律写 build/samples/ 与 renders/sample/（带时间戳），不写 build/epochs/。
+    """
     t0 = time.time()
     damaged = (mode == "damaged")
     mid08_src = "epoch2"  # 先加载标准 08；战损版替换加载 mid08_epoch2_damaged.blend
@@ -89,7 +94,7 @@ def run_edition(mode="textured", samples=64, res=(1600, 900), tag="ship_core6"):
     bpy.context.preferences.edit.use_global_undo = False
     try:
         # 严格从已封版冻结白模快照打开（保证 100% 几何冻结，零漂移）
-        clay_src = os.path.join(ROOT, "build", "epochs", f"{tag}_epoch1_clay_done.blend")
+        clay_src = resolve_asset(f"build/epochs/{tag}_epoch1_clay_done.blend")
         bpy.ops.wm.open_mainfile(filepath=clay_src)
         scene = bpy.context.scene
 
@@ -102,13 +107,13 @@ def run_edition(mode="textured", samples=64, res=(1600, 900), tag="ship_core6"):
         mid_coll = bpy.data.collections.new("ASM_MID_08")
         scene.collection.children.link(mid_coll)
         mid_fname = "mid08_epoch2_damaged.blend" if damaged else "mid08_epoch2_textured.blend"
-        mid_fpath = os.path.join(ROOT, "build", "epochs", mid_fname)
+        mid_fpath = resolve_asset(f"build/epochs/{mid_fname}")
         with bpy.data.libraries.load(mid_fpath, link=False) as (df, dt):
             dt.objects = [n for n in df.objects if n.startswith("MID_")]
         for ob in dt.objects:
             if ob and ob.type == "MESH":
                 mid_coll.objects.link(ob)
-                build_ship.apply_mirror_x(ob, centerline=False)
+                build_ship.apply_mirror_or_bake(ob, centerline=False, scene=scene)
 
         real_objs = [ob for ob in bpy.data.objects if ob.type == "MESH" and not ob.name.startswith(("REF_", "FX_"))]
 
@@ -134,13 +139,14 @@ def run_edition(mode="textured", samples=64, res=(1600, 900), tag="ship_core6"):
         from tools import rig_ship
         rig_info = rig_ship.apply_ship_rig(scene, verify_symmetry=True)
 
-        # 保存封版 .blend
-        out_name = f"{tag}_epoch2_{mode}"
-        out_blend = os.path.join(ROOT, "build", "epochs", f"{out_name}.blend")
+        # 保存样件 .blend（带时间戳，只写 build/samples/，不碰封版目录）
+        stamp = time.strftime("%Y%m%d%H%M")
+        out_name = f"{tag}_epoch2_{mode}_{stamp}"
+        out_blend = guard_output(os.path.join(ROOT, "build", "samples", f"{out_name}.blend"))
         bpy.ops.wm.save_as_mainfile(filepath=out_blend)
 
         # 渲染 5 组高清图（全船前 3/4、全船尾 3/4 能量喷射、驾驶舱英雄特写、尾喷口特写、全船侧视总览）
-        rdir = os.path.join(ROOT, "renders", "final")
+        rdir = os.path.join(ROOT, "renders", "sample")
         os.makedirs(rdir, exist_ok=True)
         cams = [
             ("hero_front34",  (40.0, -44.0, 17.5), (0.0, 0.5, 0.8), 46),
@@ -150,10 +156,14 @@ def run_edition(mode="textured", samples=64, res=(1600, 900), tag="ship_core6"):
             ("side_full",     (72.0,   1.5, 1.5),  (0.0,  1.5, 1.0), 50),
         ]
         renders = {}
-        for cname, loc, tgt, lens in cams:
-            rp = os.path.join(rdir, f"{out_name}_{cname}.png")
-            _render_cam(scene, cname, loc, tgt, lens, rp)
-            renders[cname] = rp
+        lock_path = build_ship.acquire_render_lock()
+        try:
+            for cname, loc, tgt, lens in cams:
+                rp = os.path.join(rdir, f"{out_name}_{cname}.png")
+                _render_cam(scene, cname, loc, tgt, lens, rp)
+                renders[cname] = rp
+        finally:
+            build_ship.release_render_lock(lock_path)
 
         print("DSH_RESULT " + json.dumps({
             "ok": True,

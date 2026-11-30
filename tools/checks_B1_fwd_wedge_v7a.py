@@ -1,10 +1,11 @@
 import bpy, bmesh, json, sys, os, importlib.util, math
 from mathutils.bvhtree import BVHTree
-ROOT = 'X:/General-Project/Space-Ship'
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 import spec
 from modules import ship_kit as kit
-BLEND = os.path.join(ROOT, 'build/epochs/std_B2_cockpit_clay.blend')
+from tools.asset_paths import resolve_asset
+BLEND = resolve_asset('build/epochs/std_B2_cockpit_clay.blend')
 bpy.ops.wm.open_mainfile(filepath=BLEND)
 deps = bpy.context.evaluated_depsgraph_get()
 cock = {}

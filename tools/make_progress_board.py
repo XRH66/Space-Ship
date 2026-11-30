@@ -3,9 +3,13 @@
 用法：python tools/make_progress_board.py
 阶段表 STAGES 按时间顺序；新阶段直接往表里追加一行再跑。"""
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
 OUT = os.path.join(ROOT, "renders", "progress", "progress_board.png")
 
 # (日期时间, 阶段名, 一行说明, 图路径, 负责)
@@ -61,7 +65,7 @@ def arrow(x0, y0, x1, y1):
 for i, (when, name, note, path, who) in enumerate(STAGES):
     x, y, r, c = pos(i)
     d.rounded_rectangle((x - 2, y - 2, x + TW + 2, y + TH + CAP + 2), 12, fill=CARD)
-    p = os.path.join(ROOT, path)
+    p = resolve_asset(path, must_exist=False)
     if os.path.exists(p):
         src = Image.open(p).convert("RGB")
         if src.width / src.height > 2.0:            # 超宽图（参考图、叠框图）整幅缩放留边，不裁切

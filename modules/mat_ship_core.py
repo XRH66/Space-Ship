@@ -16,13 +16,30 @@
 """
 import math
 import os
+import sys
 import bpy
 from mathutils import Vector, Euler
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 TEX_DIR = os.path.join(ROOT, "build", "textures")
 os.makedirs(TEX_DIR, exist_ok=True)
+
+# 左舷文字翻正（F2 / D052）：8 张贴花的原图 → 左舷 port 图。
+# 只用「图像名」识别，不依赖节点名；节点名在中文 GUI 里是「图像纹理」「映射范围.005」这类。
+PORT_TEXT_IMAGES = {
+    "mid08_tech_decal.png": "mid08_tech_decal_port.png",
+    "mid08_damage_col.png": "mid08_damage_col_port.png",
+    "mid08_damage_data.png": "mid08_damage_data_port.png",
+    "ship_pod_a1a_decal.png": "ship_pod_a1a_decal_port.png",
+    "ship_eng_a1a_decal.png": "ship_eng_a1a_decal_port.png",
+    "side_fwd_pod_decal.png": "side_fwd_pod_decal_port.png",
+    "side_cargo_decal.png": "side_cargo_decal_port.png",
+    "side_eng_decal.png": "side_eng_decal_port.png",
+}
+PORT_TEXT_BOXES_JSON = os.path.join(ROOT, "tools", "port_text_boxes.json")
 
 
 # ------------------------------------------------------------------ 节点辅助
@@ -176,6 +193,12 @@ def generate_a1a_decals():
     dr2.text((620, 578), "THRUST-MOD // CAUTION EXHAUST", fill=(220, 218, 210, 175), font=_font(36))
     im2.save(p_aft)
     paths["aft_a1a"] = p_aft
+    # F2 / D052：A1.A 原图每次构建都会重画，port 版必须当场用同一套 numpy 核心生成，
+    # 不能靠固定 md5 校验；共享中心（与 side_fwd_pod 的 INTAKE BAY 重叠）一并算。
+    paths.update(_generate_a1a_port_variants({
+        "ship_pod_a1a_decal.png": p_fwd,
+        "ship_eng_a1a_decal.png": p_aft,
+    }))
     return paths
 
 
@@ -190,6 +213,178 @@ def _load_packed_image(path, colorspace="sRGB"):
     except Exception:
         pass
     return img
+
+
+# ------------------------------------------------------------------ 左舷文字翻正（F2 / D052）
+def _norm_image_key(name):
+    b = os.path.basename(name or '')
+    while len(b) > 4 and b[-4] == '.' and b[-3:].isdigit():
+        b = b[:-4]
+    return b
+
+
+def _generate_a1a_port_variants(drawn):
+    """A1.A 两张图在构建时现画，画完立刻用同一套 numpy 核心生成 port 版。
+
+    drawn: {'ship_pod_a1a_decal.png': path, 'ship_eng_a1a_decal.png': path}
+    共享中心门禁需要同材质的 side_fwd_pod 原图 alpha（A1.A 组下划线与 INTAKE BAY 世界重叠）。
+    """
+    from tools import portflip_lib as pf
+    data = pf.load_box_data(PORT_TEXT_BOXES_JSON)
+    alpha = {}
+    side_fwd = os.path.join(TEX_DIR, 'side_fwd_pod_decal.png')
+    if os.path.isfile(side_fwd):
+        arr, _ = pf.load_rgba(side_fwd)
+        alpha['side_fwd_pod_decal.png'] = arr[:, :, 3]
+    out = {}
+    for name, src in drawn.items():
+        dst = os.path.join(TEX_DIR, pf.port_name(name))
+        info = pf.make_port_image(src, dst, data, name, alpha_by_image=alpha)
+        if not info.get('ok'):
+            raise RuntimeError('A1.A port 图门禁失败 %s: %s' % (name, info.get('errors')))
+        arr, _ = pf.load_rgba(src)
+        alpha[name] = arr[:, :, 3]
+        key = 'fwd_a1a_port' if name.startswith('ship_pod') else 'aft_a1a_port'
+        out[key] = dst
+    return out
+
+
+def _sock(node, identifier):
+    for s in node.inputs:
+        if s.identifier == identifier:
+            return s
+    for s in node.outputs:
+        if s.identifier == identifier:
+            return s
+    raise KeyError('%s 缺少 identifier=%s' % (node.name, identifier))
+
+
+def _port_image(key, orig_img, cache):
+    """按原图节点参数载入 port 图并 pack；同一材质图内复用。"""
+    if key in cache:
+        return cache[key]
+    fname = PORT_TEXT_IMAGES[key]
+    img = bpy.data.images.get(fname)
+    if img is None:
+        path = os.path.join(TEX_DIR, fname)
+        if not os.path.isfile(path):
+            raise FileNotFoundError('缺少左舷 port 贴图，请先运行 tools/gen_port_text_variants.py: ' + path)
+        img = bpy.data.images.load(path, check_existing=False)
+        img.name = fname
+    img.colorspace_settings.name = orig_img.colorspace_settings.name
+    img.alpha_mode = orig_img.alpha_mode
+    _ = img.size[0]
+    if img.size[0] <= 0 or img.size[1] <= 0:
+        raise RuntimeError('port 图载入失败（空图）: ' + fname)
+    if not img.packed_file:
+        img.pack()
+    cache[key] = img
+    return img
+
+
+def _portflip_factor(nt):
+    """物体空间法线 nx<0 时 factor=1（左舷取 port 图），右舷与朝内面 factor=0（取原图）。
+
+    判据必须用朝向，不能用位置：5 大区与 A1.A 遮罩是 |nx|，朝内的面也会显示贴花。
+    """
+    for n in nt.nodes:
+        if n.label == 'PORTFLIP_FACTOR':
+            return n.outputs[0]
+    tc = _new(nt, 'ShaderNodeTexCoord', (-1700, -1500))
+    sep = _new(nt, 'ShaderNodeSeparateXYZ', (-1500, -1500))
+    math_n = _new(nt, 'ShaderNodeMath', (-1300, -1500), operation='LESS_THAN', use_clamp=True)
+    nt.links.new(tc.outputs['Normal'], sep.inputs[0])
+    nt.links.new(sep.outputs['X'], math_n.inputs[0])
+    math_n.inputs[1].default_value = 0.0
+    math_n.label = 'PORTFLIP_FACTOR'
+    return math_n.outputs[0]
+
+
+def apply_port_text_flip():
+    """给 10 个材质的 16 个贴花 T 节点接上左舷 port 图（按节点类型与 image.name 识别）。
+
+    幂等：跳过 label=PORTFLIP_TEX 的 T2，以及输出已经接到 label=PORTFLIP_MIX 的 T。
+    返回 {'materials': n, 'nodes': n, 'per_material': {...}}。
+    """
+    made = 0
+    per_material = {}
+    factor_cache = {}
+    port_cache = {}
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or not mat.node_tree:
+            continue
+        nt = mat.node_tree
+        targets = []
+        for n in nt.nodes:
+            if n.type != 'TEX_IMAGE' or n.image is None or n.label == 'PORTFLIP_TEX':
+                continue
+            key = _norm_image_key(n.image.name)
+            if key not in PORT_TEXT_IMAGES:
+                key = _norm_image_key(os.path.basename(n.image.filepath)) if n.image.filepath else key
+            if key not in PORT_TEXT_IMAGES:
+                continue
+            already = False
+            for s in n.outputs:
+                if not s.is_linked:
+                    continue
+                for lk in s.links:
+                    if lk.to_node.label == 'PORTFLIP_MIX':
+                        already = True
+                        break
+                if already:
+                    break
+            if already:
+                continue
+            targets.append((n, key))
+        if not targets:
+            continue
+        if mat.name not in factor_cache:
+            factor_cache[mat.name] = _portflip_factor(nt)
+        factor = factor_cache[mat.name]
+        count = 0
+        for T, key in targets:
+            T2 = _new(nt, 'ShaderNodeTexImage', (T.location.x, T.location.y - 300))
+            T2.image = _port_image(key, T.image, port_cache)
+            T2.interpolation = T.interpolation
+            T2.extension = T.extension
+            T2.projection = T.projection
+            T2.label = 'PORTFLIP_TEX'
+            if T.inputs['Vector'].is_linked:
+                nt.links.new(T.inputs['Vector'].links[0].from_socket, T2.inputs['Vector'])
+            has_color = T.outputs['Color'].is_linked
+            has_alpha = T.outputs['Alpha'].is_linked
+            if not has_color and not has_alpha:
+                nt.nodes.remove(T2)
+                continue
+            if has_color:
+                links = list(T.outputs['Color'].links)
+                mix = _new(nt, 'ShaderNodeMix', (T.location.x + 260, T.location.y - 120),
+                           data_type='RGBA', clamp_factor=True, label='PORTFLIP_MIX')
+                nt.links.new(factor, _sock(mix, 'Factor_Float'))
+                nt.links.new(T.outputs['Color'], _sock(mix, 'A_Color'))
+                nt.links.new(T2.outputs['Color'], _sock(mix, 'B_Color'))
+                out = _sock(mix, 'Result_Color')
+                for lk in links:
+                    to_sock = lk.to_socket
+                    nt.links.remove(lk)
+                    nt.links.new(out, to_sock)
+            if has_alpha:
+                links = list(T.outputs['Alpha'].links)
+                mix_f = _new(nt, 'ShaderNodeMix', (T.location.x + 260, T.location.y - 420),
+                             data_type='FLOAT', clamp_factor=True, label='PORTFLIP_MIX')
+                nt.links.new(factor, _sock(mix_f, 'Factor_Float'))
+                nt.links.new(T.outputs['Alpha'], _sock(mix_f, 'A_Float'))
+                nt.links.new(T2.outputs['Alpha'], _sock(mix_f, 'B_Float'))
+                out_f = _sock(mix_f, 'Result_Float')
+                for lk in links:
+                    to_sock = lk.to_socket
+                    nt.links.remove(lk)
+                    nt.links.new(out_f, to_sock)
+            count += 1
+        if count:
+            per_material[mat.name] = count
+            made += count
+    return {'materials': len(per_material), 'nodes': made, 'per_material': per_material}
 
 
 # ------------------------------------------------------------------ 核心材质构建器
@@ -772,6 +967,8 @@ def apply_dark_grey_differentiation(damaged=False):
             if slot.material and slot.material.name in dark_slots:
                 slot.material = target
                 counts[key] += 1
+    # F2 / D052：:737-739 会重建 M_Gunmetal_ENG_A1A，末尾统一接左舷 port 图
+    counts["portflip"] = apply_port_text_flip()
     return counts
 
 
@@ -1069,6 +1266,8 @@ def apply_top_detail_maps(damaged=False):
                         slot.material = m_gun_a1a
                         stats["eng_dark_side_slots"] += 1
 
+    # F2 / D052：本函数重建了 5 大区材质，末尾必须重新接左舷 port 图
+    stats["portflip"] = apply_port_text_flip()
     return stats
 
 
@@ -1187,6 +1386,10 @@ def apply_ship_materials(scene, damaged=False, with_plumes=True):
     # 3c. 顶视 4K 2.5D 表面工程细节层（前船体顶甲板 + 中轴背脊）
     top_detail = apply_top_detail_maps(damaged=damaged)
 
+    # 3d. F2 / D052：末尾统一接左舷 port 图（本函数前面的 build_* 会 nodes.clear()，
+    # 挂在别处会被无声抹掉；必须放在所有材质重建之后、pack_all 之前）
+    portflip = apply_port_text_flip()
+
     # 4. 科幻引擎双层体积等离子喷焰 + 合成器 Fog Glow
     plumes = build_thruster_plumes(scene) if with_plumes else []
     setup_compositor_glow(scene)
@@ -1196,4 +1399,5 @@ def apply_ship_materials(scene, damaged=False, with_plumes=True):
         bpy.ops.file.pack_all()
     except Exception:
         pass
-    return {"plumes": len(plumes), "damaged": damaged, "packed_images": sum(1 for i in bpy.data.images if i.packed_file)}
+    return {"plumes": len(plumes), "damaged": damaged, "portflip": portflip,
+            "packed_images": sum(1 for i in bpy.data.images if i.packed_file)}

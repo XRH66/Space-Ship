@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """mid08 v11 自测与出图：side 像素差 / 正视截面 / 截面开口 / outline / _inner / _front / _diff
 
-用法: blender -b build/samples/mid08_v11.blend --factory-startup \
+用法: blender -b build/samples/_archive/mid08_v11.blend --factory-startup \
         --python tools/checks_mid08_v11.py -- mid08_v11
 """
 import bpy, bmesh, sys, os, json, math

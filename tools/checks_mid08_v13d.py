@@ -9,6 +9,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, ROOT)
 sys.path.insert(0, r"C:\Users\13179\.dsh\skills\blender-reference-modeling\scripts")
 import spec
+from tools.asset_paths import resolve_asset
 M = spec.MID08
 SD = spec.STANDARD
 RES = {}
@@ -16,7 +17,7 @@ y_px = lambda px: spec.y_of(spec.t_of_px(px))
 z_px = lambda py: spec.z_of_px(py)
 
 # ---- v13c 端盖轮廓快照 ----
-bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "build/samples/mid08_v13c.blend"))
+bpy.ops.wm.open_mainfile(filepath=resolve_asset("build/samples/mid08_v13c.blend"))
 old_cap = bpy.data.objects["MID_cap_01"]
 OLD = [old_cap.matrix_world @ v.co for v in old_cap.data.vertices]
 

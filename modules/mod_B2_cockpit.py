@@ -277,7 +277,7 @@ def _swap_slot(ob, old_name, new_mat):
 
 def _principled(m):
     m.use_nodes = True
-    return m.node_tree.nodes.get("Principled BSDF")
+    return kit.find_principled(m.node_tree)
 
 
 def _set_in(bsdf, names, value):

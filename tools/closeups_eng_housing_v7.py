@@ -13,7 +13,10 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BLEND = os.path.join(ROOT, "build", "samples", "eng_housing_v7.blend")
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
+BLEND = resolve_asset("build/samples/eng_housing_v7.blend")
 OUT = os.path.join(ROOT, "renders", "sample")
 
 

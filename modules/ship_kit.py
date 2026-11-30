@@ -8,7 +8,7 @@ modules/ship_kit.py —— 全船硬表面构件公共几何原语库（自 08 v
 
 注意：
   - 仅做几何原语与通用辅助，不包含任何具体构件的坐标或业务常数。
-  - modules/mod_B0_mid08.py 保持 v13f 冻结状态，不反改它来引用本文件。
+  - modules/mod_B0_mid08.py 几何保持 v13f 冻结；F1（2026-11-30）起只从本文件引用 find_principled（按节点类型查 BSDF），不引用几何原语。
   - 坐标系约定：1 BU = 1 m；船头 -Y、船尾 +Y、+Z 向上；构件只建 +X 侧（右舷）。
 """
 import math
@@ -46,13 +46,18 @@ EDGE_T = 0.02
 DECAL_T = spec.STANDARD["decal_t"]
 
 
+def find_principled(nt):
+    """按节点类型找 Principled BSDF（中文 UI 下显示名是「原理化 BSDF」）。"""
+    return next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+
+
 def ensure_mats():
     """返回与 MATS 索引一一对应的 bpy.types.Material 列表（幂等）。"""
     out = []
     for name in MATS:
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
         m.use_nodes = True
-        b = m.node_tree.nodes.get("Principled BSDF")
+        b = find_principled(m.node_tree)
         col, met, rough = MAT_DEF[name]
         alpha_vp = 1.0
         if b:

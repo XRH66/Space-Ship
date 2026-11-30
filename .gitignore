@@ -15,3 +15,6 @@ build/autosave/
 build/gui/
 build/restart_pending.flag
 build/render.lock
+
+# 执行代理的临时探针目录（F2 起），不入库
+build/tmp/

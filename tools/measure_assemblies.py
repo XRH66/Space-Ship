@@ -6,7 +6,7 @@
   python tools/measure_assemblies.py measure   # 量总成框 + 画框 + 写 gate/assemblies.json
   python tools/measure_assemblies.py iou       # 读 model_{view}.png + 参考 -> IoU/叠图
 用法（Blender 无头）:
-  blender -b --factory-startup --python tools/measure_assemblies.py -- iou_render build/samples/blockout_v1.blend
+  blender -b --factory-startup --python tools/measure_assemblies.py -- iou_render build/samples/_archive/blockout_v1.blend
 
 证据纪律：数值 = 颜色阈值 / 边界扫描实测；内部总成分界先目测取窗口再实测包围盒；
 所有框画回三视供人核对，看不准的画虚线并标「待核」。
@@ -17,6 +17,9 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
 SRC = os.path.join(ROOT, "spaceship_3view.jpg")
 OUT = os.path.join(ROOT, "renders", "blockout2")
 GATE = os.path.join(ROOT, "gate", "assemblies.json")
@@ -642,6 +645,6 @@ if __name__ == "__main__":
     elif cmd == "iou":
         do_iou()
     elif cmd == "iou_render":
-        render_model_masks(argv[1] if len(argv) > 1 else os.path.join(ROOT, "build", "samples", "blockout_v1.blend"))
+        render_model_masks(resolve_asset(argv[1] if len(argv) > 1 else "build/samples/blockout_v1.blend"))
     else:
         print(__doc__)

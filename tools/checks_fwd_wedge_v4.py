@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
 """FWD_wedge v4 验收：10 件冻结对象与 v3 零漂移指纹 + 拓扑 + 18 颗冻结螺栓零悬空。"""
-import bpy, bmesh, json, sys, hashlib
+import bpy, bmesh, json, os, sys, hashlib
 from mathutils import Vector
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
+
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-V3 = ARGV[0] if len(ARGV) > 0 else "build/samples/fwd_wedge_v3.blend"
-V4 = ARGV[1] if len(ARGV) > 1 else "build/samples/fwd_wedge_v4.blend"
+V3 = resolve_asset(ARGV[0] if len(ARGV) > 0 else "build/samples/fwd_wedge_v3.blend")
+V4 = resolve_asset(ARGV[1] if len(ARGV) > 1 else "build/samples/fwd_wedge_v4.blend")
 FREEZE = ["FWD_core_fwd_01", "FWD_core_mid_01", "FWD_bow_wedge_01",
           "FWD_shoulder_front_01", "FWD_shoulder_aft_01", "FWD_deck_mid_01",
           "FWD_seam_baffle_01", "FWD_waist_truss_01", "FWD_bow_hardware_01",

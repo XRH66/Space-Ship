@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """冻结件零漂移核对：cockpit_v1.blend（6 件）vs cockpit_v2.blend（10 件）"""
-import bpy, bmesh, json, sys
+import bpy, bmesh, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
 
 FROZEN = ["CPK_frame_01", "CPK_glass_01", "CPK_interior_01",
           "CPK_console_01", "CPK_seat_01", "FWD_jaw_01"]
@@ -32,8 +38,8 @@ def stats(path, names):
     return out
 
 
-a = stats(r"X:/General-Project/Space-Ship/build/samples/cockpit_v1.blend", FROZEN)
-b = stats(r"X:/General-Project/Space-Ship/build/samples/cockpit_v2.blend", FROZEN)
+a = stats(resolve_asset("build/samples/cockpit_v1.blend"), FROZEN)
+b = stats(resolve_asset("build/samples/cockpit_v2.blend"), FROZEN)
 ok = True
 rep = {}
 for n in FROZEN:

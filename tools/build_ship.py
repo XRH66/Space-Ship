@@ -9,6 +9,7 @@ tools/build_ship.py —— 全船无头合龙与装配验证脚本（D032）
   --out=<名>            输出名（默认 ship_assembly_v0 -> build/samples/ship_assembly_v0.blend）
   --mid08=epoch1|epoch2|build
                         08 模块来源：epoch1（默认，冻结白模快照）/ epoch2（标杆标准材质）/ build（实时调 mod_B0_mid08.py）
+                        注：epoch1/epoch2 快照已归档到 build/epochs/_archive/，由 resolve_asset 自动回落
   --half-side           只保留 +X 右舷，不加对称镜像
   --no-blockout         不叠加 B1 白模大框架参考体（REF_BLOCKOUT）
   --no-bboxes           不叠加 gate/assemblies.json 总成包围框线框（REF_BBOX）
@@ -37,6 +38,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 import spec
 from modules import ship_kit as kit
+from tools.asset_paths import resolve_asset, guard_output
 
 # ============================================================ 已注册正式构件列表
 # 新构件通过单件验收后追加到此表：
@@ -52,6 +54,12 @@ REGISTERED_MODULES = [
     {"id": "LDG_fwd", "path": "modules/mod_B6_ldg_fwd.py", "batch": "B6", "centerline": True,
      "enabled": os.path.isfile(os.path.join(ROOT, "modules", "mod_B6_ldg_fwd.py"))},
 ]
+
+# F2 / D052：左舷文字翻正的「08」真几何件。这些对象不调用普通 apply_mirror_x，
+# 而是烘成绕竖轴 (X=0, Y=Yc) 180° 的旋转拷贝（左舷字形与读向同时正过来）。
+# 前提：PIVOT_MID_08 只允许平移与绕 X 轴旋转；一旦出现绕 Y/Z 的旋转，烘进网格的左舷字牌
+# 会和镜像船体错开，必须重新评估。
+PORT_READABLE_GEOM = {"MID_number_01"}
 
 # 若某总成已有正式模块，从 REF_BLOCKOUT 中剔除对应旧白模代理块（避免视觉遮挡）
 REPLACED_BLOCKOUT_OBJS = {
@@ -141,15 +149,38 @@ def apply_mirror_x(ob, centerline=False):
             pass
 
 
+def ensure_mirror_origin(scene):
+    """提前建立世界镜像原点空物体（rig_ship 之后会复用同名对象并挂到 SHIP_ROOT）。"""
+    ob = bpy.data.objects.get("MIRROR_ORIGIN_X0")
+    if ob is None:
+        ob = bpy.data.objects.new("MIRROR_ORIGIN_X0", None)
+        ob.empty_display_type = "PLAIN_AXES"
+        ob.empty_display_size = 1.0
+        scene.collection.objects.link(ob)
+    return ob
+
+
+def apply_mirror_or_bake(ob, centerline=False, scene=None):
+    """普通件走 apply_mirror_x；PORT_READABLE_GEOM 件先建镜像再烘焙成旋转拷贝。"""
+    apply_mirror_x(ob, centerline=centerline)
+    if ob.name not in PORT_READABLE_GEOM:
+        return None
+    scene = scene or bpy.context.scene
+    mirrors = [m for m in ob.modifiers if m.type == "MIRROR"]
+    if len(mirrors) != 1:
+        raise RuntimeError("%s 期望 1 个 MIRROR 修改器，实际 %d" % (ob.name, len(mirrors)))
+    mirrors[0].mirror_object = ensure_mirror_origin(scene)
+    from tools.portflip_lib import bake_port_readable
+    return bake_port_readable(ob)
+
+
 def load_mid08(scene, source_mode, do_mirror):
     coll = bpy.data.collections.new("ASM_MID_08")
     scene.collection.children.link(coll)
     objs = []
     if source_mode in ("epoch1", "epoch2"):
         fname = "mid08_epoch1_clay_done.blend" if source_mode == "epoch1" else "mid08_epoch2_textured.blend"
-        fpath = os.path.join(ROOT, "build", "epochs", fname)
-        if not os.path.isfile(fpath):
-            raise FileNotFoundError("08 阶段快照不存在: " + fpath)
+        fpath = resolve_asset(f"build/epochs/{fname}")
         with bpy.data.libraries.load(fpath, link=False) as (data_from, data_to):
             data_to.objects = [n for n in data_from.objects if n.startswith("MID_")]
         for ob in data_to.objects:
@@ -170,7 +201,7 @@ def load_mid08(scene, source_mode, do_mirror):
 
     if do_mirror:
         for ob in objs:
-            apply_mirror_x(ob, centerline=False)
+            apply_mirror_or_bake(ob, centerline=False, scene=scene)
     return objs
 
 
@@ -187,7 +218,7 @@ def load_registered_module(scene, entry, do_mirror):
     objs = [bpy.data.objects[n] for n in names if n in bpy.data.objects]
     if do_mirror:
         for ob in objs:
-            apply_mirror_x(ob, centerline=bool(entry.get("centerline", False)))
+            apply_mirror_or_bake(ob, centerline=bool(entry.get("centerline", False)), scene=scene)
     return objs
 
 
@@ -207,7 +238,7 @@ def load_ref_blockout(scene, skip_names):
     # 统一换为淡灰半透明参考材质，并在视口以 WIRE/SOLID 清晰区分正式件
     ghost = bpy.data.materials.get("M_Ref_Blockout") or bpy.data.materials.new("M_Ref_Blockout")
     ghost.use_nodes = True
-    bsdf = ghost.node_tree.nodes.get("Principled BSDF")
+    bsdf = kit.find_principled(ghost.node_tree)
     if bsdf:
         bsdf.inputs["Base Color"].default_value = (0.38, 0.42, 0.48, 1.0)
         bsdf.inputs["Roughness"].default_value = 0.85
@@ -555,7 +586,7 @@ def main():
         # 6. 落盘 build/samples/<out>.blend
         out_dir = os.path.join(ROOT, "build", "samples")
         os.makedirs(out_dir, exist_ok=True)
-        out_blend = os.path.join(out_dir, opt["out"] + ".blend")
+        out_blend = guard_output(os.path.join(out_dir, opt["out"] + ".blend"))
         bpy.ops.wm.save_as_mainfile(filepath=out_blend)
 
         res = {

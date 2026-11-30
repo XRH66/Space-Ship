@@ -1,0 +1,714 @@
+{
+ "images": {
+  "mid08_tech_decal.png": {
+   "size": [
+    4096,
+    2048
+   ],
+   "bounds": [
+    -4.25,
+    10.21,
+    -3.38,
+    4.24
+   ],
+   "colorspace": "sRGB",
+   "alpha_mode": "STRAIGHT"
+  },
+  "mid08_damage_col.png": {
+   "size": [
+    4096,
+    2048
+   ],
+   "bounds": [
+    -4.25,
+    10.21,
+    -3.38,
+    4.24
+   ],
+   "colorspace": "sRGB",
+   "alpha_mode": "STRAIGHT"
+  },
+  "mid08_damage_data.png": {
+   "size": [
+    4096,
+    2048
+   ],
+   "bounds": [
+    -4.25,
+    10.21,
+    -3.38,
+    4.24
+   ],
+   "colorspace": "Non-Color",
+   "alpha_mode": "STRAIGHT"
+  },
+  "ship_pod_a1a_decal.png": {
+   "size": [
+    2048,
+    1024
+   ],
+   "bounds": [
+    -15.95,
+    -9.9,
+    -3,
+    2.65
+   ],
+   "colorspace": "sRGB",
+   "alpha_mode": "STRAIGHT"
+  },
+  "ship_eng_a1a_decal.png": {
+   "size": [
+    2048,
+    1024
+   ],
+   "bounds": [
+    13.7,
+    20.55,
+    -3.25,
+    -0.75
+   ],
+   "colorspace": "sRGB",
+   "alpha_mode": "STRAIGHT"
+  },
+  "side_fwd_pod_decal.png": {
+   "size": [
+    4096,
+    2816
+   ],
+   "bounds": [
+    -17.5,
+    -5,
+    -3.5,
+    5.2
+   ],
+   "colorspace": "sRGB",
+   "alpha_mode": "STRAIGHT"
+  },
+  "side_cargo_decal.png": {
+   "size": [
+    4096,
+    2816
+   ],
+   "bounds": [
+    -10,
+    1.6,
+    -4.5,
+    3.4
+   ],
+   "colorspace": "sRGB",
+   "alpha_mode": "STRAIGHT"
+  },
+  "side_eng_decal.png": {
+   "size": [
+    4096,
+    3328
+   ],
+   "bounds": [
+    10.2,
+    23.2,
+    -3.5,
+    7
+   ],
+   "colorspace": "sRGB",
+   "alpha_mode": "STRAIGHT"
+  }
+ },
+ "groups": [
+  [
+   "mid08_tech_decal.png",
+   "mid08_damage_col.png",
+   "mid08_damage_data.png"
+  ],
+  [
+   "mid08_damage_col.png",
+   "mid08_damage_data.png"
+  ],
+  [
+   "ship_pod_a1a_decal.png",
+   "side_fwd_pod_decal.png"
+  ],
+  [
+   "ship_eng_a1a_decal.png",
+   "side_eng_decal.png"
+  ]
+ ],
+ "boxes": [
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "ARMOR-R",
+   "box": [
+    845,
+    159,
+    1025,
+    174
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "SHROUD",
+   "box": [
+    1719,
+    130,
+    1869,
+    145
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "HULL MODULE",
+   "box": [
+    735,
+    679,
+    1125,
+    697
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "ACCESS+TORQUE",
+   "box": [
+    2688,
+    687,
+    2828,
+    724
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "PRESSURIZED",
+   "box": [
+    2491,
+    904,
+    2861,
+    919
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "HYD",
+   "box": [
+    1157,
+    1181,
+    1417,
+    1196
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "DRAIN",
+   "box": [
+    1157,
+    1692,
+    1317,
+    1707
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "JACK",
+   "box": [
+    2469,
+    1783,
+    2689,
+    1794
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "M+08-AFT",
+   "box": [
+    3705,
+    241,
+    3804,
+    350
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "CAUTION AFT",
+   "box": [
+    3805,
+    774,
+    3945,
+    789
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "nameplate-01",
+   "box": [
+    888,
+    1198,
+    973,
+    1236
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "nameplate-02",
+   "box": [
+    216,
+    1376,
+    457,
+    1473
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "nameplate-03",
+   "box": [
+    3091,
+    1501,
+    3269,
+    1540
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_tech_decal.png",
+   "label": "nameplate-04",
+   "box": [
+    3747,
+    1479,
+    3879,
+    1532
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_damage_col.png",
+   "label": "REP-04+FIELD WELD",
+   "box": [
+    2437,
+    1754,
+    2598,
+    1825
+   ],
+   "pad": 4,
+   "mode": "rect_opaque",
+   "flip_center_u": null
+  },
+  {
+   "image": "mid08_damage_data.png",
+   "label": "REP-04+FIELD WELD",
+   "box": [
+    2437,
+    1754,
+    2598,
+    1825
+   ],
+   "pad": 4,
+   "mode": "rect_opaque",
+   "flip_center_u": null
+  },
+  {
+   "image": "ship_pod_a1a_decal.png",
+   "label": "A1.A group",
+   "box": [
+    752,
+    300,
+    1218,
+    520
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": 1005.0
+  },
+  {
+   "image": "ship_eng_a1a_decal.png",
+   "label": "A1.A group",
+   "box": [
+    612,
+    355,
+    1288,
+    612
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_fwd_pod_decal.png",
+   "label": "INTAKE BAY",
+   "box": [
+    1291,
+    1666,
+    1726,
+    1701
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": 1481.0
+  },
+  {
+   "image": "side_fwd_pod_decal.png",
+   "label": "LAT 04",
+   "box": [
+    1303,
+    1757,
+    1612,
+    1776
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": 1481.0
+  },
+  {
+   "image": "side_fwd_pod_decal.png",
+   "label": "POD A1a",
+   "box": [
+    1290,
+    915,
+    1629,
+    942
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_fwd_pod_decal.png",
+   "label": "MAINT",
+   "box": [
+    1308,
+    2488,
+    1521,
+    2515
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_fwd_pod_decal.png",
+   "label": "L.SHOULDER",
+   "box": [
+    497,
+    585,
+    793,
+    612
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_fwd_pod_decal.png",
+   "label": "BLEED 04",
+   "box": [
+    2692,
+    579,
+    2826,
+    598
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "BAY-U1",
+   "box": [
+    1651,
+    204,
+    1894,
+    277
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "BAY-U2",
+   "box": [
+    1705,
+    679,
+    1894,
+    751
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "C-01",
+   "box": [
+    732,
+    1100,
+    1008,
+    1205
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "C-02",
+   "box": [
+    2109,
+    1100,
+    2385,
+    1205
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "C-03",
+   "box": [
+    3451,
+    1100,
+    3727,
+    1205
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "LIFT-01",
+   "box": [
+    230,
+    2668,
+    329,
+    2688
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "LIFT-02",
+   "box": [
+    1014,
+    2668,
+    1113,
+    2688
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "LIFT-03",
+   "box": [
+    1607,
+    2668,
+    1706,
+    2688
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "LIFT-04",
+   "box": [
+    2391,
+    2668,
+    2490,
+    2688
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "LIFT-05",
+   "box": [
+    2949,
+    2668,
+    3048,
+    2688
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_cargo_decal.png",
+   "label": "LIFT-06",
+   "box": [
+    3733,
+    2668,
+    3832,
+    2688
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_eng_decal.png",
+   "label": "INTAKE-04",
+   "box": [
+    1240,
+    494,
+    1441,
+    523
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_eng_decal.png",
+   "label": "SVC-01",
+   "box": [
+    1943,
+    430,
+    2155,
+    507
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_eng_decal.png",
+   "label": "CAUTION HOT",
+   "box": [
+    3300,
+    462,
+    3527,
+    492
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_eng_decal.png",
+   "label": "A2 // 07",
+   "box": [
+    1887,
+    1907,
+    2036,
+    1941
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_eng_decal.png",
+   "label": "THRUST-U",
+   "box": [
+    2554,
+    1994,
+    2779,
+    2025
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_eng_decal.png",
+   "label": "LIFT",
+   "box": [
+    1149,
+    2937,
+    1288,
+    3005
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  },
+  {
+   "image": "side_eng_decal.png",
+   "label": "GND",
+   "box": [
+    2954,
+    2960,
+    3049,
+    2989
+   ],
+   "pad": 4,
+   "mode": "rect",
+   "flip_center_u": null
+  }
+ ],
+ "resolved_clusters": [
+  {
+   "images": [
+    "mid08_damage_col.png",
+    "mid08_damage_data.png",
+    "mid08_tech_decal.png"
+   ],
+   "labels": [
+    "mid08_tech_decal.png:JACK",
+    "mid08_damage_col.png:REP-04+FIELD WELD",
+    "mid08_damage_data.png:REP-04+FIELD WELD"
+   ],
+   "world_y_center": 4.798091,
+   "fallback": true,
+   "reason": "target_alpha:mid08_damage_col.png:REP-04+FIELD WELD:target_alpha_7189_px"
+  },
+  {
+   "images": [
+    "ship_pod_a1a_decal.png",
+    "side_fwd_pod_decal.png"
+   ],
+   "labels": [
+    "ship_pod_a1a_decal.png:A1.A group",
+    "side_fwd_pod_decal.png:INTAKE BAY",
+    "side_fwd_pod_decal.png:LAT 04"
+   ],
+   "world_y_center": -12.980396,
+   "fallback": false,
+   "reason": null
+  }
+ ]
+}

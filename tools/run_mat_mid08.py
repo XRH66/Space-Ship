@@ -13,8 +13,9 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "modules"))
 import spec
 import mat_B0_mid08 as MATS
+from tools.asset_paths import resolve_asset, guard_output
 
-SRC = os.path.join(ROOT, "build/epochs/mid08_epoch1_clay_done.blend")
+SRC = resolve_asset("build/epochs/mid08_epoch1_clay_done.blend")
 OUTDIR = os.path.join(ROOT, "renders", "sample")
 LOCK = os.path.join(ROOT, "build", "render.lock")
 EXPECT = {"objects": 51, "meshes": 49, "tris": 13398, "nonmanifold": 0, "degenerate": 0}
@@ -193,7 +194,7 @@ def setup_cycles(scene, samples=128, res=(1920, 1080)):
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     name = args[0] if args else "mid08_m1"
-    out_blend = os.path.join(ROOT, "build", "samples", name + ".blend")
+    out_blend = guard_output(os.path.join(ROOT, "build", "samples", name + ".blend"))
     RES = {"ok": True, "name": name, "warnings": []}
     R = RES
 

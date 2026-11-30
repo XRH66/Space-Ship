@@ -12,6 +12,8 @@ import json
 import math
 import os
 
+from modules.ship_kit import find_principled
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GATE = os.path.join(ROOT, "gate", "assemblies.json")
 with open(GATE, encoding="utf-8") as f:
@@ -189,7 +191,7 @@ def make_mat():
     if m is None:
         m = bpy.data.materials.new("M_Clay")
     m.use_nodes = True
-    b = m.node_tree.nodes.get("Principled BSDF")
+    b = find_principled(m.node_tree)
     if b:
         b.inputs["Base Color"].default_value = (0.58, 0.58, 0.60, 1.0)
         b.inputs["Metallic"].default_value = 0.0

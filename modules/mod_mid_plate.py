@@ -4,6 +4,7 @@ import numpy as np
 sys.path.insert(0, r'X:\General-Project\Space-Ship')
 sys.path.insert(0, r'C:\Users\13179\.dsh\skills\blender-reference-modeling\scripts')
 import spec
+from modules.ship_kit import find_principled
 import parts, support
 from mathutils import Vector
 
@@ -17,7 +18,7 @@ for m in list(bpy.data.meshes):
 def mat(n, c, r=0.5, mt=0.0):
     m = bpy.data.materials.get(n) or bpy.data.materials.new(n)
     m.use_nodes = True
-    b = m.node_tree.nodes.get("Principled BSDF")
+    b = find_principled(m.node_tree)
     b.inputs["Base Color"].default_value = (*c, 1)
     b.inputs["Roughness"].default_value = r
     b.inputs["Metallic"].default_value = mt

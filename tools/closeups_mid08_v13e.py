@@ -1,7 +1,10 @@
-import bpy, os
+import bpy, os, sys
 from mathutils import Vector
-ROOT = r"X:\General-Project\Space-Ship"
-bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "build/samples/mid08_v13e.blend"))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from tools.asset_paths import resolve_asset
+bpy.ops.wm.open_mainfile(filepath=resolve_asset("build/samples/mid08_v13e.blend"))
 sc = bpy.context.scene
 cam = bpy.data.objects.get("CAMS_QC")
 if cam is None:

@@ -4,7 +4,7 @@
 做 5 件事：
   1 逐对象拓扑：nonmanifold / degenerate / tris / 材质槽
   2 包线：X 4.33..7.10、Y -3.75..10.22、Z 0..4.31
-  3 与 build/epochs/mid08_epoch1_clay_done.blend 全部 MID_* 网格级 BVH 相交
+  3 与 build/epochs/_archive/mid08_epoch1_clay_done.blend 全部 MID_* 网格级 BVH 相交（resolver 自动回落）
   4 与 R4 装配里的 FWD 甲板底净距（顶面朝上的顶点逐点向上打射线）
   5 08 内缘（shoulder/cap 7.0922）净距
 
@@ -25,10 +25,11 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 import spec
 from modules import ship_kit as kit
+from tools.asset_paths import resolve_asset
 
 SAMPLE = os.path.join(ROOT, "build", "samples", "trs_mid_v1.blend")
-EPOCH = os.path.join(ROOT, "build", "epochs", "mid08_epoch1_clay_done.blend")
-ASSEMBLY = os.path.join(ROOT, "build", "samples", "ship_assembly_r4_preview.blend")
+EPOCH = resolve_asset("build/epochs/mid08_epoch1_clay_done.blend")
+ASSEMBLY = resolve_asset("build/samples/ship_assembly_r4_preview.blend")
 
 
 def _load_objs(path, prefixes):

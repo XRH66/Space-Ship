@@ -447,7 +447,7 @@ def build_white(img_wear):
     col = _mix_col(nt, dirt, col, _cscale(nt, col, S["ao_mul"]))
 
     ao_in = _mr(nt, _ao(nt, S["edge_dist"], True), 0.96, 0.56, 0.0, 1.0)
-    pt = _mr(nt, geo.outputs["Pointiness"], 0.535, 0.585, 0.0, 1.0)
+    pt = _mr(nt, _new(nt, "ShaderNodeNewGeometry").outputs["Pointiness"], 0.535, 0.585, 0.0, 1.0)
     cn = _mr(nt, _noise(nt, co, 16.0, 5.0, 0.62), 0.48, 0.70, 0.0, 1.0)
     chip = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", ao_in, pt), cn), S["edge_cap"], clamp=True)
 
