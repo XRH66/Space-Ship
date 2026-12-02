@@ -1,0 +1,57 @@
+SK3-fix 命令清单（rework1 口径）：skill 全目录（SKILL.md 除外）里「自检 / 色板 / 审计 / 构建」命令的逐条处置
+
+口径：
+  判据 = 这个进程会不会 import skill 模块（.pyc 写在被 import 的模块文件旁边，与 cwd 无关）。
+  自检 / 色板 / 审计 / 打包验真：由 skill 自己的脚本起头 → 一律带守卫（纯 Python 用 -B，Blender 用 --python-expr）。
+  构建（项目自己的 build.py）：命令行不加守卫，但在 build.py 开头写 sys.dont_write_bytecode = True（见 toolchain.md）。
+  说明：描述某次实测怎么跑的文字，不是给人抄的模板 → 不改。
+
+| # | 位置 | 类别 | 处置 | 命令 |
+|---|---|---|---|---|
+| 1 | references/blender-api.md:66 | 自检 | 不改（原本就合规） | \| 30 \| Blender 自带 Python **默认不读系统环境变量**：`PYTHONDONTWRITEBYTECODE=1 blender -b …` 不生效，脚本 import 的兄弟模块照样在其目录下写 `__pycache__` \| 4.5.12 \| 同一… |
+| 2 | references/code-index.md:5 | 自检 | 已改 | 一键测几何原语层：`python scripts/primitives_selftest.py`。 |
+| 3 | references/code-index.md:13 | 自检 | 不改（原本就合规） | \| 纯 Python，收 `--selftest` \| `python -B scripts/<脚本> --selftest` \| `formkit.py`、`refcalib.py`、`scanstruct.py`、`silhouette_iou.py`、`texture… |
+| 4 | references/code-index.md:14 | 自检 | 不改（原本就合规） | \| 纯 Python，`selftest` / `--selftest` **两种都收** \| `python -B scripts/<脚本> --selftest` \| `support.py`、`sweep.py`、`arrange.py`、`instancing.py… |
+| 5 | references/code-index.md:15 | 审计 | 已改 | \| bpy，参数放 `--` 之后 \| `blender -b --factory-startup --python-exit-code 1 --python scripts/<脚本> -- --selftest` \| `eval_audit.py`、`verify_pac… |
+| 6 | references/code-index.md:18 | 自检 | 不改（原本就合规） | - **例外 1 `ref_trace.py`**：子命令式，`python -B scripts/ref_trace.py selftest`；`--selftest` 也能用（同一个入口的别名）。 |
+| 7 | references/code-index.md:19 | 自检 | 不改（原本就合规） | - **例外 2 `primitives_selftest.py`**：它是几何原语层的一键总测，**直接运行**——`python -B scripts/primitives_selftest.py`（加 `--quick` 跳过 profilefit）；不要给它加 `--se… |
+| 8 | references/code-index.md:20 | 自检 | 不改（原本就合规） | - **例外 3 `facets.py`**：不带参数直接跑就是自检（`python -B scripts/facets.py`，带 `--selftest` 也一样）；它那几个同门兄弟（`support` / `sweep` / `arrange` …）要带参数。 |
+| 9 | references/code-index.md:21 | 自检 | 已改 | - **例外 4 `rigcheck_selftest.py`**：bpy 脚本，不带参数直接跑——`blender -b --factory-startup --python-exit-code 1 --python scripts/rigcheck_selftest.py`；… |
+| 10 | references/code-index.md:22 | 自检 | 已改 | - **`layered_material.py` 的 `--swatch`**：色板自检是另一条命令 `blender -b --factory-startup --python-exit-code 1 --python scripts/layered_material.py … |
+| 11 | references/code-index.md:32 | 自检 | 已改 | **别在 skill 目录里留 `__pycache__`**：import 兄弟模块会在 `scripts/` 下写 `.pyc`，攒下来会跟着 skill 一起发布。纯 Python 侧用 `python -B`，或在环境里设 `PYTHONDONTWRITEBYTECODE… |
+| 12 | references/code-index.md:52 | 自检 | 不改（原本就合规） | \| `cold_check.py` \| 冷启动前静态检查：① 语法（compile）② 未定义名字（有 pyflakes 用 pyflakes，没有则 AST 粗查）③ 同模块重复定义的顶层函数 ④ **同目录兄弟模块的 import 与 `__all__` 核对**——`f… |
+| 13 | references/code-index.md:54 | 审计 | 已改 | \| `verify_packed.py` (bpy) \| 交付打包验真：磁盘图逐张 packed 且尺寸 > 0、外部库 0、像素比 1:1 \| `blender -b x.blend --python-exit-code 1 --python verify_packed.… |
+| 14 | references/materials.md:5 | 自检 | 已改 | - 无头色板自检：`blender --background --factory-startup --python-exit-code 1 --python layered_material.py -- --swatch out.png`。 |
+| 15 | references/materials.md:6 | 自检 | 已改 | - 金属预设自检：`blender --background --factory-startup --python-exit-code 1 --python layered_material.py -- --selftest`（节点树能建出来 + 金属度 / 粗糙度的图区间落在 … |
+| 16 | scripts/anchor_export.py:12 | 自检 | 已改 | ``blender -b --factory-startup --python-exit-code 1 --python anchor_export.py -- --selftest``. |
+| 17 | scripts/boolops.py:19 | 自检 | 已改 | blender -b --factory-startup --python-exit-code 1 --python boolops.py -- --selftest |
+| 18 | scripts/build_bpy.py:23 | 自检 | 已改 | blender -b --factory-startup --python-exit-code 1 --python build_bpy.py -- --selftest |
+| 19 | scripts/cold_check.py:4 | 自检 | 已改 | python cold_check.py --selftest |
+| 20 | scripts/decalbake.py:11 | 自检 | 已改 | Run ``blender -b --factory-startup --python-exit-code 1 --python decalbake.py -- --selftest``. |
+| 21 | scripts/decalsafe.py:11 | 自检 | 已改 | Run ``python decalsafe.py --selftest``. |
+| 22 | scripts/detail_decal.py:9 | 自检 | 已改 | Run ``python detail_decal.py --selftest``. |
+| 23 | scripts/detailgen.py:30 | 自检 | 已改 | Run ``python detailgen.py --selftest``. |
+| 24 | scripts/formkit.py:3 | 自检 | 已改 | python formkit.py --selftest          # 逐项自检，打印每项的误差数字 |
+| 25 | scripts/gate.py:9 | 自检 | 已改 | python gate.py --selftest |
+| 26 | scripts/layered_material.py:14 | 自检 | 已改 | blender --background --factory-startup --python-exit-code 1 --python layered_material.py -- --swatch out.png |
+| 27 | scripts/maskrender.py:12 | 自检 | 已改 | ``blender -b --factory-startup --python-exit-code 1 --python maskrender.py -- --selftest``. |
+| 28 | scripts/meshbuild.py:23 | 自检 | 已改 | Run ``python meshbuild.py --selftest``. |
+| 29 | scripts/meshquery.py:21 | 自检 | 已改 | blender -b --factory-startup --python-exit-code 1 --python meshquery.py -- --selftest |
+| 30 | scripts/poly2d.py:25 | 自检 | 已改 | Run ``python poly2d.py --selftest``. |
+| 31 | scripts/polyline.py:17 | 自检 | 已改 | Run ``python polyline.py --selftest``. |
+| 32 | scripts/primitives_selftest.py:5 | 自检 | 已改 | python primitives_selftest.py |
+| 33 | scripts/prims.py:22 | 自检 | 已改 | Run ``python prims.py --selftest``. |
+| 34 | scripts/ref_trace.py:9 | 自检 | 已改 | python ref_trace.py selftest |
+| 35 | scripts/refcalib.py:27 | 自检 | 已改 | Run ``python refcalib.py --selftest``. |
+| 36 | scripts/rigcheck.py:18 | 自检 | 已改 | Run ``blender -b --factory-startup --python-exit-code 1 --python rigcheck.py -- --selftest``. |
+| 37 | scripts/rigcheck_selftest.py:4 | 自检 | 已改 | Run directly (``blender -b --factory-startup --python-exit-code 1 --python rigcheck_selftest.py``) or through |
+| 38 | scripts/scanstruct.py:25 | 自检 | 已改 | Run ``python scanstruct.py --selftest``. |
+| 39 | scripts/sectionkit.py:31 | 自检 | 已改 | Run ``python sectionkit.py --selftest``. |
+| 40 | scripts/texture_gate.py:9 | 自检 | 已改 | python texture_gate.py --selftest |
+| 41 | scripts/verify_packed.py:9 | 自检 | 已改 | python verify_packed.py --selftest |
+| 42 | scripts/verify_packed.py:10 | 审计 | 已改 | blender -b <file>.blend --python-exit-code 1 --python verify_packed.py -- --check |
+| 43 | scripts/verify_packed.py:11 | 审计 | 已改 | blender -b <file>.blend --python-exit-code 1 --python verify_packed.py -- --check --json out.json |
+
+合计 43 条：自检 39（改 32）、审计 4（改 4）、构建 0（改 0）、说明 0（改 0）；总共改掉 36 条。
+
+脚本 docstring 侧另有 16 处自检入口补了 utf-8 重配置（只包在 __main__ 外，不动被测代码），不计入本表。

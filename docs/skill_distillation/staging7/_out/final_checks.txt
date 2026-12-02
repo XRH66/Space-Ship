@@ -1,0 +1,14 @@
+### primitives_selftest（不加 --quick）  exit=0
+   profilefit selftest ok：双视图 a / b 最大相对误差 0.43% / 0.96%（剪影残差 0.27 px）；直管残差 13.82 px（52 倍）；单视图 a 0.43%
+   scene ok {'instances': 64, 'stations': 41, 'polys': 154, 'drop': 19.0}
+### arrange --selftest  exit=0
+   闭合链：n=46 pitch=80.094 弦长偏差 0.37% / 索引等分接缝偏差 1056%（926.1 vs 80.1）
+   arrange selftest ok：弧长 / 外推、收口、步长函数、等距起点、重采样、推进到边界、方向场、点到折线、成组随机、邻距缩放、闭合链等弧长排件
+### cold_check（整个 scripts 目录）  exit=0
+   COLD_CHECK pass (47 files, pyflakes)
+   下一步：重开 Blender，完整构建一次，才算验证。
+### cold_check --selftest  exit=0
+     (mode=ast, notes=0)
+   [self-test] cold_check: 17/17 pass
+### gate --selftest  exit=0
+   gate selftest ok：模板不过；填全过；模板原文 / 证据用原图 / id 重复 / 成环 / 先验当来源 / 支承不写交付 / 段数非整数 / count 非正 / 刚性跟形 / 硬表面两向曲线 / mixed 无说明 / 无主视图 / 根角色错 / detail 无去向 / 安装件挂根 各拦；原图换名 / 视图 id 重复 / 存疑不进歧义 各拦；未过目、照抄清单、单字符结论、改树

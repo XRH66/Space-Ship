@@ -1,0 +1,54 @@
+{
+ "cases": [
+  {
+   "case": "自检 primitives_selftest",
+   "exit": 0,
+   "new": 0,
+   "files": [],
+   "artifact": ""
+  },
+  {
+   "case": "自检 arrange",
+   "exit": 0,
+   "new": 0,
+   "files": [],
+   "artifact": ""
+  },
+  {
+   "case": "自检 rigcheck_selftest",
+   "exit": 0,
+   "new": 0,
+   "files": [],
+   "artifact": ""
+  },
+  {
+   "case": "自检 eval_audit",
+   "exit": 0,
+   "new": 0,
+   "files": [],
+   "artifact": ""
+  },
+  {
+   "case": "审计 eval_audit（对最小 .blend）",
+   "exit": 0,
+   "new": 0,
+   "files": [],
+   "artifact": "产物=audit.json(有)"
+  },
+  {
+   "case": "审计 audit_instances（对最小 .blend）",
+   "exit": 0,
+   "new": 0,
+   "files": [],
+   "artifact": "产物=inst.json(有)"
+  },
+  {
+   "case": "打包验真 verify_packed --check（对最小 .blend）",
+   "exit": 0,
+   "new": 0,
+   "files": [],
+   "artifact": ""
+  }
+ ],
+ "total_new": 0
+}

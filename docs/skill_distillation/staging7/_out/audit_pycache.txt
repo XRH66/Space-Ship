@@ -1,0 +1,44 @@
+缓存实测（SK3-fix-rework1）：skill 完整副本 + 本单脚本，跑前跑后数文件
+口径：凡是会 import skill 模块的进程都会往 skill 的 scripts/ 写缓存，与 cwd 无关。
+最小 .blend：C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\min.blend（生成 exit=0，存在=True）
+注：打开 .blend 时把 --factory-startup 放在 -b 之前；否则本机装的 Half_Knife 插件在 unregister 时会抛 KeyError（与本测无关的噪音）。
+    上面三条审计命令都给了 --factory-startup，输出里已经没有那串报错。
+
+【自检类】
+  自检 primitives_selftest                 exit=0  新增文件=0 []  
+      $ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B scripts/primitives_selftest.py
+      multiview selftest ok：正交正 + 侧视 W = 60.51、T = 34.11；只用俯视图 T = 41.2 ± 5.9 mm（真值 35，只能粗定）；加侧视图 T = 35.51 ± 0.31、W = 59.87 ± 0.35，残差 0.69 px
+      profilefit selftest ok：双视图 a / b 最大相对误差 0.43% / 0.96%（剪影残差 0.27 px）；直管残差 13.82 px（52 倍）；单视图 a 0.43%
+      scene ok {'instances': 64, 'stations': 41, 'polys': 154, 'drop': 19.0}
+  自检 arrange                             exit=0  新增文件=0 []  
+      $ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B scripts/arrange.py --selftest
+      闭合链：n=46 pitch=80.094 弦长偏差 0.37% / 索引等分接缝偏差 1056%（926.1 vs 80.1）
+      arrange selftest ok：弧长 / 外推、收口、步长函数、等距起点、重采样、推进到边界、方向场、点到折线、成组随机、邻距缩放、闭合链等弧长排件
+  自检 rigcheck_selftest                   exit=0  新增文件=0 []  
+      $ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python scripts/rigcheck_selftest.py
+      Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+      self-test: 21/21 pass
+  自检 eval_audit                          exit=0  新增文件=0 []  
+      $ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python scripts/eval_audit.py -- --selftest
+        ok   clean bbox [[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]
+        ok   non-mesh skipped 
+      [self-test] eval_audit.audit_objects: 8/8 pass
+
+【审计 / 打包验真类】
+  审计 eval_audit（对最小 .blend）              exit=0  新增文件=0 []  产物=audit.json(有)
+      $ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe --factory-startup -b C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\min.blend --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python scripts/eval_audit.py -- Collection --out C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\audit.json
+      Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+      Read blend: "C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\min.blend"
+      Blender quit
+  审计 audit_instances（对最小 .blend）         exit=0  新增文件=0 []  产物=inst.json(有)
+      $ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe --factory-startup -b C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\min.blend --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python scripts/audit_instances.py -- --objects Cube --out C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\inst.json
+      Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+      Read blend: "C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\min.blend"
+      Blender quit
+  打包验真 verify_packed --check（对最小 .blend） exit=0  新增文件=0 []  
+      $ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe --factory-startup -b C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\min.blend --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python scripts/verify_packed.py -- --check
+      Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+      Read blend: "C:\Users\13179\AppData\Local\Temp\sk3_blend_boypzjux\min.blend"
+      PACK_OK {"file_images": 0, "packed_ok": 0, "empty_images": [], "unpacked": [], "external_libraries": 0, "absolute_filepaths_after_pack": 0, "problems"
+
+合计：7 条命令，新增文件总数 = 0
