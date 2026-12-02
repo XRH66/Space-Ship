@@ -1,0 +1,1439 @@
+{
+ "script": "scanstruct",
+ "status": "pass",
+ "cases": 178,
+ "failed": 0,
+ "modes": {
+  "copy": 74,
+  "ast": 60,
+  "imported": 39,
+  "spec": 5
+ },
+ "seconds": 0.21,
+ "detail": [
+  {
+   "name": "mask/bg/pixels",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1056768,
+   "max_abs_diff": 0.0,
+   "detail": "0 differing pixels of 1056768"
+  },
+  {
+   "name": "mask/bg/count",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 629861,
+   "max_abs_diff": 0.0,
+   "detail": "629861 vs 629861"
+  },
+  {
+   "name": "mask/orange/pixels",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1056768,
+   "max_abs_diff": 0.0,
+   "detail": "0 differing pixels of 1056768"
+  },
+  {
+   "name": "mask/orange/count",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 143247,
+   "max_abs_diff": 0.0,
+   "detail": "143247 vs 143247"
+  },
+  {
+   "name": "mask/dark/pixels",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1056768,
+   "max_abs_diff": 0.0,
+   "detail": "0 differing pixels of 1056768"
+  },
+  {
+   "name": "mask/dark/count",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 275429,
+   "max_abs_diff": 0.0,
+   "detail": "275429 vs 275429"
+  },
+  {
+   "name": "rdp/0/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/0/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/0/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/0/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/1/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4 kept"
+  },
+  {
+   "name": "rdp/1/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4 kept"
+  },
+  {
+   "name": "rdp/1/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4 kept"
+  },
+  {
+   "name": "rdp/1/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/2/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 30,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 30 vs 30 kept"
+  },
+  {
+   "name": "rdp/2/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 22,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 22 vs 22 kept"
+  },
+  {
+   "name": "rdp/2/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6 kept"
+  },
+  {
+   "name": "rdp/2/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/3/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 35,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 35 vs 35 kept"
+  },
+  {
+   "name": "rdp/3/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 25,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 25 vs 25 kept"
+  },
+  {
+   "name": "rdp/3/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6 kept"
+  },
+  {
+   "name": "rdp/3/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/4/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 38,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 38 vs 38 kept"
+  },
+  {
+   "name": "rdp/4/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 21,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 21 vs 21 kept"
+  },
+  {
+   "name": "rdp/4/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 5,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 5 vs 5 kept"
+  },
+  {
+   "name": "rdp/4/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/5/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 43,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 43 vs 43 kept"
+  },
+  {
+   "name": "rdp/5/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 21,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 21 vs 21 kept"
+  },
+  {
+   "name": "rdp/5/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 5,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 5 vs 5 kept"
+  },
+  {
+   "name": "rdp/5/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/6/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 46,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 46 vs 46 kept"
+  },
+  {
+   "name": "rdp/6/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 20,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 20 vs 20 kept"
+  },
+  {
+   "name": "rdp/6/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 5,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 5 vs 5 kept"
+  },
+  {
+   "name": "rdp/6/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/7/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 50,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 50 vs 50 kept"
+  },
+  {
+   "name": "rdp/7/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 19,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 19 vs 19 kept"
+  },
+  {
+   "name": "rdp/7/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6 kept"
+  },
+  {
+   "name": "rdp/7/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 3 vs 3 kept"
+  },
+  {
+   "name": "rdp/8/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 44,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 44 vs 44 kept"
+  },
+  {
+   "name": "rdp/8/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 17,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 17 vs 17 kept"
+  },
+  {
+   "name": "rdp/8/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6 kept"
+  },
+  {
+   "name": "rdp/8/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4 kept"
+  },
+  {
+   "name": "rdp/9/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 45,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 45 vs 45 kept"
+  },
+  {
+   "name": "rdp/9/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 19,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 19 vs 19 kept"
+  },
+  {
+   "name": "rdp/9/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6 kept"
+  },
+  {
+   "name": "rdp/9/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4 kept"
+  },
+  {
+   "name": "rdp/10/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 54,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 54 vs 54 kept"
+  },
+  {
+   "name": "rdp/10/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 16 vs 16 kept"
+  },
+  {
+   "name": "rdp/10/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 7,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 7 vs 7 kept"
+  },
+  {
+   "name": "rdp/10/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4 kept"
+  },
+  {
+   "name": "rdp/11/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 58,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 58 vs 58 kept"
+  },
+  {
+   "name": "rdp/11/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 17,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 17 vs 17 kept"
+  },
+  {
+   "name": "rdp/11/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6 kept"
+  },
+  {
+   "name": "rdp/11/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/12/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 58,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 58 vs 58 kept"
+  },
+  {
+   "name": "rdp/12/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 15,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 15 vs 15 kept"
+  },
+  {
+   "name": "rdp/12/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 7,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 7 vs 7 kept"
+  },
+  {
+   "name": "rdp/12/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4 kept"
+  },
+  {
+   "name": "rdp/13/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 59,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 59 vs 59 kept"
+  },
+  {
+   "name": "rdp/13/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 15,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 15 vs 15 kept"
+  },
+  {
+   "name": "rdp/13/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 7,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 7 vs 7 kept"
+  },
+  {
+   "name": "rdp/13/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 3 vs 3 kept"
+  },
+  {
+   "name": "rdp/14/0.01",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/14/0.1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/14/1",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "rdp/14/5",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 2 vs 2 kept"
+  },
+  {
+   "name": "peaks/0/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/0/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/0/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/1/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/1/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/1/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 9,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/2/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 15,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/2/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/2/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 10,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/3/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 13,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/3/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 13,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/3/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 10,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/4/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/4/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/4/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/5/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/5/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 10,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/5/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 7,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/6/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 15,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/6/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 15,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/6/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 11,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/7/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/7/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/7/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/8/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 15,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/8/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 13,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/8/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 10,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/9/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/9/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/9/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/10/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/10/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/10/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/11/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 13,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/11/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 13,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/11/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 9,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/12/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 19,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/12/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 19,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/12/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/13/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 17,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/13/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 17,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/13/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 7,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/14/60",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/14/72",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "peaks/14/95",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "edge_vote/0",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "48 vs 48"
+  },
+  {
+   "name": "edge_vote/1",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "58 vs 58"
+  },
+  {
+   "name": "edge_vote/2",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "52 vs 52"
+  },
+  {
+   "name": "edge_vote/3",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "55 vs 55"
+  },
+  {
+   "name": "edge_vote/4",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "54 vs 54"
+  },
+  {
+   "name": "edge_vote/5",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "53 vs 53"
+  },
+  {
+   "name": "edge_vote/6",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "58 vs 58"
+  },
+  {
+   "name": "edge_vote/7",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "58 vs 58"
+  },
+  {
+   "name": "edge_vote/8",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "51 vs 51"
+  },
+  {
+   "name": "edge_vote/9",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "55 vs 55"
+  },
+  {
+   "name": "edge_vote/10",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "57 vs 57"
+  },
+  {
+   "name": "edge_vote/11",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "55 vs 55"
+  },
+  {
+   "name": "edge_vote/12",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "59 vs 59"
+  },
+  {
+   "name": "edge_vote/13",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "54 vs 54"
+  },
+  {
+   "name": "edge_vote/14",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "59 vs 59"
+  },
+  {
+   "name": "strip_rows/0",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "strip_rows/1",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "strip_rows/2",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "strip_rows/3",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "strip_rows/4",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "strip_rows/5",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "strip_rows/6",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "strip_rows/7",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/0/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 85 comps vs 85"
+  },
+  {
+   "name": "components/0/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 85 comps vs 85"
+  },
+  {
+   "name": "components/0/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 85 comps vs 85"
+  },
+  {
+   "name": "components/1/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 101 comps vs 101"
+  },
+  {
+   "name": "components/1/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 101 comps vs 101"
+  },
+  {
+   "name": "components/1/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 101 comps vs 101"
+  },
+  {
+   "name": "components/2/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 116 comps vs 116"
+  },
+  {
+   "name": "components/2/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 116 comps vs 116"
+  },
+  {
+   "name": "components/2/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 116 comps vs 116"
+  },
+  {
+   "name": "components/3/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 87 comps vs 87"
+  },
+  {
+   "name": "components/3/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 87 comps vs 87"
+  },
+  {
+   "name": "components/3/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 87 comps vs 87"
+  },
+  {
+   "name": "components/4/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 104 comps vs 104"
+  },
+  {
+   "name": "components/4/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 104 comps vs 104"
+  },
+  {
+   "name": "components/4/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 104 comps vs 104"
+  },
+  {
+   "name": "components/5/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 91 comps vs 91"
+  },
+  {
+   "name": "components/5/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 91 comps vs 91"
+  },
+  {
+   "name": "components/5/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 91 comps vs 91"
+  },
+  {
+   "name": "components/6/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 99 comps vs 99"
+  },
+  {
+   "name": "components/6/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 99 comps vs 99"
+  },
+  {
+   "name": "components/6/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 99 comps vs 99"
+  },
+  {
+   "name": "components/7/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 94 comps vs 94"
+  },
+  {
+   "name": "components/7/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 94 comps vs 94"
+  },
+  {
+   "name": "components/7/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 94 comps vs 94"
+  },
+  {
+   "name": "components/8/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 96 comps vs 96"
+  },
+  {
+   "name": "components/8/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 96 comps vs 96"
+  },
+  {
+   "name": "components/8/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 96 comps vs 96"
+  },
+  {
+   "name": "components/9/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 89 comps vs 89"
+  },
+  {
+   "name": "components/9/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 89 comps vs 89"
+  },
+  {
+   "name": "components/9/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 89 comps vs 89"
+  },
+  {
+   "name": "components/10/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 108 comps vs 108"
+  },
+  {
+   "name": "components/10/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 108 comps vs 108"
+  },
+  {
+   "name": "components/10/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 108 comps vs 108"
+  },
+  {
+   "name": "components/11/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 84 comps vs 84"
+  },
+  {
+   "name": "components/11/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 84 comps vs 84"
+  },
+  {
+   "name": "components/11/20",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "cv2 84 comps vs 84"
+  },
+  {
+   "name": "components/diagonal4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/diagonal8",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/diagonal_cv2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "1"
+  },
+  {
+   "name": "clamp/0-100",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(0, 0.0, True)"
+  },
+  {
+   "name": "clamp/10-100",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(10, 0.1, True)"
+  },
+  {
+   "name": "clamp/11-100",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(11, 0.11, False)"
+  },
+  {
+   "name": "clamp/16-99",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(16, 0.16161616161616163, False)"
+  },
+  {
+   "name": "clamp/200-244",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(200, 0.819672131147541, False)"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "case": "cold_check_scripts",
+  "cmd": "C:\\Users\\13179\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\cold_check.py X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "cold_check_selftest",
+  "cmd": "C:\\Users\\13179\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\cold_check.py --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_meshbuild",
+  "cmd": "C:\\Users\\13179\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\meshbuild.py --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_poly2d",
+  "cmd": "C:\\Users\\13179\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\poly2d.py --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_polyline",
+  "cmd": "C:\\Users\\13179\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\polyline.py --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_prims",
+  "cmd": "C:\\Users\\13179\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\prims.py --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_primitives_selftest",
+  "cmd": "C:\\Users\\13179\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\primitives_selftest.py",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_build_bpy",
+  "cmd": "X:\\Blender_Version\\blender-4.5.12-windows-x64\\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\build_bpy.py -- --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_boolops",
+  "cmd": "X:\\Blender_Version\\blender-4.5.12-windows-x64\\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\boolops.py -- --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ },
+ {
+  "case": "selftest_meshquery",
+  "cmd": "X:\\Blender_Version\\blender-4.5.12-windows-x64\\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python X:\\General-Project\\Space-Ship\\docs\\skill_distillation\\staging6\\_work\\scripts\\meshquery.py -- --selftest",
+  "exit": 0,
+  "expect": 0,
+  "ok": true
+ }
+]

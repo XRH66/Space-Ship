@@ -1,0 +1,58 @@
+﻿[
+    {
+        "script":  "detail_tex",
+        "status":  "pass",
+        "passed":  22,
+        "total":  22,
+        "line":  "self-test: 22/22 pass"
+    },
+    {
+        "script":  "detail_decal",
+        "status":  "pass",
+        "passed":  11,
+        "total":  11,
+        "line":  "self-test: 11/11 pass"
+    },
+    {
+        "script":  "decalsafe",
+        "status":  "pass",
+        "passed":  9,
+        "total":  9,
+        "line":  "self-test: 9/9 pass"
+    },
+    {
+        "script":  "anchor_export",
+        "status":  "pass",
+        "passed":  8,
+        "total":  8,
+        "line":  "self-test: 8/8 pass"
+    },
+    {
+        "script":  "rigkit",
+        "status":  "pass",
+        "passed":  6,
+        "total":  6,
+        "line":  "self-test: 6/6 pass"
+    },
+    {
+        "script":  "rigcheck",
+        "status":  "pass",
+        "passed":  21,
+        "total":  21,
+        "line":  "self-test: 21/21 pass"
+    },
+    {
+        "script":  "decalbake",
+        "status":  "pass",
+        "passed":  4,
+        "total":  4,
+        "line":  "self-test: 4/4 pass"
+    },
+    {
+        "script":  "maskrender",
+        "status":  "pass",
+        "passed":  5,
+        "total":  5,
+        "line":  "self-test: 5/5 pass"
+    }
+]

@@ -1,0 +1,612 @@
+{
+ "script": "detailgen",
+ "status": "pass",
+ "cases": 75,
+ "failed": 0,
+ "modes": {
+  "imported": 75
+ },
+ "seconds": 0.03,
+ "detail": [
+  {
+   "name": "hex_head/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 12 vs 12"
+  },
+  {
+   "name": "hex_head/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "hex_frustum/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 18 vs 18"
+  },
+  {
+   "name": "hex_frustum/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "14 vs 14"
+  },
+  {
+   "name": "hex_head/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 12 vs 12"
+  },
+  {
+   "name": "hex_head/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "hex_frustum/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 18 vs 18"
+  },
+  {
+   "name": "hex_frustum/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "14 vs 14"
+  },
+  {
+   "name": "hex_head/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 12 vs 12"
+  },
+  {
+   "name": "hex_head/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "hex_frustum/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 18 vs 18"
+  },
+  {
+   "name": "hex_frustum/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "14 vs 14"
+  },
+  {
+   "name": "round_cap/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 120 vs 120"
+  },
+  {
+   "name": "round_cap/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "120 vs 120"
+  },
+  {
+   "name": "round_cap_thin/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 120 vs 120"
+  },
+  {
+   "name": "round_cap_thin/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "120 vs 120"
+  },
+  {
+   "name": "ring_bolt/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 114,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 114 vs 114"
+  },
+  {
+   "name": "ring_bolt/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 110,
+   "max_abs_diff": 0.0,
+   "detail": "110 vs 110"
+  },
+  {
+   "name": "ring_decal/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 226,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 226 vs 226"
+  },
+  {
+   "name": "ring_decal/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 222,
+   "max_abs_diff": 0.0,
+   "detail": "222 vs 222"
+  },
+  {
+   "name": "round_cap/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 1.000000000139778e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 120 vs 120"
+  },
+  {
+   "name": "round_cap/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "120 vs 120"
+  },
+  {
+   "name": "round_cap_thin/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 1.000000000139778e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 120 vs 120"
+  },
+  {
+   "name": "round_cap_thin/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "120 vs 120"
+  },
+  {
+   "name": "ring_bolt/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 114,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 114 vs 114"
+  },
+  {
+   "name": "ring_bolt/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 110,
+   "max_abs_diff": 0.0,
+   "detail": "110 vs 110"
+  },
+  {
+   "name": "ring_decal/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 226,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 226 vs 226"
+  },
+  {
+   "name": "ring_decal/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 222,
+   "max_abs_diff": 0.0,
+   "detail": "222 vs 222"
+  },
+  {
+   "name": "round_cap/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 120 vs 120"
+  },
+  {
+   "name": "round_cap/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "120 vs 120"
+  },
+  {
+   "name": "round_cap_thin/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 120 vs 120"
+  },
+  {
+   "name": "round_cap_thin/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 120,
+   "max_abs_diff": 0.0,
+   "detail": "120 vs 120"
+  },
+  {
+   "name": "ring_bolt/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 114,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 114 vs 114"
+  },
+  {
+   "name": "ring_bolt/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 110,
+   "max_abs_diff": 0.0,
+   "detail": "110 vs 110"
+  },
+  {
+   "name": "ring_decal/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 226,
+   "max_abs_diff": 1.000000000001e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 226 vs 226"
+  },
+  {
+   "name": "ring_decal/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 222,
+   "max_abs_diff": 0.0,
+   "detail": "222 vs 222"
+  },
+  {
+   "name": "louver/id/5/0.04/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 40,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 40 vs 40"
+  },
+  {
+   "name": "louver/id/5/0.04/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 30,
+   "max_abs_diff": 0.0,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "louver/id/1/0.04/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "louver/id/1/0.04/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "louver/id/8/0.02/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 64 vs 64"
+  },
+  {
+   "name": "louver/id/8/0.02/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 0.0,
+   "detail": "48 vs 48"
+  },
+  {
+   "name": "slot/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "slot/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "label/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 16 vs 16"
+  },
+  {
+   "name": "label/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "12 vs 12"
+  },
+  {
+   "name": "label_framed/id/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 48 vs 48"
+  },
+  {
+   "name": "label_framed/id/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 36,
+   "max_abs_diff": 0.0,
+   "detail": "36 vs 36"
+  },
+  {
+   "name": "louver/tr/5/0.04/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 40,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 40 vs 40"
+  },
+  {
+   "name": "louver/tr/5/0.04/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 30,
+   "max_abs_diff": 0.0,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "louver/tr/1/0.04/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "louver/tr/1/0.04/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "louver/tr/8/0.02/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 64 vs 64"
+  },
+  {
+   "name": "louver/tr/8/0.02/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 0.0,
+   "detail": "48 vs 48"
+  },
+  {
+   "name": "slot/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "slot/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "label/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 16 vs 16"
+  },
+  {
+   "name": "label/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "12 vs 12"
+  },
+  {
+   "name": "label_framed/tr/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 48 vs 48"
+  },
+  {
+   "name": "label_framed/tr/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 36,
+   "max_abs_diff": 0.0,
+   "detail": "36 vs 36"
+  },
+  {
+   "name": "louver/rot/5/0.04/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 40,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 40 vs 40"
+  },
+  {
+   "name": "louver/rot/5/0.04/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 30,
+   "max_abs_diff": 0.0,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "louver/rot/1/0.04/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "louver/rot/1/0.04/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "louver/rot/8/0.02/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 64 vs 64"
+  },
+  {
+   "name": "louver/rot/8/0.02/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 0.0,
+   "detail": "48 vs 48"
+  },
+  {
+   "name": "slot/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "slot/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "label/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 16 vs 16"
+  },
+  {
+   "name": "label/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "12 vs 12"
+  },
+  {
+   "name": "label_framed/rot/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 48 vs 48"
+  },
+  {
+   "name": "label_framed/rot/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 36,
+   "max_abs_diff": 0.0,
+   "detail": "36 vs 36"
+  },
+  {
+   "name": "purpose_changes_nothing",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "record_faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "{'purpose': 'recess', 'slot': 2, 'faces': (0, 6), 'params': {'w': 0.1, 'h': 0.1}}"
+  },
+  {
+   "name": "record_purpose",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "script": "decalsafe",
+ "status": "pass",
+ "save_guard_tripped": 0,
+ "cases": 30,
+ "failed": 0,
+ "modes": {
+  "imported": 30
+ },
+ "seconds": 0.05,
+ "detail": [
+  {
+   "name": "components/0/labels",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/0/boxes",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/1/labels",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/1/boxes",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/2/labels",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/2/boxes",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/3/labels",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/3/boxes",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/4/labels",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "components/4/boxes",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "gate_box/pass",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "gate_box/ring",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "gate_box/outside",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "gate_box/opaque",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "gate_rect",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "gate_image/gates",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "gate_image/pairs",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "resolve/False/records",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "resolve/False/clusters",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "resolve/False/errors",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "resolve/True/records",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "resolve/True/clusters",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "resolve/True/errors",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "flip/bytes",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "flip/errors",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "flip/placements",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "verify/ok",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "verify/tamper",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "image/bytes",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "image/ok",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[]"
+  }
+ ]
+}

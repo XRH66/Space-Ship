@@ -1,0 +1,101 @@
+{
+ "brief": "S2-C-rework2",
+ "fixed": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "2.1",
+  "2.2",
+  "2.3",
+  "2.4",
+  "2.5",
+  "3",
+  "4"
+ ],
+ "scripts": [
+  "detail_tex",
+  "detail_decal",
+  "anchor_export",
+  "rigkit",
+  "rigcheck",
+  "decalsafe",
+  "decalbake",
+  "maskrender"
+ ],
+ "line_counts": {
+  "rigkit": 347,
+  "rigcheck": 285
+ },
+ "selftest": {
+  "detail_tex": "pass",
+  "detail_decal": "pass",
+  "anchor_export": "pass",
+  "rigkit": "pass",
+  "rigcheck": "pass",
+  "decalsafe": "pass",
+  "decalbake": "pass",
+  "maskrender": "pass"
+ },
+ "parity": {
+  "detail_tex": "pass",
+  "detail_decal": "pass",
+  "anchor_export": "pass",
+  "rigkit": "pass",
+  "rigcheck": "pass",
+  "decalsafe": "pass",
+  "decalbake": "pass",
+  "maskrender": "pass"
+ },
+ "selftest_total": 86,
+ "parity_total": 142,
+ "parity_failed": 0,
+ "negative_tests": {
+  "wrong_parent": "pass",
+  "external_mirror": "pass",
+  "world_material": "pass",
+  "designed_contact": "pass"
+ },
+ "chain_locations": {
+  "P_shoulder": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "P_elbow": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "P_wrist": [
+   0.0,
+   0.0,
+   1.8
+  ]
+ },
+ "sweep_first_contact": {
+  "refined": 20.3125,
+  "brute": 20.225,
+  "resolution": 5.0
+ },
+ "rigkit_new": {
+  "chain": "pass",
+  "pivot_report": "pass",
+  "sweep": "pass"
+ },
+ "line_drift": [],
+ "ref_diffs": [
+  "reference-animated-assets.md",
+  "reference-animation-delivery.md",
+  "reference-case-spaceship.md",
+  "reference-code-index.md",
+  "reference-detail-maps.md"
+ ],
+ "removed_rows": 37,
+ "noun_grep_hits": 0,
+ "save_guard_tripped": 0,
+ "open": [
+  "Blender matrix_world 是 float32：1.8 的绝对位置差约 4.8e-8，location_error 以 tol=1e-6 判。",
+  "world-material 判据看节点链接，不渲染像素；需要像素级证据时另渲同机位图。",
+  "sweep_interference 的 refine 以 resolution/16 为停止条件；更细需减小步长或继续二分。"
+ ]
+}

@@ -1,0 +1,29 @@
+### before_official  exit=1
+COLD_CHECK fail (47 files, pyflakes)
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\build_bpy.py:149: 从同目录模块 'poly2d' 导入的 'offset_path' 在 poly2d.py 顶层没有定义
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism_x'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism_y'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism_z'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'plate_holes'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'lathe_open'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'revolve_closed'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'ring_plate'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\poly2d.py: __all__ 列了 'offset_path'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism_x' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism_y' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism_z' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'plate_holes' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'lathe_open' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'revolve_closed' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'ring_plate' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\poly2d.py:29:1: undefined name 'offset_path' in __all__
+下一步：重开 Blender，完整构建一次，才算验证。
+
+### after_patched  exit=0
+COLD_CHECK pass (47 files, pyflakes)
+下一步：重开 Blender，完整构建一次，才算验证。
+
+### all_hasattr  exit=0
+{"meshbuild": [], "poly2d": [], "polyline": [], "prims": []}

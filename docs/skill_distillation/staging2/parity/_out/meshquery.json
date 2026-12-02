@@ -1,0 +1,188 @@
+{
+ "script": "meshquery",
+ "status": "pass",
+ "cases": 22,
+ "failed": 0,
+ "modes": {
+  "imported": 22
+ },
+ "seconds": 0.0,
+ "detail": [
+  {
+   "name": "raycast/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast/2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast/3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast/4/miss",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "None vs None"
+  },
+  {
+   "name": "raycast/5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast/6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast_box/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast_box/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast_box/2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "raycast_box/3/miss",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "raycast_kw/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 {'sink': 0.01}"
+  },
+  {
+   "name": "raycast_kw/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 {'sink': 0.25}"
+  },
+  {
+   "name": "raycast_kw/2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 {'x_hint': (0.0, 0.0, 1.0)}"
+  },
+  {
+   "name": "raycast_kw/3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 {'x_hint': (1.0, 1.0, 0.0)}"
+  },
+  {
+   "name": "raycast_kw/4/miss",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "{'max_dist': 1.0}"
+  },
+  {
+   "name": "overlap/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[('MQP_A', 'MQP_B', 13)] vs [('MQP_A', 'MQP_B', 13)]"
+  },
+  {
+   "name": "overlap/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "[] vs []"
+  },
+  {
+   "name": "overlap/2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[('MQP_A', 'MQP_B', 13)] vs [('MQP_A', 'MQP_B', 13)]"
+  },
+  {
+   "name": "overlap/3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "[] vs []"
+  },
+  {
+   "name": "overlap/4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "[('MQP_A', 'MQP_B', 13), ('MQP_B', 'MQP_A', 13)] vs [('MQP_A', 'MQP_B', 13), ('MQP_B', 'MQP_A', 13)]"
+  },
+  {
+   "name": "overlap/transform",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0 1 1"
+  }
+ ]
+}

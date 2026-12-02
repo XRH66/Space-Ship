@@ -1,0 +1,3053 @@
+{
+ "script": "sectionkit",
+ "status": "pass",
+ "cases": 380,
+ "failed": 0,
+ "modes": {
+  "imported": 379,
+  "spec": 1
+ },
+ "seconds": 0.0,
+ "detail": [
+  {
+   "name": "rect/winding",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "rect/offset",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/top/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/right/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/bottom/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band0/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path0/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band0/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path0/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band0/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path0/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band1/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path1/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band1/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path1/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band1/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path1/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band2/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path2/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band2/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path2/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/band2/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/path2/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "rect/left/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/left/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "rect/left/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/left/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/left/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "rect/left/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/left/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 2.384185793236071e-08,
+   "detail": "max 2.384e-08 > 1.000e-06 "
+  },
+  {
+   "name": "rect/top/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/top/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/top/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/top/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/top/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/top/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/top/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.768371586472142e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "rect/right/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/right/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "rect/right/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/right/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/right/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "rect/right/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "rect/right/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.7683715642676816e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/winding",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "trapezoid/offset",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 10,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/shoulder/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/slope/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/belly/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/floor/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band0/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path0/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band0/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path0/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band0/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path0/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band1/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path1/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band1/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path1/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band1/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path1/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band2/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path2/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band2/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path2/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/band2/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/path2/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "trapezoid/back/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/back/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/back/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/back/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/back/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/back/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/back/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 2.3841857821338408e-08,
+   "detail": "max 2.384e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/shoulder/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 5.816155168592019e-09,
+   "detail": "max 5.816e-09 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/shoulder/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920929132713809e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/shoulder/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 5.816155168592019e-09,
+   "detail": "max 5.816e-09 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/shoulder/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 5.816155168592019e-09,
+   "detail": "max 5.816e-09 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/shoulder/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920929132713809e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/shoulder/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 5.816155168592019e-09,
+   "detail": "max 5.816e-09 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/shoulder/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 9.415730017892088e-08,
+   "detail": "max 9.416e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/slope/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.7683715642676816e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/slope/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 9.536743172944284e-08,
+   "detail": "max 9.537e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/slope/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.7683715642676816e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/slope/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.7683715642676816e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/slope/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 9.536743172944284e-08,
+   "detail": "max 9.537e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/slope/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.7683715642676816e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "trapezoid/slope/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 2.384185793236071e-08,
+   "detail": "max 2.384e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/winding",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "concave_L/offset",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at_depth/0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at_depth/0.25",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at_depth/0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at_depth/1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/at_depth/-0.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/tangent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/top/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/notch/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/ledge/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/right/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/z_to_u/0.4",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/z_to_u/1.1",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/z_to_u/2.5",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/x_to_u/0.3",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/x_to_u/1.2",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/bottom/x_to_u/2.9",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band0/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path0/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band0/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path0/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band0/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path0/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band1/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path1/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band1/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path1/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band1/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path1/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 3,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band2/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path2/0.4-1.6",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band2/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path2/None-1.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/band2/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/path2/0.2-None",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 0,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 "
+  },
+  {
+   "name": "concave_L/left/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/left/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/left/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/left/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/left/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 1.1920928910669204e-08,
+   "detail": "max 1.192e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/left/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/left/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 2.3841857821338408e-08,
+   "detail": "max 2.384e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/top/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/top/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/top/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/top/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/top/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/top/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/top/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.7683715642676816e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/notch/place/0/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.768371586472142e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/notch/place/0/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.768371586472142e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/notch/place/0/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.768371586472142e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/notch/place/2.5/0.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.768371586472142e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/notch/place/2.5/0.7",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.768371586472142e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/notch/place/2.5/2.0",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 4.768371586472142e-08,
+   "detail": "max 4.768e-08 > 1.000e-06 "
+  },
+  {
+   "name": "concave_L/notch/place_t",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 2.3841857821338408e-08,
+   "detail": "max 2.384e-08 > 1.000e-06 "
+  },
+  {
+   "name": "default winding matches",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(1.0, 0.0) vs (1.0, 0.0)"
+  },
+  {
+   "name": "ccw flag flips normal",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(1.0, -0.0)"
+  }
+ ]
+}

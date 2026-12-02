@@ -1,0 +1,24 @@
+{
+ "chain_locations": {
+  "P_shoulder": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "P_elbow": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "P_wrist": [
+   0.0,
+   0.0,
+   1.8
+  ]
+ },
+ "sweep_first_contact": {
+  "refined": 20.3125,
+  "brute": 20.225,
+  "resolution": 5.0
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "script": "rigkit",
+ "status": "pass",
+ "save_guard_tripped": 0,
+ "cases": 12,
+ "failed": 0,
+ "modes": {
+  "imported": 11,
+  "copy": 1
+ },
+ "seconds": 0.01,
+ "detail": [
+  {
+   "name": "split/keys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "split/geometry",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "([('left', 8, 6, ['SPLIT_MAT']), ('mid', 8, 6, ['SPLIT_MAT']), ('right', 8, 6, ['SPLIT_MAT'])], [('left', 8, 6, ['SPLIT_MAT']), ('mid', 8, 6, ['SPLIT_MAT']), ('right', 8, 6, ['SPLIT_MAT'])])"
+  },
+  {
+   "name": "parent/matrix",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 2.9802322387695312e-08,
+   "detail": "max 2.980e-08 > 1.000e-06 "
+  },
+  {
+   "name": "parent/world",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 2.9802322387695312e-08,
+   "detail": "max 2.980e-08 > 1.000e-06 "
+  },
+  {
+   "name": "mirror/root_parent",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "mirror/locks",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "mirror/removed",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "mirror/bound",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "mirror/target",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "symmetry/error",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "2.384e-07 vs 2.384e-07"
+  },
+  {
+   "name": "materials/count",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "2 vs 2"
+  },
+  {
+   "name": "materials/links",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'position': [('BSDF_PRINCIPLED', 'BSDF', 'Surface'), ('TEX_COORD', 'Object', 'Base Color')], 'normal': [('BSDF_PRINCIPLED', 'BSDF', 'Surface'), ('TEX_COORD', 'Normal', 'Normal')], 'object': [('BSDF_PRINCIPLED', 'BSDF', 'Surface'), ('TEX_COORD', 'Object', 'Base Color')]}, {'position': [('BSDF_PRINCIPLED', 'BSDF', 'Surface'), ('TEX_COORD', 'Object', 'Base Color')], 'normal': [('BSDF_PRINCIPLED', 'BSDF', 'Surface'), ('TEX_COORD', 'Normal', 'Normal')], 'object': [('BSDF_PRINCIPLED', 'BSDF', 'Surface'), ('TEX_COORD', 'Object', 'Base Color')]})"
+  }
+ ]
+}

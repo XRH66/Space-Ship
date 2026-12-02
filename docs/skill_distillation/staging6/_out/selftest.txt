@@ -1,0 +1,129 @@
+### cold_check_scripts
+$ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\cold_check.py X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts
+exit=0 (expect 0) ok
+COLD_CHECK pass (47 files, pyflakes)
+下一步：重开 Blender，完整构建一次，才算验证。
+
+### cold_check_selftest
+$ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\cold_check.py --selftest
+exit=0 (expect 0) ok
+ok   pyflakes 优先：干净模块通过 []
+  ok   pyflakes 优先：__all__ 里的幽灵名被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_d2sm6fmk\\bad_all.py: __all__ 列了 'ghost'，但本模块顶层没有定义它"]
+  ok   pyflakes 优先：函数体内的 import 断链被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_d2sm6fmk\\bad_import.py:2: 从同目录模块 'sib_good' 导入的 'nope' 在 sib_good.py 顶层没有定义"]
+  ok   pyflakes 优先：A 星号转出口不报 []
+  ok   pyflakes 优先：B __getattr__ 不报 []
+  ok   pyflakes 优先：C 可选导入（捕 ImportError）不报 []
+  ok   pyflakes 优先：C' 只捕 ValueError 仍报 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_d2sm6fmk\\opt_bad.py:2: 从同目录模块 'base' 导入的 'newer2' 在 base.py 顶层没有定义"]
+  ok   pyflakes 优先：E 普通转出口不报 []
+  ok   pyflakes 优先：pyflakes 的 star 提示只算注意、不算 fail ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_d2sm6fmk\\star.py:1:1: 'from base import *' used; unable to detect undefined names"]
+  (mode=pyflakes, notes=1)
+  ok   强制 AST 后备：干净模块通过 []
+  ok   强制 AST 后备：__all__ 里的幽灵名被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_d2sm6fmk\\bad_all.py: __all__ 列了 'ghost'，但本模块顶层没有定义它"]
+  ok   强制 AST 后备：函数体内的 import 断链被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_d2sm6fmk\\bad_import.py:2: 从同目录模块 'sib_good' 导入的 'nope' 在 sib_good.py 顶层没有定义"]
+  ok   强制 AST 后备：A 星号转出口不报 []
+  ok   强制 AST 后备：B __getattr__ 不报 []
+  ok   强制 AST 后备：C 可选导入（捕 ImportError）不报 []
+  ok   强制 AST 后备：C' 只捕 ValueError 仍报 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_d2sm6fmk\\opt_bad.py:2: 从同目录模块 'base' 导入的 'newer2' 在 base.py 顶层没有定义"]
+  ok   强制 AST 后备：E 普通转出口不报 []
+  (mode=ast, notes=0)
+[self-test] cold_check: 17/17 pass
+
+### selftest_meshbuild
+$ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\meshbuild.py --selftest
+exit=0 (expect 0) ok
+[self-test] meshbuild: 6/6 pass
+
+### selftest_poly2d
+$ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\poly2d.py --selftest
+exit=0 (expect 0) ok
+[self-test] poly2d: 27/27 pass
+
+### selftest_polyline
+$ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\polyline.py --selftest
+exit=0 (expect 0) ok
+[self-test] polyline: 15/15 pass
+
+### selftest_prims
+$ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\prims.py --selftest
+exit=0 (expect 0) ok
+[self-test] prims: 24/24 pass
+
+### selftest_primitives_selftest
+$ C:\Users\13179\AppData\Local\Programs\Python\Python312\python.exe -B X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\primitives_selftest.py
+exit=0 (expect 0) ok
+support selftest ok：参数曲面（法向 / 标架 / 偏移 / 闭合壳 / 管）、解析 = 多边形汤、竖直面不命中、边上法向、离边距离、边外外推、并集
+sweep selftest ok：斜接一站 / 侧向量 1/cos、节点剔站、闭合放样、环不互穿、宽度限幅、站距下限、坡度、3D 标架放样、闭合环四角斜接
+arrange selftest ok：弧长 / 外推、收口、步长函数、等距起点、重采样、推进到边界、方向场、点到折线、成组随机、邻距缩放
+instancing selftest ok：欧拉往返、标架、拉伸缩放、镜像保右手、旋转 / 平移展开、随机可复现、叠层净距
+facets selftest ok  (圆公式中点 ρ min 1.000；按厚度叠放间距 -1.89 → 求得抬高 4.64，间距 0.30)
+parts selftest ok：开窗块 / 回转体 / 铆钉 / 带扣 / 带环 / 皮带 / 圆环 / 折角片 / 收分方杆 闭合；面帧正交朝外；折面与曲面落座在实测最高点之上；皮带不进支承、尾端收尖
+bodies selftest ok：剪影体闭合、正 / 侧宽度回到输入；掩膜宽度；浮雕板台地高度 = 各层之和、轮廓外 = 底板、顶 / 侧闭合
+multiview selftest ok：正交正 + 侧视 W = 60.51、T = 34.11；只用俯视图 T = 41.2 ± 5.9 mm（真值 35，只能粗定）；加侧视图 T = 35.51 ± 0.31、W = 59.87 ± 0.35，残差 0.69 px
+profilefit selftest ok：双视图 a / b 最大相对误差 0.43% / 0.96%（剪影残差 0.27 px）；直管残差 13.82 px（52 倍）；单视图 a 0.43%
+scene ok {'instances': 64, 'stations': 41, 'polys': 154, 'drop': 19.0}
+
+### selftest_build_bpy
+$ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\build_bpy.py -- --selftest
+exit=0 (expect 0) ok
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   box object 
+  ok   box verts/faces 8/6
+  ok   box material slots ['MAT_a']
+  ok   box all slot 0 
+  ok   box flat shaded 
+  ok   box bounds 
+  ok   slot reorder ['MAT_a', 'MAT_b']
+  ok   slot indices [0, 1]
+  ok   extrude verts 6
+  ok   extrude bevel <bpy_struct, BevelModifier("BEVEL") at 0x000002237242EC88>
+  ok   extrude weighted normal 
+  ok   seal closes shell 6
+  ok   seal leaves no boundary 
+  ok   triangulator covers 7.000000
+  ok   triangulator spacing 
+  ok   matrix_from (2.0, 3.0, 4.0)
+  ok   surface_patch object 
+  ok   surface_patch sealed 0 boundary edges
+  ok   surface_patch thickness = d1-d0 0.030000 vs 0.030000
+  ok   surface_patch facet length / axis span 1.000000 x 0.400000
+[self-test] build_bpy: 20/20 pass
+
+### selftest_boolops
+$ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\boolops.py -- --selftest
+exit=0 (expect 0) ok
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   union volume 3.000000
+  ok   union renamed 
+  ok   cut volume 1.000000
+  ok   cut removes cutter 
+  ok   intersect volume 1.000000
+  ok   intersect removes other 
+  ok   plane cut z 0.500000
+  ok   plane cut face planar 1 faces
+  ok   polytope matches loop 8 vs 8
+  ok   polytope volume 0.250000
+  ok   silhouette clip shrinks 1.000000 -> 0.500000
+  ok   silhouette clip keeps material 
+[self-test] boolops: 12/12 pass
+
+### selftest_meshquery
+$ X:\Blender_Version\blender-4.5.12-windows-x64\blender.exe -b --factory-startup --python-exit-code 1 --python-expr import sys; sys.dont_write_bytecode=True --python X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\scripts\meshquery.py -- --selftest
+exit=0 (expect 0) ok
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   ray hits 
+  ok   ray hit point (0.0, 0.0, 0.0)
+  ok   ray normal axis (-0.0, 0.0, 1.0)
+  ok   ray frame orthonormal 
+  ok   ray frame last row (0.0, 0.0, 0.0, 1.0)
+  ok   sink moves along -Z (0.0, 0.0, -0.009999999776482582)
+  ok   parallel hint falls back (1.0, 0.0, 0.0)
+  ok   ray misses 
+  ok   ray max_dist 
+  ok   overlap found [('MQ_A', 'MQ_B', 12)]
+  ok   overlap names 
+  ok   no overlap far 
+  ok   self skipped 
+  ok   mesh only 
+  ok   mixed list [('MQ_A', 'MQ_B', 12)]
+[self-test] meshquery: 15/15 pass
+

@@ -1,0 +1,18 @@
+{
+ "scen_import": [
+  0,
+  "1 42 None"
+ ],
+ "verdict": {
+  "A 星号转出口": "pass",
+  "B __getattr__": "pass",
+  "C 可选导入": "pass",
+  "C' 只捕 ValueError": "fail",
+  "D 别名里有断的": "fail",
+  "E 普通转出口": "pass",
+  "F 相对 import": "skip"
+ },
+ "patched": "pass",
+ "official_sib_hits": 10,
+ "official_total": 19
+}

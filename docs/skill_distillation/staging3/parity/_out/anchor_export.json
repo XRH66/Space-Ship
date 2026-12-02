@@ -1,0 +1,78 @@
+{
+ "script": "anchor_export",
+ "status": "pass",
+ "save_guard_tripped": 0,
+ "cases": 8,
+ "failed": 0,
+ "modes": {
+  "imported": 7,
+  "spec": 1
+ },
+ "seconds": 0.02,
+ "detail": [
+  {
+   "name": "top/bbox",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'x': [-4.0, 5.0], 'y': [-1.0, 5.045], 'z': [-1.045, 1.045]}, {'x': [-4.0, 5.0], 'y': [-1.0, 5.045], 'z': [-1.045, 1.045]})"
+  },
+  {
+   "name": "top/per_object",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "top/poly_count",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "top/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "side/poly_count",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "side/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "guide/pixels",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "differing pixels=0"
+  },
+  {
+   "name": "document/fields",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  }
+ ]
+}

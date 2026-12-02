@@ -1,0 +1,38 @@
+{
+ "blend": "docs\\skill_distillation\\staging3\\parity\\unused.blend",
+ "points": {
+  "nose_tip": {
+   "Y": -5.0,
+   "Z": 0.0,
+   "X": 0.0
+  },
+  "canopy_front": {
+   "Y": -2.5,
+   "Z": 1.0
+  },
+  "ring_center": {
+   "Y": 0.0,
+   "X": 0.0,
+   "Z": 0.0
+  },
+  "nozzle_face": {
+   "Y": 7.0,
+   "Z": 0.0
+  },
+  "side_armor_edge": {
+   "X": 3.5
+  },
+  "pod_front": {
+   "Y": -3.5,
+   "Z": -1.0
+  }
+ },
+ "counts": {
+  "FWD": 8,
+  "CPK": 8,
+  "SPD": 16,
+  "MID": 8,
+  "ENG": 8,
+  "POD": 8
+ }
+}

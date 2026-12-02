@@ -1,0 +1,420 @@
+{
+ "script": "build_bpy",
+ "status": "pass",
+ "cases": 51,
+ "failed": 0,
+ "modes": {
+  "imported": 51
+ },
+ "seconds": 0.01,
+ "detail": [
+  {
+   "name": "box/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8"
+  },
+  {
+   "name": "box/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6"
+  },
+  {
+   "name": "box/slots",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "['M_Orange'] vs ['M_Orange']"
+  },
+  {
+   "name": "box/indices",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "box/smooth",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[False]"
+  },
+  {
+   "name": "box/mods",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[] vs []"
+  },
+  {
+   "name": "box/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00"
+  },
+  {
+   "name": "box_bevel/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8"
+  },
+  {
+   "name": "box_bevel/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6"
+  },
+  {
+   "name": "box_bevel/slots",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "['M_Orange'] vs ['M_Orange']"
+  },
+  {
+   "name": "box_bevel/indices",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "box_bevel/smooth",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[False]"
+  },
+  {
+   "name": "box_bevel/mods",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[('BEVEL', 0.012, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)] vs [('BEVEL', 0.012, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)]"
+  },
+  {
+   "name": "box_bevel/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00"
+  },
+  {
+   "name": "two_slots/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 24,
+   "max_abs_diff": 0.0,
+   "detail": "24"
+  },
+  {
+   "name": "two_slots/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "18"
+  },
+  {
+   "name": "two_slots/slots",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "['M_Orange', 'M_Black', 'M_RedLamp'] vs ['M_Orange', 'M_Black', 'M_RedLamp']"
+  },
+  {
+   "name": "two_slots/indices",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "two_slots/smooth",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[False]"
+  },
+  {
+   "name": "two_slots/mods",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[('BEVEL', 0.008, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)] vs [('BEVEL', 0.008, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)]"
+  },
+  {
+   "name": "two_slots/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 24,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00"
+  },
+  {
+   "name": "prism/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "12"
+  },
+  {
+   "name": "prism/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "14"
+  },
+  {
+   "name": "prism/slots",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "['M_Gunmetal'] vs ['M_Gunmetal']"
+  },
+  {
+   "name": "prism/indices",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "prism/smooth",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[False]"
+  },
+  {
+   "name": "prism/mods",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[('BEVEL', 0.01, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)] vs [('BEVEL', 0.01, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)]"
+  },
+  {
+   "name": "prism/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00"
+  },
+  {
+   "name": "open_seal/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "4"
+  },
+  {
+   "name": "open_seal/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "1"
+  },
+  {
+   "name": "open_seal/slots",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "['M_Orange'] vs ['M_Orange']"
+  },
+  {
+   "name": "open_seal/indices",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "open_seal/smooth",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[False]"
+  },
+  {
+   "name": "open_seal/mods",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[] vs []"
+  },
+  {
+   "name": "open_seal/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00"
+  },
+  {
+   "name": "open_noseal/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "4"
+  },
+  {
+   "name": "open_noseal/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "1"
+  },
+  {
+   "name": "open_noseal/slots",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "['M_Orange'] vs ['M_Orange']"
+  },
+  {
+   "name": "open_noseal/indices",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "open_noseal/smooth",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[False]"
+  },
+  {
+   "name": "open_noseal/mods",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[] vs []"
+  },
+  {
+   "name": "open_noseal/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00"
+  },
+  {
+   "name": "extrude/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8"
+  },
+  {
+   "name": "extrude/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8"
+  },
+  {
+   "name": "extrude/slots",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "['M_Gunmetal'] vs ['M_Gunmetal']"
+  },
+  {
+   "name": "extrude/indices",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "extrude/smooth",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[False]"
+  },
+  {
+   "name": "extrude/mods",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[('BEVEL', 0.01, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)] vs [('BEVEL', 0.01, 3, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)]"
+  },
+  {
+   "name": "extrude/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00"
+  },
+  {
+   "name": "add_bevel/params",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "[('BEVEL', 0.015, 2, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)] vs [('BEVEL', 0.015, 2, 'ANGLE'), ('WEIGHTED_NORMAL', -1.0, -1, None)]"
+  },
+  {
+   "name": "add_bevel/angle",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  }
+ ]
+}

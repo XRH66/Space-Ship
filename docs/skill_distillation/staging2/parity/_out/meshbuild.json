@@ -1,0 +1,148 @@
+{
+ "script": "meshbuild",
+ "status": "pass",
+ "cases": 17,
+ "failed": 0,
+ "modes": {
+  "imported": 17
+ },
+ "seconds": 0.0,
+ "detail": [
+  {
+   "name": "collector/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 7,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 7 vs 7"
+  },
+  {
+   "name": "collector/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "faces 2 vs 2"
+  },
+  {
+   "name": "collector/count",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "(7, 2) vs (7, 2, 2)"
+  },
+  {
+   "name": "tri_cap/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 4,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 4 vs 4"
+  },
+  {
+   "name": "tri_cap/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 2,
+   "max_abs_diff": 0.0,
+   "detail": "faces 2 vs 2"
+  },
+  {
+   "name": "box/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "box/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "faces 6 vs 6"
+  },
+  {
+   "name": "box/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "box/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "faces 6 vs 6"
+  },
+  {
+   "name": "box/2/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "box/2/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "faces 6 vs 6"
+  },
+  {
+   "name": "box_local/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "box_local/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "faces 6 vs 6"
+  },
+  {
+   "name": "box_local/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "box_local/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "faces 6 vs 6"
+  },
+  {
+   "name": "box_local/2/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 1.0000000000287557e-06,
+   "detail": "max 1.000e-06 > 1.000e-05 8 vs 8"
+  },
+  {
+   "name": "box_local/2/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "faces 6 vs 6"
+  }
+ ]
+}

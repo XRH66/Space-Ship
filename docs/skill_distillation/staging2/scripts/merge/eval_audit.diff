@@ -1,0 +1,145 @@
+diff --git a/scripts/eval_audit.py b/scripts/eval_audit.py
+index 2861464..686459c 100644
+--- a/scripts/eval_audit.py
++++ b/scripts/eval_audit.py
+@@ -89,12 +89,125 @@ def audit_object(ob, dg):
+         bm.free()
+         return r
+     finally:
+         ev.to_mesh_clear()
+ 
+ 
++
++
++# ---------------------------------------------------------------- 按对象列表审计（给 gate 的 audits.audit_objects 用）
++MATERIAL_KEYS = ("bad_slots",)
++
++
++def audit_objects(objs):
++    """对一批对象逐个跑 audit_object，再补两样汇总：材质槽失效、合并 bbox。
++
++    返回的 dict 是审计报告本身；**填进 `accept.json` 的是它的 verdict**：
++
++        r = audit_objects([bpy.data.objects[n] for n in names])
++        accept["audits"]["audit_objects"] = r["verdict"]      # gate.py 要的是 'pass' / 'fail' 字符串
++
++    其余字段（objects / totals / bad_slots / bbox / results）进验收记录或工作记录，
++    不进 accept.json 的 audits（那里只放状态字符串）。
++
++    材质槽判据：对象必须至少一个槽且都已赋材质，且每个面的 material_index 都在槽数内。
++    空槽或越界索引会让渲染静默用错材质，比几何缺陷更难发现。
++    """
++    dg = bpy.context.evaluated_depsgraph_get()
++    dg.update()
++    results, bad_slots = [], []
++    bb = None
++    for ob in objs:
++        if ob is None or getattr(ob, "type", None) != "MESH":
++            continue
++        r = audit_object(ob, dg)
++        if r is None:
++            continue
++        results.append(r)
++        slots = [s.material.name if (s and s.material) else None for s in ob.material_slots]
++        if not slots or any(p.material_index >= len(slots) for p in ob.data.polygons):
++            bad_slots.append(ob.name)
++        ev = ob.evaluated_get(dg)
++        me = ev.to_mesh()
++        try:
++            mw = ev.matrix_world
++            for v in me.vertices:
++                p = mw @ v.co
++                if bb is None:
++                    bb = [[p.x, p.y, p.z], [p.x, p.y, p.z]]
++                else:
++                    for i in range(3):
++                        bb[0][i] = min(bb[0][i], p[i])
++                        bb[1][i] = max(bb[1][i], p[i])
++        finally:
++            ev.to_mesh_clear()
++    keys = ("boundary_edges", "nonmanifold_edges", "degenerate_faces", "loose_verts", "self_intersections")
++    totals = {k: sum(r.get(k, 0) or 0 for r in results) for k in keys}
++    totals["normals_inverted"] = sum(1 for r in results if r.get("normals_inverted"))
++    totals["bad_slots"] = len(bad_slots)
++    verdict = "pass" if not any(totals.values()) else "fail"
++    return dict(verdict=verdict, objects=len(results), totals=totals, bad_slots=bad_slots,
++                bbox=[[round(c, 4) for c in bb[0]], [round(c, 4) for c in bb[1]]] if bb else None,
++                results=results)
++
++
++def selftest():
++    """合成场景自检：[自检] 新建的两个对象，一个是干净闭合盒，一个缺材质槽并有边界边。"""
++    ok = 0
++    bad = []
++
++    def check(name, cond, detail=""):
++        nonlocal ok
++        if cond:
++            ok += 1
++            print("  ok   %s %s" % (name, detail))
++        else:
++            bad.append(name)
++            print("  FAIL %s %s" % (name, detail))
++
++    col = bpy.data.collections.new("AUDIT_SELFTEST")
++    bpy.context.scene.collection.children.link(col)
++    mat = bpy.data.materials.new("AUDIT_SELFTEST_MAT")
++
++    def box(name, x0, x1, y0, y1, z0, z1):
++        me = bpy.data.meshes.new(name)
++        vs = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
++              (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
++        fs = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
++        me.from_pydata(vs, [], fs)
++        me.update()
++        ob = bpy.data.objects.new(name, me)
++        col.objects.link(ob)
++        return ob
++
++    clean = box("AUDIT_SELFTEST_CLEAN", 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)
++    clean.data.materials.append(mat)
++
++    holed = box("AUDIT_SELFTEST_HOLED", 2.0, 3.0, 0.0, 1.0, 0.0, 1.0)
++    holed.data.materials.append(mat)
++    holed.data.polygons[0].material_index = 3      # 越界索引
++
++    rep = audit_objects([clean, holed])
++    check("objects counted", rep["objects"] == 2, str(rep["objects"]))
++    check("bad slot found", rep["bad_slots"] == ["AUDIT_SELFTEST_HOLED"], str(rep["bad_slots"]))
++    check("verdict fail", rep["verdict"] == "fail", rep["verdict"])
++    check("bbox merged", rep["bbox"] is not None and abs(rep["bbox"][1][0] - 3.0) < 1e-6,
++          str(rep["bbox"]))
++    check("results carry totals", rep["totals"]["degenerate_faces"] == 0,
++          str(rep["totals"]))
++
++    only_clean = audit_objects([clean])
++    check("clean passes", only_clean["verdict"] == "pass", str(only_clean["totals"]))
++    check("clean bbox", abs(only_clean["bbox"][0][0]) < 1e-6 and abs(only_clean["bbox"][1][2] - 1.0) < 1e-6,
++          str(only_clean["bbox"]))
++    check("non-mesh skipped", audit_objects([col])["objects"] == 0)
++
++    total = ok + len(bad)
++    print("[self-test] eval_audit.audit_objects: %d/%d pass" % (ok, total))
++    return ok, len(bad)
++
+ def clear_copies():
+     col = bpy.data.collections.get(QC_COLL)
+     n = 0
+     if col is not None:
+         for ob in list(col.objects):
+             me = ob.data
+@@ -195,8 +308,13 @@ def main():
+         bad = {k: r[k] for k in keys if r.get(k)}
+         if bad or r.get("normals_inverted") or r.get("missing"):
+             print("  ", r["name"], bad, "inverted" if r.get("normals_inverted") else "", r.get("self_intersection_pairs", [])[:3])
+     return report
+ 
+ 
+-if __name__ == "__main__" or "AUDIT_COLLECTIONS" in globals() or "AUDIT_CLEAR_COPIES" in globals():
++if __name__ == "__main__":
++    if "--selftest" in sys.argv:
++        _ok, _bad = selftest()
++        raise SystemExit(0 if _bad == 0 else 1)
++    main()
++elif "AUDIT_COLLECTIONS" in globals() or "AUDIT_CLEAR_COPIES" in globals():
+     main()

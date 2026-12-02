@@ -1,0 +1,147 @@
+{
+ "brief": "S2-B",
+ "scope": "9 staged scripts vs the project originals, imported read-only",
+ "modes": {
+  "imported": "original module imported and called",
+  "ast": "single function lifted out of a script that runs at import",
+  "copy": "inline logic copied verbatim into the test",
+  "spec": "documented value / property, not differential evidence"
+ },
+ "tolerances": {
+  "exact": "pure float64 both sides; any difference means rewritten arithmetic",
+  "1e-5": "one side passes coordinates through mathutils (single precision)",
+  "1e-6": "matrix frames built as mathutils Matrix on the original side",
+  "1e-9": "affine maps with equivalent but differently ordered operations"
+ },
+ "scripts": {
+  "boolops": {
+   "status": "pass",
+   "cases": 26,
+   "failed": 0,
+   "modes": {
+    "imported": 26
+   },
+   "seconds": 0.08
+  },
+  "build_bpy": {
+   "status": "pass",
+   "cases": 51,
+   "failed": 0,
+   "modes": {
+    "imported": 51
+   },
+   "seconds": 0.01
+  },
+  "detailgen": {
+   "status": "pass",
+   "cases": 75,
+   "failed": 0,
+   "modes": {
+    "imported": 75
+   },
+   "seconds": 0.03
+  },
+  "meshbuild": {
+   "status": "pass",
+   "cases": 17,
+   "failed": 0,
+   "modes": {
+    "imported": 17
+   },
+   "seconds": 0.0
+  },
+  "meshquery": {
+   "status": "pass",
+   "cases": 22,
+   "failed": 0,
+   "modes": {
+    "imported": 22
+   },
+   "seconds": 0.0
+  },
+  "poly2d": {
+   "status": "pass",
+   "cases": 71,
+   "failed": 0,
+   "modes": {
+    "imported": 71
+   },
+   "seconds": 0.0
+  },
+  "polyline": {
+   "status": "pass",
+   "cases": 67,
+   "failed": 0,
+   "modes": {
+    "imported": 67
+   },
+   "seconds": 0.0
+  },
+  "prims": {
+   "status": "pass",
+   "cases": 42,
+   "failed": 0,
+   "modes": {
+    "imported": 42
+   },
+   "seconds": 0.01
+  },
+  "refcalib": {
+   "status": "pass",
+   "cases": 154,
+   "failed": 0,
+   "modes": {
+    "imported": 134,
+    "ast": 10,
+    "spec": 4,
+    "copy": 6
+   },
+   "seconds": 0.07
+  },
+  "scanstruct": {
+   "status": "pass",
+   "cases": 178,
+   "failed": 0,
+   "modes": {
+    "copy": 74,
+    "ast": 60,
+    "imported": 39,
+    "spec": 5
+   },
+   "seconds": 0.21
+  },
+  "sectionkit": {
+   "status": "pass",
+   "cases": 380,
+   "failed": 0,
+   "modes": {
+    "imported": 379,
+    "spec": 1
+   },
+   "seconds": 0.0
+  }
+ },
+ "total_cases": 1083,
+ "total_failed": 0,
+ "axis_parity": {
+  "best": 213.0,
+  "iou": 0.967,
+  "expected": {
+   "best": 213.0,
+   "iou": 0.967
+  },
+  "source": "main agent measurement, reproduced inside the refcalib test"
+ },
+ "merge_selftest": {
+  "eval_audit": "8/8",
+  "silhouette_iou": "14/14"
+ },
+ "findings": [
+  "ship_kit.ear_clip double-covers concave loops when a reflex vertex sits exactly on a candidate ear edge (L-shape sums to 4.0 for a true area of 3.0). Kept bit-identical; ear_clip_exact is the corrected variant.",
+  "Two pixel scales for the same length in the project: analyze uses L/835, measure uses 1/(834/L). Each view is built from its own module constants; the mismatch is a real 0.12% scale difference, not a rounding artefact.",
+  "Top-view mirror axis: 214.5 (analyze, measure) vs 211.0 (curvature, corner check); measured optimum 213.0 at IoU 0.9670.",
+  "analyze.px_to_x_top returns abs(py - axis) * scale, dropping the side; refcalib keeps the sign and the test compares through abs().",
+  "measure.world_from_pixel(side) returns the normalised station t, not a world length; the test converts back with -L/2 + t*L.",
+  "The negative-X fold rule is inline inside a function that writes gate/assemblies.json; that case is a verbatim copy (mode=copy), not an import."
+ ]
+}

@@ -1,0 +1,19 @@
+SK2-legacy 名词自查（通用篇 = references/*.md，排除 case-*.md）
+预处理：先剔除形如 case-xxx.md 的交叉引用文件名，再按子串计数。
+复核对象：正式 references/ 的副本 + 本单 diffs/reference-code-index.md 的三处替换。
+
+| 名词 | 命中 |
+|---|---|
+| xiuxian | 0 |
+| 修仙 | 0 |
+| 叠板护臂 | 0 |
+| 鳞甲护臂 | 0 |
+| 金色护臂 | 0 |
+| 星舰 | 0 |
+| kit_tiles | 0 |
+| make_wadang | 0 |
+| default-workspace | 0 |
+| 舷 | 0 |
+| **合计** | **0** |
+
+本单只改 references/code-index.md 的自检表与 cold_check 那一行，其余通用篇未动。

@@ -1,0 +1,30 @@
+### old_cold_check  exit=0
+COLD_CHECK pass (47 files, pyflakes)
+下一步：重开 Blender，完整构建一次，才算验证。
+
+### new_cold_check  exit=1
+COLD_CHECK fail (47 files, pyflakes)
+  X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\neg\build_bpy.py:149: 从同目录模块 'poly2d' 导入的 'offset_path' 在 poly2d.py 顶层没有定义
+下一步：重开 Blender，完整构建一次，才算验证。
+
+### build_bpy_selftest  exit=1
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   box object 
+  ok   box verts/faces 8/6
+  ok   box material slots ['MAT_a']
+  ok   box all slot 0 
+  ok   box flat shaded 
+  ok   box bounds 
+  ok   slot reorder ['MAT_a', 'MAT_b']
+  ok   slot indices [0, 1]
+  ok   extrude verts 6
+  ok   extrude bevel <bpy_struct, BevelModifier("BEVEL") at 0x00000244B060EC88>
+  ok   extrude weighted normal 
+  ok   seal closes shell 6
+  ok   seal leaves no boundary 
+  ok   triangulator covers 7.000000
+  ok   triangulator spacing 
+  ok   matrix_from (2.0, 3.0, 4.0)
+  FAIL surface_patch runs ImportError: cannot import name 'offset_path' from 'poly2d' (X:\General-Project\Space-Ship\docs\skill_distillation\staging6\_work\neg\poly2d.py)
+[self-test] build_bpy: 16/17 pass
+[self-test] failing: surface_patch runs

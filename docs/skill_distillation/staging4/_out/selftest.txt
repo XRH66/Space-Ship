@@ -1,0 +1,28 @@
+SK1-fix-rework1 自检与回归日志
+
+### 1 gate.py --selftest（逻辑未改，只清头部注释与模板 / 假数据里的项目词）
+gate selftest ok：模板不过；填全过；模板原文 / 证据用原图 / id 重复 / 成环 / 先验当来源 / 支承不写交付 / 段数非整数 / count 非正 / 刚性跟形 / 硬表面两向曲线 / mixed 无说明 / 无主视图 / 根角色错 / detail 无去向 / 安装件挂根 各拦；原图换名 / 视图 id 重复 / 存疑不进歧义 各拦；未过目、照抄清单、单字符结论、改树后未重过、粗模用原图拦；IoU 不够、无逐件对照、空差异无依据、安装件漏对照、不像 / 缺失没进差异、差异待改、特写与参考同图、审计不全、对比图用原图、A 没过 各拦
+
+### 2 layered_material.py -- --selftest（B3 新增）
+SELFTEST metal_bare       ok  nodes=43  metallic=(1.00, 1.00)  roughness=(0.14, 0.62)
+SELFTEST metal_painted    ok  nodes=44  metallic=(0.00, 1.00)  roughness=(0.20, 0.72)
+SELFTEST metal_anodized   ok  nodes=39  metallic=(0.80, 1.00)  roughness=(0.34, 0.82)
+layered_material selftest ok：3 个金属预设建出节点树，金属度 / 粗糙度落在声明区间内
+
+### 3 全部 14 个预设的冒烟构建（回归：原有 11 个预设仍能建）
+KINDS=tile,ridge,bed,wood,lacquer,frame,plaster,stone,stone_dark,ground,moss,metal_bare,metal_painted,metal_anodized
+BUILD tile             nodes=42
+BUILD ridge            nodes=42
+BUILD bed              nodes=38
+BUILD wood             nodes=53
+BUILD lacquer          nodes=40
+BUILD frame            nodes=40
+BUILD plaster          nodes=42
+BUILD stone            nodes=115
+BUILD stone_dark       nodes=111
+BUILD ground           nodes=39
+BUILD moss             nodes=12
+BUILD metal_bare       nodes=43
+BUILD metal_painted    nodes=44
+BUILD metal_anodized   nodes=39
+SMOKE OK

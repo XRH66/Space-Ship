@@ -1,0 +1,85 @@
+{
+ "script": "maskrender",
+ "status": "pass",
+ "save_guard_tripped": 0,
+ "cases": 9,
+ "failed": 0,
+ "modes": {
+  "imported": 9
+ },
+ "seconds": 0.92,
+ "detail": [
+  {
+   "name": "mask/side/alpha",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "iou=1.000000 area 4957/4957"
+  },
+  {
+   "name": "mask/top/alpha",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "iou=1.000000 area 5181/5181"
+  },
+  {
+   "name": "mask/front/alpha",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "iou=1.000000 area 2122/2122"
+  },
+  {
+   "name": "points/nose_tip",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'Y': -5.0, 'Z': 0.0, 'X': 0.0}, {'X': 0.0, 'Y': -5.0, 'Z': 0.0})"
+  },
+  {
+   "name": "points/canopy_front",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'Y': -2.5, 'Z': 1.0}, {'X': None, 'Y': -2.5, 'Z': 1.0})"
+  },
+  {
+   "name": "points/ring_center",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'Y': 0.0, 'X': 0.0, 'Z': 0.0}, {'X': 0.0, 'Y': 0.0, 'Z': 0.0})"
+  },
+  {
+   "name": "points/nozzle_face",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'Y': 7.0, 'Z': 0.0}, {'X': None, 'Y': 7.0, 'Z': 0.0})"
+  },
+  {
+   "name": "points/side_armor_edge",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'X': 3.5}, {'X': 3.5, 'Y': None, 'Z': None})"
+  },
+  {
+   "name": "points/pod_front",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "({'Y': -3.5, 'Z': -1.0}, {'X': None, 'Y': -3.5, 'Z': -1.0})"
+  }
+ ]
+}

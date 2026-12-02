@@ -1,0 +1,95 @@
+{
+ "script": "detail_decal",
+ "status": "pass",
+ "save_guard_tripped": 0,
+ "cases": 10,
+ "failed": 0,
+ "modes": {
+  "ast": 7,
+  "copy": 2,
+  "spec": 1
+ },
+ "seconds": 0.1,
+ "detail": [
+  {
+   "name": "text/tracked",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "differing pixels=0"
+  },
+  {
+   "name": "text/fitted/left",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "differing pixels=0"
+  },
+  {
+   "name": "text/fitted/center",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "differing pixels=0"
+  },
+  {
+   "name": "text/fitted/right",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "differing pixels=0"
+  },
+  {
+   "name": "chevron/pixels",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "differing pixels=0"
+  },
+  {
+   "name": "hazard/field",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 28800,
+   "max_abs_diff": 5.960464477539063e-08,
+   "detail": "max 5.960e-08 > 1.000e-06 "
+  },
+  {
+   "name": "barcode/pixels",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "differing pixels=0"
+  },
+  {
+   "name": "logo/one-side",
+   "mode": "spec",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "preview/pixels",
+   "mode": "copy",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "emissive/pixels",
+   "mode": "ast",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "max diff 0"
+  }
+ ]
+}

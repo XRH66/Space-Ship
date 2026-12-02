@@ -1,0 +1,348 @@
+{
+ "script": "prims",
+ "status": "pass",
+ "cases": 42,
+ "failed": 0,
+ "modes": {
+  "imported": 42
+ },
+ "seconds": 0.01,
+ "detail": [
+  {
+   "name": "prism_x/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6"
+  },
+  {
+   "name": "prism_x/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 5,
+   "max_abs_diff": 0.0,
+   "detail": "5 vs 5"
+  },
+  {
+   "name": "prism_y/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6"
+  },
+  {
+   "name": "prism_y/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 5,
+   "max_abs_diff": 0.0,
+   "detail": "5 vs 5"
+  },
+  {
+   "name": "prism_z/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 6 vs 6"
+  },
+  {
+   "name": "prism_z/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 5,
+   "max_abs_diff": 0.0,
+   "detail": "5 vs 5"
+  },
+  {
+   "name": "prism_x/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "prism_x/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "prism_y/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "prism_y/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "prism_z/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "prism_z/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "prism_x/2/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 12 vs 12"
+  },
+  {
+   "name": "prism_x/2/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "14 vs 14"
+  },
+  {
+   "name": "prism_y/2/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 12 vs 12"
+  },
+  {
+   "name": "prism_y/2/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "14 vs 14"
+  },
+  {
+   "name": "prism_z/2/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 12,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 12 vs 12"
+  },
+  {
+   "name": "prism_z/2/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 14,
+   "max_abs_diff": 0.0,
+   "detail": "14 vs 14"
+  },
+  {
+   "name": "prism_x/3/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "prism_x/3/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "prism_y/3/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "prism_y/3/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "prism_z/3/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 8 vs 8"
+  },
+  {
+   "name": "prism_z/3/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "plate_holes/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 16 vs 16"
+  },
+  {
+   "name": "plate_holes/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 24,
+   "max_abs_diff": 0.0,
+   "detail": "24 vs 24"
+  },
+  {
+   "name": "plate_holes/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 24,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 24 vs 24"
+  },
+  {
+   "name": "plate_holes/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 40,
+   "max_abs_diff": 0.0,
+   "detail": "40 vs 40"
+  },
+  {
+   "name": "plate_holes/2/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-06 8 vs 8"
+  },
+  {
+   "name": "plate_holes/2/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "lathe_open/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 16,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 16 vs 16"
+  },
+  {
+   "name": "lathe_open/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 10,
+   "max_abs_diff": 0.0,
+   "detail": "10 vs 10"
+  },
+  {
+   "name": "lathe_open/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 24,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 0.000e+00 24 vs 24"
+  },
+  {
+   "name": "lathe_open/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 18,
+   "max_abs_diff": 0.0,
+   "detail": "18 vs 18"
+  },
+  {
+   "name": "revolve_closed/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 64 vs 64"
+  },
+  {
+   "name": "revolve_closed/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "64 vs 64"
+  },
+  {
+   "name": "revolve_closed/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 64 vs 64"
+  },
+  {
+   "name": "revolve_closed/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "64 vs 64"
+  },
+  {
+   "name": "ring_plate/0/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 64 vs 64"
+  },
+  {
+   "name": "ring_plate/0/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 64,
+   "max_abs_diff": 0.0,
+   "detail": "64 vs 64"
+  },
+  {
+   "name": "ring_plate/1/verts",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 0.0,
+   "detail": "max 0.000e+00 > 1.000e-05 48 vs 48"
+  },
+  {
+   "name": "ring_plate/1/faces",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 48,
+   "max_abs_diff": 0.0,
+   "detail": "48 vs 48"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "script": "boolops",
+ "status": "pass",
+ "cases": 26,
+ "failed": 0,
+ "modes": {
+  "imported": 26
+ },
+ "seconds": 0.08,
+ "detail": [
+  {
+   "name": "union/volume",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "4.00000000 vs 4.00000000"
+  },
+  {
+   "name": "union/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 20,
+   "max_abs_diff": 0.0,
+   "detail": "20 vs 20"
+  },
+  {
+   "name": "union/closed",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "union/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 24,
+   "max_abs_diff": 0.0,
+   "detail": "24 vs 24 verts"
+  },
+  {
+   "name": "cut/volume",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "1.00000000 vs 1.00000000"
+  },
+  {
+   "name": "cut/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "cut/closed",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "cut/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8 verts"
+  },
+  {
+   "name": "cut/removed_cutter",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": ""
+  },
+  {
+   "name": "intersect/volume",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "1.00000000 vs 1.00000000"
+  },
+  {
+   "name": "intersect/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "intersect/closed",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "intersect/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8 verts"
+  },
+  {
+   "name": "chamfer_plane_seq/volume",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0.18750001 vs 0.18750001"
+  },
+  {
+   "name": "chamfer_plane_seq/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "chamfer_plane_seq/closed",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "chamfer_plane_seq/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8 verts"
+  },
+  {
+   "name": "polytope/volume",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0.25000000 vs 0.25000000"
+  },
+  {
+   "name": "polytope/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "polytope/closed",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "polytope/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 8,
+   "max_abs_diff": 0.0,
+   "detail": "8 vs 8 verts"
+  },
+  {
+   "name": "silhouette_clip/volume",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0.50000000 vs 0.50000000"
+  },
+  {
+   "name": "silhouette_clip/polys",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 6,
+   "max_abs_diff": 0.0,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "silhouette_clip/closed",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "silhouette_clip/coords",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 9,
+   "max_abs_diff": 0.0,
+   "detail": "9 vs 9 verts"
+  },
+  {
+   "name": "clip/lost_corner",
+   "mode": "imported",
+   "status": "pass",
+   "compared": 1,
+   "max_abs_diff": 0.0,
+   "detail": "0.5000"
+  }
+ ]
+}

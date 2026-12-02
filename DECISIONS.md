@@ -4,6 +4,25 @@
 
 ---
 
+## D053 · SK2-fix 验收：主控直接修正 7 处文字，不另开返工轮
+
+- 时间：2026-12-01 05:06
+- 问题：SK2-fix 交卷后，主控独立复测发现：
+  ① `blender-api` #29 的失效条件写「`--python-expr` 不走这个开关」，实测它受这个开关控制；
+  ② `code-index` 写「Blender 侧设 `PYTHONDONTWRITEBYTECODE=1` 同理」，实测 Blender 默认不读系统环境变量，照样写 `.pyc`；
+  ③ 履带闭合链指向 `arrange.march`，它是沿方向场推进，不按弧长；
+  ④ 材质反例说回转会让「朝上褪色」滑走，但绕竖轴回转时世界 z 不变；
+  ⑤ 自检表漏了 `rigcheck_selftest.py`；
+  ⑥ math-form 改写成「几乎重合」，是过度表述；
+  ⑦ 还剩 16 处无头命令示例没带 `--python-exit-code 1`。
+- 选项：A 写 rework 单派回 DeepSeek；B 主控在合并时直接修正，并留痕。
+- 选择：**B**。
+- 理由：都是文字层面的纠错，依据全是主控自己的实测读数（退出码探针 9 种跑法、`__pycache__` 三种跑法、闭合环 46 件首尾缝等于节距）；不涉及新代码和新规则，再开一轮返工的成本大于收益。
+- 影响：
+  - `blender-api` 新增 #30（Blender 不读系统环境变量；只想不写缓存时用 `--python-expr "import sys; sys.dont_write_bytecode=True"`）。
+  - 正式 skill 两份副本已同步，备份为 `skill_backups/*_202612010501`。
+  - 另发现一处历史遗留：`meshbuild.__all__` 列了 8 个已搬到 `prims.py` 的名字，`poly2d.__all__` 列了 `offset_path`（实际在 `polyline.py`），`from meshbuild import *` 会报错。`cold_check` 能抓到；本轮没有修，留作下一单。
+
 ## D052 · 左舷文字翻正、4K 左舷成片保留加注、20s 动画归属（老大 2026-11-30 拍板）
 
 - 时间：2026-11-30（收官审计 Q1/Q2 答复）

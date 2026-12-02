@@ -1,0 +1,63 @@
+## 1 六个场景的模块能否真的 import / 运行
+$ python -c "import user_star, user_lazy, user_optional; print(...)"
+exit=0  stdout=1 42 None
+
+## 2 cold_check 对每个场景文件的判定（mode=pyflakes，notes=1）
+| 场景 | 文件 | 同目录核对条数 | 报的名字 | 判定 | 期望 |
+|---|---|---|---|---|---|
+| A 星号转出口 | `user_star.py` | 0 | - | pass | pass |
+| B __getattr__ | `user_lazy.py` | 0 | - | pass | pass |
+| C 可选导入 | `user_optional.py` | 0 | - | pass | pass |
+| C' 只捕 ValueError | `user_optional_bad.py` | 1 | newer2 | fail | fail |
+| D 别名里有断的 | `user_alias.py` | 1 | missing | fail | fail |
+| E 普通转出口 | `user_reexp.py` | 0 | - | pass | pass |
+| F 相对 import | `user_rel.py` | 0 | - | skip | skip |
+
+## 3 正式 scripts 完整副本 + 本单全部改动
+COLD_CHECK pass (47 files, pyflakes), notes=0
+
+## 4 正式目录（未改）对照
+COLD_CHECK fail (47 files, pyflakes)
+同目录核对命中 10 条（原来那 10 条：meshbuild 8 + poly2d 1 + build_bpy 1）
+pyflakes 另给的 undefined name 行 9 条，合计 19 行
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\build_bpy.py:149: 从同目录模块 'poly2d' 导入的 'offset_path' 在 poly2d.py 顶层没有定义
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism_x'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism_y'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'prism_z'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'plate_holes'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'lathe_open'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'revolve_closed'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py: __all__ 列了 'ring_plate'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\poly2d.py: __all__ 列了 'offset_path'，但本模块顶层没有定义它
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism_x' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism_y' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'prism_z' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'plate_holes' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'lathe_open' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'revolve_closed' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\meshbuild.py:32:1: undefined name 'ring_plate' in __all__
+  X:\Document\deepseek-harness\skills\blender-reference-modeling\scripts\poly2d.py:29:1: undefined name 'offset_path' in __all__
+
+## 5 --selftest 输出（exit=0）
+ok   pyflakes 优先：干净模块通过 []
+  ok   pyflakes 优先：__all__ 里的幽灵名被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_rc_8_c4i\\bad_all.py: __all__ 列了 'ghost'，但本模块顶层没有定义它"]
+  ok   pyflakes 优先：函数体内的 import 断链被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_rc_8_c4i\\bad_import.py:2: 从同目录模块 'sib_good' 导入的 'nope' 在 sib_good.py 顶层没有定义"]
+  ok   pyflakes 优先：A 星号转出口不报 []
+  ok   pyflakes 优先：B __getattr__ 不报 []
+  ok   pyflakes 优先：C 可选导入（捕 ImportError）不报 []
+  ok   pyflakes 优先：C' 只捕 ValueError 仍报 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_rc_8_c4i\\opt_bad.py:2: 从同目录模块 'base' 导入的 'newer2' 在 base.py 顶层没有定义"]
+  ok   pyflakes 优先：E 普通转出口不报 []
+  ok   pyflakes 优先：pyflakes 的 star 提示只算注意、不算 fail ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_rc_8_c4i\\star.py:1:1: 'from base import *' used; unable to detect undefined names"]
+  (mode=pyflakes, notes=1)
+  ok   强制 AST 后备：干净模块通过 []
+  ok   强制 AST 后备：__all__ 里的幽灵名被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_rc_8_c4i\\bad_all.py: __all__ 列了 'ghost'，但本模块顶层没有定义它"]
+  ok   强制 AST 后备：函数体内的 import 断链被拦 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_rc_8_c4i\\bad_import.py:2: 从同目录模块 'sib_good' 导入的 'nope' 在 sib_good.py 顶层没有定义"]
+  ok   强制 AST 后备：A 星号转出口不报 []
+  ok   强制 AST 后备：B __getattr__ 不报 []
+  ok   强制 AST 后备：C 可选导入（捕 ImportError）不报 []
+  ok   强制 AST 后备：C' 只捕 ValueError 仍报 ["C:\\Users\\13179\\AppData\\Local\\Temp\\cold_check_rc_8_c4i\\opt_bad.py:2: 从同目录模块 'base' 导入的 'newer2' 在 base.py 顶层没有定义"]
+  ok   强制 AST 后备：E 普通转出口不报 []
+  (mode=ast, notes=0)
+[self-test] cold_check: 17/17 pass

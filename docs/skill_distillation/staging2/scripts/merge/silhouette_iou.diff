@@ -1,0 +1,248 @@
+diff --git a/scripts/silhouette_iou.py b/scripts/silhouette_iou.py
+index 1e2a18a..b4974ad 100644
+--- a/scripts/silhouette_iou.py
++++ b/scripts/silhouette_iou.py
+@@ -17,12 +17,13 @@ A = 渲染，B = 参考（或改动前的渲染）。
+ 输出（stdout 一行 JSON，可选写文件）：iou、a_only / b_only（占并集的比例）、
+ worst_cols / worst_rows（按该列 / 行不一致像素占并集高度 / 宽度的比例排序）、两张图的外框与宽高比。
+ 叠加图：白 = 都有，红 = 只有 A，蓝 = 只有 B。
+ """
+ import argparse
+ import json
++import os
+ import sys
+ 
+ import numpy as np
+ from PIL import Image
+ 
+ 
+@@ -83,12 +84,204 @@ def bbox(m):
+ def crop_resize(m, bb, size):
+     x0, y0, x1, y1 = bb
+     im = Image.fromarray((m[y0:y1, x0:x1] * 255).astype(np.uint8))
+     return np.asarray(im.resize(size, Image.NEAREST)) > 127
+ 
+ 
++
++# ---------------------------------------------------------------- 特征点（同机位几何对位用）
++def extremes(m):
++    """掩膜的四极与最宽列：`{left, right, top, bottom, widest}`，坐标 [x, y]。
++
++    每极给该行 / 列的**中点**而不是某个角——尖端、端面这类读数取的就是中点。
++    最宽列给半宽（像素），对应「最宽处的一半」这种口径。
++    空掩膜返回 None。
++    """
++    ys, xs = np.nonzero(m)
++    if len(xs) == 0:
++        return None
++    x0, x1 = int(xs.min()), int(xs.max())
++    y0, y1 = int(ys.min()), int(ys.max())
++    # 最宽列：按列计数取最大；并列取最左
++    counts = m.sum(axis=0)
++    wx = int(np.argmax(counts))
++    wcol = np.nonzero(m[:, wx])[0]
++    # 最左列 / 最右列上，该列前景的上下界中点
++    lcol = np.nonzero(m[:, x0])[0]
++    rcol = np.nonzero(m[:, x1])[0]
++    trow = np.nonzero(m[y0, :])[0]
++    brow = np.nonzero(m[y1, :])[0]
++    return dict(
++        left=dict(x=x0, y=float((lcol.min() + lcol.max()) / 2.0)),
++        right=dict(x=x1, y=float((rcol.min() + rcol.max()) / 2.0)),
++        top=dict(x=float((trow.min() + trow.max()) / 2.0), y=y0),
++        bottom=dict(x=float((brow.min() + brow.max()) / 2.0), y=y1),
++        widest=dict(x=wx, half=float(max(1, int(counts[wx])) / 2.0),
++                    y0=int(wcol.min()), y1=int(wcol.max())),
++    )
++
++
++def largest_component(m):
++    """8 邻接的最大连通块（掩膜），用于「画面里最深的那块形状」。"""
++    h, w = m.shape
++    seen = np.zeros_like(m, dtype=bool)
++    best = np.zeros_like(m, dtype=bool)
++    best_n = 0
++    ys, xs = np.nonzero(m)
++    for y0, x0 in zip(ys.tolist(), xs.tolist()):
++        if seen[y0, x0]:
++            continue
++        stack = [(y0, x0)]
++        seen[y0, x0] = True
++        pts = []
++        while stack:
++            y, x = stack.pop()
++            pts.append((y, x))
++            for dy in (-1, 0, 1):
++                for dx in (-1, 0, 1):
++                    if dy == 0 and dx == 0:
++                        continue
++                    yy, xx = y + dy, x + dx
++                    if 0 <= yy < h and 0 <= xx < w and m[yy, xx] and not seen[yy, xx]:
++                        seen[yy, xx] = True
++                        stack.append((yy, xx))
++        if len(pts) > best_n:
++            best_n = len(pts)
++            best = np.zeros_like(m, dtype=bool)
++            for y, x in pts:
++                best[y, x] = True
++    return best
++
++
++def dark_blob(source, roi=None, v_max=115, s_max=150):
++    """画面里最深的低饱和块（玻璃、暗腔、深色盖板）的位置。
++
++    `source` 可以是路径、PIL 图或 HxWx3 数组；`roi=(x0, y0, x1, y1)` 只在框内找。
++    返回 `{bbox:[x0,y0,x1,y1], center:[cx,cy], area:n}`（坐标是整图坐标），没有则 None。
++
++    判据是 V < v_max 且 S < s_max：只压暗、不着色的区域。别用它推语义
++    （「这块暗的是驾驶舱里的人」这类结论就是把像素当语义）。
++    """
++    if isinstance(source, str):
++        im = Image.open(source).convert("RGB")
++    elif isinstance(source, Image.Image):
++        im = source.convert("RGB")
++    else:
++        a = np.asarray(source)
++        if a.ndim != 3 or a.shape[2] < 3:
++            raise ValueError("dark_blob 需要 RGB 图")
++        im = Image.fromarray(a[:, :, :3].astype(np.uint8), "RGB")
++    hsv = np.asarray(im.convert("HSV"))
++    v = hsv[..., 2]
++    s = hsv[..., 1]
++    m = (v < v_max) & (s < s_max)
++    if roi is not None:
++        x0, y0, x1, y1 = [int(c) for c in roi]
++        sub = np.zeros_like(m)
++        sub[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = m[max(0, y0):max(0, y1), max(0, x0):max(0, x1)]
++        m = sub            # 保持整图坐标，返回值不用再加偏移
++    comp = largest_component(m)
++    ys, xs = np.nonzero(comp)
++    if len(xs) == 0:
++        return None
++    bx0, bx1 = int(xs.min()), int(xs.max()) + 1
++    by0, by1 = int(ys.min()), int(ys.max()) + 1
++    return dict(bbox=[bx0, by0, bx1, by1],
++                center=[(bx0 + bx1) / 2.0, (by0 + by1) / 2.0], area=int(len(xs)))
++
++
++def g2_compare(ref, model, tol):
++    """按特征点比参考与模型：每个点给逐轴 delta、欧氏距离、是否 ≤ tol。
++
++    `ref` / `model` 都是 `{点名: {轴: 值}}`（轴名自定，如 X / Y / Z）。
++    只比两边都有的轴；缺一个轴就只算有的那些。返回 `{verdict, rows, worst}`。
++    """
++    rows = {}
++    worst = 0.0
++    for name, rv in ref.items():
++        mv = model.get(name) or {}
++        axes = {}
++        for ax, rval in rv.items():
++            mval = mv.get(ax)
++            if rval is None or mval is None:
++                continue
++            axes[ax] = round(float(mval) - float(rval), 3)
++        d = None
++        if axes:
++            d = round(float(np.sqrt(sum(v * v for v in axes.values()))), 3)
++            worst = max(worst, d)
++        rows[name] = dict(ref=rv, model=mv, delta=axes, dist=d, pass_=(d is not None and d <= tol))
++    ok = bool(rows) and all(r["pass_"] for r in rows.values())
++    return dict(verdict="pass" if ok else "fail", tolerance=tol, worst=round(worst, 3), rows=rows)
++
++
++def selftest():
++    """合成数据自检：[自检] 四极 / 最大暗块 / 特征点比对 / IoU 仍然成立。"""
++    import tempfile
++    ok, bad = 0, []
++
++    def check(name, cond, detail=""):
++        nonlocal ok
++        if cond:
++            ok += 1
++            print("  ok   %s %s" % (name, detail))
++        else:
++            bad.append(name)
++            print("  FAIL %s %s" % (name, detail))
++
++    m = np.zeros((20, 30), dtype=bool)
++    m[4:16, 2:12] = True          # 左块
++    m[6:10, 18:22] = True         # 右侧小尾巴
++    e = extremes(m)
++    check("extremes left", e["left"]["x"] == 2 and abs(e["left"]["y"] - 9.5) < 1e-9, str(e["left"]))
++    check("extremes right", e["right"]["x"] == 21 and abs(e["right"]["y"] - 7.5) < 1e-9, str(e["right"]))
++    check("extremes widest", e["widest"]["x"] == 2 and abs(e["widest"]["half"] - 6.0) < 1e-9,
++          str(e["widest"]))
++    check("extremes empty", extremes(np.zeros((4, 4), dtype=bool)) is None)
++
++    mm = np.zeros((10, 10), dtype=bool)
++    mm[1:3, 1:3] = True
++    mm[5:9, 5:9] = True
++    lc = largest_component(mm)
++    check("largest component", int(lc.sum()) == 16, str(int(lc.sum())))
++
++    img = np.full((40, 40, 3), 200, dtype=np.uint8)
++    img[10:20, 5:15] = (20, 20, 22)      # 大暗块
++    img[30:33, 30:33] = (30, 30, 30)     # 小暗块
++    b = dark_blob(img)
++    check("dark blob biggest", b is not None and b["bbox"] == [5, 10, 15, 20], str(b))
++    check("dark blob center", abs(b["center"][0] - 10.0) < 1e-9 and abs(b["center"][1] - 15.0) < 1e-9)
++    b2 = dark_blob(img, roi=(25, 25, 40, 40))
++    check("dark blob roi", b2 is not None and b2["bbox"] == [30, 30, 33, 33], str(b2))
++    check("dark blob none", dark_blob(np.full((8, 8, 3), 220, dtype=np.uint8)) is None)
++
++    g = g2_compare({"a": {"X": 0.0, "Y": 0.0}, "b": {"X": 5.0}},
++                   {"a": {"X": 0.1, "Y": -0.2}, "b": {"X": 5.5}}, 0.5)
++    check("g2 pass", g["verdict"] == "pass", str(g["worst"]))
++    check("g2 rows", abs(g["rows"]["a"]["dist"] - 0.224) < 1e-3, str(g["rows"]["a"]))
++    g2 = g2_compare({"a": {"X": 0.0}}, {"a": {"X": 1.0}}, 0.5)
++    check("g2 fail", g2["verdict"] == "fail" and g2["rows"]["a"]["dist"] == 1.0)
++
++    tmp = tempfile.mkdtemp(prefix="iou_selftest_")
++    a_path = os.path.join(tmp, "a.png")
++    b_path = os.path.join(tmp, "b.png")
++    a = np.zeros((40, 40, 3), dtype=np.uint8)
++    bb = a.copy()
++    a[5:35, 5:35] = (255, 255, 255)
++    bb[5:35, 5:35] = (255, 255, 255)
++    bb[5:15, 5:15] = (0, 0, 0)          # B 缺一角
++    Image.fromarray(a).save(a_path)
++    Image.fromarray(bb).save(b_path)
++    r = compare(a_path, b_path)
++    check("compare iou", 0.0 < r["iou"] < 1.0, str(r["iou"]))
++    check("compare split", abs(r["a_only"] + r["b_only"] + r["iou"] - 1.0) < 1e-3,
++          str((r["a_only"], r["b_only"], r["iou"])))
++
++    print("[self-test] silhouette_iou features: %d/%d pass" % (ok, ok + len(bad)))
++    return ok, len(bad)
++
+ def compare(a_path, b_path, align="none", fill=False, th=0.12, out=None, top=5):
+     a, sa = mask_of(a_path, th)
+     b, sb = mask_of(b_path, th)
+     if fill:
+         a, b = fill_holes(a), fill_holes(b)
+     ba, bb_ = bbox(a), bbox(b)
+@@ -123,12 +316,15 @@ def compare(a_path, b_path, align="none", fill=False, th=0.12, out=None, top=5):
+         Image.fromarray(ov).save(out)
+         res["overlay"] = out
+     return res
+ 
+ 
+ def main(argv):
++    if "--selftest" in argv:
++        _ok, _bad = selftest()
++        return 0 if _bad == 0 else 1
+     try:
+         sys.stdout.reconfigure(encoding="utf-8")
+     except Exception:
+         pass
+     p = argparse.ArgumentParser()
+     p.add_argument("a")
+@@ -144,7 +340,7 @@ def main(argv):
+         with open(o.json, "w", encoding="utf-8") as f:
+             json.dump(r, f, ensure_ascii=False, indent=1)
+     print(json.dumps(r, ensure_ascii=False))
+ 
+ 
+ if __name__ == "__main__":
+-    main(sys.argv[1:])
++    raise SystemExit(main(sys.argv[1:]) or 0)

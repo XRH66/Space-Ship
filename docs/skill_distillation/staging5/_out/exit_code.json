@@ -1,0 +1,51 @@
+{
+ "blender": "blender.exe",
+ "rows": [
+  {
+   "case": "exception_no_flag",
+   "flags": "(none)",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "saw_traceback": true,
+   "tail": "Blender quit"
+  },
+  {
+   "case": "exception_flag_before",
+   "flags": "--python-exit-code 1 --python <script>",
+   "exit": 1,
+   "expected": 1,
+   "ok": true,
+   "saw_traceback": true,
+   "tail": "Blender quit"
+  },
+  {
+   "case": "exception_flag_before_7",
+   "flags": "--python-exit-code 7 --python <script>",
+   "exit": 7,
+   "expected": 7,
+   "ok": true,
+   "saw_traceback": true,
+   "tail": "Blender quit"
+  },
+  {
+   "case": "exception_flag_after",
+   "flags": "--python <script> --python-exit-code 1",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "saw_traceback": true,
+   "tail": "Blender quit"
+  },
+  {
+   "case": "clean_flag_before",
+   "flags": "--python-exit-code 1 --python <script>",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "saw_traceback": false,
+   "tail": "Blender quit"
+  }
+ ],
+ "conclusion": "脚本异常时默认退出码仍是 0；--python-exit-code N 必须写在 --python 之前，写在后面不生效（仍退出 0）"
+}
