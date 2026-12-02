@@ -1,0 +1,11 @@
+### primitives_selftest.py（不加 --quick）  exit=0
+   profilefit selftest ok：双视图 a / b 最大相对误差 0.43% / 0.96%（剪影残差 0.27 px）；直管残差 13.82 px（52 倍）；单视图 a 0.43%
+   scene ok {'instances': 64, 'stations': 41, 'polys': 154, 'drop': 19.0}
+### roofkit.py --selftest  exit=0
+   roofkit selftest ok：Frame（90° / 135°）、真转角三档 sag 单调 [1392, 678, 202]、椽扇单调且净距 ≥ 门槛、刀锋族两档
+### cold_check.py scripts  exit=0
+   COLD_CHECK pass (47 files, pyflakes)
+   下一步：重开 Blender，完整构建一次，才算验证。
+### cold_check.py --selftest  exit=0
+     (mode=ast, notes=0)
+   [self-test] cold_check: 17/17 pass

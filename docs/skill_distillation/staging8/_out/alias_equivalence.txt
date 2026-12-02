@@ -1,0 +1,48 @@
+{
+ "cases": [
+  {
+   "case": "true sag=1.0",
+   "polys_equal": true,
+   "detail": "4830 个多边形逐元素相等",
+   "summary_equal": true
+  },
+  {
+   "case": "true sag=0.4",
+   "polys_equal": true,
+   "detail": "4830 个多边形逐元素相等",
+   "summary_equal": true
+  },
+  {
+   "case": "true sag=0.0",
+   "polys_equal": true,
+   "detail": "4830 个多边形逐元素相等",
+   "summary_equal": true
+  },
+  {
+   "case": "blade axis_beam=False",
+   "polys_equal": true,
+   "detail": "1188 个多边形逐元素相等",
+   "summary_equal": true
+  },
+  {
+   "case": "blade axis_beam=True",
+   "polys_equal": true,
+   "detail": "1712 个多边形逐元素相等",
+   "summary_equal": true
+  }
+ ],
+ "alias": {
+  "hasattr_E1": true,
+  "hasattr_E1th": true,
+  "hasattr_e1_items": true,
+  "hasattr_midaxis": true,
+  "E1_array_equal": true,
+  "E1th_array_equal": true,
+  "e1_items_func_same": true,
+  "items_equal": true,
+  "items_count": 84,
+  "E1_setter_ok": true,
+  "E1_getter_follows": true
+ },
+ "all_ok": true
+}

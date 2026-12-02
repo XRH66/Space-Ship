@@ -1,0 +1,13 @@
+roofkit.py --selftest：改名前 vs 改名后（cwd 都是正式 scripts 目录，preview 从那里取）
+正式版 exit=0，改动版 exit=0
+输出行数：1 vs 1
+逐行一致：True
+
+--- 正式版输出 ---
+roofkit selftest ok：Frame（90° / 135°）、真转角三档 sag 单调 [1392, 678, 202]、椽扇单调且净距 ≥ 门槛、刀锋族两档
+
+--- 改动版输出 ---
+roofkit selftest ok：Frame（90° / 135°）、真转角三档 sag 单调 [1392, 678, 202]、椽扇单调且净距 ≥ 门槛、刀锋族两档
+
+--- 统一 diff ---
+(无差异)
