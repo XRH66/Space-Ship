@@ -1,0 +1,16 @@
+{
+ "build_exit": 0,
+ "build_line": "BUILD_OK objects=5 pivots=2 rig=pass",
+ "objects": [
+  "OBJ HANDLE MESH loc=0.0000,0.0000,0.0000 dims=0.0800,0.0300,0.1200 parent=PIV_HANDLE",
+  "OBJ LID MESH loc=0.0000,0.0000,0.0000 dims=0.6000,0.4000,0.0600 parent=PIV_LID",
+  "OBJ PIV_HANDLE EMPTY loc=0.2500,0.0000,0.6200 dims=0.0000,0.0000,0.0000 parent=PIV_LID",
+  "OBJ PIV_LID EMPTY loc=0.0000,0.0000,0.5600 dims=0.0000,0.0000,0.0000 parent=ROOT",
+  "OBJ ROOT EMPTY loc=0.0000,0.0000,0.0000 dims=0.0000,0.0000,0.0000 parent=None"
+ ],
+ "pivot_loc_matches_spec_m": true,
+ "neg_missing_field": 1,
+ "neg_bad_parent": 1,
+ "neg_wrong_attach": 1,
+ "skill_dir_new_files": 0
+}

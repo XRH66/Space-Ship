@@ -1,0 +1,28 @@
+项目骨架实测（SK4-fix-rework1）
+骨架来源：X:\General-Project\Space-Ship\docs\skill_distillation\staging9\scripts\examples\project_skeleton
+
+## 正例：冷启动
+    exit=0
+    BUILD_OK objects=5 pivots=2 rig=pass
+    OBJ HANDLE MESH loc=0.0000,0.0000,0.0000 dims=0.0800,0.0300,0.1200 parent=PIV_HANDLE
+    OBJ LID MESH loc=0.0000,0.0000,0.0000 dims=0.6000,0.4000,0.0600 parent=PIV_LID
+    OBJ PIV_HANDLE EMPTY loc=0.2500,0.0000,0.6200 dims=0.0000,0.0000,0.0000 parent=PIV_LID
+    OBJ PIV_LID EMPTY loc=0.0000,0.0000,0.5600 dims=0.0000,0.0000,0.0000 parent=ROOT
+    OBJ ROOT EMPTY loc=0.0000,0.0000,0.0000 dims=0.0000,0.0000,0.0000 parent=None
+
+## 枢轴位置 vs spec（spec 是 mm，场景应是 mm/1000）
+    PIV_LID      spec/1000=(0.0, 0.0, 0.56)  场景=(0.0, 0.0, 0.56)
+    PIV_HANDLE   spec/1000=(0.25, 0.0, 0.62)  场景=(0.25, 0.0, 0.62)
+    全等：True
+
+## 反例 1：删掉 PIVOTS
+    exit=1（要求非 0）  spec 缺字段：PIVOTS（对照 README 补齐）
+
+## 反例 2：父级名写错
+    exit=1（要求非 0）  assert p["parent"] in names, "%s 的父级 %r 不在 PIVOTS 里" % (p["name"], p["parent"])
+
+## 反例 3：第二个件挂到错枢轴（PIV_HANDLE 的件挂到 PIV_LID 下）
+    exit=1（要求非 0）
+    RIG_FAIL PIV_HANDLE missing=['HANDLE'] unexpected=[] rigid=0 drift=0 loc_err=0.0
+
+## skill 目录新增文件：0 []

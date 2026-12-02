@@ -1,0 +1,8 @@
+{
+ "max_dist_err": 1.9895196601282805e-13,
+ "self_intersections": 0,
+ "offset_path_err_unequal_radii": 421.5241395205992,
+ "stations": 70,
+ "pitch": 119.52005453008255,
+ "seam_gap": 119.30580862958351
+}

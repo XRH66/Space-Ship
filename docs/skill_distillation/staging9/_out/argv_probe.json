@@ -1,0 +1,117 @@
+{
+ "cases": [
+  {
+   "label": "audit_instances --out（文档写法）",
+   "args": [
+    "--objects",
+    "Cube",
+    "--out",
+    "C:\\Users\\13179\\AppData\\Local\\Temp\\sk4_argv_8l12mzug\\a_out.json"
+   ],
+   "exit": 0,
+   "json_written": true,
+   "printed_unknown": false,
+   "ok": true
+  },
+  {
+   "label": "audit_instances --json（别名）",
+   "args": [
+    "--objects",
+    "Cube",
+    "--json",
+    "C:\\Users\\13179\\AppData\\Local\\Temp\\sk4_argv_8l12mzug\\a_json.json"
+   ],
+   "exit": 0,
+   "json_written": true,
+   "printed_unknown": false,
+   "ok": true
+  },
+  {
+   "label": "audit_instances --bogus（未知参数）",
+   "args": [
+    "--objects",
+    "Cube",
+    "--bogus",
+    "x"
+   ],
+   "exit": 2,
+   "json_written": null,
+   "printed_unknown": true,
+   "ok": true
+  },
+  {
+   "label": "audit_instances --xmin 缺值",
+   "args": [
+    "--xmin"
+   ],
+   "exit": 2,
+   "json_written": null,
+   "printed_unknown": false,
+   "ok": true
+  },
+  {
+   "label": "eval_audit --bogus",
+   "args": [
+    "--bogus"
+   ],
+   "exit": 2,
+   "json_written": null,
+   "printed_unknown": true,
+   "ok": true
+  },
+  {
+   "label": "shot_rig --bogus",
+   "args": [
+    "--bogus"
+   ],
+   "exit": 2,
+   "json_written": null,
+   "printed_unknown": true,
+   "ok": true
+  },
+  {
+   "label": "layered_material --bogus",
+   "args": [
+    "--bogus"
+   ],
+   "exit": 2,
+   "json_written": null,
+   "printed_unknown": true,
+   "ok": true
+  },
+  {
+   "label": "anchor_export --bogus",
+   "args": [
+    "--bogus"
+   ],
+   "exit": 2,
+   "json_written": null,
+   "printed_unknown": true,
+   "ok": true
+  },
+  {
+   "label": "verify_packed --bogus（argparse）",
+   "args": [
+    "--bogus"
+   ],
+   "exit": 2,
+   "json_written": null,
+   "printed_unknown": false,
+   "ok": true
+  },
+  {
+   "label": "改动前 --json（对照）",
+   "args": [
+    "--objects",
+    "Cube",
+    "--json",
+    "C:\\Users\\13179\\AppData\\Local\\Temp\\sk4_argv_8l12mzug\\old_json.json"
+   ],
+   "exit": 0,
+   "json_written": false,
+   "printed_unknown": false,
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

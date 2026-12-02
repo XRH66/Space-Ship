@@ -1,0 +1,53 @@
+参数探针（SK4-fix）
+最小场景：C:\Users\13179\AppData\Local\Temp\sk4_argv_8l12mzug\min.blend（生成 exit=0）
+
+ok   audit_instances --out（文档写法）
+    $ audit_instances.py --objects Cube --out C:\Users\13179\AppData\Local\Temp\sk4_argv_8l12mzug\a_out.json
+    exit=0（期望 0）  产出 JSON=True  打印「不认识的参数」=False
+    Blender quit
+
+ok   audit_instances --json（别名）
+    $ audit_instances.py --objects Cube --json C:\Users\13179\AppData\Local\Temp\sk4_argv_8l12mzug\a_json.json
+    exit=0（期望 0）  产出 JSON=True  打印「不认识的参数」=False
+    Blender quit
+
+ok   audit_instances --bogus（未知参数）
+    $ audit_instances.py --objects Cube --bogus x
+    exit=2（期望 2）  产出 JSON=None  打印「不认识的参数」=True
+    不认识的参数：--bogus（只认 --xmin / --out / --json / --objects）
+
+ok   audit_instances --xmin 缺值
+    $ audit_instances.py --xmin
+    exit=2（期望 2）  产出 JSON=None  打印「不认识的参数」=False
+    --xmin 后面缺数值
+
+ok   eval_audit --bogus
+    $ eval_audit.py --bogus
+    exit=2（期望 2）  产出 JSON=None  打印「不认识的参数」=True
+    不认识的参数：--bogus（eval_audit 只认 --make-copies / --clear-copies / --out）
+
+ok   shot_rig --bogus
+    $ shot_rig.py --bogus
+    exit=2（期望 2）  产出 JSON=None  打印「不认识的参数」=True
+    不认识的参数：--bogus（shot_rig 只认 --keep-comp / --no-sun，另要两个位置参数：shots.json 与输出目录）
+
+ok   layered_material --bogus
+    $ layered_material.py --bogus
+    exit=2（期望 2）  产出 JSON=None  打印「不认识的参数」=True
+    不认识的参数：--bogus（只认 --selftest / --swatch <png>）
+
+ok   anchor_export --bogus
+    $ anchor_export.py --bogus
+    exit=2（期望 2）  产出 JSON=None  打印「不认识的参数」=True
+    不认识的参数：--bogus（anchor_export 只认 --selftest）
+
+ok   verify_packed --bogus（argparse）
+    $ verify_packed.py --bogus
+    exit=2（期望 2）  产出 JSON=None  打印「不认识的参数」=False
+    blender.exe: error: 用 --selftest 或 --check
+
+对照：**改动前**的 audit_instances 收到 --json（文档原来写的就是这个）
+    exit=0  产出 JSON=False
+    → 退出码 0，却什么都没写：--json 被当成对象名吞掉了（这就是要修的 bug）
+
+合计 10 条，全过=True

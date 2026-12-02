@@ -1,0 +1,14 @@
+expect 探针（SK4-fix-rework1）
+场景：ROOT → PIV_A → PIV_B → PIV_C（串联），每级挂一个盒件 M_A / M_B / M_C
+exit=0
+
+## 文档写法：每个枢轴列整棵子树 → ok=True
+    PIV_A    ok=True  子树=M_A,M_B,M_C        missing=[] unexpected=[]
+    PIV_B    ok=True  子树=M_B,M_C            missing=[] unexpected=[]
+    PIV_C    ok=True  子树=M_C                missing=[] unexpected=[]
+
+## 错写法：只列自己那级 → ok=False
+    PIV_A    ok=False 子树=M_A,M_B,M_C        missing=[] unexpected=['M_B', 'M_C']
+    PIV_B    ok=False 子树=M_B,M_C            missing=[] unexpected=['M_C']
+    PIV_C    ok=True  子树=M_C                missing=[] unexpected=[]
+

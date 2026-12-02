@@ -1,0 +1,77 @@
+{
+ "good": {
+  "ok": true,
+  "pivots": [
+   {
+    "name": "PIV_A",
+    "ok": true,
+    "missing": [],
+    "unexpected": [],
+    "desc": [
+     "M_A",
+     "M_B",
+     "M_C"
+    ]
+   },
+   {
+    "name": "PIV_B",
+    "ok": true,
+    "missing": [],
+    "unexpected": [],
+    "desc": [
+     "M_B",
+     "M_C"
+    ]
+   },
+   {
+    "name": "PIV_C",
+    "ok": true,
+    "missing": [],
+    "unexpected": [],
+    "desc": [
+     "M_C"
+    ]
+   }
+  ]
+ },
+ "bad": {
+  "ok": false,
+  "pivots": [
+   {
+    "name": "PIV_A",
+    "ok": false,
+    "missing": [],
+    "unexpected": [
+     "M_B",
+     "M_C"
+    ],
+    "desc": [
+     "M_A",
+     "M_B",
+     "M_C"
+    ]
+   },
+   {
+    "name": "PIV_B",
+    "ok": false,
+    "missing": [],
+    "unexpected": [
+     "M_C"
+    ],
+    "desc": [
+     "M_B",
+     "M_C"
+    ]
+   },
+   {
+    "name": "PIV_C",
+    "ok": true,
+    "missing": [],
+    "unexpected": [],
+    "desc": [
+     "M_C"
+    ]
+   }
+  ]
+ }
+}

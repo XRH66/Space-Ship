@@ -1,0 +1,19 @@
+### cold_check scripts（含本单改动）  exit=0
+   COLD_CHECK pass (47 files, pyflakes)
+   下一步：重开 Blender，完整构建一次，才算验证。
+### cold_check --selftest  exit=0
+     (mode=ast, notes=0)
+   [self-test] cold_check: 17/17 pass
+### primitives_selftest  exit=0
+   profilefit selftest ok：双视图 a / b 最大相对误差 0.43% / 0.96%（剪影残差 0.27 px）；直管残差 13.82 px（52 倍）；单视图 a 0.43%
+   scene ok {'instances': 64, 'stations': 41, 'polys': 154, 'drop': 19.0}
+### gate --selftest  exit=0
+   gate selftest ok：模板不过；填全过；模板原文 / 证据用原图 / id 重复 / 成环 / 先验当来源 / 支承不写交付 / 段数非整数 / count 非正 / 刚性跟形 / 硬表面两向曲线 / mixed 无说明 / 无主视图 / 根角色错 / detail 无去向 / 安装件挂根 各拦；原图换名 / 视图 id 重复 / 存疑不进歧义 各拦；未过目、照抄清单、单字符结论、改树
+### 参数探针（_out/argv_probe.json）
+   {"cases": [{"label": "audit_instances --out（文档写法）", "args": ["--objects", "Cube", "--out", "C:\\Users\\13179\\AppData\\Local\\Temp\\sk4_argv_8l12mzug\\a_out.json"], "exit": 0, "json_written": true, "printed_unknown": false, "ok": true}, {"label": "audit_instances --json（别名）", "args": ["--objects", "Cube", "--json", "C:\\Users\\13179\\AppData\\Local\\Temp\\sk4_argv_8l12mzug\\a_json.json"], "exit": 
+### 项目骨架（_out/skeleton.json）
+   {"build_exit": 0, "build_line": "BUILD_OK objects=5 pivots=2 rig=pass", "pivot_loc_matches_spec_m": true, "neg_missing_field": 1, "neg_bad_parent": 1, "neg_wrong_attach": 1, "skill_dir_new_files": 0}
+### 外包络探针（_out/envelope.json）
+   {"max_dist_err": 1.9895196601282805e-13, "self_intersections": 0, "offset_path_err_unequal_radii": 421.5241395205992, "stations": 70, "pitch": 119.52005453008255, "seam_gap": 119.30580862958351}
+### expect 探针（_out/expect.json）
+   {"good": {"ok": true, "pivots": [{"name": "PIV_A", "ok": true, "missing": [], "unexpected": [], "desc": ["M_A", "M_B", "M_C"]}, {"name": "PIV_B", "ok": true, "missing": [], "unexpected": [], "desc": ["M_B", "M_C"]}, {"name": "PIV_C", "ok": true, "missing": [], "unexpected": [], "desc": ["M_C"]}]}, "bad": {"ok": false, "pivots": [{"name": "PIV_A", "ok": false, "missing": [], "unexpected": ["M_B", "

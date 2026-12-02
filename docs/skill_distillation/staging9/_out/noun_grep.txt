@@ -1,0 +1,26 @@
+SK4-fix-rework1 名词自查（通用篇 = references/*.md，排除 case-*.md）
+预处理：先剔除形如 case-xxx.md 的交叉引用文件名，再按子串计数。
+复核对象：正式 references/ 的副本 + 本单 17 处替换（`_work/references`，含 SK4-fix 的 14 处与本轮 3 处）。
+
+| 名词 | 命中 |
+|---|---|
+| xiuxian | 0 |
+| 修仙 | 0 |
+| 叠板护臂 | 0 |
+| 鳞甲护臂 | 0 |
+| 金色护臂 | 0 |
+| 星舰 | 0 |
+| kit_tiles | 0 |
+| make_wadang | 0 |
+| default-workspace | 0 |
+| 舷 | 0 |
+| **合计** | **0** |
+
+## 批次号检查（\bE1\b|\bB3\b|\bC1\b|\bC2\b，排除 case-*.md）
+
+- animated-assets.md:1: # 可动装配（E1，主线内）
+- math-form.md:40: | 连成一片的波形面 | 沟用 cos²（单元两端值和斜率都为 0 → 相邻单元 C1 相接）；垄用扁超椭圆；两者用 **smoothmax**（log-sum-exp）过渡，k 
+- math-form.md:41: | 搭接、压边 | smoothstep 过渡的局部抬升 | C1 连续、局部影响 | 瓦片侧搭 | [已验证] |
+- math-form.md:176: - 选连续阶：结构转折处 C0（故意的棱）；同一构件的曲线内部至少 C1；视觉上要"一气呵成"的长线 G2（曲率连续）——κ(s) 分段且相邻段在接点处 κ 取值相同，才满足。注意
+
+上面 4 条都不是案例批次号：`E1` 是 skill 自己的阶段代号（E1 可动装配），`C1` 是数学上的 C¹ 连续。
