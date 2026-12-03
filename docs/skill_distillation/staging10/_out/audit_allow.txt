@@ -1,0 +1,31 @@
+设计接触白名单探针（SK5-fix）
+场景：集合实例 D1/D2 两件压 0.4（设计接触）；R1/R2 两件压 0.4（真穿插）
+
+## 两组都不带 --allow
+    exit=0（判据看 verdict，脚本本身不按 verdict 改退出码）
+    verdict=fail overlap_pairs=2 allowed_total=0
+    by_pair={"D1 × D2": 1, "R1 × R2": 1}
+    allowed_contacts={}
+
+## 两组，--allow D1,D2
+    exit=0（判据看 verdict，脚本本身不按 verdict 改退出码）
+    verdict=fail overlap_pairs=1 allowed_total=1
+    by_pair={"R1 × R2": 1}
+    allowed_contacts={"D1 × D2": 1}
+
+## 只有设计接触，不带 --allow
+    exit=0（判据看 verdict，脚本本身不按 verdict 改退出码）
+    verdict=fail overlap_pairs=1 allowed_total=0
+    by_pair={"D1 × D2": 1}
+    allowed_contacts={}
+
+## 只有设计接触，--allow D1,D2
+    exit=0（判据看 verdict，脚本本身不按 verdict 改退出码）
+    verdict=pass overlap_pairs=0 allowed_total=1
+    by_pair={}
+    allowed_contacts={"D1 × D2": 1}
+
+## --allow 缺值
+    exit=2（判据看 verdict，脚本本身不按 verdict 改退出码）
+    --allow 后面缺值（形如 A,B）
+

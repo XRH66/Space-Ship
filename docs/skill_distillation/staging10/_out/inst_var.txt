@@ -1,0 +1,13 @@
+逐件色差探针（SK5-fix）
+对照：正式版 layered_material.py vs 本单改动版；默认参数（不传 inst_var）
+
+## lacquer：40 个节点，51 条连线 → 完全相同
+## plaster：42 个节点，55 条连线 → 完全相同
+## stone：115 个节点，148 条连线 → 完全相同
+## ground：39 个节点，49 条连线 → 完全相同
+
+## inst_var=0.3 的 lacquer：Object Info.Random 链路 3 条
+    Object Info.Random → Vector Math.Scale
+    Object Info.Random → Map Range.001.Value
+    Object Info.Random → Math.Value
+    节点数 49（默认 lacquer 是 40）

@@ -1,0 +1,20 @@
+anchor 有限性探针（SK5-fix-rework1）
+
+## 正常值 → exit=0
+
+## value = NaN → exit=1
+    - anchor.value 须为有限正数（实测值，不是占位；NaN / Infinity 不算数）
+    （文件里确实是这两个字面量："value": NaN,）
+
+## value = Infinity → exit=1
+    - anchor.value 须为有限正数（实测值，不是占位；NaN / Infinity 不算数）
+    （文件里确实是这两个字面量："value": Infinity,）
+
+## error_budget = NaN → exit=1
+    - anchor.error_budget 须为有限非负数（NaN / Infinity 不算数）
+    （文件里确实是这两个字面量："error_budget": NaN,）
+
+## checks[0].value = Infinity → exit=1
+    - anchor.checks 的 value 要是有限数字（NaN / Infinity 不算数）
+    （文件里确实是这两个字面量："value": Infinity,）
+

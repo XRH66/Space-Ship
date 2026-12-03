@@ -1,0 +1,22 @@
+### gate --selftest  exit=0
+   gate selftest ok：模板不过；填全过；模板原文 / 证据用原图 / id 重复 / 成环 / 先验当来源 / 支承不写交付 / 段数非整数 / count 非正 / 刚性跟形 / 硬表面两向曲线 / mixed 无说明 / 无主视图 / 根角色错 / detail 无去向 / 安装件挂根 各拦；原图换名 / 视图 id 重复 / 存疑不进歧义 各拦；未过目、照抄清单、单字符结论、改树后未重过、粗模用原图拦；IoU 不够、无
+### cold_check scripts（含本单改动）  exit=0
+   COLD_CHECK pass (49 files, pyflakes)
+   下一步：重开 Blender，完整构建一次，才算验证。
+### cold_check --selftest  exit=0
+     (mode=ast, notes=0)
+   [self-test] cold_check: 17/17 pass
+### primitives_selftest  exit=0
+   profilefit selftest ok：双视图 a / b 最大相对误差 0.43% / 0.96%（剪影残差 0.27 px）；直管残差 13.82 px（52 倍）；单视图 a 0.43%
+   scene ok {'instances': 64, 'stations': 41, 'polys': 154, 'drop': 19.0}
+### verify_packed --selftest（纯 Python）  exit=0
+   PASS 外部库被判失败
+   SELFTEST 7/7
+### 锚点探针（_out/anchor.json）
+   {"pass_exit": 0, "pass_out": "[ident] 过", "missing_exit": 1, "missing_msg": ["- anchor 缺失：ident.json 顶层要写主锚声明（what / value / unit / how / basis / error_budget）"]}
+### 项目骨架（_out/skeleton.json）
+   {"build_exit": 0, "build_line": "BUILD_OK objects=5 pivots=2 rig=pass", "materials": ["MAT M_shell nodes=44", "MAT M_trim nodes=43"], "world_materials": "WORLD_MATS 0 []", "bad_preset_exit": 1, "skill_dir_new_files": 0}
+### 逐件色差（_out/inst_var.json）
+   {"default_graph_identical": ["lacquer", "plaster", "stone", "ground"], "random_link_when_on": true}
+### 设计接触白名单（_out/audit_allow.json）
+   {"no_allow_reports": 2, "verdicts": ["fail", "fail", "fail", "pass"], "allowed_contacts": 1, "real_hits_still_fail": true, "only_designed_pass": true, "bad_allow_exit": 2}

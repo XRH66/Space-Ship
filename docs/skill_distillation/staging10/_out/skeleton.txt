@@ -1,0 +1,21 @@
+项目骨架实测（SK5-fix）
+## 1 正例：冷启动
+    exit=0
+    BUILD_OK objects=5 pivots=2 rig=pass
+    OBJ HANDLE MESH loc=0.0000,0.0000,0.0000 dims=0.0800,0.0300,0.1200 parent=PIV_HANDLE
+    OBJ LID MESH loc=0.0000,0.0000,0.0000 dims=0.6000,0.4000,0.0600 parent=PIV_LID
+    OBJ PIV_HANDLE EMPTY loc=0.2500,0.0000,0.6200 dims=0.0000,0.0000,0.0000 parent=PIV_LID
+    OBJ PIV_LID EMPTY loc=0.0000,0.0000,0.5600 dims=0.0000,0.0000,0.0000 parent=ROOT
+    OBJ ROOT EMPTY loc=0.0000,0.0000,0.0000 dims=0.0000,0.0000,0.0000 parent=None
+
+## 2 材质：走了 layered_material 预设
+    MAT M_shell nodes=44
+    MAT M_trim nodes=43
+    WORLD_MATS 0 []
+    RIG pass
+
+## 3 反例：把一个槽改成不存在的预设名
+    exit=1（要求非 0）
+    材质槽 'shell' 的预设 'no_such_preset' 不在 layered_material.PRESETS 里（可用：bed, frame, ground, lacquer, metal_anodized, metal_bare, metal_painted, moss, plaster, ridge, stone, stone_dark, tile, wood）
+
+## 4 skill 目录新增文件：0 []

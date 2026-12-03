@@ -1,0 +1,4 @@
+SK5-fix 终检：grep 本项目|ref0[0-9]|stage2（references 下排除 case-*.md，另含 SKILL.md）
+
+code-index.md:171: | `examples/ref02_refit.py` | **案例脚本**：复现 `case-xiuxian.md` 阶段六那张拟合表（手取 14 点 → 去位姿 → 双拐点）。文件头的常数（`AX` / `GY` / `MMPX` / `XS`）与默认参考图都是那个案例的读数
+math-form.md:97: 按这个顺序找，每一步都有对应的检查。复现示例：`python scripts/examples/ref02_refit.py`（数字见 `case-xiuxian.md`；注意那个示例拟合的线后来证明认错了，但这里的方法不受影响）。

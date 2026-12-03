@@ -1,0 +1,8 @@
+{
+ "pass_exit": 0,
+ "pass_out": "[ident] 过",
+ "missing_exit": 1,
+ "missing_msg": [
+  "- anchor 缺失：ident.json 顶层要写主锚声明（what / value / unit / how / basis / error_budget）"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "build_exit": 0,
+ "build_line": "BUILD_OK objects=5 pivots=2 rig=pass",
+ "materials": [
+  "MAT M_shell nodes=44",
+  "MAT M_trim nodes=43"
+ ],
+ "world_materials": "WORLD_MATS 0 []",
+ "bad_preset_exit": 1,
+ "skill_dir_new_files": 0
+}

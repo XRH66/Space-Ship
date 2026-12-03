@@ -1,0 +1,42 @@
+{
+ "集合实例空物体": {
+  "no_allow": "fail",
+  "allow_same": "fail",
+  "same_allowed": {
+   "DOU × GONG": 2
+  },
+  "cross_left": [
+   "DOU × DOU（跨套）",
+   "DOU × GONG（跨套）",
+   "GONG × GONG（跨套）"
+  ],
+  "reversed_equal": true,
+  "allow_plus_cross": "pass",
+  "single_set": "pass",
+  "bad_allow_exit": 2,
+  "bad_cross_exit": 2
+ },
+ "GN Instance on Points": {
+  "no_allow": "fail",
+  "allow_same": "fail",
+  "same_allowed": {
+   "DOU × GONG": 2
+  },
+  "cross_left": [
+   "DOU × DOU（跨套）",
+   "DOU × GONG（跨套）",
+   "GONG × GONG（跨套）"
+  ],
+  "reversed_equal": true,
+  "allow_plus_cross": "pass",
+  "single_set": "pass",
+  "bad_allow_exit": 2,
+  "bad_cross_exit": 2
+ },
+ "objects_mode": {
+  "verdict": "pass",
+  "allowed": {
+   "DOU × GONG": 10
+  }
+ }
+}

@@ -1,0 +1,16 @@
+锚点探针（SK5-fix）
+项目：C:\Users\13179\AppData\Local\Temp\sk5_anchor_a4y22ktr
+gate.py init exit=0
+init 生成的 ident.json 顶层键：ambiguities, anchor, classification, nodes, object, refs, views
+模板里 anchor 的形状：{"what": "<主锚是什么量：一个资产只允许一个主锚（fitting.md §0b）>", "value": null, "unit": "<mm | m | px>", "how": "<怎么测：哪张视图、哪条线、什么方法>", "basis": "<换算基准：px/mm 比与它的来源；或已知长度的出处>", 
+
+## 1 按 spec 填好 anchor → gate.py ident
+    exit=0
+    [ident] 过
+    填进去的 anchor：{"what": "整件高", "value": 1200.0, "unit": "mm", "how": "front 图上顶边到底边的像素高 × 标定后的 px/mm", "basis": "0.62 px/mm，由 ref/front.png 里 2 m 标尺回代", "error_budget": 6.0, "checks": [{"what": "底宽", "value": 1800.0, "source": "side 图最外两点，误差 3 mm"}]}
+
+## 2 删掉 anchor → gate.py ident
+    exit=1
+    [ident] 不过
+       - anchor 缺失：ident.json 顶层要写主锚声明（what / value / unit / how / basis / error_budget）
+

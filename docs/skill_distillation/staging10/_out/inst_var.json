@@ -1,0 +1,9 @@
+{
+ "default_graph_identical": [
+  "lacquer",
+  "plaster",
+  "stone",
+  "ground"
+ ],
+ "random_link_when_on": true
+}

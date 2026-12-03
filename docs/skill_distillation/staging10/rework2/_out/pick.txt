@@ -1,0 +1,88 @@
+Pick Instance 场景探针（SK5-fix-rework2）
+pick：两个点各放一件（DOU / GONG），两件斜向穿插，属于两个套；three：三个点各放一整套。
+
+========================================================
+## pick（每点一件）
+
+## 1 不带白名单
+    args: CARRIER
+    exit=0
+    verdict=fail overlap_pairs=1 allowed_total=0
+    by_pair={"DOU × GONG（套号未知）": 1}
+    allowed_contacts={}
+    warnings=["SET_UNKNOWN 载体 CARRIER（MESH）有 2 个实例，但 persistent_id 除对象索引外没有能区分套号的位；这些对不参与 --allow / --allow-cross 放行，照常按违规报"]
+
+## 2 --allow DOU,GONG
+    args: CARRIER --allow DOU,GONG
+    exit=0
+    verdict=fail overlap_pairs=1 allowed_total=0
+    by_pair={"DOU × GONG（套号未知）": 1}
+    allowed_contacts={}
+    warnings=["SET_UNKNOWN 载体 CARRIER（MESH）有 2 个实例，但 persistent_id 除对象索引外没有能区分套号的位；这些对不参与 --allow / --allow-cross 放行，照常按违规报"]
+
+## 3 --allow-cross DOU,GONG
+    args: CARRIER --allow-cross DOU,GONG
+    exit=0
+    verdict=fail overlap_pairs=1 allowed_total=0
+    by_pair={"DOU × GONG（套号未知）": 1}
+    allowed_contacts={}
+    warnings=["SET_UNKNOWN 载体 CARRIER（MESH）有 2 个实例，但 persistent_id 除对象索引外没有能区分套号的位；这些对不参与 --allow / --allow-cross 放行，照常按违规报"]
+
+========================================================
+## 回归：kit（集合实例空物体，两套）
+
+## 4 kit 不带白名单
+    args: SET1 SET2
+    exit=0
+    verdict=fail overlap_pairs=3 allowed_total=0
+    by_pair={"DOU × GONG": 2, "DOU × GONG（跨套）": 1}
+    allowed_contacts={}
+
+## 5 kit --allow DOU,GONG
+    args: SET1 SET2 --allow DOU,GONG
+    exit=0
+    verdict=fail overlap_pairs=1 allowed_total=2
+    by_pair={"DOU × GONG（跨套）": 1}
+    allowed_contacts={"DOU × GONG": 2}
+
+## 6 kit 套内 + 跨套全覆盖
+    args: SET1 SET2 --allow DOU,GONG --allow-cross DOU,GONG
+    exit=0
+    verdict=pass overlap_pairs=0 allowed_total=3
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 2, "DOU × GONG（跨套）": 1}
+
+========================================================
+## 回归：three（三个点各放一整套）
+
+## 7 three 不带白名单
+    args: CARRIER
+    exit=0
+    verdict=fail overlap_pairs=5 allowed_total=0
+    by_pair={"DOU × GONG": 3, "DOU × GONG（跨套）": 2}
+    allowed_contacts={}
+
+## 8 three --allow DOU,GONG
+    args: CARRIER --allow DOU,GONG
+    exit=0
+    verdict=fail overlap_pairs=2 allowed_total=3
+    by_pair={"DOU × GONG（跨套）": 2}
+    allowed_contacts={"DOU × GONG": 3}
+
+## 9 three 套内 + 跨套全覆盖
+    args: CARRIER --allow DOU,GONG --allow-cross DOU,GONG
+    exit=0
+    verdict=pass overlap_pairs=0 allowed_total=5
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 3, "DOU × GONG（跨套）": 2}
+
+========================================================
+## 回归：对象模式
+
+## 10 kit --objects DOU GONG --allow DOU,GONG
+    args: --objects DOU GONG --allow DOU,GONG
+    exit=0
+    verdict=pass overlap_pairs=0 allowed_total=6
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 6}
+

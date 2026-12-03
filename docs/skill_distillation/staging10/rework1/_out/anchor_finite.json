@@ -1,0 +1,30 @@
+{
+ "正常值": {
+  "exit": 0,
+  "errors": []
+ },
+ "value = NaN": {
+  "exit": 1,
+  "errors": [
+   "- anchor.value 须为有限正数（实测值，不是占位；NaN / Infinity 不算数）"
+  ]
+ },
+ "value = Infinity": {
+  "exit": 1,
+  "errors": [
+   "- anchor.value 须为有限正数（实测值，不是占位；NaN / Infinity 不算数）"
+  ]
+ },
+ "error_budget = NaN": {
+  "exit": 1,
+  "errors": [
+   "- anchor.error_budget 须为有限非负数（NaN / Infinity 不算数）"
+  ]
+ },
+ "checks[0].value = Infinity": {
+  "exit": 1,
+  "errors": [
+   "- anchor.checks 的 value 要是有限数字（NaN / Infinity 不算数）"
+  ]
+ }
+}

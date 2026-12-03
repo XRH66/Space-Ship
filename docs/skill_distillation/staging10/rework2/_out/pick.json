@@ -1,0 +1,40 @@
+{
+ "pick": {
+  "no_allow": "fail",
+  "no_allow_key": [
+   "DOU × GONG（套号未知）"
+  ],
+  "allow_same": "fail",
+  "allow_same_total": 0,
+  "allow_cross": "fail",
+  "allow_cross_total": 0,
+  "warnings": [
+   "SET_UNKNOWN 载体 CARRIER（MESH）有 2 个实例，但 persistent_id 除对象索引外没有能区分套号的位；这些对不参与 --allow / --allow-cross 放行，照常按违规报"
+  ]
+ },
+ "kit": {
+  "no_allow": "fail",
+  "allow": "fail",
+  "allowed": {
+   "DOU × GONG": 2
+  },
+  "cross_left": [
+   "DOU × GONG（跨套）"
+  ],
+  "cover": "pass"
+ },
+ "gn_three": {
+  "no_allow": "fail",
+  "allow": "fail",
+  "allowed": {
+   "DOU × GONG": 3
+  },
+  "cover": "pass"
+ },
+ "objects": {
+  "verdict": "pass",
+  "allowed": {
+   "DOU × GONG": 6
+  }
+ }
+}

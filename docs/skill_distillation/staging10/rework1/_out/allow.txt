@@ -1,0 +1,106 @@
+设计接触白名单探针（SK5-fix-rework1）
+套内设计接触：KIT 里的 DOU 与 GONG 互相压进；第二套偏移到与第一套跨套相撞。
+
+========================================================
+## 集合实例空物体
+
+## 1 不带白名单
+    args: SET1 SET2
+    exit=0
+    verdict=fail instances=4 overlap_pairs=5 allowed_total=0
+    by_pair={"DOU × GONG": 2, "DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+    allowed_contacts={}
+
+## 2 --allow DOU,GONG（套内）
+    args: SET1 SET2 --allow DOU,GONG
+    exit=0
+    verdict=fail instances=4 overlap_pairs=3 allowed_total=2
+    by_pair={"DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+    allowed_contacts={"DOU × GONG": 2}
+
+## 3 --allow GONG,DOU（顺序反过来）
+    args: SET1 SET2 --allow GONG,DOU
+    exit=0
+    verdict=fail instances=4 overlap_pairs=3 allowed_total=2
+    by_pair={"DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+    allowed_contacts={"DOU × GONG": 2}
+
+## 4 套内 + 跨套（3 条）全覆盖
+    args: SET1 SET2 --allow DOU,GONG --allow-cross DOU,DOU --allow-cross DOU,GONG --allow-cross GONG,GONG
+    exit=0
+    verdict=pass instances=4 overlap_pairs=0 allowed_total=5
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 2, "DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+
+## 5 只有一套 + --allow DOU,GONG
+    args: SET1 --allow DOU,GONG
+    exit=0
+    verdict=pass instances=2 overlap_pairs=0 allowed_total=1
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 1}
+
+## 6 --allow 缺后半段
+    args: SET1 --allow DOU
+    exit=2
+    --allow 的格式要 A,B（现在是 'DOU'）
+
+## 7 --allow-cross 缺值
+    args: SET1 --allow-cross
+    exit=2
+    --allow-cross 后面缺值（形如 A,B）
+
+========================================================
+## GN Instance on Points
+
+## 1 不带白名单
+    args: CARRIER
+    exit=0
+    verdict=fail instances=4 overlap_pairs=5 allowed_total=0
+    by_pair={"DOU × GONG": 2, "DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+    allowed_contacts={}
+
+## 2 --allow DOU,GONG（套内）
+    args: CARRIER --allow DOU,GONG
+    exit=0
+    verdict=fail instances=4 overlap_pairs=3 allowed_total=2
+    by_pair={"DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+    allowed_contacts={"DOU × GONG": 2}
+
+## 3 --allow GONG,DOU（顺序反过来）
+    args: CARRIER --allow GONG,DOU
+    exit=0
+    verdict=fail instances=4 overlap_pairs=3 allowed_total=2
+    by_pair={"DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+    allowed_contacts={"DOU × GONG": 2}
+
+## 4 套内 + 跨套（3 条）全覆盖
+    args: CARRIER --allow DOU,GONG --allow-cross DOU,DOU --allow-cross DOU,GONG --allow-cross GONG,GONG
+    exit=0
+    verdict=pass instances=4 overlap_pairs=0 allowed_total=5
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 2, "DOU × DOU（跨套）": 1, "DOU × GONG（跨套）": 1, "GONG × GONG（跨套）": 1}
+
+## 5 只有一套 + --allow DOU,GONG
+    args: CARRIER --allow DOU,GONG
+    exit=0
+    verdict=pass instances=2 overlap_pairs=0 allowed_total=1
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 1}
+
+## 6 --allow 缺后半段
+    args: CARRIER --allow DOU
+    exit=2
+    --allow 的格式要 A,B（现在是 'DOU'）
+
+## 7 --allow-cross 缺值
+    args: CARRIER --allow-cross
+    exit=2
+    --allow-cross 后面缺值（形如 A,B）
+
+## 8 对象模式：--objects DOU GONG --allow DOU,GONG
+    args: --objects DOU GONG --allow DOU,GONG
+    exit=0
+    verdict=pass instances=None overlap_pairs=0 allowed_total=10
+    by_pair={}
+    allowed_contacts={"DOU × GONG": 10}
+

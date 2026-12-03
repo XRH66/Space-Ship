@@ -1,0 +1,13 @@
+{
+ "no_allow_reports": 2,
+ "verdicts": [
+  "fail",
+  "fail",
+  "fail",
+  "pass"
+ ],
+ "allowed_contacts": 1,
+ "real_hits_still_fail": true,
+ "only_designed_pass": true,
+ "bad_allow_exit": 2
+}

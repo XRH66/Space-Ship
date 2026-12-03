@@ -1,0 +1,18 @@
+SK5-fix 名词自查（通用篇 = references/*.md，排除 case-*.md）
+预处理：先剔除形如 case-xxx.md 的交叉引用文件名，再按子串计数。
+
+| 名词 | 命中 |
+|---|---|
+| xiuxian | 0 |
+| 修仙 | 0 |
+| 叠板护臂 | 0 |
+| 鳞甲护臂 | 0 |
+| 金色护臂 | 0 |
+| 星舰 | 0 |
+| kit_tiles | 0 |
+| make_wadang | 0 |
+| default-workspace | 0 |
+| 舷 | 0 |
+| **合计** | **0** |
+
+终检 grep（本项目|ref0[0-9]|stage2）见 `_out/final_grep.txt`。
