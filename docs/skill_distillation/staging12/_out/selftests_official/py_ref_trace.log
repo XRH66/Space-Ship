@@ -1,0 +1,5 @@
+ok   trace 亚像素     589 点，RMS 0.130 px，最大 0.548 px；丢弃离群 11 点（挂件 10 列）
+ok   homography 往返  最大误差 3.1e-14 px
+ok   register         scale 1.500  dx 4  dy 6  err 0.50
+ok   sym_pose         dx 5.86(6)  θ -0.601°(-0.6)  p -1.48e-04(-1.5e-4)  不对称 3.80 → 0.25 px
+REF_TRACE_SELFTEST pass

@@ -1,0 +1,17 @@
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   ray hits 
+  ok   ray hit point (0.0, 0.0, 0.0)
+  ok   ray normal axis (-0.0, 0.0, 1.0)
+  ok   ray frame orthonormal 
+  ok   ray frame last row (0.0, 0.0, 0.0, 1.0)
+  ok   sink moves along -Z (0.0, 0.0, -0.009999999776482582)
+  ok   parallel hint falls back (1.0, 0.0, 0.0)
+  ok   ray misses 
+  ok   ray max_dist 
+  ok   overlap found [('MQ_A', 'MQ_B', 12)]
+  ok   overlap names 
+  ok   no overlap far 
+  ok   self skipped 
+  ok   mesh only 
+  ok   mixed list [('MQ_A', 'MQ_B', 12)]
+[self-test] meshquery: 15/15 pass

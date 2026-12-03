@@ -1,0 +1,15 @@
+  ok   extremes left {'x': 2, 'y': 9.5}
+  ok   extremes right {'x': 21, 'y': 7.5}
+  ok   extremes widest {'x': 2, 'half': 6.0, 'y0': 4, 'y1': 15}
+  ok   extremes empty 
+  ok   largest component 16
+  ok   dark blob biggest {'bbox': [5, 10, 15, 20], 'center': [10.0, 15.0], 'area': 100}
+  ok   dark blob center 
+  ok   dark blob roi {'bbox': [30, 30, 33, 33], 'center': [31.5, 31.5], 'area': 9}
+  ok   dark blob none 
+  ok   g2 pass 0.5
+  ok   g2 rows {'ref': {'X': 0.0, 'Y': 0.0}, 'model': {'X': 0.1, 'Y': -0.2}, 'delta': {'X': 0.1, 'Y': -0.2}, 'dist': 0.224, 'pass_': True}
+  ok   g2 fail 
+  ok   compare iou 0.8889
+  ok   compare split (0.1111, 0.0, 0.8889)
+[self-test] silhouette_iou features: 14/14 pass

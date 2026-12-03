@@ -1,0 +1,263 @@
+{
+  "blender": "4.5.12 LTS",
+  "eps": 1e-09,
+  "g_world": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "cases": {
+    "no_rot": {
+      "label": "no_rot",
+      "verts": 64,
+      "faces": 32,
+      "matrix_world": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "domains": {
+        "POINT": {
+          "max_err": 0.0,
+          "valid": 64,
+          "degenerate": 0,
+          "worst": null
+        },
+        "FACE": {
+          "max_err": 0.0,
+          "valid": 32,
+          "degenerate": 0,
+          "worst": null
+        }
+      },
+      "vertex_normal_vs_face_deg": {
+        "verts_checked": 64,
+        "max_deg": 5.625038997620631,
+        "mean_deg": 5.625008238906982
+      }
+    },
+    "rot_x90": {
+      "label": "rot_x90",
+      "verts": 64,
+      "faces": 32,
+      "matrix_world": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "domains": {
+        "POINT": {
+          "max_err": 5.495276723678645e-07,
+          "valid": 60,
+          "degenerate": 4,
+          "worst": 4
+        },
+        "FACE": {
+          "max_err": 3.475518163946451e-07,
+          "valid": 32,
+          "degenerate": 0,
+          "worst": 3
+        }
+      },
+      "vertex_normal_vs_face_deg": {
+        "verts_checked": 64,
+        "max_deg": 5.625038997620437,
+        "mean_deg": 5.6250082389064335
+      }
+    },
+    "parented": {
+      "label": "parented",
+      "verts": 64,
+      "faces": 32,
+      "matrix_world": [
+        0.612372,
+        -0.612372,
+        0.5,
+        1.116025,
+        0.707107,
+        0.707107,
+        0.0,
+        0.0,
+        -0.353553,
+        0.353553,
+        0.866025,
+        -0.066987,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "domains": {
+        "POINT": {
+          "max_err": 1.3657139822709083e-07,
+          "valid": 64,
+          "degenerate": 0,
+          "worst": 20
+        },
+        "FACE": {
+          "max_err": 1.2013700229374393e-07,
+          "valid": 32,
+          "degenerate": 0,
+          "worst": 9
+        }
+      },
+      "vertex_normal_vs_face_deg": {
+        "verts_checked": 64,
+        "max_deg": 5.625073839082348,
+        "mean_deg": 5.625024775026193
+      }
+    },
+    "scaled_rot": {
+      "label": "scaled_rot",
+      "verts": 64,
+      "faces": 32,
+      "matrix_world": [
+        0.939693,
+        0.0,
+        0.68404,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -0.34202,
+        0.0,
+        1.879385,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "domains": {
+        "POINT": {
+          "max_err": 1.3328003749250113e-07,
+          "valid": 64,
+          "degenerate": 0,
+          "worst": 16
+        },
+        "FACE": {
+          "max_err": 1.2644054553268208e-07,
+          "valid": 32,
+          "degenerate": 0,
+          "worst": 4
+        }
+      },
+      "vertex_normal_vs_face_deg": {
+        "verts_checked": 64,
+        "max_deg": 5.625034642422793,
+        "mean_deg": 5.625001484902479
+      }
+    },
+    "capped_pointdiag": {
+      "label": "capped_pointdiag",
+      "verts": 64,
+      "faces": 34,
+      "matrix_world": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "domains": {
+        "POINT": {
+          "max_err": 2.0647654623614278e-07,
+          "valid": 64,
+          "degenerate": 0,
+          "worst": 8
+        },
+        "FACE": {
+          "max_err": 0.0,
+          "valid": 32,
+          "degenerate": 2,
+          "worst": null
+        }
+      },
+      "vertex_normal_vs_face_deg": {
+        "verts_checked": 64,
+        "max_deg": 46.70920077563491,
+        "mean_deg": 46.70919440326344
+      }
+    },
+    "rot_x90_OLD_approach": {
+      "label": "rot_x90_OLD_approach",
+      "verts": 64,
+      "faces": 32,
+      "matrix_world": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "domains": {
+        "POINT": {
+          "max_err": 1.4142137125212348,
+          "valid": 60,
+          "degenerate": 4,
+          "worst": 2
+        },
+        "FACE": {
+          "max_err": 1.41421394004832,
+          "valid": 32,
+          "degenerate": 0,
+          "worst": 0
+        }
+      },
+      "vertex_normal_vs_face_deg": {
+        "verts_checked": 64,
+        "max_deg": 5.625038997620437,
+        "mean_deg": 5.6250082389064335
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+gate material selftest ok：模板不过；缺文件拦并提示 skipped；skipped 放行；正例过；20 个反例各拦；override 放行
+gate selftest ok：模板不过；填全过（含 anchor 正例）；anchor 缺 / 留模板原文 / value 非数 / error_budget 为负 / checks 缺来源 各拦；模板原文 / 证据用原图 / id 重复 / 成环 / 先验当来源 / 支承不写交付 / 段数非整数 / count 非正 / 刚性跟形 / 硬表面两向曲线 / mixed 无说明 / 无主视图 / 根角色错 / detail 无去向 / 安装件挂根 各拦；原图换名 / 视图 id 重复 / 存疑不进歧义 各拦；未过目、照抄清单、单字符结论、改树后未重过、粗模用原图拦；IoU 不够、无逐件对照、空差异无依据、安装件漏对照、不像 / 缺失没进差异、差异待改、特写与参考同图、审计不全、对比图用原图、A 没过 各拦

@@ -1,0 +1,22 @@
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   box object 
+  ok   box verts/faces 8/6
+  ok   box material slots ['MAT_a']
+  ok   box all slot 0 
+  ok   box flat shaded 
+  ok   box bounds 
+  ok   slot reorder ['MAT_a', 'MAT_b']
+  ok   slot indices [0, 1]
+  ok   extrude verts 6
+  ok   extrude bevel <bpy_struct, BevelModifier("BEVEL") at 0x00000201A39EAC88>
+  ok   extrude weighted normal 
+  ok   seal closes shell 6
+  ok   seal leaves no boundary 
+  ok   triangulator covers 7.000000
+  ok   triangulator spacing 
+  ok   matrix_from (2.0, 3.0, 4.0)
+  ok   surface_patch object 
+  ok   surface_patch sealed 0 boundary edges
+  ok   surface_patch thickness = d1-d0 0.030000 vs 0.030000
+  ok   surface_patch facet length / axis span 1.000000 x 0.400000
+[self-test] build_bpy: 20/20 pass

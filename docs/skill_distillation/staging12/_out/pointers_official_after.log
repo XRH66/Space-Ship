@@ -1,0 +1,21 @@
+引用 806 处，问题 20 处
+  references\case-bracer.md:33 找不到文件 MANIFEST.md
+  references\case-gauntlet.md:67 找不到文件 gen2.py
+  references\case-gauntlet.md:75 找不到文件 render_parts.py
+  references\case-spaceship.md:98 SKILL.md 没有 §4（有：0,1,1b,2,3,4a,4b,4c,5,5b,6,7,8,9,10,11）
+  references\case-spaceship.md:123 找不到文件 analyze_ship_structure.py
+  references\case-spaceship.md:123 找不到文件 measure_assemblies.py
+  references\case-spaceship.md:123 找不到文件 compute_curvature_spec.py
+  references\case-spaceship.md:123 找不到文件 review_corner_check.py
+  references\case-spaceship.md:123 找不到文件 review_plan_overlay.py
+  references\case-spaceship.md:140 找不到文件 analyze_ship_structure.py
+  references\case-spaceship.md:141 找不到文件 measure_assemblies.py
+  references\case-spaceship.md:176 找不到文件 gen_tex_top_spd.py
+  references\case-spaceship.md:176 找不到文件 gen_tex_side_eng.py
+  references\case-spaceship.md:176 找不到文件 gen_tex_side_cargo.py
+  references\case-spaceship.md:176 找不到文件 gen_tex_side_fwd_pod.py
+  references\case-spaceship.md:177 找不到文件 gen_tex_side_eng.py
+  references\case-spaceship.md:177 找不到文件 gen_tex_side_cargo.py
+  references\case-spaceship.md:177 找不到文件 gen_tex_top_spd.py
+  references\case-spaceship.md:177 找不到文件 gen_tex_side_fwd_pod.py
+  references\case-xiuxian.md:136 找不到文件 export_stage2_prim.py

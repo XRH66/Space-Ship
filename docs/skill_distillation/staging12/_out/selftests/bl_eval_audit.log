@@ -1,0 +1,10 @@
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   objects counted 2
+  ok   bad slot found ['AUDIT_SELFTEST_HOLED']
+  ok   verdict fail fail
+  ok   bbox merged [[0.0, 0.0, 0.0], [3.0, 1.0, 1.0]]
+  ok   results carry totals {'boundary_edges': 0, 'nonmanifold_edges': 0, 'degenerate_faces': 0, 'loose_verts': 0, 'self_intersections': 0, 'normals_inverted': 0, 'bad_slots': 1}
+  ok   clean passes {'boundary_edges': 0, 'nonmanifold_edges': 0, 'degenerate_faces': 0, 'loose_verts': 0, 'self_intersections': 0, 'normals_inverted': 0, 'bad_slots': 0}
+  ok   clean bbox [[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]
+  ok   non-mesh skipped 
+[self-test] eval_audit.audit_objects: 8/8 pass

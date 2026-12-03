@@ -1,0 +1,112 @@
+{
+  "blender": "4.5.12 LTS",
+  "eps": 1e-06,
+  "g": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "objects": {
+    "cylinder_capped": {
+      "source": "evaluated mesh（几何节点已求值）",
+      "verts": 128,
+      "faces": 66,
+      "attr_point": "FLOAT_VECTOR/POINT",
+      "valid_verts": 128,
+      "degenerate_verts": 0,
+      "degenerate_examples": [],
+      "tangent_max_dot_n": 1.2578244579231068e-07,
+      "t_z_max": -0.717818021774292,
+      "t_z_min": -0.7178183197975159,
+      "vertical_side_verts": 0,
+      "vertical_side_max_err_vs_minusZ": null,
+      "face_attr_faces": 66,
+      "face_tangent_max_dot_n": 0.0,
+      "face_vertical_side_faces": 64,
+      "face_vertical_side_max_err_vs_minusZ": 0.0,
+      "verts_tilted_normal": 128,
+      "tilted_t_z_range": [
+        -0.7178183197975159,
+        -0.717818021774292
+      ]
+    },
+    "cylinder_side_only": {
+      "source": "evaluated mesh（几何节点已求值）",
+      "verts": 128,
+      "faces": 64,
+      "attr_point": "FLOAT_VECTOR/POINT",
+      "valid_verts": 128,
+      "degenerate_verts": 0,
+      "degenerate_examples": [],
+      "tangent_max_dot_n": 0.0,
+      "t_z_max": -1.0,
+      "t_z_min": -1.0,
+      "vertical_side_verts": 128,
+      "vertical_side_max_err_vs_minusZ": 0.0,
+      "face_attr_faces": 64,
+      "face_tangent_max_dot_n": 0.0,
+      "face_vertical_side_faces": 64,
+      "face_vertical_side_max_err_vs_minusZ": 0.0,
+      "verts_tilted_normal": 0,
+      "tilted_t_z_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "sphere": {
+      "source": "evaluated mesh（几何节点已求值）",
+      "verts": 1986,
+      "faces": 2048,
+      "attr_point": "FLOAT_VECTOR/POINT",
+      "valid_verts": 1984,
+      "degenerate_verts": 2,
+      "degenerate_examples": [
+        {
+          "i": 1038,
+          "p": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "i": 1225,
+          "p": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "n": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "tangent_max_dot_n": 2.1387854900467573e-06,
+      "t_z_max": -0.09953116625547409,
+      "t_z_min": -1.0,
+      "vertical_side_verts": 64,
+      "vertical_side_max_err_vs_minusZ": 1.9404785538560785e-07,
+      "face_attr_faces": 2048,
+      "face_tangent_max_dot_n": 1.0002513839868499e-05,
+      "face_vertical_side_faces": 0,
+      "face_vertical_side_max_err_vs_minusZ": 0.0,
+      "verts_tilted_normal": 1792,
+      "tilted_t_z_range": [
+        -0.9951995611190796,
+        -0.19656169414520264
+      ]
+    }
+  },
+  "gn_vs_python_max_abs_err": {
+    "cylinder_capped": 1.2636777167938093e-07,
+    "cylinder_side_only": 0.0,
+    "sphere": 2.1394879220377807e-06
+  }
+}

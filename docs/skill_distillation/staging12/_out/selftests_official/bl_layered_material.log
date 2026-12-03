@@ -1,0 +1,7 @@
+SELFTEST metal_bare       ok  nodes=43  metallic=(1.00, 1.00)  roughness=(0.14, 0.62)
+SELFTEST metal_painted    ok  nodes=44  metallic=(0.00, 1.00)  roughness=(0.20, 0.72)
+SELFTEST metal_anodized   ok  nodes=38  metallic=(1.00, 1.00)  roughness=(0.34, 0.82)
+layered_material selftest ok：3 个金属预设建出节点树，金属度 / 粗糙度落在声明区间内
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+
+Blender quit

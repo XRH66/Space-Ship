@@ -1,0 +1,6 @@
+PASS 合格图通过
+PASS B 通道偏离被拒
+PASS 不透明底被拒
+PASS 单通道图不崩
+PASS 缺少 G 被拒
+SELFTEST 5/5

@@ -1,0 +1,14 @@
+Blender 4.5.12 LTS (hash 84afd5f785f7 built 2026-07-21 01:33:53)
+  ok   union volume 3.000000
+  ok   union renamed 
+  ok   cut volume 1.000000
+  ok   cut removes cutter 
+  ok   intersect volume 1.000000
+  ok   intersect removes other 
+  ok   plane cut z 0.500000
+  ok   plane cut face planar 1 faces
+  ok   polytope matches loop 8 vs 8
+  ok   polytope volume 0.250000
+  ok   silhouette clip shrinks 1.000000 -> 0.500000
+  ok   silhouette clip keeps material 
+[self-test] boolops: 12/12 pass

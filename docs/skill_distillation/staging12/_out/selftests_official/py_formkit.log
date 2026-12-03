@@ -1,0 +1,20 @@
+ok   kappa_curve 圆          半圆半径最大误差 3.33e-04 mm
+ok   欧拉螺线末端角                θ_end 0.600000 vs 0.600000
+ok   wing_curve 落点/切角       x_end 15000.000000, tip 20.200000°
+ok   discrete_curvature     κ 最大偏差 0.00% 峰值
+ok   resample               间距 49.999–50.000 mm
+ok   dist_to_polyline       [3.0, 2.0]
+ok   fit_multistart 还原      RMS 8.0 mm（噪声 8 mm）；z0 8999/9000  tip 20.62/20.20°  x_flat 5629/5700
+ok   smoothmax              1.069315
+ok   rng 可复现                同件同值、异件异值
+ok   fbm1 范围/均值             max|v| 0.887 均值 -0.001
+ok   rmf_frames 不翻转         相邻 R 最大转角 0.0483 rad，R·T 最大 1.9e-15
+ok   sweep 法线朝外             32 quads，朝外 32
+ok   poisson_disk           252 点，最小间距 40.02
+ok   polygon_sdf            中心 -50.0，外侧 10.0
+ok   relief_height 单调       [0.0, 4.25, 8.5, 9.6]
+ok   signed_dist            [3.0, -2.0]
+ok   huber 抗遮挡              偏离真值最大 L2 7.92 / Huber 0.33（噪声 1.0，遮挡块 +40 占 10%）
+ok   fillet_seg 拐点          末端角 60.000000°，总长 1104.720
+ok   fair_kappa 顺滑          末端角 60.000000°；最小半径 192.1（理论 191.5）；相邻格 κ 跳变 / 峰值 0.075（格宽 σ/8 的理论上限 0.076）
+FORMKIT_SELFTEST pass (19 项)

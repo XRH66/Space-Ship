@@ -1,0 +1,2 @@
+COLD_CHECK pass (50 files, pyflakes)
+下一步：重开 Blender，完整构建一次，才算验证。

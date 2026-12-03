@@ -1,0 +1,8 @@
+PASS 全打包通过
+PASS 统计到 2 张磁盘图
+PASS 绝对路径只计数不判失败
+PASS GENERATED 不计入
+PASS 未打包被判失败
+PASS 空图被判失败
+PASS 外部库被判失败
+SELFTEST 7/7

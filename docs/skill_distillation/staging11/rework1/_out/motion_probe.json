@@ -1,0 +1,43 @@
+{
+  "blender": "4.5.12 LTS",
+  "eps": 1e-06,
+  "axis": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "center": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cases": {
+    "door": {
+      "verts": 81,
+      "valid": 0,
+      "no_slide": 81,
+      "new_vs_truth_max_err": 0.0,
+      "old_vs_truth_max_err": 1.0,
+      "proj_len_max": 1.0677015183091498e-07,
+      "worst_vert": null
+    },
+    "pin": {
+      "verts": 64,
+      "valid": 64,
+      "no_slide": 0,
+      "new_vs_truth_max_err": 1.228781230931777e-07,
+      "old_vs_truth_max_err": 8.429369702178807e-08,
+      "proj_len_max": 0.5,
+      "worst_vert": 2
+    },
+    "rail_translation": {
+      "verts": 49,
+      "translation_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "analytic_vs_expected": 0.0
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "blender": "4.5.12 LTS",
+  "eps": 1e-06,
+  "axis": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "cases": {
+    "door": {
+      "verts": 81,
+      "valid": 0,
+      "no_slide": 81,
+      "new_vs_truth_max_err": 0.0,
+      "old_vs_truth_max_err": 1.0,
+      "proj_len_max": 1.0677015183091498e-07,
+      "worst_vert": null
+    },
+    "pin": {
+      "verts": 64,
+      "valid": 64,
+      "no_slide": 0,
+      "new_vs_truth_max_err": 8.429369702178807e-08,
+      "old_vs_truth_max_err": 8.429369702178807e-08,
+      "proj_len_max": 0.5,
+      "worst_vert": 8
+    },
+    "pin_nonuniform": {
+      "verts": 64,
+      "valid": 64,
+      "no_slide": 0,
+      "new_vs_truth_max_err": 1.884864366154897e-07,
+      "old_vs_truth_max_err": 1.3328003749250113e-07,
+      "proj_len_max": 0.9999999403953552,
+      "worst_vert": 6
+    }
+  }
+}
